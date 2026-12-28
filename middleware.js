@@ -1,8 +1,9 @@
-// Only /the-academy is gated. The rest of NEXUS is untouched.
-export const config = { matcher: ['/the-academy', '/the-academy/:path*'] };
+// /the-academy and the client portal path (/dex-ai-corporate) are gated. The rest of NEXUS is untouched.
+export const config = { matcher: ['/the-academy', '/the-academy/:path*', '/dex-ai-corporate'] };
 
 const enc = new TextEncoder();
-const LOGIN = '/the-academy-login';
+const LOGIN_ACADEMY = '/the-academy-login';
+const LOGIN_APP = '/login';
 
 async function valid(token, secret) {
   const parts = String(token || '').split('.');
@@ -29,6 +30,7 @@ export default async function middleware(req) {
 
   const url = new URL(req.url);
   const next = url.pathname + url.search;
+  const LOGIN = url.pathname.startsWith('/dex-ai-corporate') ? LOGIN_APP : LOGIN_ACADEMY;
   const target = new URL(LOGIN, url.origin);
   if (next && next !== '/') target.searchParams.set('next', next);
   return Response.redirect(target.toString(), 302);
