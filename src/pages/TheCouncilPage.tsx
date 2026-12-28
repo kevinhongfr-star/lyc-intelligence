@@ -177,17 +177,19 @@ export const TheCouncilPage: React.FC = () => {
               maxWidth: 820,
             }}
           >
-            The Council: six monthly sessions for executives who run a China business and cannot change it on their own
+            The Council: an association of regional leaders who bridge China and the rest of the
+            world, meeting six times in 2027
           </h1>
           <p style={{ ...body, fontSize: 19, maxWidth: 720, color: DS.text }}>
-            The Council is a programme of six live sessions, one a month from January to June 2027,
-            for people who run a China business for a company based somewhere else. It is for
-            country managers, regional vice presidents, finance directors and expatriate executives
-            whose name is on the China result while the decisions are signed outside China. It
-            exists to get one stalled decision — a price, a budget, a hire, a local structure —
-            approved faster, and to make the case in the form headquarters can act on. It solves a
-            single problem: the authority to change the business sits six or eight time zones away,
-            and the person running the business holds the number but not the permission.
+            The Council is an association of the people who hold a China result for a company based
+            somewhere else: country managers, regional vice presidents, finance directors,
+            expatriate executives whose role is being localised while they are still in it. It is
+            not a course — there is no faculty, no certificate, no alumni status and nothing to
+            graduate from; the members are the material and the association is the room. It exists
+            because these leaders are hired to defend a number and then held to a second job,
+            changing the business, which they are not permitted to do alone. It solves the isolation
+            of that position: twenty people in the same seat, six meetings a year, one decision
+            each, and nobody in the room selling anything.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
             <Link to="/contact" style={btn(true)}>
@@ -203,28 +205,26 @@ export const TheCouncilPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── What a session is ──────────────────────────────── */}
+      {/* ── What this is ───────────────────────────────────── */}
       <section style={section}>
         <div style={container}>
-          <span style={eyebrow}>What happens, in plain terms</span>
-          <h2 style={h2}>Ninety minutes on one decision, with two people who have made it before</h2>
+          <span style={eyebrow}>What this is, and what it is not</span>
+          <h2 style={h2}>An association of regional leaders, not a course, not a contact list, not a consultancy</h2>
           <p style={body}>
-            Each session takes one decision that is stuck in most companies operating in China:
-            how the profit is split, who may move a price, who signs locally, how long an approval
-            is allowed to take. Two executives who have run these businesses argue opposite sides
-            of it for the first half. The disagreement is the material — not a slide, not a
-            framework, not a certificate.
-          </p>
-          <p style={body}>
-            In the second half each participant puts their own stalled decision on the table and
-            defends it against the room. You leave with a written review of your page within 48
-            hours, and a version of the argument you can send to the person who has to sign it.
+            The Council is a standing association rather than a programme with a start and an end:
+            members join for a season, and the meeting in June is the same room as the meeting in
+            January. It is not a course — there is no faculty, no curriculum to complete, no
+            certificate, no alumni status, and no claim to be a school. It is not a contact list
+            either: the room is capped at twenty, one person per company, so that every place
+            carries a live decision and nobody is there to collect names. And it is not a
+            consultancy: nothing is sold inside a meeting, no advice is given that is later
+            invoiced, and no member is anyone's lead.
           </p>
           <p style={{ ...body, marginBottom: 0 }}>
-            It is built like a senior executive programme at a business school — the same people
-            each month, real cases rather than case studies, work applied to your own numbers. It
-            is not a degree, it confers no certificate or alumni status, and it claims no
-            affiliation with any school.
+            What the association does is narrow and repeatable. It meets six times a year, once a
+            month from January to June, for ninety minutes. It keeps working groups on the five
+            parts of the job. And it keeps a record: what each member said would move, and what
+            moved.
           </p>
         </div>
       </section>
@@ -232,21 +232,109 @@ export const TheCouncilPage: React.FC = () => {
       {/* ── Why it exists ──────────────────────────────────── */}
       <section style={{ ...section, background: DS.bgAlt, borderTop: `1px solid ${DS.border}`, borderBottom: `1px solid ${DS.border}` }}>
         <div style={container}>
-          <span style={eyebrow}>Why this is worth six months</span>
+          <span style={eyebrow}>Why it exists</span>
           <h2 style={h2}>
-            Foreign money in China is being reallocated, and the decision to follow it is still taken outside China
+            Because the person running China is hired to defend a number and then asked to change the business, and cannot do the second one alone
           </h2>
           <p style={body}>
-            Foreign investment into China fell 2.4% in the ten months to October 2026, to RMB 606.9
-            billion. Investment into high-technology activities rose 31.3% over the same period and
-            now accounts for 41.7% of the total. The money did not leave the market; it moved inside
-            it. The executive who sees where it moved is rarely the one who can approve following it.
+            We meet these executives through our own work, in the interviews for the seats they
+            hold and the seats they are leaving. The same geometry appears in almost every one: the
+            result is in China, the signature is not, and the person in the middle has no peer group
+            with whom to test an argument before making it. What follows is visible from outside —
+            decisions that take nine weeks, teams too small to have a successor, roles localised
+            around someone without a handover, expatriates deciding in year three whether to stay.
+            None of that is a personal failing; it is what the position does to whoever holds it,
+            which is why the first thing most of them ask for is not training but a room.
           </p>
           <p style={{ ...body, marginBottom: 0 }}>
-            That is the structural feature of the job, and it is not a personal failing. The China
-            executive holds the number and defends it; the authority to change the shape of the
-            business sits with a committee that meets six or eight time zones away, on a calendar
-            built for a different market.
+            A room with twenty people who all have the same problem is the only structure we have
+            found that changes what they can do on the Monday after.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Why now ────────────────────────────────────────── */}
+      <section style={section}>
+        <div style={container}>
+          <span style={eyebrow}>Why now</span>
+          <h2 style={h2}>Because the map these leaders were given no longer matches the ground they are standing on</h2>
+          <p style={body}>
+            For five centuries, and decisively for the last two hundred and fifty years, one part of
+            the world set the terms — not only the money, but the standards underneath it: what a
+            serious institution is, what progress looks like, which language a discovery is written
+            in. That is moving now, in manufacturing, in technology, in trade, in demography, and it
+            is moving inside a single career rather than across generations. The executives in these
+            seats are the first who must read the new map while still being paid by the old one. That
+            is why this is worth doing in 2027 and not in 2032, when the answer will be obvious and
+            the advantage of having seen it early will be gone.
+          </p>
+          <p style={body}>
+            The movement is already in the numbers. Foreign investment into China fell 2.4% in the
+            ten months to October 2026, to RMB 606.9 billion, while investment into high-technology
+            activities rose 31.3% and reached 41.7% of the total. The money did not leave the market;
+            it reallocated inside it. At the same time the deals themselves changed shape: China
+            carve-outs rose 169% by value, and in one year eight Chinese executives were appointed to
+            China chief-executive seats that had been held by expatriates — a repair job advertised
+            as a growth job.
+          </p>
+          <p style={{ ...body, marginBottom: 0 }}>
+            There are four honest responses to a map that no longer fits: fight it, ride it, bridge
+            it, harvest it. This association is for the third. Its members are the people whose job
+            is to stand between China and the rest of the world and make each side legible to the
+            other — which is a skill, not a loyalty, and it can be practised.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Why us ─────────────────────────────────────────── */}
+      <section style={{ ...section, background: DS.bgAlt, borderTop: `1px solid ${DS.border}`, borderBottom: `1px solid ${DS.border}` }}>
+        <div style={container}>
+          <span style={eyebrow}>Why us, and what makes this one different</span>
+          <h2 style={h2}>Because we sit in the room where these people are chosen, and we record what they tell us</h2>
+          <p style={body}>
+            LYC Partners is an executive search firm in Hong Kong, and the seats this association is
+            built around are the ones we recruit: China country managers, regional vice presidents,
+            China chief executives. We interview the candidates and the people who sign for them, so
+            we hear the same decision described from both ends, usually in the same week. The
+            material in the room comes from those conversations and from recorded ones we can point
+            to — our panel on aligning headquarters with a China business, with Justin Sargent of
+            NielsenIQ Asia-Pacific, Andy of Clariant Asia-Pacific and Howard of NTF, and the Leaders
+            in Motion conversations. We are not a school, we claim no affiliation with one, and
+            nothing is sold inside the room; our qualification is access, and our discipline is that
+            everything said is recorded and attributed.
+          </p>
+          <p style={{ ...body, marginBottom: 0 }}>
+            That is also the difference from a business-school programme, which is the nearest thing
+            on the shelf. A school gives you a faculty and a certificate. This gives you the twenty
+            people who are currently doing the job, and their names are on the record.
+          </p>
+        </div>
+      </section>
+
+      {/* ── What a session is ──────────────────────────────── */}
+      <section style={section}>
+        <div style={container}>
+          <span style={eyebrow}>How a meeting runs</span>
+          <h2 style={h2}>Ninety minutes on one decision, argued by two people who have made it before</h2>
+          <p style={body}>
+            Each meeting takes one decision that is stuck in most companies operating in China:
+            how the profit is split, who may move a price, who signs locally, how long an approval
+            is allowed to take. Two members who have made that decision argue opposite sides of it
+            for the first half, and a guest who has made it badly says what it cost. The
+            disagreement is the material — not a slide, not a framework, not a certificate.
+          </p>
+          <p style={body}>
+            In the second half each member puts their own stalled decision on the table and
+            defends it against the room. You leave with a written review of your page within 48
+            hours, and a version of the argument you can send to the person who has to sign it.
+            The member whose decision it is keeps the page; the association keeps the record.
+          </p>
+          <p style={{ ...body, marginBottom: 0 }}>
+            The discipline is borrowed from a business-school executive programme — the same people
+            each month, real cases rather than case studies, work done on your own numbers — but the
+            object is different. A school sells a place on a course and a certificate at the end.
+            This is an association: you join it, you do not graduate from it, and what you carry out
+            is a decision that moved.
           </p>
         </div>
       </section>
@@ -278,8 +366,8 @@ export const TheCouncilPage: React.FC = () => {
       {/* ── The six sessions ───────────────────────────────── */}
       <section id="the-six" style={{ ...section, borderTop: `1px solid ${DS.border}` }}>
         <div style={container}>
-          <span style={eyebrow}>The six events of the 2027 season</span>
-          <h2 style={h2}>Six dates, six decisions, each session complete on its own</h2>
+          <span style={eyebrow}>The six meetings of the 2027 season</span>
+          <h2 style={h2}>Six meetings, six decisions, each one complete on its own</h2>
           <p style={body}>
             You can enter at any month; each session stands alone except the last, which compares
             what participants predicted in January with what actually moved. Every title below says
@@ -316,8 +404,8 @@ export const TheCouncilPage: React.FC = () => {
       {/* ── The five parts of the job ──────────────────────── */}
       <section style={{ ...section, background: DS.bgAlt, borderTop: `1px solid ${DS.border}`, borderBottom: `1px solid ${DS.border}` }}>
         <div style={container}>
-          <span style={eyebrow}>The rest of the year: twenty-five working sessions</span>
-          <h2 style={h2}>Five parts of the job, five sessions each, and every one ends with a document you can send</h2>
+          <span style={eyebrow}>The working groups: twenty-five sessions a year</span>
+          <h2 style={h2}>Five working groups, one for each part of the job, and every session ends with a document you can send</h2>
           <p style={body}>
             Between and beyond the six live sessions, the programme is organised around the five
             things a China executive is actually judged on. Each part has five ninety-minute
@@ -350,8 +438,8 @@ export const TheCouncilPage: React.FC = () => {
       {/* ── Fees ───────────────────────────────────────────── */}
       <section style={section}>
         <div style={container}>
-          <span style={eyebrow}>What it costs · Hong Kong dollars · provisional until 6 January 2027</span>
-          <h2 style={h2}>Six ways to take part, each stated as what you get and who it suits</h2>
+          <span style={eyebrow}>Membership · Hong Kong dollars · provisional until 6 January 2027</span>
+          <h2 style={h2}>Six forms of membership, each stated as what you get and who it suits</h2>
           <p style={body}>
             Nothing is sold inside a session. The figures below are indicative for the 2027 season
             and are confirmed in writing at registration. A single live place is 4,800 until 20
