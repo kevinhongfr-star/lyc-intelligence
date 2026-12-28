@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Academy — hiring senior people in China</title>
+<style>
+:root{--ink:#14110f;--soft:#5f574f;--faint:#9a9089;--line:#e5ded2;--bg:#faf8f4;--card:#fff;--acc:#8a2b18}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;overflow-x:hidden}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:92px;background:var(--bg);box-shadow:0 0 60px -40px rgba(20,17,15,.35)}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 18px;background:rgba(250,248,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .25s}
+header.top.stuck{border-color:var(--line)}
+.brand{font:600 13px/1.2 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.brand b{color:var(--acc)}
+.back{margin-left:auto;display:none;align-items:center;gap:6px;font:12px/1 -apple-system,sans-serif;color:var(--soft);background:none;border:1px solid var(--line);padding:8px 12px;border-radius:99px;cursor:pointer}
+.back.on{display:inline-flex}
+.view{display:none}
+.view.on{display:block;animation:in .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.hero{padding:26px 18px 22px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(44px);opacity:.5;pointer-events:none}
+.b1{width:250px;height:250px;background:#f2cdb8;top:-96px;right:-70px;animation:drift 18s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-14px,16px) scale(1.08)}}
+h1{font-size:32px;line-height:1.06;letter-spacing:-.028em;margin:0 0 10px;font-weight:700;position:relative}
+.sub{font-size:15.5px;color:var(--soft);margin:0;position:relative}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:7px;font:600 13.5px/1 -apple-system,sans-serif;padding:13px 16px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .16s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#d9d0c3}
+.btn svg{width:15px;height:15px;flex:none}
+.wide{width:100%;justify-content:center;padding:15px}
+
+.facts{margin:0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.facts div{display:flex;gap:10px;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts div:last-child{border-bottom:0}
+.facts span{color:var(--soft);width:92px;flex:none;font-size:13px}
+.facts b{font-weight:600}
+
+.sec{padding:26px 18px 0}
+.kick{font:11px/1.3 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 8px;font-weight:600}
+h2{font-size:23px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+p.lede{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+
+.pain{display:grid;gap:8px}
+.pain div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:12px 14px}
+.pain div b{display:block;font-size:15px;margin-bottom:4px}
+.pain div span{color:var(--soft);font-size:13.5px}
+
+.parts{display:grid;gap:10px}
+.part{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%;font-family:inherit;color:inherit;cursor:pointer;transition:transform .16s}
+.part:active{transform:scale(.985)}
+.num{width:30px;height:30px;border-radius:8px;background:#f7efe6;color:var(--acc);display:grid;place-items:center;font:700 13px/1 -apple-system,sans-serif;flex:none}
+.part .t b{display:block;font-size:15.5px;line-height:1.25}
+.part .t span{display:block;font-size:13.5px;color:var(--soft);margin-top:3px}
+.part>svg{width:15px;height:15px;color:var(--faint);align-self:center;flex:none}
+
+.rows{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);background:none;width:100%;font-family:inherit;color:inherit;text-align:left;cursor:pointer;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+.row:active{background:#f8f2ea}
+.row .r{font:600 11px/1.5 -apple-system,sans-serif;color:var(--acc);width:32px;flex:none}
+.row .t{flex:1;font-size:15px;line-height:1.3}
+.row .t em{display:block;font-style:normal;font-size:12.8px;color:var(--soft);margin-top:3px}
+
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal div{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.cal div:last-child{border-bottom:0}
+.cal .d{font:12px/1.3 -apple-system,sans-serif;color:var(--soft)}
+.cal .d b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.tag{font:10.5px/1 -apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.tag.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.tier{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:10px}
+.tier.pick{border-color:var(--ink);box-shadow:0 16px 32px -26px rgba(20,17,15,.6)}
+.tier .lab{font:11px/1 -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.tier h3{font-size:19px;margin:6px 0 2px;font-weight:700}
+.tier .amt{font-size:30px;letter-spacing:-.03em;font-weight:700;margin:4px 0 0}
+.tier .amt small{font-size:12.5px;color:var(--soft);font-weight:400;margin-left:5px;letter-spacing:0}
+.tier ul{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:7px}
+.tier li{font-size:13.5px;display:flex;gap:8px;line-height:1.4;color:#332c26}
+.tier li svg{width:13px;height:13px;color:var(--acc);flex:none;margin-top:3px}
+
+.detail{padding:0 18px}
+.detail h1{font-size:27px;line-height:1.1;margin:6px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:11.5px/1 -apple-system,sans-serif;color:var(--soft);border:1px solid var(--line);padding:7px 10px;border-radius:99px;margin:0 5px 5px 0}
+.pill svg{width:12px;height:12px}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:16px}
+.out .pl{font:10.5px/1 -apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:7px}
+.out p{margin:0;font-size:14.5px}
+.agenda div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.agenda div:last-child{border-bottom:0}
+.agenda .m{font:600 11.5px/1.6 -apple-system,sans-serif;color:var(--acc);width:44px;flex:none}
+
+form{padding:0 18px}
+label{display:block;font:11px/1 -apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:14px 0 5px}
+input,select{width:100%;font:15.5px/1.4 -apple-system,sans-serif;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 13px;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-2px}
+.ok{display:none;padding:34px 20px;text-align:center}
+.ok.on{display:block;animation:in .4s both}
+.tick{width:60px;height:60px;margin:0 auto 14px;display:block}
+.tick circle{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s ease-out .1s forwards}
+.tick path{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:draw .4s ease-out .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:center;pointer-events:none}
+.tabs .in{pointer-events:auto;width:100%;max-width:560px;display:flex;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.tab{flex:1;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:6px 0;font:10px/1 -apple-system,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);cursor:pointer}
+.tab svg{width:20px;height:20px;transition:transform .22s}
+.tab.on{color:var(--acc)}
+.tab.on svg{transform:translateY(-2px) scale(1.06)}
+footer{padding:30px 18px 14px;color:var(--faint);font-size:11.5px;line-height:1.7}
+
+/* TABLET */
+@media(min-width:721px){
+  .app{max-width:880px}
+  header.top{padding:14px 32px}
+  .hero{padding:44px 32px 30px}
+  h1{font-size:42px;max-width:660px}
+  .sub{font-size:16.5px;max-width:680px}
+  .facts{margin:0 32px}
+  .facts div{padding:12px 16px}
+  .facts span{width:96px}
+  .sec{padding:36px 32px 0}
+  h2{font-size:30px}
+  p.lede{font-size:15.5px;max-width:640px}
+  .pain{grid-template-columns:1fr 1fr}
+  .parts{grid-template-columns:1fr 1fr}
+  .detail{padding:0 32px;max-width:760px}
+  .detail h1{font-size:34px}
+  form{max-width:600px;padding:0 32px}
+  .ok{max-width:600px;margin:0 auto}
+  footer{padding:34px 32px 20px}
+  .cal div{font-size:15px;padding:14px 18px}
+}
+
+/* DESKTOP */
+@media(min-width:1025px){
+  body{background:#f2eee7}
+  .app{max-width:1180px;display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;padding-bottom:0}
+  header.top{grid-column:1/-1;grid-row:1;padding:16px 28px;background:#faf8f4;border-bottom:1px solid var(--line)}
+  main{grid-column:2;grid-row:2;min-width:0;border-left:1px solid var(--line)}
+  nav.tabs{grid-column:1;grid-row:2;position:sticky;top:0;align-self:start;display:block;pointer-events:auto}
+  .tabs .in{display:flex;flex-direction:column;max-width:none;gap:2px;padding:18px 12px;background:transparent;backdrop-filter:none;border:0}
+  .tab{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:11px 13px;border-radius:9px;font-size:11.5px;letter-spacing:.08em;transition:background .18s,color .18s}
+  .tab svg{width:17px;height:17px}
+  .tab:hover{background:#f3ece2}
+  .tab.on{background:#fff;border:1px solid var(--line);color:var(--acc)}
+  .tab.on svg{transform:none}
+  .hero{padding:64px 48px 34px}
+  h1{font-size:52px;max-width:720px;letter-spacing:-.032em}
+  .sub{font-size:17.5px;max-width:660px}
+  .btns{margin-top:22px}
+  .btn{padding:14px 20px;font-size:14px}
+  .facts{margin:0 48px;display:grid;grid-template-columns:repeat(5,1fr)}
+  .facts div{flex-direction:column;gap:2px;padding:16px 18px;border-bottom:0;border-right:1px solid var(--line)}
+  .facts div:last-child{border-right:0}
+  .facts span{width:auto}
+  .facts b{font-size:15px}
+  .sec{padding:44px 48px 0}
+  h2{font-size:32px}
+  p.lede{font-size:16px;max-width:680px}
+  .pain{grid-template-columns:1fr 1fr;gap:10px}
+  .pain div{padding:16px 18px}
+  .parts{grid-template-columns:1fr 1fr;gap:12px}
+  .part{padding:18px}
+  .part .t b{font-size:16.5px}
+  #v-price .sec:nth-of-type(2){display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .tier{margin-bottom:0;padding:20px}
+  .tier .amt{font-size:28px}
+  #classes{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+  .detail{padding:0 48px;max-width:800px}
+  .detail h1{font-size:38px}
+  form{max-width:620px;padding:0 48px}
+  .ok{max-width:620px;margin:0 auto}
+  footer{padding:38px 48px 26px}
+  .cal div{padding:14px 18px;font-size:15px}
+}
+
+/* WIDE */
+@media(min-width:1440px){
+  .app{max-width:1320px;grid-template-columns:248px minmax(0,1fr)}
+  .hero{padding:80px 64px 40px}
+  h1{font-size:60px}
+  .sec{padding:50px 64px 0}
+  .facts{margin:0 64px}
+  footer{padding:42px 64px 28px}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h13M12 5l7 7-7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H6M12 5l-7 7 7 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9.5 20v-6h5v6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12.5 3.5H20V11l-8.7 8.7a2 2 0 0 1-2.8 0l-4.2-4.2a2 2 0 0 1 0-2.8z"/><circle cx="16.4" cy="7.6" r="1.1"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c1-3.3 3.2-5 6-5s5 1.7 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17.5 15.4c1.6.6 2.8 2.2 3.5 4.6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 11l6-3.5v9L15 13"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+</defs></svg>
+
+<div class="app">
+<header class="top" id="top">
+  <div class="brand">LYC · <b>Academy</b></div>
+  <button class="back" id="back"><svg width="13" height="13"><use href="#i-back"/></svg>Back</button>
+</header>
+
+<main>
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div class="blob b1"></div>
+    <h1>Hiring senior people in China</h1>
+    <p class="sub">Senior searches in China rarely fail in the market. They fail inside the company: a role nobody defined, a market nobody mapped, a price set before the evidence, a veto nobody recorded, a close nobody owned. Twenty-five sessions, ninety minutes each, on one of those at a time.</p>
+    <div class="btns">
+      <button class="btn" data-go="join"><svg><use href="#i-arrow"/></svg>Book a place</button>
+      <button class="btn ghost" data-go="dates"><svg><use href="#i-cal"/></svg>See dates</button>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><span>Format</span><b>25 sessions, 90 minutes, live</b></div>
+    <div><span>Participants</span><b>HR, talent, the hiring manager</b></div>
+    <div><span>Group size</span><b>15 companies, camera on</b></div>
+    <div><span>First session</span><b>24 Feb 2027, 09:00 HKT</b></div>
+    <div><span>Fee</span><b>HKD 18,000 / 68,000 / 240,000</b></div>
+  </div>
+
+  <div class="sec">
+    <p class="kick">Diagnosis</p>
+    <h2>Four recurring patterns</h2>
+    <p class="lede">None of these is a market failure. Each is a decision problem, and they tend to appear in this order.</p>
+    <div class="pain" id="pains"></div>
+  </div>
+
+  <div class="sec">
+    <p class="kick">The programme</p>
+    <h2>Five parts</h2>
+    <p class="lede">The sequence follows the search itself, which is also the sequence in which money is spent. A company may take one part, or all five.</p>
+    <div class="parts" id="parts"></div>
+  </div>
+
+  <div class="sec">
+    <p class="kick">Before registering</p>
+    <h2>Fifteen questions</h2>
+    <p class="lede">Three minutes, no contact details required. It returns the weakest of the five parts and the session to begin with. It deliberately returns no score: a score invites debate, a named failure invites a decision.</p>
+    <button class="btn wide ghost" data-go="test"><svg><use href="#i-list"/></svg>Take the test</button>
+  </div>
+  <footer>LYC Partners · Hong Kong · No selling takes place during a session.</footer>
+</section>
+
+<section class="view" id="v-test">
+  <div class="sec"><p class="kick">Diagnostic</p><h2>Fifteen questions</h2><p class="lede">Answer for the vacancy currently open. Yes, partly or no. Nothing is stored.</p></div>
+  <div class="sec" id="testBody" style="padding-top:10px"></div>
+</section>
+
+<section class="view" id="v-classes">
+  <div class="sec"><p class="kick">Catalogue</p><h2>The twenty-five</h2><p class="lede">Every session has the same structure and produces the same kind of artefact: one page, specific to the participant's vacancy, written during the session.</p></div>
+  <div class="sec" id="classes" style="padding-top:8px"></div>
+</section>
+
+<section class="view" id="v-part"><div class="detail" id="partBody"></div></section>
+<section class="view" id="v-session"><div class="detail" id="sessionBody"></div></section>
+
+<section class="view" id="v-dates">
+  <div class="sec"><p class="kick">Calendar</p><h2>Twelve dates in 2027</h2><p class="lede">Last Wednesday of each month, 09:00–10:30 Hong Kong time, on Zoom. One part per date, in sequence; the sequence then repeats, so a company joining in September meets the February cohort a year later.</p></div>
+  <div class="sec" style="padding-top:8px"><div class="cal" id="cal"></div></div>
+  <div class="sec">
+    <p class="kick">The opening session</p>
+    <h2>24 February 2027</h2>
+    <p class="lede">Part one and part two in a single ninety minutes: the description, then the map. Later dates carry one part each. A company testing the programme once is better served by the opening date than by any single session.</p>
+    <button class="btn wide" data-go="join"><svg><use href="#i-arrow"/></svg>Book a place</button>
+  </div>
+  <footer>Recordings and captions are sent to registered participants. All times Hong Kong (UTC+8).</footer>
+</section>
+
+<section class="view" id="v-price">
+  <div class="sec"><p class="kick">Fees</p><h2>Three ways</h2><p class="lede">Fees are charged per organisation, not per participant, and three people from one organisation may attend the same session.</p></div>
+  <div class="sec" style="padding-top:8px">
+    <div class="tier">
+      <div class="lab">Single session</div><h3>One session</h3><div class="amt">HKD 18,000<small>one session</small></div>
+      <ul><li><svg><use href="#i-check"/></svg>Any one of the twenty-five</li><li><svg><use href="#i-check"/></svg>Up to three participants</li><li><svg><use href="#i-check"/></svg>The artefact produced in the session</li><li><svg><use href="#i-check"/></svg>Recording and captions</li></ul>
+      <button class="btn ghost wide" data-go="join"><svg><use href="#i-tag"/></svg>Buy one</button>
+    </div>
+    <div class="tier pick">
+      <div class="lab">Most common</div><h3>One part</h3><div class="amt">HKD 68,000<small>five sessions</small></div>
+      <ul><li><svg><use href="#i-check"/></svg>The five sessions of one part</li><li><svg><use href="#i-check"/></svg>Five artefacts, one per session</li><li><svg><use href="#i-check"/></svg>One advisory call on a live vacancy</li><li><svg><use href="#i-check"/></svg>Fifteen working prompts</li></ul>
+      <button class="btn wide" data-go="join"><svg><use href="#i-arrow"/></svg>Choose</button>
+    </div>
+    <div class="tier">
+      <div class="lab">Full programme</div><h3>All five parts</h3><div class="amt">HKD 240,000<small>for the year</small></div>
+      <ul><li><svg><use href="#i-check"/></svg>All twenty-five sessions, any date</li><li><svg><use href="#i-check"/></svg>Up to five participants</li><li><svg><use href="#i-check"/></svg>Two advisory calls per quarter</li><li><svg><use href="#i-check"/></svg>Fifty prompts and five assistants</li></ul>
+      <button class="btn ghost wide" data-go="join"><svg><use href="#i-tag"/></svg>Enquire</button>
+    </div>
+  </div>
+  <div class="sec">
+    <p class="kick">Separately</p>
+    <div class="rows">
+      <div class="row"><div class="r"><svg width="16" height="16"><use href="#i-clock"/></svg></div><div class="t">Advisory hour — HKD 12,000<em>Ninety minutes on one vacancy: the shortlist, the range, the obstacle.</em></div></div>
+      <div class="row"><div class="r"><svg width="16" height="16"><use href="#i-people"/></svg></div><div class="t">Coaching — HKD 6,000 a month<em>Forty-five minutes a month for the manager running the search.</em></div></div>
+    </div>
+  </div>
+  <footer>Invoiced in HKD, bank transfer, 30 days. No selling takes place during a session.</footer>
+</section>
+
+<section class="view" id="v-join">
+  <div class="sec"><p class="kick">Registration</p><h2>Reserve a place</h2><p class="lede">Registration is by organisation: the organisation pays, and the organisation keeps the documents. Confirmation within two working days, with an invoice and the joining link.</p></div>
+  <form id="reg">
+    <label>Organisation</label><input name="org" required placeholder="Company name">
+    <label>Name</label><input name="name" required placeholder="Full name">
+    <label>Role</label><select name="role"><option>CHRO</option><option>HR director</option><option>Talent / recruitment lead</option><option>Hiring manager</option><option>Other</option></select>
+    <label>Work email</label><input name="email" type="email" required placeholder="name@company.com">
+    <label>Date</label><select name="date_choice"><option>24 Feb 2027 — Parts 1 and 2</option><option>31 Mar 2027 — Part 2</option><option>Later in 2027</option><option>Undecided</option></select>
+    <label>Enrolment</label><select name="enrolment"><option>One session — HKD 18,000</option><option>One part — HKD 68,000</option><option>All five parts — HKD 240,000</option><option>Undecided</option></select>
+    <label>Open vacancy</label><input name="vacancy" placeholder="Title, city, duration open">
+    <p id="regerr" class="msg" role="alert" style="display:none;color:#a3271d;font-size:14px;margin:14px 0 0"></p>
+    <button class="btn wide" type="submit" style="margin-top:22px"><svg><use href="#i-check"/></svg>Send request</button>
+  </form>
+  <div class="ok" id="ok">
+    <svg class="tick" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
+    <h2>Request received</h2>
+    <p class="lede" style="margin:8px auto 0">Confirmation follows within two working days with an invoice and the joining link. If the date is full, the next available date is offered.</p>
+    <button class="btn ghost" style="margin-top:16px" data-go="home"><svg><use href="#i-back"/></svg>Home</button>
+  </div>
+  <footer>Details are held for twelve months, for this programme only, and any question about them is answered by email.</footer>
+</section>
+</main>
+
+<nav class="tabs"><div class="in">
+  <button class="tab on" data-tab="home"><svg><use href="#i-home"/></svg>Home</button>
+  <button class="tab" data-tab="classes"><svg><use href="#i-list"/></svg>Sessions</button>
+  <button class="tab" data-tab="dates"><svg><use href="#i-cal"/></svg>Dates</button>
+  <button class="tab" data-tab="price"><svg><use href="#i-tag"/></svg>Fees</button>
+  <button class="tab" data-tab="join"><svg><use href="#i-edit"/></svg>Register</button>
+</div></nav>
+</div>
+
+<script>
+const PARTS=[
+{k:'1',n:'The job description',say:'A role that has not been defined cannot be assessed; it can only be argued about.',sessions:[
+['1.1','Write the job description in four lines','Twelve requirements usually indicate an unresolved disagreement among the people who wrote them.','A one-page description, four lines, signed by the chief executive.'],
+['1.2','Decide what the role may decide','Salary, headcount, expenditure and veto: most descriptions are silent on all four, and the omission surfaces in month four.','A list of the five decisions the post-holder may take alone.'],
+['1.3','When one title is two jobs','A single title frequently covers a commercial remit and an operating one. The market seldom supplies both at the level required.','A decision: one role, or two appointments.'],
+['1.4','Why nobody agrees on the shortlist','Three interviewers assessing three different roles will reject three different shortlists. The dispute concerns the role, not the candidates.','One agreed definition of the role, in writing.'],
+['1.5','The requirement keeping the job open','One line in the specification usually explains an eight-month vacancy, and it is normally a line nobody will defend in writing.','A documented case for withdrawing one requirement.']]},
+{k:'2',n:'The market map',say:'In a thin senior population, the available candidates and the qualified candidates are different sets.',sessions:[
+['2.1','Why your longlist is a guess','A longlist received by email reflects someone else\'s judgement, with reasoning that is not visible to the buyer.','A map of the thirty organisations employing this population in China.'],
+['2.2','List every person who can do the job','Names, organisations and titles, assembled directly rather than bought as database access.','A named list of forty to eighty people.'],
+['2.3','Find the people who never apply','The strongest candidates are employed and not searching. Reaching them requires a different route, not a better advertisement.','A shortlist of ten people who are not looking.'],
+['2.4','Why candidates pick your competitor','Candidates seldom decline on pay alone; they decline on what they already believe about the employer.','A one-page answer to the question they ask first.'],
+['2.5','What a search fee actually buys','Two firms quote comparable fees and supply different things: one sells effort, the other sells a market.','A checklist for reading a search proposal.']]},
+{k:'3',n:'Pay and reputation',say:'Both are settled before the first conversation: one by the range, the other by what candidates already believe.',sessions:[
+['3.1','Set the salary before you interview','If the range is unresolved at first interview, the loss occurs around week six, when expectations are compared.','A range supported by three named comparators.'],
+['3.2','Why salary surveys miss your competitors','Survey samples are composed of organisations that participate. The competitors you lose people to generally do not.','A list of the organisations you actually lose candidates to.'],
+['3.3','What an empty seat costs per month','The vacancy cost is the figure that ends an internal disagreement about price.','A monthly cost for the vacancy.'],
+['3.4','The real reason a candidate says no','The reason given at decline is courteous. The operative reason concerns risk, and risk can be addressed.','Four objections, and the response to each.'],
+['3.5','What candidates hear about your company','Before the first call, candidates have read reviews and spoken to former employees. Reputation operates as a filter on the shortlist.','A one-page assessment of reputation in this market.']]},
+{k:'4',n:'Interviews and sign-off',say:'Where authority is diffused, decisions default to the least available approver.',sessions:[
+['4.1','Who owns the hire','Nine participants and no named owner produce a file that waits for whoever is least available.','A named owner and a dated decision path.'],
+['4.2','Who can veto the offer','A veto that is not documented is still exercised, generally in the final week.','A list of every person able to stop the appointment.'],
+['4.3','Interviews test talking, not working','Interviews measure interview performance, which is a distinct skill from the one being purchased.','Five questions that test the work itself.'],
+['4.4','Feedback that helps nobody','Assessments recorded as "strong, but not quite right" carry no information, and are usually the only record retained.','A single scorecard completed by every interviewer.'],
+['4.5','Decisions that die in silence','Silence is a decision. Where no date is fixed, the candidate accepts elsewhere while approval circulates.','A ten-day decision rule with named dates.']]},
+{k:'5',n:'Offer and close',say:'Acceptance is not joining. The final fortnight carries most of the risk and receives least of the attention.',sessions:[
+['5.1','You hire the best interviewee','Articulate candidates are not automatically competent ones, and the difference is testable.','A reference script that moves past the courteous answers.'],
+['5.2','Counter-offers: match or lose','Matching a counter-offer raises the internal price of every comparable role. Declining to match restarts the search.','A written counter-offer policy, agreed with finance.'],
+['5.3','What AI changes, and what it does not','Automation expands the candidate pool; it does not improve the judgement applied to it.','A worked example of automation assisting, not deciding.'],
+['5.4','Getting a passive candidate to move','Settled candidates take a call for three reasons and decline for one, which is usually the first thing they hear.','An approach message that can be sent this week.'],
+['5.5','Offers that arrive too late','Approvals completed in week eleven rarely reach a candidate who resigned in week nine.','A two-week offer timetable.']]}
+];
+
+const PAINS=[
+['The role is defined by committee','A description written across three functions describes three roles. Interviewers then assess against different criteria, and every shortlist fails a review it was never designed to pass.'],
+['The shortlist is a supply artefact','Advertising a post produces applicants, not a market. Where the senior population is thin, those who apply and those who qualify are largely different groups.'],
+['The price is set before the evidence','Ranges are fixed from survey samples composed of organisations that choose to participate. The competitors you lose candidates to are usually absent from that sample.'],
+['Authority is diffused, so the decision is late','Where no owner is named, approval defaults to the busiest approver. The cost is not the delay itself, but the candidates lost while it runs.']];
+
+const DATES=[['24 Feb','Parts 1 and 2 — description and map','on'],['31 Mar','Part 2 — the market map',''],['28 Apr','Part 3 — pay and reputation',''],['26 May','Part 4 — interviews and sign-off',''],['30 Jun','Part 5 — offer and close',''],['28 Jul','Part 1 — the job description',''],['25 Aug','Part 2 — the market map',''],['29 Sep','Part 3 — pay and reputation',''],['27 Oct','Part 4 — interviews and sign-off',''],['24 Nov','Part 5 — offer and close',''],['29 Dec','Part 1 — the job description',''],['26 Jan 2028','Part 2 — the market map','']];
+
+const QS=[
+['1','Everyone who will interview has signed the same four-line description.'],
+['1','The description states what the post-holder may decide, and what they may not.'],
+['1','If one requirement were withdrawn tomorrow, we would still appoint well.'],
+['2','We hold a named list of who does this work in China, not merely who applied.'],
+['2','We know which thirty organisations we are recruiting from.'],
+['2','We have approached at least five people who were not looking.'],
+['3','Our range is supported by three named competitors.'],
+['3','We know the monthly cost of the vacancy.'],
+['3','We can answer the reason candidates actually decline.'],
+['4','One person owns this appointment by name.'],
+['4','We know every person able to veto the offer.'],
+['4','Every interviewer completes the same scorecard.'],
+['5','Approval of an offer requires no more than ten days.'],
+['5','We hold a written policy on counter-offers.'],
+['5','We have closed a senior appointment in China in the past twelve months.']];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+$('#pains').innerHTML=PAINS.map(([h,s])=>`<div><b>${h}</b><span>${s}</span></div>`).join('');
+
+$('#parts').innerHTML=PARTS.map(p=>`
+<button class="part" data-part="${p.k}">
+  <div class="num">${p.k}</div>
+  <div class="t"><b>${p.n}</b><span>${p.say}</span></div>
+  <svg><use href="#i-chev"/></svg>
+</button>`).join('');
+
+$('#classes').innerHTML=PARTS.map(p=>`
+<div style="margin-bottom:18px">
+  <p class="kick">Part ${p.k} · ${p.n}</p>
+  <div class="rows">${p.sessions.map(s=>`<button class="row" data-session="${s[0]}"><div class="r">${s[0]}</div><div class="t">${s[1]}<em>${s[3]}</em></div></button>`).join('')}</div>
+</div>`).join('');
+
+$('#cal').innerHTML=DATES.map(([d,t,st])=>{const a=d.split(' ');return `<div><div class="d"><b>${a[0]}</b>${a[1]||'2027'}</div><div>${t}</div><div class="tag ${st?'on':''}">${st?'Open':'2027'}</div></div>`}).join('');
+
+function findPart(k){return PARTS.find(p=>p.k===k)}
+
+function openPart(k){
+  const p=findPart(k);
+  $('#partBody').innerHTML=`
+    <p class="kick" style="margin-top:18px">Part ${p.k} of 5</p>
+    <h1>${p.n}</h1>
+    <p class="lede">${p.say}</p>
+    <div><span class="pill"><svg><use href="#i-list"/></svg>5 sessions</span><span class="pill"><svg><use href="#i-clock"/></svg>90 min each</span><span class="pill"><svg><use href="#i-video"/></svg>Zoom</span></div>
+    <div class="rows" style="margin-top:16px">
+      ${p.sessions.map(s=>`<button class="row" data-session="${s[0]}"><div class="r">${s[0]}</div><div class="t">${s[1]}<em>${s[3]}</em></div><svg width="14" height="14" style="color:var(--faint)"><use href="#i-chev"/></svg></button>`).join('')}
+    </div>
+    <div class="out"><div class="pl">Enrolling in this part</div><p>HKD 68,000 covers the five sessions, three participants from the organisation, and one advisory call on a live vacancy.</p></div>
+    <div class="btns"><button class="btn" data-go="join"><svg><use href="#i-arrow"/></svg>Register</button><button class="btn ghost" data-go="dates"><svg><use href="#i-cal"/></svg>Dates</button></div>`;
+  go('part');
+}
+
+function openSession(id){
+  const k=id.split('.')[0], p=findPart(k), s=p.sessions.find(x=>x[0]===id);
+  $('#sessionBody').innerHTML=`
+    <p class="kick" style="margin-top:18px">Part ${p.k} · session ${id}</p>
+    <h1>${s[1]}</h1>
+    <p class="lede">${s[2]}</p>
+    <div><span class="pill"><svg><use href="#i-clock"/></svg>90 minutes</span><span class="pill"><svg><use href="#i-video"/></svg>Zoom, camera on</span><span class="pill"><svg><use href="#i-people"/></svg>15 companies</span></div>
+    <div class="out"><div class="pl">Artefact produced</div><p>${s[3]} One page, naming the participant's own vacancy, completed in the session.</p></div>
+    <div class="agenda">
+      <p class="kick" style="margin:22px 0 4px">Structure of the ninety minutes</p>
+      <div><div class="m">0–10</div><div>The failure, and its monthly cost. Stated as a number, not a theme.</div></div>
+      <div><div class="m">10–30</div><div>The mechanism. One search, anonymised, including the point at which we misjudged it.</div></div>
+      <div><div class="m">30–50</div><div>Two practices compared on screen. One of them will be recognisable as current practice.</div></div>
+      <div><div class="m">50–80</div><div>Applied to the participant's own vacancy, individually, in writing.</div></div>
+      <div><div class="m">80–90</div><div>Peer review: a second organisation reads the document aloud. If it survives that, it survives a board.</div></div>
+    </div>
+    <div class="btns"><button class="btn" data-go="join"><svg><use href="#i-arrow"/></svg>Register</button><button class="btn ghost" data-go="price"><svg><use href="#i-tag"/></svg>Fees</button></div>`;
+  go('session');
+}
+
+$('#testBody').innerHTML=QS.map((q,i)=>`
+<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px">
+  <div style="font-size:14.5px;margin-bottom:8px"><b style="color:var(--acc)">${q[0]}.</b> ${q[1]}</div>
+  <div style="display:flex;gap:6px">
+    ${['Yes','Partly','No'].map((o,j)=>`<button class="ans" data-q="${i}" data-v="${j}" style="flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:#fff;font:13px/1 -apple-system,sans-serif;color:var(--soft);cursor:pointer">${o}</button>`).join('')}
+  </div>
+</div>`).join('')+`<div id="testOut" style="margin-top:14px"></div>`;
+
+const ans={};
+function showResult(){
+  const sc={1:0,2:0,3:0,4:0,5:0};
+  QS.forEach((q,i)=>sc[q[0]]+=ans[i]);
+  const worst=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];
+  const p=findPart(worst);
+  $('#testOut').innerHTML=`
+    <div class="out" style="margin-top:0">
+      <div class="pl">Weakest part</div>
+      <p style="font-size:17px;font-weight:700;margin-bottom:6px">Part ${p.k} · ${p.n}</p>
+      <p>${p.say} Begin with session <b>${p.sessions[0][0]} — ${p.sessions[0][1]}</b>.</p>
+    </div>
+    <button class="btn wide" style="margin-top:12px" data-go="join"><svg><use href="#i-arrow"/></svg>Register</button>`;
+  $('#testOut').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.ans');
+  if(a){
+    ans[a.dataset.q]=+a.dataset.v;
+    [...a.parentElement.children].forEach(b=>{b.style.background='#fff';b.style.color='var(--soft)';b.style.borderColor='var(--line)'});
+    a.style.background='#14110f';a.style.color='#fff';a.style.borderColor='#14110f';
+    if(Object.keys(ans).length===15) showResult();
+    return;
+  }
+  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
+  const p=e.target.closest('[data-part]'); if(p){openPart(p.dataset.part);return}
+  const s=e.target.closest('[data-session]'); if(s){openSession(s.dataset.session);return}
+  const t=e.target.closest('.tab'); if(t){go(t.dataset.tab);return}
+});
+
+function go(v){
+  $$('.view').forEach(x=>x.classList.remove('on'));
+  const el=$('#v-'+v); if(el) el.classList.add('on');
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===v));
+  $('#back').classList.toggle('on',v==='part'||v==='session'||v==='test');
+  window.scrollTo(0,0);
+}
+$('#back').onclick=()=>go('home');
+$('#reg').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  const err = document.getElementById('regerr');
+  err.style.display='none'; btn.disabled=true;
+  const fd = new FormData(e.target);
+  const body = {source:'the-academy'};
+  fd.forEach((v,k)=>{ body[k]=String(v).trim(); });
+  try{
+    const r = await fetch('/api/academy-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d = await r.json().catch(()=>({}));
+    if(r.ok && d.ok){
+      $('#reg').style.display='none';
+      $('#ok').classList.add('on');
+      $('#ok').scrollIntoView({behavior:'smooth',block:'center'});
+    } else {
+      err.textContent = d.error || 'The request did not send. Try again, or email us directly.';
+      err.style.display='block';
+    }
+  }catch(_){
+    err.textContent = 'No connection to the server. Try again in a moment.';
+    err.style.display='block';
+  }finally{ btn.disabled=false; }
+});
+window.addEventListener('scroll',()=>$('#top').classList.toggle('stuck',scrollY>6),{passive:true});
+</script>
+</html>

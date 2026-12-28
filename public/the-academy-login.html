@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Academy - private</title>
+<style>
+  :root { --ink:#111; --muted:#666; --line:#e3e3e0; --bg:#faf9f6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         display:flex; align-items:center; justify-content:center; padding:24px; }
+  main { width:100%; max-width:420px; }
+  .rule { width:32px; height:2px; background:var(--ink); margin-bottom:28px; }
+  h1 { font-size:22px; font-weight:600; letter-spacing:-.01em; margin:0 0 8px; }
+  p.sub { color:var(--muted); font-size:14.5px; margin:0 0 28px; }
+  label { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  input { width:100%; padding:14px 16px; font-size:16px; border:1px solid var(--line); background:#fff; border-radius:2px; }
+  input:focus { outline:none; border-color:var(--ink); }
+  button { width:100%; margin-top:12px; padding:14px 16px; font-size:15px; font-weight:600; letter-spacing:.02em;
+           background:var(--ink); color:#fff; border:0; border-radius:2px; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  .msg { min-height:22px; margin-top:14px; font-size:14px; color:#a3271d; }
+  footer { margin-top:36px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="rule"></div>
+  <h1>Academy - private</h1>
+  <p class="sub">This page is not public. Enter the passcode you were given. Two people have one.</p>
+  <form id="f" autocomplete="off">
+    <label for="code">Passcode</label>
+    <input id="code" name="code" type="password" autocomplete="current-password" required>
+    <button id="go" type="submit">Enter</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+  <footer>LYC Partners - if you have no passcode, ask Kevin.</footer>
+</main>
+<script>
+  var f = document.getElementById('f'), code = document.getElementById('code');
+  var btn = document.getElementById('go'), msg = document.getElementById('msg');
+  code.focus();
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    btn.disabled = true; msg.textContent = '';
+    try {
+      var r = await fetch('/api/academy-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code.value })
+      });
+      var d = await r.json().catch(function () { return {}; });
+      if (r.ok && d.ok) {
+        var p = new URLSearchParams(location.search).get('next');
+        location.replace(p && p.charAt(0) === '/' ? p : '/the-academy');
+      } else {
+        msg.textContent = 'That passcode is not one of the two.';
+        code.select();
+      }
+    } catch (err) {
+      msg.textContent = 'Could not reach the server. Try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
