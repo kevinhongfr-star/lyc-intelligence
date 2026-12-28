@@ -281,6 +281,14 @@
   ],
   "rewrites": [
     {
+      "source": "/Nexus",
+      "destination": "/api/nexus"
+    },
+    {
+      "source": "/Nexus/",
+      "destination": "/api/nexus"
+    },
+    {
       "source": "/api/chat",
       "destination": "/api/workers/chat"
     },
