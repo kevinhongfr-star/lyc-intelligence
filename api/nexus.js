@@ -1,4 +1,4 @@
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 // NEXUS 2.0 members page. One shared code, server-side check, 30-day cookie.
 const PASS_HASH = '2b3576320ead277aa5f13d452ef55e30f1d448748fdc30447c50a2f69b371b1f';
@@ -1406,7 +1406,7 @@ function loginPage(err) {
   return LOGIN.replace('__ERR__', err ? '<div class="err">' + err + '</div>' : '');
 }
 
-module.exports = (req, res) => {
+export default (req, res) => {
   const cookie = req.headers.cookie || '';
   const hit = cookie.split(';').map(function (s) { return s.trim(); }).find(function (s) { return s.indexOf(COOKIE + '=') === 0; });
   const ok = hit && hit.slice(COOKIE.length + 1) === TOKEN;
