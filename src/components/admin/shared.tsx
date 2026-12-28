@@ -101,7 +101,7 @@ export const B2C_ADMIN = {
       t === 'executive_introduction' ? 'Executive Introduction' :
       t === 'professional' ? 'Professional' :
       t === 'executive' ? 'Executive' :
-      t === 'council' ? 'Council' :
+      t === 'council' ? 'Legacy Council' :
       t === 'enterprise' ? 'Enterprise' :
       t === 'explorer' ? 'Explorer' : t;
     const monoBg =

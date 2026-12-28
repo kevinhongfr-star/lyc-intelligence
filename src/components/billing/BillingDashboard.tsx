@@ -61,7 +61,10 @@ export function BillingDashboard() {
     { key: 'starter', name: 'Starter Pack', miles: 100, price: 99 },
     { key: 'professional', name: 'Professional Pack', miles: 500, price: 449 },
     { key: 'enterprise', name: 'Enterprise Pack', miles: 1500, price: 1299 },
-    { key: 'council', name: 'Council Pack', miles: 5000, price: 3999 },
+    // RETIRED 28 Dec 2026 — the Council Pack is no longer sold. Existing
+    // holders keep their miles and entitlements; new purchases route to the
+    // Council programme page (/the-council) instead.
+    // { key: 'council', name: 'Council Pack', miles: 5000, price: 3999 },
   ];
 
   useEffect(() => {

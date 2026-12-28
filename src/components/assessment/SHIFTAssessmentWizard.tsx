@@ -1272,7 +1272,7 @@ function UpgradeModal({ creditsRequired, currentBalance, onClose, unit = 'miles'
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <a
-            href="/pricing"
+            href="/the-council"
             style={{
               display: 'block',
               background: DS.accent,
@@ -1282,7 +1282,7 @@ function UpgradeModal({ creditsRequired, currentBalance, onClose, unit = 'miles'
               textDecoration: 'none'
             }}
           >
-            Upgrade to Council
+            See The Council
           </a>
           <button
             onClick={onClose}
