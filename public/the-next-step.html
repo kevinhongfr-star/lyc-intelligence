@@ -439,4 +439,103 @@ function open(kind,id){
 }
 nav();
 </script>
+<!-- Next Step — booking capture. No card is taken here; the form composes a
+     filled-in message to the office, which replies with a payment link. -->
+<div id="nsBookWrap" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;display:none;background:rgba(20,17,15,.5);align-items:flex-end;justify-content:center">
+  <div id="nsBookPanel" role="dialog" aria-modal="true" aria-labelledby="nsBookTitle" style="background:#FBFAF8;color:#14110F;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 20px 26px;box-shadow:0 -14px 44px rgba(0,0,0,.22);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div id="nsBookTitle" style="font-size:19px;font-weight:650;letter-spacing:-.02em">Reserve a place</div>
+      <button type="button" id="nsBookClose" aria-label="Close" style="border:0;background:#EFEAE3;width:34px;height:34px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;color:#4E4741">&#215;</button>
+    </div>
+    <p style="margin:0 0 6px;font-size:14.5px;line-height:1.5;color:#4E4741">31 March 2027, 09:00–10:30, Hong Kong, in person. Sixteen places.</p>
+    <p style="margin:0 0 18px;font-size:14.5px;line-height:1.5;color:#4E4741">Early rate to 28 February 2027.</p>
+    <form id="nsBookForm" novalidate>
+      <label style="display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#91887F;margin-bottom:5px">Name</label>
+      <input name="name" required autocomplete="name" style="width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #E8E2DB;border-radius:11px;background:#fff;font-size:16px;margin-bottom:13px">
+      <label style="display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#91887F;margin-bottom:5px">Email</label>
+      <input name="email" type="email" required autocomplete="email" inputmode="email" style="width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #E8E2DB;border-radius:11px;background:#fff;font-size:16px;margin-bottom:13px">
+      <label style="display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#91887F;margin-bottom:5px">Firm</label>
+      <input name="firm" autocomplete="organization" style="width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #E8E2DB;border-radius:11px;background:#fff;font-size:16px;margin-bottom:13px">
+      <label style="display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#91887F;margin-bottom:5px">Which one</label>
+      <select name="tier" style="width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #E8E2DB;border-radius:11px;background:#fff;font-size:16px;margin-bottom:13px">
+        <option>The seminar — 90 minutes</option>
+        <option>The seminar and the test, with a review at ninety days</option>
+        <option>The year — seminar, test, and the twenty-five classes</option>
+        <option>Not sure yet</option>
+      </select>
+      <label style="display:flex;gap:9px;align-items:flex-start;margin:2px 0 16px;font-size:14.5px;line-height:1.45;color:#4E4741">
+        <input type="checkbox" name="group" style="margin-top:3px;width:17px;height:17px">
+        <span>Three or more from one firm. One invoice for the group, fifteen percent off.</span>
+      </label>
+      <button type="submit" style="width:100%;padding:15px;border:0;border-radius:13px;background:#14110F;color:#FBFAF8;font-size:16px;font-weight:600;cursor:pointer">Send</button>
+      <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#91887F">Sending opens your mail app with these details filled in. We reply with a payment link and a confirmation, usually the same day. A place can be given to a colleague; there is no refund inside fourteen days of the date.</p>
+    </form>
+    <p id="nsBookDone" style="display:none;margin:14px 0 0;font-size:15px;line-height:1.55;color:#14110F">Your mail app should be open with the message ready. If nothing appeared, write to <a href="mailto:contact@lyc-partners.ai" style="color:#B0316E">contact@lyc-partners.ai</a> and say which one you want.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var OFFICE = 'contact@lyc-partners.ai';
+  var wrap = document.getElementById('nsBookWrap');
+  var panel = document.getElementById('nsBookPanel');
+  var form = document.getElementById('nsBookForm');
+  var done = document.getElementById('nsBookDone');
+  function open() {
+    wrap.style.display = 'flex';
+    wrap.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var first = form.querySelector('input[name="name"]');
+    if (first) setTimeout(function () { first.focus(); }, 80);
+  }
+  function close() {
+    wrap.style.display = 'none';
+    wrap.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('nsBookClose').addEventListener('click', close);
+  wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a, [role="button"]');
+    if (!t) return;
+    var label = (t.textContent || '').trim();
+    if (/^book$/i.test(label)) {
+      e.preventDefault();
+      e.stopPropagation();
+      done.style.display = 'none';
+      form.style.display = '';
+      open();
+    }
+  }, true);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(form);
+    var name = (f.get('name') || '').toString().trim();
+    var email = (f.get('email') || '').toString().trim();
+    if (!name || !email) {
+      alert('A name and an email, please — otherwise we cannot reply.');
+      return;
+    }
+    var tier = (f.get('tier') || '').toString();
+    var firm = (f.get('firm') || '').toString().trim();
+    var group = f.get('group') ? 'Yes — three or more from one firm' : 'No';
+    var subject = 'Next Step — ' + name + ' — ' + tier;
+    var body = [
+      'Name: ' + name,
+      'Email: ' + email,
+      'Firm: ' + firm,
+      'Which one: ' + tier,
+      'Group of three or more: ' + group,
+      '',
+      'Sent from the Next Step page.'
+    ].join('\r\n');
+    window.location.href = 'mailto:' + OFFICE + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    form.style.display = 'none';
+    done.style.display = 'block';
+  });
+})();
+</script>
+
 </body></html>
