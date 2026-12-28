@@ -1289,12 +1289,12 @@ html{-webkit-text-size-adjust:100%}
       lead:'One guest, one hour, fifty Tuesdays in 2027.',
       body:'The guest is not selling anything and the session is not recorded, so people say the part they would not say on a stage. Five modules across the year: the market, the operating system, the bench, the mandate, the leader.',
       facts:[['Who','Members, by invitation or member recommendation.'],['When','Tuesdays · 12 January → 21 December 2027.'],['Cost','Included with membership.'],['Recorded','No. Nothing here is recorded or sold.']],
-      btn:'Confirm next'},
+      btn:'Confirm next',href:'https://lyc-partners.ai/network/council'},
     academy:{eb:'The Academy',title:'Taught, not paneled',
       lead:'Twenty masterclasses, fortnightly, one subject each.',
       body:'Four sessions per module, five modules: the mandate, the market, the approach, the decision, the machine. Written for HR directors, talent leads, independent search partners, and executives standing at an inflection.',
       facts:[['When','Fortnightly Tuesdays · 19 January → 12 October 2027.'],['Size','Small enough that the room has to speak.'],['Cost','Per seat, invoiced per module.'],['Recorded','Transcript kept. Recording not.']],
-      btn:'Reserve seat'},
+      btn:'Reserve seat',href:'https://lyc-partners.ai/network/academy'},
     next:{eb:'The Next Step',title:'Measured',
       lead:'For the move you are considering but have not said out loud.',
       body:'We measure the move before you take it: what the role is really for, what it costs you to leave, who else is being considered, and what you would be giving up that no offer letter mentions. Nobody here cheers you on.',
@@ -1304,7 +1304,7 @@ html{-webkit-text-size-adjust:100%}
       lead:'One question in. One written answer in forty-eight hours.',
       body:'A closed room of operators who have run a country, a business unit or their own company in Hong Kong, China and South East Asia. You describe a real decision; someone who has faced it writes back what they actually did. No names on either side.',
       facts:[['Who','Founders and country leaders, by application.'],['Form','Written. Anonymous both ways.'],['Answer','Within 48 hours.'],['Cost','Annual subscription.']],
-      btn:'See the room'},
+      btn:'See the room',href:'https://gea-advisory.vercel.app'},
     podcast:{eb:'Leaders in Motion',title:'Thirty-eight conversations',
       lead:'Every episode has its transcript. Nothing is clipped for a feed.',
       body:'Guests talk about the year that decided the rest of the career, not the framework they built afterwards. Latest is Catarina Reis Rivotti, finance and M&A in China, on why you can integrate a spreadsheet but not a person.',
@@ -1333,10 +1333,17 @@ html{-webkit-text-size-adjust:100%}
   }
   window.openDoor=openDoor;
   function doorAct(b,k){
+    var d=DOORS[k]||DOORS.council;
     if(k==='podcast'){closeAll();openEp(38);return}
-    b.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Noted</span>';
+    if(d.href){
+      b.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Opening</span>';
+      $('dr-msg').textContent='Leaves NEXUS for the house. Opens in a new tab.';
+      window.open(d.href,'_blank','noopener');
+      return;
+    }
+    b.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg><span>Not open yet</span>';
     b.style.opacity='.6';
-    $('dr-msg').textContent='Held in your file · your advisor will raise it first.';
+    $('dr-msg').textContent='This door opens shortly. Ask your advisor and we send the link.';
   }
   window.doorAct=doorAct;  window.openApply=openApply;
   function sendApply(){
