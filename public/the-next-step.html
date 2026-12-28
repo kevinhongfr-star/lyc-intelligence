@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110F">
+<title>The Next Step — LYC Partners</title>
+<meta name="description" content="A ninety-minute seminar and twenty-five classes for executives who built their career in China. Hong Kong, 31 March 2027. Sixteen places.">
+<style>
+:root{--ink:#14110F;--mid:#4E4741;--faint:#91887F;--line:#E8E2DB;--bg:#FBFAF8;--pink:#B0316E;--card:#fff;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#E9E5DF;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:900px){body{padding:0;align-items:stretch}}
+
+header{position:relative;z-index:20;background:rgba(251,250,248,.94);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding:13px 18px 11px}
+.hrow{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.brand b{display:block;font-size:16px;letter-spacing:-.015em;color:var(--ink);text-transform:none;font-weight:660;margin-top:2px}
+.chip{display:flex;align-items:center;gap:5px;font-size:11px;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:99px;color:var(--mid)}
+.chip i{width:6px;height:6px;border-radius:50%;background:#2E9E6B;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+
+.screen{flex:1;overflow-y:auto;padding:16px 18px 96px;display:none;-webkit-overflow-scrolling:touch}
+.screen.on{display:block;animation:fadeUp .34s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* type ladder */
+h1{font-size:31px;line-height:1.06;letter-spacing:-.035em;margin:2px 0 8px;font-weight:670}
+.sub{font-size:15.5px;line-height:1.4;letter-spacing:-.01em;color:var(--ink);margin:0 0 10px;font-weight:520;max-width:30ch}
+.body{font-size:13px;line-height:1.62;color:var(--mid);margin:0 0 14px;max-width:46ch}
+h2{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:24px 0 9px;display:flex;align-items:center;gap:7px}
+h2 em{font-style:normal;letter-spacing:0;font-size:10px;color:var(--faint)}
+
+.hero{position:relative;background:linear-gradient(150deg,#1B1715 0%,#2F2723 48%,#3A2C33 100%);color:#fff;border-radius:18px;padding:20px;margin:2px 0 14px;overflow:hidden;animation:rise .5s .02s both}
+.hero:after{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;background:radial-gradient(circle,rgba(176,49,110,.42),transparent 62%);animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,18px) scale(1.12)}}
+.hero .k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#B6ACA4;display:flex;align-items:center;gap:6px}
+.hero h3{font-size:29px;line-height:1.05;letter-spacing:-.035em;margin:9px 0 7px;font-weight:660;position:relative}
+.hero .sh{font-size:14px;line-height:1.4;color:#D6CCC3;margin:0 0 15px;position:relative;max-width:30ch}
+.hero .btnrow{position:relative;display:flex;gap:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--ink);color:#fff;border:0;padding:0 16px;height:46px;border-radius:12px;font:inherit;font-weight:600;font-size:14.5px;letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease,background .18s;flex:1}
+.btn:active{transform:scale(.965)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #D9D2CA}
+.hero .btn{background:#fff;color:var(--ink)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+.card .btn{flex:none;height:40px;padding:0 14px;font-size:13.5px}
+.small{height:38px;font-size:13.5px;padding:0 13px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 9px;cursor:pointer;transition:transform .14s ease,border-color .2s,box-shadow .2s;animation:rise .46s both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card:active{transform:scale(.985)}
+.card:hover{border-color:#D5CDC4}
+.card .row{display:flex;gap:12px;align-items:flex-start}
+.ico{width:34px;height:34px;border-radius:10px;background:#F5F1EC;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico.pin{background:#FBEDF3}.ico.pin svg{stroke:var(--pink)}
+.card .ct{flex:1;min-width:0}
+.tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:3px}
+.title{font-weight:640;font-size:16px;line-height:1.24;letter-spacing:-.015em}
+.meta{font-size:12px;line-height:1.45;color:var(--faint);margin-top:3px}
+.chev{color:#C6BDB4;font-size:17px;flex:none;margin-top:6px;transition:transform .2s}
+.card:active .chev{transform:translateX(2px)}
+
+.facts{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 10px}
+.facts .f{display:flex;gap:11px;padding:13px 14px;border-bottom:1px solid #F1ECE6;align-items:flex-start;animation:rise .45s both;animation-delay:calc(var(--i,0)*45ms)}
+.facts .f:last-child{border-bottom:0}
+.facts .fl{width:58px;flex:none;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700;padding-top:4px}
+.facts .fv{flex:1;min-width:0}
+.facts .fv b{display:block;font-size:15px;font-weight:640;letter-spacing:-.015em}
+.facts .fv span{display:block;font-size:12px;line-height:1.45;color:var(--faint);margin-top:2px}
+.facts .fi{width:28px;height:28px;border-radius:8px;background:#F5F1EC;display:flex;align-items:center;justify-content:center;flex:none;margin-top:-1px}
+.facts .fi svg{width:15px;height:15px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:flex;flex-direction:column;gap:0;margin:0 0 6px}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);animation:rise .45s both;animation-delay:calc(var(--i,0)*60ms)}
+.step:last-child{border-bottom:0}
+.step .num{width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:660;flex:none}
+.step .st b{display:block;font-size:15px;font-weight:640;letter-spacing:-.015em}
+.step .st span{display:block;font-size:12.5px;line-height:1.5;color:var(--mid);margin-top:2px}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:0 0 4px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 10px;animation:rise .5s both;animation-delay:calc(var(--i,0)*60ms)}
+.stat b{display:block;font-size:20px;letter-spacing:-.03em;font-weight:660}
+.stat span{font-size:9px;color:var(--faint);letter-spacing:.09em;text-transform:uppercase}
+
+.acc{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:0 0 9px;overflow:hidden;animation:rise .45s both;animation-delay:calc(var(--i,0)*45ms)}
+.acc .hd{padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.acc .hd .ct{flex:1;min-width:0}
+.acc .nm{font-size:15.5px;font-weight:640;letter-spacing:-.015em;line-height:1.2;text-transform:capitalize}
+.acc .cx{font-size:11.5px;color:var(--faint);margin-top:2px}
+.acc .n{font-size:11px;color:var(--faint);flex:none;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:99px;padding:2px 7px}
+.acc .bd{max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.3,.8,.3,1);border-top:0 solid var(--line)}
+.acc.open .bd{max-height:420px;border-top:1px solid var(--line)}
+.acc.open .chev{transform:rotate(90deg)}
+.item{padding:12px 14px;border-bottom:1px solid #F1ECE6;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s}
+.item:last-child{border-bottom:0}
+.item:active{background:#FAF7F3}
+.item .n2{flex:1;font-size:14.5px;line-height:1.3}
+.item .id{font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums;flex:none}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{font-size:9px;text-align:center;color:var(--faint);letter-spacing:.06em;padding-bottom:3px}
+.cal .d{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-size:13px;color:var(--mid);background:#fff;border:1px solid transparent;position:relative;cursor:pointer;transition:transform .13s,border-color .2s}
+.cal .d:active{transform:scale(.9)}
+.cal .d.empty{background:transparent;cursor:default}
+.cal .d.has{border-color:var(--line)}
+.cal .d.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cal .d .dot{width:4px;height:4px;border-radius:50%;background:var(--pink);margin-top:2px;animation:pulse 2.6s infinite}
+.months{display:flex;gap:6px;margin:0 0 12px}
+.months button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font:inherit;font-size:12.5px;cursor:pointer;color:var(--mid);transition:all .18s}
+.months button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.price{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 9px;position:relative;animation:rise .46s both;animation-delay:calc(var(--i,0)*60ms);display:flex;flex-direction:column}
+.price .btn{align-self:flex-start}
+.price.rec{border-color:#14110F;box-shadow:0 0 0 1px #14110F}
+.price .rt{position:absolute;top:-8px;left:14px;background:var(--pink);color:#fff;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;border-radius:4px;font-weight:700}
+.price .ph{display:flex;align-items:center;gap:9px}
+.price .amt{font-size:27px;font-weight:670;letter-spacing:-.04em;line-height:1;margin:10px 0 3px}
+.price .amt s{font-size:13px;color:var(--faint);font-weight:400;margin-left:5px;letter-spacing:0}
+.price{display:flex;flex-direction:column}
+.price ul{flex:1 1 auto;margin:9px 0 12px;padding:0;list-style:none;font-size:12.5px;color:var(--mid);line-height:1.5}
+.price li{display:flex;gap:7px;margin:0 0 5px}
+.price li svg{width:13px;height:13px;flex:none;margin-top:3px;stroke:var(--pink);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+nav{position:absolute;bottom:0;left:0;right:0;background:rgba(251,250,248,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;font:inherit;font-size:9px;letter-spacing:.03em;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:color .2s}
+nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .26s cubic-bezier(.2,1.4,.4,1)}
+nav button.on{color:var(--ink);font-weight:600}
+nav button.on svg{transform:translateY(-2px) scale(1.08)}
+
+.sheet{position:absolute;inset:0;background:rgba(20,17,15,.42);opacity:0;pointer-events:none;transition:opacity .24s;z-index:40}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:22px 22px 0 0;max-height:88%;overflow-y:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.9,.25,1)}
+.sheet.on .panel{transform:none}
+.sheet .grab{width:38px;height:4px;background:#DAD2C9;border-radius:99px;margin:-4px auto 14px}
+.sheet h3{font-size:24px;line-height:1.1;letter-spacing:-.03em;margin:2px 0 8px;font-weight:660}
+.sheet .body{font-size:13px}
+.line{border-left:2px solid var(--pink);padding-left:11px;margin:0 0 11px;animation:rise .4s both;animation-delay:calc(var(--i,0)*60ms)}
+.line .l{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.line .v{font-size:14px;line-height:1.4;margin-top:2px}
+.foot{font-size:11px;color:var(--faint);text-align:center;padding:16px 0 2px;line-height:1.6}
+
+.hero .paper{display:none}
+.hero .btnrow{position:relative;z-index:2}
+
+/* ---------------- tablet ---------------- */
+@media(min-width:700px) and (max-width:1099px){
+ body{padding:0;align-items:stretch;background:var(--bg)}
+ .phone{max-width:none;width:100%;height:auto;max-height:none;min-height:100vh;border-radius:0;box-shadow:none}
+ header{padding:16px 32px 13px}
+ .screen{padding:26px 32px 100px;max-width:920px;margin:0 auto;width:100%}
+ h1{font-size:40px;letter-spacing:-.04em}
+ .sub{font-size:18px;max-width:34ch}
+ .body{font-size:14.5px;max-width:62ch}
+ .hero{padding:30px;border-radius:20px}
+ .hero h3{font-size:38px}
+ .hero .sh{font-size:16px;max-width:38ch}
+ .hero .btnrow{max-width:420px}
+ .twocol{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+ .twocol section{min-width:0}
+ .twocol h2{margin-top:4px}
+ .calwrap{gap:36px}
+ #home-models{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #acc{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+ #tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+ .price{margin:0}
+ .card{margin:0 0 9px}
+ nav{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(540px,92%);
+  border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:0 10px 28px rgba(20,17,15,.12)}
+ nav button{font-size:9.5px}
+ .screen{padding-bottom:120px}
+ .sheet .panel{max-width:620px;margin:0 auto;border-radius:22px 22px 0 0;left:12px;right:12px;bottom:0}
+}
+
+/* ---------------- desktop ---------------- */
+@media(min-width:1100px){
+ body{display:block;background:#F2EFEA;padding:0}
+ .phone{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  width:100%;max-width:none;height:100vh;max-height:none;min-height:0;border-radius:0;box-shadow:none;background:var(--bg)}
+ header{grid-column:2;grid-row:1;padding:18px 44px 14px;background:rgba(251,250,248,.96)}
+ header .hrow{max-width:1080px}
+ .brand b{font-size:17px}
+ nav{grid-column:1;grid-row:1 / 3;position:relative;height:100vh;display:flex;flex-direction:column;
+  border-top:0;border-right:1px solid var(--line);padding:22px 14px;gap:4px;background:#F7F4F0;backdrop-filter:none;align-items:stretch;justify-content:flex-start}
+ nav button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:13.5px;letter-spacing:-.005em;
+  padding:11px 12px;border-radius:10px;transition:background .18s,color .18s}
+ nav button svg{width:18px;height:18px;flex:none}
+ nav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,17,15,.06);border:1px solid var(--line);padding:10px 11px}
+ nav button.on svg{transform:none}
+ nav button:hover:not(.on){background:#EFEAE4;color:var(--ink)}
+ nav:after{content:"16 places, 31 March";margin-top:auto;font-size:11px;color:var(--faint);padding:10px 12px 2px;letter-spacing:.02em}
+ .screen{grid-column:2;grid-row:2;padding:30px 44px 60px;max-width:1128px;margin:0 auto;width:100%;overflow-y:auto}
+ h1{font-size:46px;letter-spacing:-.045em;margin-bottom:10px}
+ .sub{font-size:19px;max-width:36ch;margin-bottom:12px}
+ .body{font-size:14.5px;line-height:1.65;max-width:66ch}
+ h2{font-size:11px;margin:30px 0 12px}
+ .hero{padding:34px;border-radius:22px;margin-bottom:18px}
+ .hero h3{font-size:44px}
+ .hero .sh{font-size:17px;max-width:40ch}
+ .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:auto auto 1fr;column-gap:44px;align-items:start}
+ .hero .k,.hero h3,.hero .sh,.hero .btnrow{grid-column:1}
+ .hero .paper{display:flex;grid-column:2;grid-row:1 / span 3;flex-direction:column;align-self:center;
+  background:#FCFAF7;border-radius:6px;padding:20px 18px;box-shadow:0 14px 34px rgba(0,0,0,.28);transform:rotate(-1.4deg)}
+ .hero .paper .pt{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#A79C93;margin-bottom:14px}
+ .hero .paper i{display:block;height:1px;background:#DDD5CB;margin:0 0 15px;position:relative}
+ .hero .paper i:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:var(--w,70%);background:#B0316E;border-radius:2px}
+ .hero .paper i:nth-child(2){--w:82%}.hero .paper i:nth-child(3){--w:48%}.hero .paper i:nth-child(4){--w:66%}.hero .paper i:nth-child(5){--w:38%}
+ .hero .paper .pb{font-size:10.5px;color:#A79C93;margin-top:auto;line-height:1.4}
+ .hero .btnrow{max-width:400px}
+ .card{padding:16px;margin:0 0 10px;transition:transform .16s ease,box-shadow .2s,border-color .2s}
+ .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(20,17,15,.07);border-color:#D8D0C7}
+ .card:hover .chev{transform:translateX(3px)}
+ .title{font-size:16.5px}
+ .twocol{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+ .twocol section{min-width:0}
+ .twocol h2{margin-top:4px}
+ .calwrap{gap:52px}
+ #home-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+ #acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+ #tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+ .price{margin:0;padding:20px}
+ .price .amt{font-size:30px}
+ .facts .f{padding:15px 16px}
+ .acc.open .bd{max-height:520px}
+ .sheet{background:rgba(20,17,15,.5);backdrop-filter:blur(3px)}
+ .sheet .panel{left:50%;right:auto;bottom:auto;top:50%;width:600px;max-height:82vh;border-radius:20px;
+  transform:translate(-50%,-46%) scale(.985);transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+ .sheet.on .panel{transform:translate(-50%,-50%) scale(1)}
+ .sheet .grab{display:none}
+ .cal .d{font-size:13.5px}
+ .cal,.months{max-width:470px}
+ .card,.facts .f,.step,.price,.acc{animation-duration:.4s}
+}
+@media(min-width:1440px){
+ .screen{max-width:1180px;padding:34px 56px 60px}
+ h1{font-size:52px}
+ .hero h3{font-size:50px}
+ #home-models{grid-template-columns:repeat(5,1fr)}
+ #home-models .card .meta{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-what" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></symbol>
+<symbol id="i-who" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+<symbol id="i-not" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+<symbol id="i-get" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></symbol>
+<symbol id="i-how" viewBox="0 0 24 24"><path d="M4 7h9M4 12h13M4 17h7"/><path d="M17 15l3 2-3 2z"/></symbol>
+
+<symbol id="i-room" viewBox="0 0 24 24"><path d="M3 21V8l9-4 9 4v13"/><path d="M9 21v-6h6v6"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6.3 6.3l3 3M14.7 14.7l3 3M17.7 6.3l-3 3M9.3 14.7l-3 3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4h10v17"/><path d="M15 12h4M17.5 9.5L20 12l-2.5 2.5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M4 9h6M14 9h6"/><path d="M4 9l3 4 3-4M14 9l3 4 3-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7.5" ry="3.2"/><path d="M4.5 7v10c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2V7"/><path d="M4.5 12c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2"/></symbol>
+</defs></svg>
+
+<div class="phone">
+<header><div class="hrow"><div class="brand">LYC Partners<b>Next Step</b></div><div class="chip"><i></i>16 left</div></div></header>
+
+<div class="screen on" id="s-home">
+  <div class="hero">
+    <div class="k">31 March · Hong Kong</div>
+    <h3>Read, or misread</h3>
+    <div class="sh">A career built in China is not always legible to the headquarters that judges it.</div>
+    <div class="btnrow"><button class="btn" data-go="prices"><svg><use href="#i-tag"/></svg>Book</button><button class="btn ghost" data-open="diag"><svg><use href="#i-gauge"/></svg>Free test</button></div>
+    <div class="paper" aria-hidden="true"><span class="pt">The page</span><i></i><i></i><i></i><i></i><span class="pb">four lines, written in the room</span></div>
+  </div>
+  <p class="body">A ninety-minute seminar, sixteen participants, Hong Kong, 31 March. The output is one page: where your record stands in the market that would actually hire you, what your title is worth outside the organisation that granted it, and what the next twelve months should be spent on. It is not a course, not a job search, and not a placement service.</p>
+  <div class="twocol"><section>
+  <h2>Short answers</h2>
+  <div class="facts">
+    <div class="f" style="--i:0"><div class="fi"><svg><use href="#i-what"/></svg></div><div class="fl">What</div><div class="fv"><b>A ninety-minute seminar</b><span>Hong Kong, 31 March. Sixteen participants. One written page per person.</span></div></div>
+    <div class="f" style="--i:1"><div class="fi"><svg><use href="#i-who"/></svg></div><div class="fl">Who for</div><div class="fv"><b>China-built executives</b><span>Country leads, functional heads, regional directors — forty to fifty-five — whose authority was earned in this market.</span></div></div>
+    <div class="f" style="--i:2"><div class="fi"><svg><use href="#i-not"/></svg></div><div class="fl">Not for</div><div class="fv"><b>Not a job search</b><span>No CV rewriting, no introductions to search firms, no placement.</span></div></div>
+    <div class="f" style="--i:3"><div class="fi"><svg><use href="#i-get"/></svg></div><div class="fl">You get</div><div class="fv"><b>One written page</b><span>Four statements on your market value, tested against how a file is read in Shanghai, Hong Kong and Singapore.</span></div></div>
+    <div class="f" style="--i:4"><div class="fi"><svg><use href="#i-how"/></svg></div><div class="fl">How</div><div class="fv"><b>Instrument, seminar, page</b><span>A twelve-item instrument first, then the session, then the writing.</span></div></div>
+    <div class="f" style="--i:5"><div class="fi"><svg><use href="#i-tag"/></svg></div><div class="fl">Price</div><div class="fv"><b>HK$2,800</b><span>HK$3,600 after 28 February. Sixteen places, which is a room limit rather than a scarcity device.</span></div></div>
+  </div>
+  </section><section>
+  <h2>The method</h2>
+  <div class="steps">
+    <div class="step" style="--i:0"><div class="num">1</div><div class="st"><b>The instrument</b><span>Twelve questions, four minutes. The output is four statements, not a score.</span></div></div>
+    <div class="step" style="--i:1"><div class="num">2</div><div class="st"><b>The seminar</b><span>31 March, 09:00–10:30. Sixteen participants. The session is recorded; what you write is not circulated.</span></div></div>
+    <div class="step" style="--i:2"><div class="num">3</div><div class="st"><b>The page</b><span>You write four statements. Each is challenged once, aloud. You leave with them.</span></div></div>
+  </div>
+  </section></div>
+  <h2>Begin</h2>
+  <div class="card" data-open="diag" style="--i:1"><div class="row"><div class="ico pin"><svg><use href="#i-gauge"/></svg></div><div class="ct"><div class="tag">Free</div><div class="title">The instrument</div><div class="meta">Twelve questions. Four statements back.</div></div><div class="chev">›</div></div></div>
+  <div class="card" data-open="sess" data-id="W-15JAN" style="--i:2"><div class="row"><div class="ico"><svg><use href="#i-play"/></svg></div><div class="ct"><div class="tag">Free session</div><div class="title">Country-GM problem</div><div class="meta">15 January · 45 min · online</div></div><div class="chev">›</div></div></div>
+  <h2>What the class draws on</h2>
+  <div id="home-models"></div>
+  <p class="foot">Next Step is the individual practice. Council and Academy work with companies.</p>
+</div>
+
+<div class="screen" id="s-programme">
+  <h1>The seminars</h1>
+  <div class="sub">Twenty-five are written. One is scheduled.</div>
+  <p class="body">The twenty-five carry the specific problems of this market: a P&amp;L reported in renminbi into a group that reports in euros; a title that means one thing in Shanghai and another in Zurich; a three-year rotation that ends before the result lands. One is scheduled — 31 March. The rest run when there is demand for them, and I will not pretend a calendar exists before it does.</p>
+  <div id="acc"></div>
+</div>
+
+<div class="screen" id="s-sessions">
+  <h1>The dates</h1>
+  <div class="sub">One paid seminar. Three free sessions online.</div>
+  <p class="body">The free sessions are forty-five minutes and cost nothing; the first contact with an executive at this level should not be a sales call. The paid one is the ninety minutes on 31 March. What is written in the room stays with the person who wrote it, nobody in the room is a candidate for anyone else in it, and no CV circulates afterwards.</p>
+  <div class="twocol"><section><h2>Paid</h2><div id="s-paid"></div></section>
+  <section><h2>Free</h2><div id="s-free"></div></section></div>
+</div>
+
+<div class="screen" id="s-cal">
+  <h1>The calendar</h1>
+  <div class="sub">Three free sessions, thirteen videos, then the seminar.</div>
+  <p class="body">Fixed: thirteen short videos between January and the end of March, three free sessions of forty-five minutes, and the seminar on 31 March. A further eleven videos are written but undated; announcing dates that will move is how a calendar loses its authority.</p>
+  <div class="twocol calwrap"><section>
+  <div class="months" id="months"></div>
+  <div class="cal" id="cal"></div>
+  </section><section>
+  <h2 id="daytitle">Pick a day</h2>
+  <div id="daylist"></div>
+  </section></div>
+</div>
+
+<div class="screen" id="s-prices">
+  <h1>What it costs</h1>
+  <div class="sub">One seminar. Three levels.</div>
+  <p class="body">HK$2,800 until 28 February, HK$3,600 after. With the instrument scored and a second review at ninety days, HK$3,200 and HK$4,000. With twelve months of access and two questions a month answered, HK$3,600 and HK$4,400. This is the first cohort, so there is no completed-cohort evidence on outcomes and I will not manufacture any. What exists today is the instrument and the page you write.</p>
+  <div id="tiers"></div>
+  <p class="body" style="margin-top:6px">Each level buys the ninety minutes and the page. Above the first it adds the instrument, scored, and one further review at ninety days. Three or more from one firm take fifteen per cent and sit in the same sixteen. Cancellation and data handling are in the terms.</p>
+  <button class="btn" data-open="reg"><svg><use href="#i-tag"/></svg>Book</button>
+</div>
+
+<nav id="nav"></nav>
+
+<div class="sheet" id="sheet"><div class="panel"><div class="grab"></div><div id="sheetbody"></div></div></div>
+</div>
+
+<script>
+const SUB = [{"id": "N1.1", "mid": "the three prices", "take": "You price yourself by what you've built. They price you by what replacing you costs. The gap between those two numbers is not a negotiating position \u2014 it's two different methods.", "lines": [{"l": "My number", "n": "And the two things it's built on."}, {"l": "Their likely band", "n": "From the market, not from hope."}, {"l": "What the job is worth", "n": "Evidence: what it costs them unfilled."}, {"l": "What I'd accept", "n": "One number, decided before the room."}]}, {"id": "N1.2", "mid": "the band versus the job", "take": "A title moves you into a band. The job you'd actually do may sit two bands away. Being priced by title is the most common way a good executive gets underpaid for five years.", "lines": [{"l": "My title", "n": "And its band, if I know it."}, {"l": "The job without the title", "n": "Described in four lines."}, {"l": "The gap between the bands", "n": "And who else is paid at the higher one."}, {"l": "What I ask for instead", "n": "Scope, title, or a review date."}]}, {"id": "N1.3", "mid": "the equity reading", "take": "Equity is the part of an offer nobody can value and everybody accepts. If you can't say what it's worth under two scenarios, you've taken a pay cut and called it upside.", "lines": [{"l": "The grant", "n": "Size, strike, vest, cliff."}, {"l": "Base case value", "n": "One number."}, {"l": "Exit case value", "n": "With dilution assumed."}, {"l": "The cash equivalent", "n": "What I'd need to be indifferent."}]}, {"id": "N1.4", "mid": "the total cost line", "take": "The company isn't buying your salary. It's buying salary, search fee, sign-on, relocation, notice cover and the risk of getting it wrong. Knowing that number changes how you ask.", "lines": [{"l": "Fee and sign-on", "n": "Estimated."}, {"l": "Relocation and notice", "n": "Estimated."}, {"l": "First-year ramp", "n": "What half output costs."}, {"l": "The total", "n": "One number, said out loud."}]}, {"id": "N1.5", "mid": "the guarantee audit", "take": "A number that gets reviewed in six months isn't a number. If the offer has a review clause, a guaranteed bonus or a title that lapses, you've been given a trial with a salary attached.", "lines": [{"l": "What could change", "n": "Salary, title, scope, bonus."}, {"l": "When", "n": "A date, not a quarter."}, {"l": "On what criteria", "n": "Written, measurable."}, {"l": "Owned by", "n": "A name, and what happens if missed."}]}, {"id": "N2.1", "mid": "the translation", "take": "What you did is real and legible only to people who watched it. The market reads outcomes it recognises, so an unreadable record is priced as a thin one.", "lines": [{"l": "Three achievements", "n": "One sentence each, no context needed."}, {"l": "The problem each solves", "n": "Named as a problem."}, {"l": "The number and the date", "n": "In each sentence."}, {"l": "Who's tested it", "n": "One outsider, this month."}]}, {"id": "N2.2", "mid": "the title test", "take": "A title travels further than a record and says less. If the market knows you by your title, you're being hired for a label \u2014 which is fine until the label is the wrong one.", "lines": [{"l": "How I'm introduced now", "n": "The actual words."}, {"l": "What it leaves out", "n": "Scope, number, accountability."}, {"l": "My one line", "n": "Twelve words, no adjectives."}, {"l": "Who has it", "n": "Three people who recommend me."}]}, {"id": "N2.3", "mid": "the unattributed asset", "take": "Everything you built carries the company's name. The market can't see what you made, only where you made it \u2014 so the achievement reads as the employer's, not yours.", "lines": [{"l": "What I built", "n": "One thing."}, {"l": "What's visible now", "n": "Still running, published, adopted."}, {"l": "Who saw it", "n": "A name outside the company."}, {"l": "Three lines about it", "n": "How it was done, not what it was."}]}, {"id": "N2.4", "mid": "the category question", "take": "You've been filed under a category you didn't choose. Once a market files you, it keeps you there \u2014 and the next move is read as a move within that category, not out of it.", "lines": [{"l": "How I'm described now", "n": "The sentence, verbatim."}, {"l": "What that excludes me from", "n": "The roles it rules out."}, {"l": "The category I want", "n": "Named, in market language."}, {"l": "Five people with no file", "n": "And what I say to each."}]}, {"id": "N2.5", "mid": "the adjacent market", "take": "Deep in one industry, you're obvious to a handful of buyers and invisible to everyone else. The adjacent market isn't a fallback \u2014 it's where a twenty-year record gets repriced.", "lines": [{"l": "The problem I solve", "n": "In one sentence, sector-free."}, {"l": "One adjacent market", "n": "Named, with three companies."}, {"l": "Who there has the problem", "n": "Three roles."}, {"l": "The first three calls", "n": "Who, and what I say."}]}, {"id": "N3.1", "mid": "the gap ledger", "take": "The requirement you cannot meet is usually one line, and it is usually a number you never owned. The rest of your record is not in question \u2014 and it will not be read until that line is answered.", "lines": [{"l": "The line I can't meet", "n": "Quoted from the job, not paraphrased."}, {"l": "What I have instead", "n": "Two situations where money moved."}, {"l": "What that proves", "n": "One sentence, no adjectives."}, {"l": "What only a job gives", "n": "Named, with the role type."}]}, {"id": "N3.2", "mid": "the evidence build", "take": "Capability that was never written down is, for hiring purposes, capability that does not exist. The work was real; the file is empty. Those are different problems with different fixes.", "lines": [{"l": "Achievement", "n": "One line."}, {"l": "The artefact", "n": "Board paper, result, reference, filing."}, {"l": "Who can confirm", "n": "A name, outside the company."}, {"l": "Collected by", "n": "A date, before departure."}]}, {"id": "N3.3", "mid": "the missing rung", "take": "Careers are read as ladders, and a skipped rung is read as a missing capability rather than as an accelerated one. The correction is not to go back down \u2014 it is to demonstrate the rung's output from where you stand.", "lines": [{"l": "The rung I skipped", "n": "Named plainly."}, {"l": "What it produces", "n": "One output, measurable."}, {"l": "Where I've produced it", "n": "Two examples."}, {"l": "How it's evidenced", "n": "A number and a witness."}]}, {"id": "N3.4", "mid": "the function, not the title", "take": "Running a function in one market and running it in another are different jobs with the same title. The market prices the second and reads the first, and the gap is not seniority \u2014 it is operating context.", "lines": [{"l": "The function", "n": "And the level."}, {"l": "One constraint here", "n": "Specific, dated, witnessed."}, {"l": "My workaround", "n": "What I did about it."}, {"l": "Who controls it", "n": "A role, and how I reached them."}]}, {"id": "N3.5", "mid": "the adjacent market", "take": "Depth in one industry makes you obvious to a handful of buyers and invisible to the rest. The adjacent market is not a fallback; it is where an established record gets re-priced against a smaller field.", "lines": [{"l": "The problem I solve", "n": "One sentence, no sector words."}, {"l": "The adjacent market", "n": "Named, three companies."}, {"l": "Who there has it", "n": "Three roles."}, {"l": "The first three calls", "n": "Booked, with dates."}]}, {"id": "N4.1", "mid": "the call list", "take": "Access at this level is not a network. It is a list of specific people who would take a call for a specific reason, and it is smaller than anyone expects.", "lines": [{"l": "Twenty names", "n": "Written, not remembered."}, {"l": "Why each would take it", "n": "One clause per name."}, {"l": "Last contact", "n": "A date."}, {"l": "The five this month", "n": "Named, with what I'd ask."}]}, {"id": "N4.2", "mid": "the four-channel map", "take": "Four channels carry a senior move, and they are not interchangeable. Most people work the one they are most comfortable with, which is usually the one that carries least.", "lines": [{"l": "The four channels", "n": "Named, and what each actually carries."}, {"l": "Where I am absent", "n": "The channel I have no route into."}, {"l": "Who can open it", "n": "A name, and what I would ask."}, {"l": "The first move", "n": "Dated, this month."}]}, {"id": "N4.3", "mid": "the concentration audit", "take": "A network built entirely inside one company is a reporting line, not access. It feels dense because it is deep, and it is worth nothing on the day you leave.", "lines": [{"l": "Who'd take the call", "n": "Named, without the badge."}, {"l": "Sectors untouched", "n": "Named."}, {"l": "Two per month", "n": "Who, and the reason."}, {"l": "The review", "n": "Same count, in six months."}]}, {"id": "N4.4", "mid": "the quiet market", "take": "A move that nobody knows about cannot be helped. Discretion protects the current role and deletes the market \u2014 and the market is the only thing that prices you.", "lines": [{"l": "Three names", "n": "Chosen for judgement, not reach."}, {"l": "What each knows", "n": "The same version, in the same words."}, {"l": "What I ask them for", "n": "Approaches, not introductions."}, {"l": "The refresh", "n": "A date, quarterly."}]}, {"id": "N4.5", "mid": "the file entry", "take": "You are a row in a consultant's file, with a category, a band and a date. If the row is wrong, or old, you are not rejected \u2014 you are not retrieved.", "lines": [{"l": "How I'd be filed", "n": "Title, sector track, band."}, {"l": "What's wrong in it", "n": "One thing."}, {"l": "Who holds the file", "n": "Two names."}, {"l": "The refresh", "n": "A date this year."}]}, {"id": "N5.1", "mid": "the two-year test", "take": "Every senior move costs two years before it can be judged, and the decision is usually made on the first six months. The test is not whether the role is better \u2014 it is whether you can afford the two years.", "lines": [{"l": "What must be true in year two", "n": "Two statements."}, {"l": "What shows in year one", "n": "Two measures."}, {"l": "What I can't do if it fails", "n": "Named plainly."}, {"l": "When I review it", "n": "A date, twelve months in."}]}, {"id": "N5.2", "mid": "the unharvested asset", "take": "Leaving before the result lands means the achievement belongs to whoever finishes it. Timing is not a matter of courage \u2014 it is a matter of when the outcome becomes attributable.", "lines": [{"l": "What I'd leave unfinished", "n": "One thing."}, {"l": "When it becomes visible", "n": "A date."}, {"l": "What's attributable then", "n": "A number and a name."}, {"l": "What I'd need to leave", "n": "And what it would cost."}]}, {"id": "N5.3", "mid": "the authority read", "take": "A title tells you the rank and nothing about the room. The offer worth testing is not the salary \u2014 it is who decides, who can block, and what happens when nobody answers.", "lines": [{"l": "What I sign", "n": "Named categories."}, {"l": "What I recommend", "n": "And to whom."}, {"l": "Who can block", "n": "Names, grounds."}, {"l": "On silence", "n": "The default, and the date."}]}, {"id": "N5.4", "mid": "the price of the delta", "take": "A move taken mainly for the increment is a move you will re-litigate every year. The pay is real; so is the resentment, and it compounds at the same rate.", "lines": [{"l": "The increment", "n": "Number, and against what baseline."}, {"l": "What it buys", "n": "Time, scope, title \u2014 one."}, {"l": "What that costs", "n": "Monthly, honestly."}, {"l": "If it were the same money", "n": "Would I still take it?"}]}, {"id": "N5.5", "mid": "the stay case", "take": "Staying is a decision with the same structure as leaving, and it is usually taken by default. Written as a case with a date, it becomes a choice \u2014 and it is often the better one.", "lines": [{"l": "What finishes here", "n": "One thing, with a date."}, {"l": "What leaving now costs", "n": "Named."}, {"l": "What staying costs", "n": "Named, honestly."}, {"l": "The re-decision date", "n": "Twelve months, in the diary."}]}];
+const MODELS=[{c:'N1',n:'What it pays',d:'Price, range and equity in this market.'},
+ {c:'N2',n:'What is legible',d:'What a file says with you not in the room.'},
+ {c:'N3',n:'The gap',d:'The requirement you cannot yet evidence.'},
+ {c:'N4',n:'Access',d:'The few people who could actually make the call.'},
+ {c:'N5',n:'The decision',d:'Stay, move, or return — on evidence.'}];
+const TITLE={'N1.1':'Price in renminbi','N1.2':'Range or role','N1.3':'Equity in offers','N1.4':'Total cost','N1.5':'The review promise','N2.1':'Translating the record','N2.2':'What a title carries','N2.3':'The unsigned record','N2.4':'The category problem','N2.5':'Adjacent industries','N3.1':'The missing line','N3.2':'Evidence of record','N3.3':'The skipped step','N3.4':'Function over title','N3.5':'Depth and limits','N4.1':'The call list','N4.2':'Four channels','N4.3':'One-company network','N4.4':'The quiet move','N4.5':'The file entry','N5.1':'The two-year test','N5.2':'Leaving early','N5.3':'Rank and room','N5.4':'Moving for money','N5.5':'The stay case'};
+const SESSIONS=[
+ {t:'paid',id:'S-31MAR',d:'2027-03-31',title:'The seminar',time:'09:00–10:30',place:'Hong Kong · 16 places',note:'Ninety minutes, sixteen participants. One page written, each statement challenged once, aloud.',cta:'Book'},
+ {t:'free',id:'W-15JAN',d:'2027-01-15',title:'Country-GM problem',time:'12:30–13:15',place:'Online · free',note:'Why the same title carries different authority in Shanghai, Singapore and Zurich, and what that costs at the point of a move.',cta:'Register'},
+ {t:'free',id:'W-12FEB',d:'2027-02-12',title:'How many peers',time:'12:30–13:15',place:'Online · free',note:'Estimating how many people in this market could do your job, and why that number rather than performance sets the price.',cta:'Register'},
+ {t:'free',id:'W-12MAR',d:'2027-03-12',title:'The unsigned record',time:'12:30–13:15',place:'Online · free',note:'Most executives here have built something that carries a company name and not their own. What it would take to show it.',cta:'Register'}];
+const VLOGS=['2027-01-14','2027-01-18','2027-01-21','2027-01-25','2027-01-28','2027-02-01','2027-02-04','2027-02-08','2027-02-11','2027-02-15','2027-02-18','2027-02-22','2027-02-25'];
+const TABS=[['home','Home','i-room'],['programme','Classes','i-layers'],['sessions','Dates','i-cal'],['cal','Calendar','i-clock'],['prices','Prices','i-tag']];
+const ICONS={'N1':'i-coin','N2':'i-target','N3':'i-scale','N4':'i-door','N5':'i-scale'};
+let cur='home',openAcc='N1';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const uc=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const plain=s=>s?s.replace(/\bbands?\b/gi,'pay range').replace(/\bscope\b/gi,'how big the job is').replace(/\bmandate\b/gi,'the brief'):s;
+
+function nav(){ $('#nav').innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'"><svg><use href="#'+t[2]+'"/></svg>'+t[1]+'</button>').join(''); $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t)); }
+function go(t){cur=t;$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));nav();const sc=$('#s-'+t);sc.scrollTop=0;}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}const o=e.target.closest('[data-open]');if(o){open(o.dataset.open,o.dataset.id);return}const x=e.target.closest('[data-ext]');if(x){location.href=x.dataset.ext}});
+
+$('#home-models').innerHTML=MODELS.map((m,i)=>'<div class="card" style="--i:'+i+'" data-m="'+m.c+'"><div class="row"><div class="ico'+(i===1?' pin':'')+'"><svg><use href="#'+ICONS[m.c]+'"/></svg></div><div class="ct"><div class="tag">'+m.c+'</div><div class="title">'+m.n+'</div><div class="meta">'+m.d+'</div></div><div class="chev">›</div></div></div>').join('');
+$$('#home-models .card').forEach(c=>c.onclick=()=>go('programme'));
+
+function renderAcc(){
+ $('#acc').innerHTML=MODELS.map((m,i)=>{
+  const rows=SUB.filter(s=>s.id.slice(0,2)===m.c).map(s=>'<div class="item" data-sub="'+s.id+'"><div class="n2">'+(TITLE[s.id]||uc(s.mid))+'</div><div class="id">'+s.id+'</div></div>').join('');
+  return '<div class="acc '+(openAcc===m.c?'open':'')+'" style="--i:'+i+'"><div class="hd"><div class="ico"><svg><use href="#'+ICONS[m.c]+'"/></svg></div><div class="ct"><div class="nm">'+m.n+'</div><div class="cx">'+m.d+'</div></div><div class="n">5</div><div class="chev">›</div></div><div class="bd">'+rows+'</div></div>';
+ }).join('');
+ $$('.acc .hd').forEach(hd=>hd.onclick=()=>{const p=hd.parentElement;openAcc=p.classList.contains('open')?'':p.dataset.m;renderAcc();});
+ $$('[data-sub]').forEach(el=>el.onclick=e=>{e.stopPropagation();open('sub',el.dataset.sub)});
+}
+
+$('#s-paid').innerHTML=SESSIONS.filter(s=>s.t==='paid').map(s=>
+ '<div class="card" style="--i:0" data-open="sess" data-id="'+s.id+'"><div class="row"><div class="ico pin"><svg><use href="#i-room"/></svg></div><div class="ct"><div class="tag">Paid seminar</div><div class="title">31 March</div><div class="meta">09:00–10:30 · Hong Kong · 16 places</div></div><div class="chev">›</div></div></div>').join('');
+$('#s-free').innerHTML=SESSIONS.filter(s=>s.t==='free').map((s,i)=>
+ '<div class="card" style="--i:'+(i+1)+'" data-open="sess" data-id="'+s.id+'"><div class="row"><div class="ico"><svg><use href="#i-play"/></svg></div><div class="ct"><div class="tag">Webinar</div><div class="title">'+s.title+'</div><div class="meta">'+s.d.slice(8)+' '+['','Jan','Feb','Mar'][+s.d.slice(5,7)]+' · 45 min · free</div></div><div class="chev">›</div></div></div>').join('');
+
+const MONTHS=[['2027-01','Jan'],['2027-02','Feb'],['2027-03','Mar']];
+let cm='2027-01',selDay='';
+$('#months').innerHTML=MONTHS.map(m=>'<button data-m="'+m[0]+'" class="'+(m[0]===cm?'on':'')+'">'+m[1]+'</button>').join('');
+$$('#months button').forEach(b=>b.onclick=()=>{cm=b.dataset.m;selDay='';$$('#months button').forEach(x=>x.classList.toggle('on',x.dataset.m===cm));renderCal()});
+function evOn(d){const out=SESSIONS.filter(s=>s.d===d);if(VLOGS.indexOf(d)>=0)out.push({t:'vlog',title:'Vlog',time:'—',place:'YouTube · LinkedIn'});return out;}
+function renderCal(){
+ const [y,m]=cm.split('-').map(Number);const days=new Date(y,m,0).getDate();const start=(new Date(y,m-1,1).getDay()+6)%7;
+ let html=['M','T','W','T','F','S','S'].map(d=>'<div class="dow">'+d+'</div>').join('');
+ for(let i=0;i<start;i++)html+='<div class="d empty"></div>';
+ for(let d=1;d<=days;d++){const ds=cm+'-'+String(d).padStart(2,'0');const has=evOn(ds).length>0;
+  html+='<div class="d'+(has?' has':'')+(ds===selDay?' sel':'')+'" data-d="'+ds+'">'+d+(has?'<span class="dot"></span>':'')+'</div>';}
+ $('#cal').innerHTML=html;
+ $$('#cal .d[data-d]').forEach(el=>el.onclick=()=>{selDay=el.dataset.d;renderCal();showDay(selDay)});
+ if(selDay)showDay(selDay);else{$('#daytitle').textContent='Pick a day';$('#daylist').innerHTML='<p class="body" style="color:#91887F">Dots are vlogs, webinars and the room.</p>'}
+}
+function showDay(ds){
+ const ev=evOn(ds);
+ $('#daytitle').textContent=ds.slice(8)+' '+MONTHS.find(m=>m[0]===cm)[1];
+ $('#daylist').innerHTML=ev.length?ev.map((s,i)=>'<div class="card" style="--i:'+i+'" data-open="sess" data-id="'+s.id+'"><div class="row"><div class="ico"><svg><use href="#'+(s.t==='paid'?'i-room':s.t==='free'?'i-play':'i-doc')+'"/></svg></div><div class="ct"><div class="tag">'+(s.t==='paid'?'The room':s.t==='free'?'Webinar':'Vlog')+'</div><div class="title">'+(s.title||'')+'</div><div class="meta">'+(s.time||'')+(s.place?' · '+s.place:'')+'</div></div><div class="chev">›</div></div></div>').join(''):'<p class="body" style="color:#91887F">Nothing on this date.</p>';
+}
+renderAcc();renderCal();
+
+$('#tiers').innerHTML=[
+ {n:'The seminar',e:2800,s:3600,f:['Ninety minutes, sixteen participants','The page you write','The printed brief']},
+ {n:'Seminar and instrument',e:3200,s:4000,rec:true,f:['Everything in the seminar','The instrument, scored','Second review at ninety days','The prompt set']},
+ {n:'The year',e:3600,s:4400,f:['Everything above','Twelve months of access','Two questions a month, answered']}
+].map((t,i)=>'<div class="price'+(t.rec?' rec':'')+'" style="--i:'+i+'">'+(t.rec?'<div class="rt">Most take</div>':'')+'<div class="ph"><div class="ico"><svg><use href="#'+(i===0?'i-room':i===1?'i-gauge':'i-cal')+'"/></svg></div><div><div class="title">'+t.n+'</div><div class="meta">early to 28 Feb</div></div></div><div class="amt">HK$'+t.e.toLocaleString()+'<s>'+t.s.toLocaleString()+'</s></div><ul>'+t.f.map(x=>'<li><svg><use href="#i-check"/></svg>'+x+'</li>').join('')+'</ul><button class="btn small'+(t.rec?'':' ghost')+'" data-open="reg"><svg><use href="#i-arrow"/></svg>Choose</button></div>').join('');
+
+const sheet=$('#sheet');
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('on')});
+function open(kind,id){
+ let html='';
+ if(kind==='sub'){const s=SUB.find(x=>x.id===id);
+  html='<div class="tag">'+s.id+' · class</div><h3>'+(TITLE[s.id]||uc(s.mid))+'</h3><p class="body">'+s.take+'</p>'+
+  s.lines.map((l,k)=>'<div class="line" style="--i:'+k+'"><div class="l">'+plain(l.l)+'</div><div class="v">'+plain(l.n||'Written in the room')+'</div></div>').join('')+
+  '<button class="btn" data-ext="https://l5tf5m43wr.doubao.link/app/app_17mh9mnvgs4"><svg><use href="#i-spark"/></svg>Assistant</button><button class="btn ghost" style="margin-top:8px" data-go="prices"><svg><use href="#i-tag"/></svg>Book</button>';}
+ if(kind==='sess'){const s=SESSIONS.find(x=>x.id===id);
+  html='<div class="tag">'+(s.t==='paid'?'Paid seminar':'Free, online')+'</div><h3>'+(s.t==='paid'?'31 March':s.title)+'</h3><p class="body">'+s.note+'</p><div class="line"><div class="l">When</div><div class="v">'+s.d+' · '+s.time+'</div></div><div class="line" style="--i:1"><div class="l">Where</div><div class="v">'+s.place+'</div></div>'+
+  (s.t==='paid'?'<button class="btn" data-go="prices"><svg><use href="#i-tag"/></svg>Book</button><button class="btn ghost" style="margin-top:8px" data-open="diag"><svg><use href="#i-gauge"/></svg>Free test</button>':'<button class="btn" data-ext="https://l5tf5m43wr.doubao.link/app/app_17mfxgrybr0"><svg><use href="#i-check"/></svg>Register</button>');}
+ if(kind==='diag'){html='<div class="tag">Free · four minutes</div><h3>The instrument</h3><p class="body">Twelve questions, four minutes. The output is four statements about how the market reads your record — not a score, and not a verdict on ability.</p><button class="btn" data-ext="https://l5tf5m43wr.doubao.link/app/app_17mfyw8656u"><svg><use href="#i-gauge"/></svg>Start</button>';}
+ if(kind==='reg'){html='<div class="tag">Booking</div><h3>Book a place</h3><p class="body">31 March, 09:00–10:30, Hong Kong. The place is held forty-eight hours while payment clears, then returns to the sixteen.</p><button class="btn" data-ext="https://l5tf5m43wr.doubao.link/app/app_17mfxgrybr0"><svg><use href="#i-check"/></svg>Book</button><button class="btn ghost" style="margin-top:8px" data-ext="https://l5tf5m43wr.doubao.link/app/app_17mfy0fqjdr"><svg><use href="#i-doc"/></svg>Terms</button>';}
+ $('#sheetbody').innerHTML=html;
+ sheet.classList.add('on');
+ sheet.querySelector('.panel').scrollTop=0;
+}
+nav();
+</script>
+</body></html>
