@@ -99,6 +99,8 @@ const CpiPage = lazy(() => import('@/pages/CpiPage'));
 const CpiResultsPage = lazy(() => import('@/pages/CpiResultsPage').then(m => ({ default: m.CpiResultsPage })));
 const CpiTakePage = lazy(() => import('@/pages/CpiTakePage').then(m => ({ default: m.CpiTakePage })));
 const ShiftPage = lazy(() => import('@/pages/ShiftPage'));
+const RequireLogin = lazy(() => import('@/components/auth/RequireLogin').then(m => ({ default: m.RequireLogin })));
+const TheCouncilPage = lazy(() => import('@/pages/TheCouncilPage').then(m => ({ default: m.TheCouncilPage })));
 const CpiFlagshipLanding = lazy(() => import('@/pages/CpiFlagshipLanding').then(m => ({ default: m.CpiFlagshipLanding })));
 const PrismLanding = lazy(() => import('@/pages/PrismLanding').then(m => ({ default: m.PrismLanding })));
 const PrismResultsPage = lazy(() => import('@/pages/PrismResultsPage').then(m => ({ default: m.PrismResultsPage })));
@@ -391,6 +393,9 @@ export default function App() {
             <Route path="pricing" element={<PricingPage />} />
             <Route path="b2b" element={<B2BLanding />} />
             <Route path="match" element={<MatchPage />} />
+
+            {/* The Council — six-session executive programme, season 2027. */}
+            <Route path="the-council" element={<RequireLogin><TheCouncilPage /></RequireLogin>} />
 
             {/* DEX B2C public landing. DEX /app/dex/* routes are auth'd. */}
             <Route path="dex" element={<DexLandingPage />} />
