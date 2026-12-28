@@ -888,6 +888,7 @@ export function Landing(): React.ReactElement {
           { href: '#what-it-is', label: 'What it is' },
           { href: '#capabilities', label: 'Capabilities' },
           { href: '#membership', label: 'Membership' },
+          { href: '/the-academy', label: 'Academy' },
         ]}
         right={
           <Link
