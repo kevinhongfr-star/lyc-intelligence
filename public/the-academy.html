@@ -510,7 +510,7 @@ $('#reg').addEventListener('submit',async e=>{
   const body = {source:'the-academy'};
   fd.forEach((v,k)=>{ body[k]=String(v).trim(); });
   try{
-    const r = await fetch('/api/academy-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const r = await fetch('/api/academy/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const d = await r.json().catch(()=>({}));
     if(r.ok && d.ok){
       $('#reg').style.display='none';

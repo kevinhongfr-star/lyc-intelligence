@@ -46,7 +46,7 @@
     e.preventDefault();
     btn.disabled = true; msg.textContent = '';
     try {
-      var r = await fetch('/api/academy-login', {
+      var r = await fetch('/api/academy/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: code.value })

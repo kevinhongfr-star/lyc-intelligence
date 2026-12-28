@@ -657,6 +657,24 @@
       "destination": "https://lyc-client-portal.vercel.app/dex-ai-corporate/:path*"
     },
     {
+      "source": "/dex-ai-candidate",
+      "destination": "https://dex-candidate-app.vercel.app/"
+    },
+    {
+      "source": "/dex-ai-candidate/:path*",
+      "destination": "https://dex-candidate-app.vercel.app/"
+    },    {
+      "source": "/api/academy-login",
+      "destination": "/api/academy/login"
+    },
+    {
+      "source": "/api/academy-logout",
+      "destination": "/api/academy/logout"
+    },
+    {
+      "source": "/api/academy-register",
+      "destination": "/api/academy/register"
+    },    {
       "source": "/((?!api/|assets/|og-image/|sitemap.xml$|robots.txt$|favicon.ico$|favicon\\..*|manifest.webmanifest$).*)",
       "destination": "/"
     }
