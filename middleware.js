@@ -1,5 +1,6 @@
-// /the-academy and the client portal path (/dex-ai-corporate) are gated. The rest of NEXUS is untouched.
-export const config = { matcher: ['/the-academy', '/the-academy/:path*', '/dex-ai-corporate'] };
+// /the-academy, /tea (Global Executive Advisory) and the client portal path (/dex-ai-corporate) are gated.
+// The rest of NEXUS is untouched.
+export const config = { matcher: ['/the-academy', '/the-academy/:path*', '/dex-ai-corporate', '/tea', '/tea/:path*', '/gea/:path*'] };
 
 const enc = new TextEncoder();
 const LOGIN_ACADEMY = '/the-academy-login';
