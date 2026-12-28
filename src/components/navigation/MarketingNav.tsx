@@ -97,6 +97,21 @@ export function MarketingNav(): React.ReactElement {
             </Link>
           ))}
 
+          {/* Academy — a standalone document, so a real page load, not a router link */}
+          <a
+            href="/the-academy"
+            onClick={() => trackCTA({ location: 'nav_marketing', label: 'Academy', destination: '/the-academy' })}
+            style={{
+              fontSize: 14,
+              fontWeight: 500,
+              color: DS.textSecondary,
+              textDecoration: 'none',
+              fontFamily: DS.bodyFont,
+            }}
+          >
+            Academy
+          </a>
+
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               {/* Tier badge — tier-aware nav */}
@@ -180,6 +195,16 @@ export function MarketingNav(): React.ReactElement {
               {item.label}
             </Link>
           ))}
+          <a
+            href="/the-academy"
+            onClick={() => {
+              setMobileOpen(false);
+              trackCTA({ location: 'nav_marketing', label: 'Academy (mobile)', destination: '/the-academy' });
+            }}
+            style={{ padding: '10px 0', fontSize: 15, color: DS.text, textDecoration: 'none' }}
+          >
+            Academy
+          </a>
           <div style={{ borderTop: `1px solid ${DS.border}`, marginTop: 4, paddingTop: 12 }} />
           {user ? (
             <>
