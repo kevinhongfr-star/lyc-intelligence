@@ -662,7 +662,7 @@
     },
     {
       "source": "/dex-ai-candidate/:path*",
-      "destination": "https://dex-candidate-app.vercel.app/"
+      "destination": "https://dex-candidate-app.vercel.app/:path*"
     },    {
       "source": "/api/academy-login",
       "destination": "/api/academy/login"
