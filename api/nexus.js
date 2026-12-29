@@ -249,7 +249,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   <div class="intro" id="intro">
     <span class="orb" id="orbMain"></span>
     <h1><span id="greet">Good afternoon</span>, Kevin.</h1>
-    <p><b>Your career advisor from LYC Partners.</b> Ask it anything — a decision, a room you are walking into, a market, or what LYC has seen before. Every answer shows where it came from, and the panels hold your plan, your reports and your record.</p>
+    <p><b>A senior-level thinking partner, from LYC Partners.</b> Career architecture, board readiness, cross-border roles, interview preparation — and the patterns underneath them. Every answer names where it came from; the panels hold your plan, your reports and your record.</p>
   </div>
 
   <div class="thread" id="thread"></div>
@@ -272,10 +272,11 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
       </div>
       <div class="row2">
         <div class="chips">
-          <button class="chip" onclick="ask('What are the three questions they will ask on Thursday?')">Thursday's three questions</button>
-          <button class="chip" onclick="ask('Should I raise the reporting line myself?')">The reporting line</button>
-          <button class="chip" onclick="ask('What does LYC have on second-market remits?')">Second-market remits</button>
-          <button class="chip" onclick="ask('Where am I in the plan?')">Where am I in the plan</button>
+          <button class="chip" onclick="ask('I am at a crossroads on my next role and I cannot tell if I am coasting.')">Careers at a crossroads</button>
+          <button class="chip" onclick="ask('I lead the China arm of a foreign group and the real decisions happen without me in the room.')">Cross-border role</button>
+          <button class="chip" onclick="ask('I am at the top and I have no one left to think out loud with.')">Executive isolation</button>
+          <button class="chip" onclick="ask('I have a board meeting in two weeks and the board is split on strategy.')">Boardroom prep</button>
+          <button class="chip" onclick="ask('My company is running an AI transformation and I am not sure I am the one to lead it.')">AI transformation</button>
         </div>
       </div>
     </div>
@@ -737,6 +738,11 @@ function typing(){
 function clearTyping(){ var t=document.getElementById('typing'); if(t) t.remove(); }
 
 var SCRIPT=[
+  {k:/crossroads|coasting|obsolescence|stuck|bored|plateau/i,t:'That is the Skill Obsolescence Curve. People reach director level, master the scope, and the learning curve flattens. The job gets easier and the resume gets weaker, and most people notice at year seven, not year three.\n\nThe question is not whether to leave. It is whether the role still changes you, or you stopped changing inside it.',s:['Engine · S1 career crossroads','Pattern · Skill Obsolescence Curve']},
+  {k:/china arm|subsidiary|headquarter|foreign group|expat|decisions happen without me/i,t:'This is the Headquarter-Subsidiary Trust Gap, sitting on top of a difference in how agreement works. In London, agreement is explicit: you say yes in the room and that means you are on board. In many East Asian institutional settings, agreement in the room means you will not cause the group to lose face — and the decision happens in the corridors after.\n\nYou are not failing at this. You are running a decision protocol that does not match the environment.',s:['Engine · S3 cross-border role','Pattern · HQ-Subsidiary Trust Gap']},
+  {k:/at the top|no one.*talk|isolat|lonely|alone at/i,t:'This is structural, not personal, and every person in your seat has it. Each layer you move up costs you one layer of direct contact with the work. By the time you are running the thing, you are three or four layers from what actually happens: the information is filtered, the feedback is filtered, and people behave differently around you.\n\nIt is not that you have become distant. It is that the position creates distance.\n\nWho was the last person you could say something unfinished to?',s:['Engine · S5 executive isolation','Pattern · Executive Loneliness Structure']},
+  {k:/board meeting|boardroom|board is split|present.*strategy/i,t:'Two weeks out, and the problem is not the deck. It is that the board is not aligned going into the room, and you are not sure where you want to land either. Present one view and half the room pushes back; present options and you get indecision.\n\nThis is Stakeholder Map Drift. Original investors want the core protected, newer investors need growth because they bought at a higher price, independents are thinking about how it looks, and your executive team is positioning for scope. Everyone is talking strategy; nobody is naming the incentive underneath it.\n\nStart with the board, not the deck. Who sits in which camp, and what does each of them actually get if they win?',s:['Engine · S7 boardroom prep','Pattern · Stakeholder Map Drift']},
+  {k:/ai transformation|ai programme|automation.*lead/i,t:'The trap in an AI transformation is treating it as a technology programme with a change-management annex. The leaders who get through it treat it as a decision-rights question first: who is allowed to stop doing something, and who has to admit that the old process was scaffolding.\n\nWhat have you personally stopped doing in the last twelve months?',s:['Engine · S9 AI transformation']},
   {k:/thursday|three questions|room/i,t:'They will ask three things, in this order.\n\nFirst: what the team looked like before the second reorganisation. They are not testing your memory, they are testing whether you understand what they lost.\n\nSecond: which decision here is deferred because it is political, not unclear. Answer with a question about who owns it.\n\nThird: if the role were re-scoped tomorrow, which three outcomes would you keep. That one separates operators from candidates.',s:['Field note · decision rights, Nov 2026','Your file · session 2']},
   {k:/reporting line|raise it|reorg/i,t:'Raise it, but not first.\n\nAsk what the team looked like before the second reorganisation, and let them describe the gap. If they describe it as a gap, say plainly that you have inherited teams twice and what you did in the first ninety days.\n\nIf they describe it as settled, do not argue. Note it, and price it into the decision — a team reorganised twice has usually not finished reorganising.',s:['Interview record · 14 first rounds','Your file · target statement v2']},
   {k:/second.market|remit|abroad|two markets/i,t:'Two things are true at once.\n\nA second-market remit buys you a P&L that is genuinely yours and a story only a few people can tell. It also buys you a year where half your time is travel and the market you left runs on memory.\n\nThe written decision in session 6 exists for exactly this: what it costs, what it buys, and which of the two you are willing to pay for.',s:['White paper · the second-market remit','Your file · session 2']},
@@ -756,12 +762,6 @@ function send(){
   addMsg('me',q);
   var intro=document.getElementById('intro');
   if(intro) intro.style.display='none';
-  if(S.provider==='lyc'){
-    st.textContent='LYC model · server-side';
-    st.className='sp';
-    if(foot) foot.innerHTML='<b>LYC model</b> · answers read the corpus · no key needed';
-    return;
-  }
   if(S.provider==='lyc'){ callLYC(q); }
   else if(S.key){ callLLM(q); }
   else { localAnswer(q); }
@@ -801,27 +801,40 @@ function endpointURL(){
   return 'https://www.lyc-intelligence.app/Nexus';
 }
 
-function callLYC(q){
-  typing(); setSpeaking(true);
+function fallbackEngine(q,reason){
   var p=buildSystem(q);
-  var hist=[{role:'user',content:q}];
-  var body={messages:hist,mode:MODE,ground:LIBONLY};
-  fetch(endpointURL(),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)})
+  var r=scripted(q);
+  addMsg('nexus',r.t,r.s.concat([reason]));
+}
+
+function lycReachable(){
+  return /(^|\.)lyc-intelligence\.app$/.test(location.hostname);
+}
+
+function callLYC(q){
+  if(!lycReachable()){
+    addMsg('me',q);
+    fallbackEngine(q,'Engine script · no server route in this preview');
+    return;
+  }
+  typing(); setSpeaking(true);
+  var ctrl=new AbortController();
+  var to=setTimeout(function(){ctrl.abort();},9000);
+  fetch(endpointURL(),{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[{role:'user',content:q}],mode:MODE,ground:LIBONLY})})
   .then(function(r){ return r.text().then(function(t){ return {ok:r.ok,status:r.status,t:t}; }); })
   .then(function(res){
-    clearTyping(); setSpeaking(false);
+    clearTimeout(to); clearTyping(); setSpeaking(false);
     var data={}; try{ data=JSON.parse(res.t); }catch(e){}
     if(!res.ok||data.error){
-      var msg=(data&&data.message)?data.message:('The LYC model route answered '+res.status+'.');
-      addMsg('nexus','The LYC model is not reachable from here.\n\n'+msg+'\n\nIt runs on the live site, not in this preview build. Connect your own key below and this chat works anywhere.',['LYC model · not reachable']);
+      fallbackEngine(q,'Engine script · LYC route unreachable');
       return;
     }
     var srcs=(data.sources&&data.sources.length)?data.sources.map(function(x){return x.title;}):['LYC model · '+((data.model)||'')];
     addMsg('nexus',data.reply,srcs);
   })
   .catch(function(err){
-    clearTyping(); setSpeaking(false);
-    addMsg('nexus','The LYC model did not answer: '+err.message+'.\n\nThis is a preview build on a different host, so the server route does not exist here. On www.lyc-intelligence.app/Nexus it does.',['LYC model · not reachable']);
+    clearTimeout(to); clearTyping(); setSpeaking(false);
+    fallbackEngine(q,'Engine script · LYC route unreachable');
   });
 }
 window.callLYC=callLYC;
@@ -893,7 +906,6 @@ window.ask=ask;
 </script>
 </body>
 </html>
-
 `;
 const LOGIN = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
