@@ -105,6 +105,9 @@ img.mono{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block
 .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
 .tag{font-size:9.5px;font-weight:750;color:#4A4A55;background:#F3F1EB;border-radius:6px;padding:4px 7px}
 .tag.v{color:#5B45D6;background:#F0ECFD}
+.did{font-size:12.1px;line-height:1.5;color:var(--mut);margin-top:6px}
+.qt{font-size:12.2px;line-height:1.5;color:var(--ink);margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-weight:600}
+.ctx{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.4}
 
 .chart{padding:16px}
 .chart .b{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:11.5px}
@@ -140,8 +143,8 @@ img.mono{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block
 @media(min-width:641px){.btn{width:auto;display:inline-flex}}
 
 label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:15px 0 6px}
-input,textarea{width:100%;font:inherit;font-size:14px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none}
-input:focus,textarea:focus{border-color:#B9A9F5;box-shadow:0 0 0 3px rgba(107,75,224,.1)}
+select,input,textarea{width:100%;font:inherit;font-size:14px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none}
+select:focus,input:focus,textarea:focus{border-color:#B9A9F5;box-shadow:0 0 0 3px rgba(107,75,224,.1)}
 textarea{min-height:100px;resize:vertical;line-height:1.5}
 .ok{background:#EAF7EE;border:1px solid #BFE5CC;color:#1D6B39;border-radius:12px;padding:13px;font-size:12.8px;line-height:1.5;margin-top:12px}
 
@@ -183,7 +186,8 @@ footer{max-width:var(--max);margin:0 auto;padding:24px 18px 6px;font-size:9.5px;
     <div class="in">
       <div class="lb">Paid membership · twenty members</div>
       <h1 class="serif">One decision in.<br>One written answer back.</h1>
-      <div class="d">This is Global Executive Advisory. Twenty people who run a company, a business unit or a country in Hong Kong, China or Southeast Asia, each paying HK$9,800 a year. You write the decision you are facing; within 48 hours one member who has already made that decision writes back what they actually did, what it cost and what they would repeat. Neither of you sees the other's name, company or title.</div>
+      <div class="d">Global Executive Advisory is twenty operators — people who run a company, a business unit or a country in Hong Kong, China or Southeast Asia — each paying HK$9,800 a year. You write down the decision you are facing. Within 48 hours one member who has already made that decision writes back what they did, what it cost them, and what they would do again.</div>
+      <div class="d">Most China decisions get made on thin, second-hand evidence. The people who actually did it are next door, and they will not say it with their name attached. That is the whole reason this exists.</div>
       <div class="stats">
         <div class="stat"><b data-c="20">0</b><span>Operators</span></div>
         <div class="stat"><b data-c="27">0</b><span>On record</span></div>
@@ -251,6 +255,12 @@ footer{max-width:var(--max);margin:0 auto;padding:24px 18px 6px;font-size:9.5px;
     <label>Email</label><input name="email" type="email" required placeholder="you@company.com">
     <label>What you run</label><input name="role" required placeholder="Title, company, size of the P&L">
     <label>What you are facing</label><textarea name="facing" required placeholder="The decision in front of you, in your own words"></textarea>
+    <label>The context</label><input name="context" required placeholder="Country, industry, and how big the situation is">
+    <label>What kind of challenge</label>
+    <select name="kind" required>
+      <option value="">Choose one</option>
+      <option>Career</option><option>Leadership</option><option>Team management</option><option>Governance and organisation</option><option>Technical</option>
+    </select>
     <label>How you heard about this</label><input name="heard" placeholder="Podcast, a colleague, something else">
     <div style="margin-top:16px"><button class="btn g" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Send application</button></div>
     <div id="msg"></div>
@@ -279,9 +289,11 @@ const init=n=>(n||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUp
 function advCard(a){
   return `<a class="card" href="#advisor/${a.id}">
     <div class="row"><div class="mono">${a.p?`<img class="mono" src="${esc(a.p)}" alt="${esc(a.n)}" loading="lazy">`:init(a.n)}</div>
-      <div style="flex:1;min-width:0"><div class="nm">${esc(a.n)}</div><div class="sm">Episode ${a.ep}</div></div></div>
-    <div class="dk">${esc(a.s)}</div>
-    <div class="tg">${a.k.map(t=>`<span class="tag v">${esc(t)}</span>`).join("")}</div>
+      <div style="flex:1;min-width:0"><div class="nm">${esc(a.n)}</div><div class="ctx">${esc(a.ctx||"")}</div></div></div>
+    <div class="dk">${esc(a.prob)}</div>
+    <div class="did">${esc(a.did)}</div>
+    <div class="qt">${esc(a.ask)}</div>
+    <div class="tg">${(a.tags||[]).map(t=>`<span class="tag v">${esc(t)}</span>`).join("")}</div>
   </a>`;
 }
 $("#home-adv").innerHTML=D.advisors.slice(0,3).map(advCard).join("");
@@ -301,12 +313,14 @@ function advDetail(id){
       ${a.p?`<img class="face" src="${esc(a.p)}" alt="${esc(a.n)}">`:""}
       <div class="rl">Advisor · Leaders in Motion · episode ${a.ep}</div>
       <h2 class="serif">${esc(a.n)}</h2>
-      <div class="sub">${esc(a.from)} — ${esc(a.s)}.</div>
-      <div class="meta">${a.k.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      <div class="sub">${esc(a.ctx||"")}</div>
+      <div class="meta">${(a.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
     </div>
     <div class="grid two">
       <div>
-        <div class="block"><h3>What this person ran</h3><p>${esc(a.from)} — ${esc(a.s)}. The full conversation is episode ${a.ep} of Leaders in Motion: recorded, not summarised.</p></div>
+        <div class="block"><h3>The situation</h3><p>${esc(a.prob)}</p></div>
+        <div class="block"><h3>What they did about it</h3><p>${esc(a.did)}</p></div>
+        <div class="block"><h3>When to ask for this one</h3><p>${esc(a.ask)}</p><p style="margin-top:8px;font-size:12px;color:var(--mut)">Case built from episode ${a.ep} of Leaders in Motion — recorded, not summarised.</p></div>
         <div class="block"><h3>What they will answer</h3>
           <div class="q"><i>?</i><div>What did you get wrong in your first two years here, and what did it cost?</div></div>
           <div class="q"><i>?</i><div>What would you refuse to do again, even with a bigger budget?</div></div>
