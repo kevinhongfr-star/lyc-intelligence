@@ -45,7 +45,7 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(247,245,241,.86);bac
 header.top.stuck{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(20,17,15,.02)}
 .nav{max-width:1180px;margin:0 auto;padding:16px 30px;display:flex;align-items:center;gap:26px}
 .brand{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.brand i{width:7px;height:7px;border-radius:50%;background:var(--mag);display:block}
+.brand svg.mk{width:22px;height:22px;flex:0 0 22px}
 .brand span{color:var(--faint);letter-spacing:.1em}
 .nav .links{margin-left:auto;display:flex;gap:26px}
 .nav .links a{font-size:13.5px;color:var(--soft);position:relative;padding-bottom:2px}
@@ -57,7 +57,7 @@ header.top.stuck{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(20,17,1
 
 /* ---------- type ---------- */
 .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mag);margin-bottom:18px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.9vw,72px);line-height:1.02;letter-spacing:-.022em}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,62px);line-height:1.05;letter-spacing:-.02em;max-width:19ch}
 h1 em{font-style:italic}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.3vw,46px);line-height:1.1;letter-spacing:-.015em;max-width:20ch}
 h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25}
@@ -264,6 +264,12 @@ footer a:hover{color:var(--ink)!important}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.glance>div{padding:30px 30px 30px 0;border-right:1px solid var(--line)}
+.glance>div:last-child{border-right:0;padding-right:0}
+.glance p.eyebrow{margin-bottom:12px}
+.glance p:last-child{font-size:15.5px;line-height:1.65;color:var(--soft)}
+@media(max-width:820px){.glance{grid-template-columns:1fr}.glance>div{border-right:0;border-bottom:1px solid var(--line);padding:24px 0}.glance>div:last-child{border-bottom:0}}
 /* ---------- figures ---------- */
 .fig{background:#fff;border:1px solid var(--line);padding:26px 26px 22px}
 .fig.flat{background:transparent}
@@ -281,6 +287,7 @@ footer a:hover{color:var(--ink)!important}
 .keep svg.ki{width:23px;height:23px;stroke:#E8A9DE;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 @media(max-width:1080px){.market-grid{grid-template-columns:1fr}}
 @media(max-width:620px){
+  .metaline{flex-direction:column;gap:7px}
   .fig{margin-left:-20px;margin-right:-20px;padding:20px 14px 16px;border-left:0;border-right:0}
   .fig .cap{flex-direction:column;gap:5px;align-items:flex-start;padding:0 4px}
   .fig .cap i{font-size:8.5px}
@@ -356,7 +363,7 @@ footer a:hover{color:var(--ink)!important}
 
 <header class="top" id="hdr">
   <div class="nav">
-    <a class="brand" href="/"><i></i>LYC PARTNERS <span>· Next Step</span></a>
+    <a class="brand" href="/"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#C108AB" stroke-width="2.4"/><circle cx="27.5" cy="9.5" r="3" fill="#C108AB"/></svg>LYC PARTNERS <span>· The Next Step</span></a>
     <div class="links">
       <a href="#market">The market</a>
       <a href="#what">What we do</a>
@@ -366,7 +373,7 @@ footer a:hover{color:var(--ink)!important}
       <a href="#fees">Packages</a>
       <a href="#dates">Dates</a>
     </div>
-    <a class="cta" href="#apply">Apply for a place</a>
+    <a class="cta" href="#apply">Request a place</a>
   </div>
 </header>
 
@@ -377,12 +384,13 @@ footer a:hover{color:var(--ink)!important}
     <div class="grid">
       <div>
         <div class="tag"><b>By application</b> · Shanghai · 36 places</div>
-        <h1>Finding the next senior job — and making the move <em>properly</em>.</h1>
-        <p class="stand">This is a career advisory practice for senior leaders who need a new job, a bigger one, or a planned transition, with the China context through all of it. It begins in Shanghai over three mornings in January 2027 — the same ninety minutes run three times, twelve people each morning, thirty-six in all — and everyone leaves with a page they can act on. It is for people who run something large, who have not looked for work in fifteen years, and who would rather be found than apply.</p>
+        <h1>Career advice and preparation for senior executives changing jobs in China.</h1>
+        <p class="stand">The practice exists because senior jobs in China are filled before they are advertised, and the people filling them are reading a record that was written for another market. It runs as one working morning in Shanghai, held on three mornings in January 2027, and it ends with a page of names, money and dates. Everyone in the room is between forty and sixty and has run something large.</p>
         <div class="buttons">
-          <a class="btn" href="#apply">Apply for a place <small>HK$2,800 early</small></a>
-          <a class="btn ghost" href="#fees">See the packages <small>from HK$1,600</small></a>
+          <a class="btn" href="#apply">Request a place <small>HK$2,800 early</small></a>
+          <a class="btn ghost" href="#fees">What it costs <small>three ways in</small></a>
         </div>
+        <p class="mono" style="margin-top:18px;text-transform:none;letter-spacing:.02em;font-size:12px">Or take fifteen minutes with the desk first. It is free, and it is not a sales call.</p>
         <div class="metaline">
           <span><b>5–7 January 2027</b> · 09:00–10:30</span>
           <span><b>Shanghai</b> · in person</span>
@@ -406,13 +414,33 @@ footer a:hover{color:var(--ink)!important}
   </div>
 </div>
 
+
+<section id="glance" style="padding:0 0 52px;border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="glance rv">
+      <div>
+        <p class="eyebrow">What it is</p>
+        <p>A ninety-minute working session in Shanghai for senior executives who are changing jobs or planning a move, followed by a written page of the companies, the money and the dates that make the move real.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Who it is for</p>
+        <p>People who have run a business, a function or a market for a large company in or around China, usually between forty and sixty, who have not applied for a job in fifteen years and would rather be introduced than apply.</p>
+      </div>
+      <div>
+        <p class="eyebrow">What you leave with</p>
+        <p>One page, five lines: where you stand, the ten companies worth your time, the five people who would recommend you, what your China record is worth, and the date you look again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="why">
   <div class="wrap">
     <div class="two">
       <div class="rv">
-        <p class="eyebrow">Why this exists</p>
-        <h2>The jobs at your level are not advertised, and you have not looked for one in fifteen years.</h2>
-        <p class="lede">Two things are true at once for almost everyone who walks into this. The first is that the work has never been more valuable. The second is that the machinery around it has changed and nobody sent the memo.</p>
+        <p class="eyebrow">The problem</p>
+        <h2>Senior appointments in China are settled in small rooms, and most candidates arrive at them out of practice.</h2>
+        <p class="lede">The work has rarely been more valuable, and the machinery around it has changed: the CV in your file belongs to another market, interviews are run by people younger than your team, and search firms look in a database before they return a call. None of it is difficult, and all of it is unfamiliar, which is why people spend a year learning it while they are still employed.</p>
       </div>
       <div class="pain rv">
         <article>
@@ -425,22 +453,22 @@ footer a:hover{color:var(--ink)!important}
         <article>
           <div class="n">02</div>
           <div>
-            <h3>The mechanics changed while you were busy running something.</h3>
-            <p>The CV you last used is a document from another market. Interviews are run by people younger than your team. Recruiters search a database before they take a call. None of this is difficult; all of it is unfamiliar, and it costs a year to learn by doing.</p>
+            <h3>A retained search runs for two quarters, and most people begin it three months late.</h3>
+            <p>The file has to be in the room before the vacancy exists, which is why the candidates who move quickly are not the ones who applied first. They are the ones whose name was already known when the role opened.</p>
           </div>
         </article>
         <article>
           <div class="n">03</div>
           <div>
-            <h3>And China reads your record differently than you do.</h3>
-            <p>What convinced a European board can read as luck in Shanghai. What a Chinese employer asks first is not what you built but whether you can hold the relationship, carry the P&amp;L in this cost structure, and survive a price war. Both readings are true. Only one of them is being used on you.</p>
+            <h3>China reads the record differently from the way you read it.</h3>
+            <p>What convinced a European board can read as luck in Shanghai. A Chinese employer asks first whether you can hold the relationship at the top, carry the P&amp;L in this cost structure and survive a price war; what you built comes second. Both readings are true, and only one of them is being applied to you right now.</p>
           </div>
         </article>
       </div>
     </div>
     <div class="quote rv">
-      <p>“It is not a course, and it is not a search. It is the hour and a half before a search, run by people who run searches.”</p>
-      <cite>LYC Partners · Hong Kong</cite>
+      <p>“The work is the hour and a half before a search begins, done by the people who run searches.”</p>
+      <cite>LYC Partners · Hong Kong and Shanghai</cite>
     </div>
   </div>
 </section>
@@ -449,7 +477,7 @@ footer a:hover{color:var(--ink)!important}
 <section id="market">
   <div class="wrap">
     <p class="eyebrow">The market, as a picture</p>
-    <h2>Six ways a senior job reaches you. Five of them do not read your application.</h2>
+    <h2>A senior job reaches a candidate through one of six routes, and only one of them involves an application.</h2>
     <p class="lede">This is the part of the market nobody draws for you when you are inside a company. Two pictures: one of how the job arrives, one of where you currently sit in relation to it. Neither is a personality test.</p>
 
     <div class="market-grid">
@@ -529,7 +557,7 @@ footer a:hover{color:var(--ink)!important}
     <div class="two" style="align-items:end">
       <div class="rv">
         <p class="eyebrow">What we do</p>
-        <h2>Eight pieces of work. You can take the room, or take one of them.</h2>
+        <h2>Eight pieces of work, taken together as a morning or one at a time.</h2>
       </div>
       <div class="rv">
         <p class="lede" style="margin-top:0">The room is the centre of the practice, and most people start there. If you already know which piece you are missing — the CV, the interview, the assessment, the list of names — you can buy that piece on its own. Everything below is done with you, by the people who run searches, and everything ends in something written.</p>
@@ -594,7 +622,7 @@ footer a:hover{color:var(--ink)!important}
 <section id="who">
   <div class="wrap">
     <p class="eyebrow">Who it is for</p>
-    <h2>Twelve a morning, and the room is the filter.</h2>
+    <h2>The morning holds twelve people, because everyone has to be heard once.</h2>
     <p class="lede">The session only works if everyone in it is deciding something real. So each morning is small, and each is chosen. Three mornings, twelve people each — the same room, run three times.</p>
     <div class="two" style="margin-top:34px;gap:18px">
       <div class="for rv" style="background:#fff;border:1px solid var(--line);padding:28px 28px 30px">
@@ -703,7 +731,7 @@ footer a:hover{color:var(--ink)!important}
 <section id="how" class="tight" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2>Three steps, one morning, and a date ninety days later.</h2>
+    <h2>How the practice runs, from a free questionnaire to a review ninety days after the morning.</h2>
 
 
     <div class="fig rv" style="margin-top:38px">
@@ -787,7 +815,7 @@ footer a:hover{color:var(--ink)!important}
   <div class="wrap two">
     <div class="rv">
       <p class="eyebrow">What you leave with</p>
-      <h2>One page, five lines, and dates on all of them.</h2>
+      <h2>What you leave with is one page, five lines, and a date against each line.</h2>
       <p class="lede">Not notes. Not a deck. A single page you could hand to a search consultant or read to your spouse, with a date against every line so that it cannot quietly become an intention.</p>
       <div class="quote">
         <p>“If nobody has said your name by day sixty, the plan is wrong — not the market.”</p>
@@ -830,7 +858,7 @@ footer a:hover{color:var(--ink)!important}
     <div class="china-grid">
       <div class="rv">
         <p class="eyebrow">The China part, which is not a section</p>
-        <h2>The same record, read two ways.</h2>
+        <h2>The same record is read one way by a Chinese employer and another way by your headquarters.</h2>
         <p class="lede">Most career advice assumes one labour market and one reader. If you have spent your working life between Shanghai, Singapore and Zurich, you have two readers, and they are not looking for the same thing. This runs through every piece of work we do — not as a module at the end.</p>
 
         <div class="readings">
@@ -907,7 +935,7 @@ footer a:hover{color:var(--ink)!important}
     <div class="two" style="align-items:end">
       <div class="rv">
         <p class="eyebrow">AI skills packs</p>
-        <h2>Five prompt packs, so the work keeps going after the room.</h2>
+        <h2>Five prompt packs, so the work continues in the assistant you already use.</h2>
       </div>
       <div class="rv">
         <p class="lede" style="margin-top:0">Plain files — not software, not a subscription. Each pack is a set of written prompts and one page of instructions that you paste into the assistant you already use: Claude, Gemini, ChatGPT or Doubao. They carry the way we read a record in China, so the drafts come back closer to right the first time. Included from the second package upwards; HK$600 each on their own, HK$1,800 for the set.</p>
@@ -995,7 +1023,7 @@ footer a:hover{color:var(--ink)!important}
 <section id="fees" style="background:#fff;border-top:1px solid var(--line)">
   <div class="wrap">
     <p class="eyebrow">Packages</p>
-    <h2>Three ways into the room, and one that is not advertised.</h2>
+    <h2>Three ways into the practice, and a fourth for a move that has no obvious next step.</h2>
     <p class="lede">Early rate to 2 January 2027. Places are confirmed on payment; each morning closes at twelve. Prices are in Hong Kong dollars and invoiced from the Hong Kong desk. If you move jobs before your morning, the place transfers once to a colleague at your level.</p>
 
     <div class="prices">
@@ -1077,7 +1105,7 @@ footer a:hover{color:var(--ink)!important}
 <section id="dates">
   <div class="wrap">
     <p class="eyebrow">Dates</p>
-    <h2>Three mornings, one week, thirty-six seats.</h2>
+    <h2>Three mornings in the same week, with twelve seats in each.</h2>
     <p class="lede">The same morning, run three times, twelve people each. Choose the morning that fits your diary; the work does not change between them.</p>
     <div class="dates">
       <div>
@@ -1109,7 +1137,7 @@ footer a:hover{color:var(--ink)!important}
     <div class="two" style="align-items:start">
       <div>
         <p class="eyebrow">How the room is kept</p>
-        <h2>Small on purpose, quiet by default.</h2>
+        <h2>The room is kept small, and what is said in it does not leave.</h2>
         <p class="lede">Nothing here is scarce by design except the number of chairs. What is said in the room is not published, not circulated, and not passed to anyone.</p>
         <div class="seats" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -1143,7 +1171,7 @@ footer a:hover{color:var(--ink)!important}
   <div class="wrap two">
     <div class="rv">
       <p class="eyebrow">Why us</p>
-      <h2>We sit on the hiring side of the room you are trying to enter.</h2>
+      <h2>The people teaching this spend their working weeks deciding who gets seen.</h2>
       <p class="lede">LYC Partners is a boutique executive search and leadership advisory firm at the intersection of China, APAC and Europe: 500+ cross-border placements, a 95% retention rate, and desks in Hong Kong and Shanghai. The people who teach this session spend their weeks deciding who gets seen.</p>
       <p class="lede">Twenty-three leaders have been interviewed on the record about how those decisions actually get made. This practice is that knowledge in its smallest form: twelve questions, ninety minutes, one page.</p>
     </div>
@@ -1167,7 +1195,7 @@ footer a:hover{color:var(--ink)!important}
 <section>
   <div class="wrap">
     <p class="eyebrow">Plain answers</p>
-    <h2>The questions people actually ask.</h2>
+    <h2>The questions we are asked most often, answered in plain words.</h2>
     <div class="faq">
       <details><summary>Is this a course?</summary><p>No. There is no curriculum to complete and no certificate. It is one morning of work on your own career, and a page you keep.</p></details>
       <details><summary>Will you find me a job?</summary><p>No. We do not place anyone from this room and we do not forward CVs. What you get is the method, the names and the read on your record — the search itself stays yours.</p></details>
@@ -1189,7 +1217,7 @@ footer a:hover{color:var(--ink)!important}
     <div class="apply">
       <div>
         <p class="eyebrow">Apply</p>
-        <h2>Send four lines. We reply within two working days.</h2>
+        <h2>Send four lines, and we reply within two working days.</h2>
         <p class="lede">A place is confirmed on payment, and each morning closes at twelve. If the room is not right for where you are, we will say so and point you at the one piece of work that would help more — a CV review, an interview rehearsal, or a single assessment.</p>
         <div class="metaline" style="border-top-color:#3A2A3E;color:#8E7E8C">
           <span><b style="color:#fff">5–7 January 2027</b> · 09:00–10:30</span>
@@ -1227,7 +1255,7 @@ footer a:hover{color:var(--ink)!important}
       <div>
         <div class="fbrand">LYC Partners</div>
         <p style="margin-top:10px">Executive search and leadership advisory at the intersection of China, APAC and Europe. Hong Kong and Shanghai.</p>
-        <p class="mono" style="margin-top:14px">Next Step · a career advisory practice</p>
+        <p class="mono" style="margin-top:14px">The Next Step · a career advisory practice</p>
       </div>
       <div>
         <p class="mono">The practice</p>
@@ -1269,8 +1297,8 @@ footer a:hover{color:var(--ink)!important}
       var interest=(document.getElementById('s').value||'').trim();
       var what=(document.getElementById('w').value||'').trim();
       if(!name||!email){ alert('A name and an email, so that we can reply.'); return; }
-      var subject='Next Step — application — '+(comp||name);
-      var body='Name: '+name+'\nEmail: '+email+'\nCompany and role: '+comp+'\nConsidering: '+interest+'\nDeciding: '+what+'\n\nSent from the Next Step page.';
+      var subject='The Next Step — application — '+(comp||name);
+      var body='Name: '+name+'\nEmail: '+email+'\nCompany and role: '+comp+'\nConsidering: '+interest+'\nDeciding: '+what+'\n\nSent from The Next Step page.';
       window.location.href='mailto:contact@lyc-partners.ai?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       document.getElementById('done').classList.add('on');
     });
