@@ -130,12 +130,12 @@ details.g .items li:before{content:"";position:absolute;left:0;top:9px;width:7px
 details.g .items li b{color:var(--ink);font-weight:500}
 
 .steps{margin-top:30px;border-top:1px solid var(--line)}
-.steps div{display:grid;grid-template-columns:78px 1fr 190px;gap:22px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps>div{display:grid;grid-template-columns:64px 1fr 170px;gap:22px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .steps .sn{font-family:var(--serif);font-size:34px;line-height:1;color:var(--mag)}
 .steps b{font-weight:500;font-size:17px}
 .steps p{color:var(--soft);font-size:15px;margin-top:5px}
 .steps .when{font:400 12px/1.5 var(--mono);letter-spacing:.05em;color:var(--faint);text-transform:uppercase;text-align:right}
-@media(max-width:760px){.steps div{grid-template-columns:48px 1fr}.steps .when{grid-column:2;text-align:left}}
+@media(max-width:760px){.steps>div{grid-template-columns:44px 1fr}.steps .when{grid-column:2;text-align:left}}
 
 .dark{background:var(--plum);color:var(--bone)}
 .dark .eyebrow{color:#E886D8}
