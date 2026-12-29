@@ -7,642 +7,723 @@ const COOKIE = 'nx_gate';
 const MAX_AGE = 60 * 60 * 24 * 30;
 
 const DOC = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS 2.0 — Career Advisory · LYC Partners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;450;500;600&display=swap">
 <style>
 :root{
-  --bg:#070707; --panel:#0D0D0D; --panel2:#131313; --line:#242424; --line2:#191919;
-  --ink:#F7F5F2; --ink2:#C4BEB6; --muted:#8B8580;
-  --mag:#E6007E; --mag2:#FF2E9A; --magsoft:rgba(230,0,126,.14);
-  --ok:#66C08A; --warn:#E2A54E; --r:12px; --rail:238px;
+  --r:14px;
+  --mag:#E6007E; --mag2:#FF2E9A;
+  --bg:#070707; --bg2:#0B0B0B; --panel:#0F0F0F; --panel2:#141414;
+  --line:#242424; --line2:#1B1B1B;
+  --ink:#F7F5F2; --ink2:#C7C1B9; --muted:#8B8580; --faint:#5E5A55;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --glow:rgba(230,0,126,.30);
+}
+html[data-theme="light"] .orb circle[fill^="url"]{opacity:.35}
+html[data-theme="light"]{
+  --mag:#C4006A; --mag2:#E6007E;
+  --bg:#FBFAF7; --bg2:#FFFFFF; --panel:#FFFFFF; --panel2:#F4F1EB;
+  --line:#DED8CD; --line2:#E9E4DA;
+  --ink:#141210; --ink2:#3B3630; --muted:#6E675C; --faint:#9A9288;
+  --shadow:0 24px 60px rgba(30,20,10,.14);
+  --glow:rgba(196,0,106,.22);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:520px;pointer-events:none;z-index:0;
+  background:radial-gradient(560px 380px at 18% 0%,var(--glow),transparent 70%)}
 ::selection{background:var(--mag);color:#fff}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
-.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:-.015em}
-.lab{font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.lab{font-size:9.5px;letter-spacing:.20em;text-transform:uppercase;color:var(--muted);font-weight:500}
 
-/* shell */
-.shell{display:grid;grid-template-columns:var(--rail) 1fr;min-height:100vh}
-.rail{background:#0A0A0A;border-right:1px solid var(--line2);padding:16px 12px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 8px}
-.sq{width:9px;height:9px;background:var(--mag);flex:none}
-.bname{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-.bsub{font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav a{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:8px;color:var(--ink2);font-size:13px}
-.nav a:hover{background:#141414;color:var(--ink)}
-.nav a.on{background:var(--magsoft);color:#fff;box-shadow:inset 2px 0 0 var(--mag)}
-.nav a svg{width:15px;height:15px;flex:none;opacity:.85}
-.nav a.on svg{color:var(--mag2);opacity:1}
-.navlab{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#5E5A55;padding:0 9px;margin:12px 0 5px}
-.railspacer{flex:1}
-.railfoot{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:9px}
-.meter{font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between}
-.bar{height:3px;background:#1E1E1E;border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;width:37%;background:var(--mag)}
-.who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
-.av{width:26px;height:26px;border-radius:50%;background:#1E1E1E;border:1px solid #2C2C2C;color:#EDE7DF;display:grid;place-items:center;font-size:10px;font-weight:600}
-.howto{margin-top:2px;border:1px solid var(--line);border-radius:8px;background:#101010;padding:8px 9px;font-size:11.5px;color:var(--ink2);cursor:pointer;text-align:left;width:100%}
-.howto:hover{border-color:#3A3A3A;color:#fff}
-
-.main{min-width:0}
-.top{display:flex;align-items:center;gap:12px;padding:0 26px;height:56px;border-bottom:1px solid var(--line2);background:rgba(7,7,7,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
-.crumb{font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
-.crumb b{color:var(--ink);font-weight:500}
-.topr{margin-left:auto;display:flex;align-items:center;gap:8px}
-.ghost{border:1px solid var(--line);background:#0F0F0F;border-radius:8px;padding:7px 11px;font-size:12px;color:var(--ink2);cursor:pointer}
-.ghost:hover{border-color:#3A3A3A;color:#fff}
-.pillbtn{border:0;background:var(--mag);color:#fff;border-radius:999px;padding:8px 15px;font-size:11.5px;letter-spacing:.10em;text-transform:uppercase;font-weight:600;cursor:pointer}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;height:60px;display:flex;align-items:center;gap:12px;
+  padding:0 18px;border-bottom:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+.mark{display:flex;align-items:center;gap:9px}
+.sq{width:8px;height:8px;background:var(--mag);flex:none}
+.wm{font-size:11.5px;letter-spacing:.19em;text-transform:uppercase;font-weight:600}
+.wm i{font-style:normal;color:var(--muted);letter-spacing:.06em;text-transform:none;font-weight:400;font-size:11px}
+.tr{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ibtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);
+  display:grid;place-items:center;cursor:pointer}
+.ibtn:hover{border-color:var(--mag);color:var(--ink)}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;font-size:11.5px;color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:7px}
+.ghost:hover{border-color:var(--mag);color:var(--ink)}
+.pillbtn{border:0;background:var(--mag);color:#fff;border-radius:999px;padding:8px 15px;font-size:11px;letter-spacing:.10em;
+  text-transform:uppercase;font-weight:600;cursor:pointer}
 .pillbtn:hover{background:var(--mag2)}
+.avbtn{width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:10.5px;font-weight:600;cursor:pointer}
 
-.wrap{padding:28px;max-width:1120px}
-.view{display:none}
-.view.on{display:block}
-h1.page{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px}
-.lede{color:var(--ink2);font-size:13.2px;line-height:1.65;margin:0 0 22px;max-width:66ch}
-.lede b{color:#fff;font-weight:500}
-
-/* blocks */
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:1.3fr 1fr}
-.g3{grid-template-columns:repeat(3,1fr)}
-.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:17px}
-.card.pad0{padding:0;overflow:hidden}
-.card.mag{border-color:#3A0C24;background:linear-gradient(180deg,rgba(230,0,126,.10),rgba(230,0,126,.02))}
-.ch{display:flex;align-items:center;gap:9px;margin-bottom:12px}
-.ch h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#EDE7DF;font-weight:600}
-.ch .sp{margin-left:auto;font-size:11px;color:var(--muted)}
-.rows{display:flex;flex-direction:column}
-.row{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line2)}
-.row:first-child{border-top:0;padding-top:2px}
-.row .dot{width:6px;height:6px;background:var(--mag);margin-top:6px;flex:none}
-.row .t{font-size:13.2px;line-height:1.45;color:#F2EEE9}
-.row .d{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
-.row .r{margin-left:auto;flex:none}
-.stat{display:flex;flex-direction:column;gap:4px}
-.stat .n{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1}
-.stat .n em{color:var(--mag2);font-style:normal}
-.stat .l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.step{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
-.step:hover{border-color:#3A3A3A}
-.step .no{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--mag2)}
-.step .t{font-size:13px;line-height:1.35;color:#F4F0EA}
-.step .s{font-size:11px;color:var(--muted);line-height:1.5}
-.step .go2{margin-top:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-
-/* advisor */
-.thread{display:flex;flex-direction:column;gap:18px;padding:2px 0 10px}
-.msg{display:flex;gap:11px;align-items:flex-start}
-.msg .who2{width:24px;height:24px;border-radius:50%;background:var(--magsoft);border:1px solid #45112C;flex:none;display:grid;place-items:center;font-size:9px;color:#FF7FBF;font-weight:700}
-.msg .body{max-width:66ch}
-.msg .body p{margin:0 0 8px;font-size:13.4px;line-height:1.65;color:#F1EDE7}
+/* ---------- chat stage ---------- */
+.stage{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:34px 18px 150px;min-height:calc(100vh - 60px)}
+.intro{text-align:center;padding:14px 0 8px}
+.intro h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(27px,4.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:16px 0 10px}
+.intro p{margin:0 auto;max-width:52ch;font-size:13.2px;line-height:1.65;color:var(--ink2)}
+.intro p b{color:var(--ink);font-weight:500}
+.thread{display:flex;flex-direction:column;gap:22px;margin-top:26px}
+.msg{display:flex;gap:12px;align-items:flex-start}
+.msg .mini{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;overflow:hidden}
+.msg .body{max-width:62ch}
+.msg .body p{margin:0 0 9px;font-size:13.8px;line-height:1.68;color:var(--ink)}
 .msg .body p:last-child{margin-bottom:0}
-.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.srct{font-size:10.5px;padding:3px 8px;border:1px solid #2A2A2A;border-radius:999px;color:var(--ink2);background:#111;display:inline-flex;gap:6px;align-items:center}
-.srct i{width:4px;height:4px;background:var(--mag);border-radius:50%}
+.msg .body strong{font-weight:600}
 .mine{justify-content:flex-end}
-.mine .body{background:#171717;border:1px solid #2A2A2A;border-radius:var(--r) var(--r) 4px var(--r);padding:10px 13px;max-width:52ch}
-.askbox{border:1px solid #2A2A2A;background:#0F0F0F;border-radius:var(--r);padding:11px 12px;margin-top:4px}
-.askbox input{width:100%;border:0;outline:0;background:transparent;font-size:13px;font-family:inherit;color:#fff;padding:4px 2px}
-.askbox input::placeholder{color:#6E6963}
-.askbox .foot{display:flex;align-items:center;gap:7px;margin-top:9px;border-top:1px solid var(--line2);padding-top:9px}
-.sugg{display:flex;flex-wrap:wrap;gap:6px}
-.sugg button{font-size:11.5px;border:1px solid #2A2A2A;background:#121212;border-radius:999px;padding:5px 10px;color:var(--ink2);cursor:pointer}
-.sugg button:hover{border-color:var(--mag);color:#fff}
-.send{margin-left:auto;border:0;background:var(--mag);color:#fff;border-radius:999px;padding:6px 13px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.mine .body{background:var(--panel2);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:11px 14px;max-width:52ch}
+.mine .body p{color:var(--ink)}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.srct{font-size:10.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--panel);display:inline-flex;gap:6px;align-items:center}
+.srct i{width:4px;height:4px;background:var(--mag);border-radius:50%}
+.typing{display:flex;gap:4px;align-items:center;padding:2px 0}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.16s}
+.typing i:nth-child(3){animation-delay:.32s}
+@keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* ---------- composer ---------- */
+.composer{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 18px 16px;
+  background:linear-gradient(to top,var(--bg) 62%,color-mix(in srgb,var(--bg) 60%,transparent))}
+.cwrap{max-width:760px;margin:0 auto}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:10px 12px 8px;box-shadow:var(--shadow)}
+.box:focus-within{border-color:var(--mag)}
+.row1{display:flex;align-items:flex-end;gap:10px}
+textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font-family:inherit;font-size:13.8px;
+  line-height:1.5;max-height:140px;padding:6px 2px;min-height:26px}
+textarea::placeholder{color:var(--faint)}
+.send{width:34px;height:34px;border-radius:50%;border:0;background:var(--mag);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .send:hover{background:var(--mag2)}
+.send:disabled{opacity:.45;cursor:default}
+.row2{display:flex;align-items:center;gap:6px;padding:6px 0 2px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent);padding-right:12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:11px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:5px 10px;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mag);color:var(--ink)}
+.foot{font-size:10.5px;color:var(--faint);text-align:center;margin-top:9px;letter-spacing:.02em}
+.foot b{color:var(--muted);font-weight:500}
 
-/* table */
+/* ---------- orb ---------- */
+.orb{position:relative;display:inline-grid;place-items:center}
+.orb svg{display:block;overflow:visible}
+.orb .rot{transform-origin:50% 50%;animation:spin 22s linear infinite}
+.orb .rot2{transform-origin:50% 50%;animation:spin 14s linear infinite reverse}
+.orb .pulse{animation:pul 3.4s ease-in-out infinite}
+.orb .p2{animation:pul 3.4s ease-in-out infinite .7s}
+.orb .p3{animation:pul 3.4s ease-in-out infinite 1.5s}
+.orb .p4{animation:pul 3.4s ease-in-out infinite 2.2s}
+.orb.speaking .rot{animation-duration:6s}
+.orb.speaking .rot2{animation-duration:4s}
+.orb.speaking .core{animation:beat .9s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pul{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes beat{0%,100%{r:6.5}50%{r:8.5}}
+.intro .orb{width:88px;height:88px}
+.mini .orb{width:20px;height:20px}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:440px;max-width:94vw;z-index:60;background:var(--bg2);
+  border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(102%);transition:transform .26s cubic-bezier(.3,.8,.3,1);
+  display:flex;flex-direction:column}
+.drawer.on{transform:translateX(0)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.dh .t{font-family:'Playfair Display',Georgia,serif;font-size:19px}
+.dh .x{margin-left:auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;display:grid;place-items:center}
+.tabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:var(--muted);font-size:11.5px;padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--mag);color:#fff;font-weight:600}
+.dbody{flex:1;overflow-y:auto;padding:16px}
+.pane{display:none}
+.pane.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card.mag{border-color:color-mix(in srgb,var(--mag) 45%,var(--line));background:color-mix(in srgb,var(--mag) 7%,var(--panel))}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ch h3{margin:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.ch .sp{margin-left:auto;font-size:10.5px;color:var(--muted)}
+.stat{display:flex;gap:8px}
+.stat .n{font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1}
+.stat .n em{color:var(--mag);font-style:normal}
+.stat .l{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.bar{height:4px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--mag);width:37%}
+.row{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line2)}
+.row:first-child{border-top:0;padding-top:2px}
+.dot{width:6px;height:6px;background:var(--mag);margin-top:6px;flex:none}
+.row .tt{font-size:12.6px;line-height:1.4;color:var(--ink)}
+.row .dd{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.pill{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:var(--panel2);white-space:nowrap}
+.pill.mag{background:color-mix(in srgb,var(--mag) 12%,transparent);border-color:color-mix(in srgb,var(--mag) 40%,var(--line));color:var(--mag)}
+.pill.ok{background:color-mix(in srgb,#3BA55D 12%,transparent);border-color:color-mix(in srgb,#3BA55D 40%,var(--line));color:#2E8B4C}
+html[data-theme="dark"] .pill.ok{color:#8FD9A9}
+.pill.warn{background:color-mix(in srgb,#D98324 14%,transparent);border-color:color-mix(in srgb,#D98324 40%,var(--line));color:#B06A16}
+html[data-theme="dark"] .pill.warn{color:#EDBE7C}
 table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#7C7671;font-weight:500;padding:11px 14px;border-bottom:1px solid var(--line);background:#0B0B0B}
-td{padding:12px 14px;border-bottom:1px solid var(--line2);font-size:12.8px;vertical-align:top;color:#E9E4DE}
+th{text-align:left;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:8px 0 8px 8px;border-bottom:1px solid var(--line2)}
+td{padding:9px 0 9px 8px;border-bottom:1px solid var(--line2);font-size:12px;vertical-align:top;color:var(--ink)}
 tr:last-child td{border-bottom:0}
-td .s{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
-.num{font-variant-numeric:tabular-nums;color:#7C7671;font-size:11.5px}
-.seg{display:inline-flex;border:1px solid #2A2A2A;border-radius:999px;overflow:hidden;background:#0F0F0F}
-.seg button{border:0;background:transparent;padding:7px 13px;font-size:11.5px;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--mag);color:#fff;font-weight:600}
-
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.pill{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid #2A2A2A;color:var(--ink2);background:#111;white-space:nowrap}
-.pill.mag{background:var(--magsoft);border-color:#4A1130;color:#FF87C2}
-.pill.ok{background:rgba(102,192,138,.10);border-color:#234C34;color:#8FD9A9}
-.pill.warn{background:rgba(226,165,78,.10);border-color:#4A3A1E;color:#EDBE7C}
-
-/* library */
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.chip{font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid #2A2A2A;background:#0F0F0F;color:var(--ink2);cursor:pointer}
-.chip.on{background:#F7F5F2;color:#0A0A0A;border-color:#F7F5F2;font-weight:600}
-.item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line2)}
-.item:first-child{border-top:0}
-.item .ico2{width:34px;height:34px;border:1px solid #2A2A2A;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--mag2);background:#101010}
-.item .tt{font-size:13px;line-height:1.4;color:#F4F0EA}
-.item .mm{font-size:11px;color:var(--muted);margin-top:3px}
-.item .go{margin-left:auto;flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7C7671}
-
-/* bands */
-.bands{display:flex;flex-direction:column;gap:10px}
-.band{display:flex;align-items:center;gap:10px}
-.band .nm{font-size:12px;color:var(--ink2);width:140px;flex:none}
+.bands{display:flex;flex-direction:column;gap:9px}
+.band{display:flex;align-items:center;gap:8px}
+.band .nm{font-size:11.5px;color:var(--ink2);width:132px;flex:none}
 .band .sh{display:flex;gap:3px}
-.band .sh i{width:18px;height:6px;background:#242424;border-radius:2px}
+.band .sh i{width:15px;height:5px;background:var(--line);border-radius:2px}
 .band .sh i.f{background:var(--mag)}
-.band .lv{font-size:11px;color:var(--muted)}
+.band .lv{font-size:10.5px;color:var(--muted);margin-left:auto}
+.big{font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.5;color:var(--ink);margin:0}
 
-/* settings */
-.set{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line2)}
-.set:first-child{border-top:0;padding-top:2px}
-.set .t{font-size:12.8px;color:#F2EEE9}
-.set .d{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55;max-width:58ch}
-.set .ctl{margin-left:auto;flex:none}
-
-/* onboarding */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:80;padding:20px;overflow-y:auto}
+/* ---------- connection sheet ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);overflow-y:auto}
 .modal.on{display:flex}
-.sheet{width:100%;max-width:520px;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:16px;padding:26px 26px 22px;position:relative;overflow:hidden}
-.sheet:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--mag),rgba(230,0,126,0))}
-.dots{display:flex;gap:6px;margin-bottom:16px}
-.dots i{width:22px;height:3px;background:#282828;border-radius:2px}
-.dots i.on{background:var(--mag)}
-.sheet h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:27px;line-height:1.15;margin:0 0 10px;color:#fff}
-.sheet p{margin:0;font-size:13.2px;line-height:1.65;color:var(--ink2)}
-.sheet p b{color:#fff;font-weight:500}
-.sheet .nav2{display:flex;align-items:center;gap:10px;margin-top:22px;border-top:1px solid #1E1E1E;padding-top:16px}
-.sheet .skiplink{font-size:11.5px;color:var(--muted);background:none;border:0;cursor:pointer}
-.sheet .next{margin-left:auto}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;box-shadow:var(--shadow)}
+.sh-h{padding:18px 20px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+.sh-h .t{font-family:'Playfair Display',Georgia,serif;font-size:22px}
+.sh-h .x{margin-left:auto;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.sh-b{padding:18px 20px;max-height:70vh;overflow-y:auto}
+.sh-f{padding:12px 20px 18px;border-top:1px solid var(--line2);display:flex;gap:8px;align-items:center}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;background:var(--panel);cursor:pointer}
+.opt.on{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 7%,var(--panel))}
+.opt .t{font-size:12.8px}
+.opt .d{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.opt .rt{margin-left:auto}
+input[type=text],input[type=password],select{width:100%;height:40px;padding:0 11px;font-size:13px;font-family:inherit;
+  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;outline:none}
+input:focus,select:focus{border-color:var(--mag)}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.note b{color:var(--ink);font-weight:500}
+pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:11px;line-height:1.6;
+  color:var(--ink2);white-space:pre-wrap;word-break:break-word;margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:210px;overflow:auto}
+.copy{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:10.5px;color:var(--ink2);cursor:pointer}
+.copy:hover{border-color:var(--mag);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);
+  padding:9px 14px;border-radius:999px;font-size:11.5px;opacity:0;transition:.22s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* mobile */
-.mob{display:none}
-@media (max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .rail{display:none}
-  .mob{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:#0A0A0A;border-bottom:1px solid var(--line2);padding:11px 15px}
-  .mob .navsel{margin-left:auto;border:1px solid #2A2A2A;border-radius:8px;padding:7px 9px;font-size:12px;background:#111;color:#fff}
-  .top{display:none}
-  .wrap{padding:16px}
-  .g2{grid-template-columns:1fr}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  .g3 .card{padding:12px}
-  .g3 .stat .n{font-size:22px}
-  .g3 .stat .l{font-size:8.5px;letter-spacing:.06em}
-  .steps{grid-template-columns:1fr}
-  h1.page{font-size:27px}
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  .stage{padding:22px 14px 160px}
+  .intro h1{font-size:26px}
+  .drawer{width:100%;max-width:100%}
+  .composer{padding:8px 12px 12px}
+  .top{padding:0 12px}
+  .wm i{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="shell">
-  <!-- ===== rail ===== -->
-  <aside class="rail">
-    <div class="brand">
-      <span class="sq"></span>
-      <div>
-        <div class="bname">NEXUS 2.0</div>
-        <div class="bsub">Career advisory · LYC Partners</div>
+<header class="top">
+  <div class="mark"><span class="sq"></span><span class="wm">NEXUS <i>2.0 &nbsp;· career advisory</i></span></div>
+  <div class="tr">
+    <button class="ibtn" id="themeBtn" onclick="toggleTheme()" title="Light / dark" aria-label="Light or dark">
+      <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
+    </button>
+    <button class="ghost" onclick="openDrawer('progress')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4" width="7" height="7" rx="1.4"/><rect x="13.5" y="4" width="7" height="7" rx="1.4"/><rect x="3.5" y="13" width="7" height="7" rx="1.4"/><rect x="13.5" y="13" width="7" height="7" rx="1.4"/></svg>
+      Panels
+    </button>
+    <button class="avbtn" onclick="openDrawer('profile')" title="Your profile">KH</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="intro" id="intro">
+    <span class="orb" id="orbMain"></span>
+    <h1><span id="greet">Good afternoon</span>, Kevin.</h1>
+    <p><b>Your career advisor from LYC Partners.</b> Ask it anything — a decision, a room you are walking into, a market, or what LYC has seen before. Every answer shows where it came from, and the panels hold your plan, your reports and your record.</p>
+  </div>
+
+  <div class="thread" id="thread"></div>
+</main>
+
+<div class="composer">
+  <div class="cwrap">
+    <div class="box">
+      <div class="row1">
+        <textarea id="input" rows="1" placeholder="Ask NEXUS anything — a decision, a room, a market…"></textarea>
+        <button class="send" id="sendBtn" onclick="send()" title="Send">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="row2">
+        <div class="chips">
+          <button class="chip" onclick="ask('What are the three questions they will ask on Thursday?')">Thursday's three questions</button>
+          <button class="chip" onclick="ask('Should I raise the reporting line myself?')">The reporting line</button>
+          <button class="chip" onclick="ask('What does LYC have on second-market remits?')">Second-market remits</button>
+          <button class="chip" onclick="ask('Where am I in the plan?')">Where am I in the plan</button>
+        </div>
       </div>
     </div>
-
-    <div class="nav">
-      <div class="navlab">Your advisory</div>
-      <a href="#home" data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>Home</a>
-      <a href="#advisor" data-v="advisor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>Ask your advisor</a>
-      <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></svg>My plan</a>
-      <a href="#prep" data-v="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-1 9-9-3-3-9 9z"/><path d="M14 5l3 3"/></svg>Interview prep</a>
-      <a href="#reports" data-v="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/></svg>Written reports</a>
-      <div class="navlab">What it reads</div>
-      <a href="#library" data-v="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5h6v14H4zM14 5.5h6v14h-6z"/></svg>The library</a>
-      <a href="#profile" data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>My profile</a>
-      <a href="#settings" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.9l1.6 1.5M17.5 15.6l1.6 1.5M3.5 12h2.2M18.3 12h2.2M4.9 16.1l1.6-1.5M17.5 8.4l1.6-1.5"/></svg>Privacy &amp; settings</a>
-    </div>
-
-    <div class="railspacer"></div>
-
-    <div class="railfoot">
-      <div class="meter"><span>Your engagement</span><span>3 of 8</span></div>
-      <div class="bar"><i></i></div>
-      <button class="howto" onclick="openTour(0)">How to use NEXUS &nbsp;→</button>
-      <div class="who"><span class="av">KH</span><span>Kevin Hong</span></div>
-    </div>
-  </aside>
-
-  <!-- ===== main ===== -->
-  <div class="main">
-    <div class="mob">
-      <span class="sq" style="width:8px;height:8px"></span>
-      <div class="bname" style="font-size:11px">NEXUS 2.0</div>
-      <button class="navsel" style="padding:7px 9px;font-size:12px;background:#111;color:#fff;border:1px solid #2A2A2A;border-radius:8px" onclick="openTour(0)">?</button>
-      <select class="navsel" id="mobnav">
-        <option value="home">Home</option>
-        <option value="advisor">Ask your advisor</option>
-        <option value="plan">My plan</option>
-        <option value="prep">Interview prep</option>
-        <option value="reports">Written reports</option>
-        <option value="library">The library</option>
-        <option value="profile">My profile</option>
-        <option value="settings">Privacy &amp; settings</option>
-      </select>
-    </div>
-
-    <div class="top">
-      <div class="crumb">NEXUS 2.0 &nbsp;/&nbsp; <b id="crumb">Home</b></div>
-      <div class="topr">
-        <button class="ghost" onclick="openTour(0)">What is this?</button>
-        <button class="pillbtn" onclick="go('advisor')">Ask your advisor</button>
-      </div>
-    </div>
-
-    <div class="wrap">
-
-      <!-- ============ HOME ============ -->
-      <section class="view on" id="v-home">
-        <div class="lab">Your career advisory</div>
-        <h1 class="page"><span id="greet">Good evening</span>, Kevin.</h1>
-        <p class="lede">This is <b>your career advisor from LYC Partners</b>. It holds one file — yours — and it works to a plan. It is not a job board, a course, or a search tool. Three things you can do right now:</p>
-
-        <div class="steps">
-          <div class="step" onclick="go('advisor')"><div class="no">01</div><div class="t">Ask it a question</div><div class="s">About a decision, a room, a market, or what LYC has seen. Every answer shows where it came from.</div><div class="go2">Open the advisor →</div></div>
-          <div class="step" onclick="go('plan')"><div class="no">02</div><div class="t">See where you are</div><div class="s">Eight sessions, one market. You are on session 3. Each one ends with something in your hands.</div><div class="go2">Open my plan →</div></div>
-          <div class="step" onclick="go('prep')"><div class="no">03</div><div class="t">Prep the next room</div><div class="s">Thursday 14:00. The three questions in the order they will come, and what to say to each.</div><div class="go2">Open interview prep →</div></div>
-        </div>
-
-        <div class="grid g3" style="margin-bottom:14px">
-          <div class="card"><div class="ch"><span class="lab">Engagement</span><span class="sp">week 6</span></div><div class="stat"><span class="n">3 <em>/ 8</em></span><span class="l">sessions held</span></div></div>
-          <div class="card"><div class="ch"><span class="lab">Written record</span></div><div class="stat"><span class="n">2</span><span class="l">reports in your file</span></div></div>
-          <div class="card mag"><div class="ch"><span class="lab">Needs you</span></div><div class="stat"><span class="n">1</span><span class="l">decision due this week</span></div></div>
-        </div>
-
-        <div class="grid g2">
-          <div class="card">
-            <div class="ch"><h3>What moved</h3><span class="sp">since Friday</span></div>
-            <div class="rows">
-              <div class="row"><span class="dot"></span><div><div class="t">A new field note landed in the library</div><div class="d">On China-speed decision rights, written from a November session. Three lessons, one checklist.</div></div><div class="r"><button class="ghost" onclick="go('library')">Open</button></div></div>
-              <div class="row"><span class="dot"></span><div><div class="t">Your target statement has a second draft</div><div class="d">The version that survives a board conversation. It is in your plan.</div></div><div class="r"><button class="ghost" onclick="go('plan')">Read</button></div></div>
-              <div class="row"><span class="dot"></span><div><div class="t">Two of your twelve companies answered</div><div class="d">One wants a conversation in January. One passed, with a reason worth keeping.</div></div><div class="r"><button class="ghost" onclick="go('plan')">See</button></div></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="ch"><h3>Next</h3><span class="sp">Thursday · 14:00</span></div>
-            <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--ink2)"><b style="color:#fff;font-weight:500">Session 3 — the room you are entering.</b> You bring the company; you leave with the three questions they will ask, in the order they will come.</p>
-            <div class="tags" style="margin-bottom:12px"><span class="pill mag">Prep ready</span><span class="pill">45 min</span><span class="pill">Video</span></div>
-            <button class="pillbtn" style="width:100%;border-radius:10px" onclick="go('prep')">Open interview prep</button>
-            <div class="askbox" style="margin-top:12px">
-              <input id="ask1" placeholder="Ask anything about Thursday…">
-              <div class="foot"><span style="font-size:10.5px;color:#6E6963">Answers carry a source line</span><button class="send" onclick="askNow('ask1')">Ask</button></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:14px">
-          <div class="ch"><h3>Open decisions</h3><span class="sp">kept in your file</span></div>
-          <div class="rows">
-            <div class="row"><span class="pill warn">Due this week</span><div><div class="t">Whether to take the second-market remit seriously</div><div class="d">Opened 12 March · last touched after session 2</div></div><div class="r"><button class="ghost" onclick="go('advisor')">Think it through</button></div></div>
-            <div class="row"><span class="pill">Open</span><div><div class="t">Board seat: wait for the right chair, or take the adjacent one now</div><div class="d">Opened 4 November · no date set</div></div><div class="r"><button class="ghost" onclick="go('advisor')">Think it through</button></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ ADVISOR ============ -->
-      <section class="view" id="v-advisor">
-        <div class="lab">Step two</div>
-        <h1 class="page">Ask your advisor</h1>
-        <p class="lede">Type a question the way you would ask a person. It answers from <b>your file</b>, from <b>the sessions you have held</b>, and from <b>what LYC has written</b> — and every answer names its source. Ask it to show its reasoning and it will.</p>
-
-        <div class="card">
-          <div class="thread">
-            <div class="msg">
-              <span class="who2">N</span>
-              <div class="body">
-                <p>Good evening. Three things moved. The one that matters for Thursday: the company you are meeting has reorganised twice since the role opened, and the second reorganisation moved the reporting line you would inherit.</p>
-                <p>That changes the first question they will ask you — it will not be about China, it will be about how you hold a team you did not hire.</p>
-                <div class="src"><span class="srct"><i></i>Field note · decision rights, Nov 2026</span><span class="srct"><i></i>Your file · session 2</span></div>
-              </div>
-            </div>
-
-            <div class="msg mine"><div class="body"><p>Should I raise the reporting line myself, or let them bring it up?</p></div></div>
-
-            <div class="msg">
-              <span class="who2">N</span>
-              <div class="body">
-                <p>Raise it, but not first. Ask what the team looked like before the second reorganisation, and let them describe the gap. If they describe it as a gap, say plainly that you have inherited teams twice and what you did in the first ninety days.</p>
-                <p>If they describe it as settled, do not argue. Note it, and price it into the decision — a settled team that was reorganised twice is usually a team that has not finished reorganising.</p>
-                <div class="src"><span class="srct"><i></i>Interview record · 14 first rounds</span><span class="srct"><i></i>Your file · target statement v2</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="askbox">
-            <input id="ask2" placeholder="Ask about a decision, a room, or what LYC has seen…">
-            <div class="foot">
-              <div class="sugg"><button onclick="setAsk('ask2','What are the three questions they will ask on Thursday?')">Thursday's three questions</button><button onclick="setAsk('ask2','What does LYC have on second-market remits?')">Second-market remits</button><button onclick="setAsk('ask2','Is the board seat worth waiting for?')">The board seat</button></div>
-              <button class="send" onclick="reply('ask2')">Ask</button>
-            </div>
-          </div>
-        </div>
-
-        <p style="font-size:11.5px;color:#7C7671;margin-top:14px;line-height:1.6;max-width:70ch">It is an advisor, not an oracle. Anything that turns on a real decision goes to your human advisor — and it says so before you have to ask.</p>
-      </section>
-
-      <!-- ============ PLAN ============ -->
-      <section class="view" id="v-plan">
-        <div class="lab">Step three</div>
-        <h1 class="page">My plan</h1>
-        <p class="lede">Eight sessions over sixteen weeks, one market. <b>Every second session closes with a written report</b>, and the closing record is the last one. Nothing is open-ended: each row is something you leave holding.</p>
-
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-          <div class="seg"><button class="on" onclick="setForm(8,this)">One market</button><button onclick="setForm(12,this)">Two markets</button></div>
-          <span style="font-size:11.5px;color:var(--muted)" id="formnote">8 sessions · 16 weeks</span>
-        </div>
-
-        <div class="card pad0">
-          <table>
-            <thead><tr><th style="width:54px">#</th><th>Session</th><th>What you leave holding</th><th style="width:112px">Status</th></tr></thead>
-            <tbody id="planRows"></tbody>
-          </table>
-        </div>
-
-        <div class="grid g2" style="margin-top:14px">
-          <div class="card">
-            <div class="ch"><h3>Target statement</h3><span class="pill mag">v2</span></div>
-            <p style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.5;color:#FBF7F1">A China-grown operator who can hold a P&amp;L in two markets, rebuild a team twice without losing the second layer, and say no to a strategy that only works in a spreadsheet.</p>
-            <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0">Drafted in session 2, revised after your feedback. Every other piece of work is measured against this sentence.</p>
-          </div>
-          <div class="card">
-            <div class="ch"><h3>Twelve companies</h3><span class="sp">2 answered</span></div>
-            <div class="rows">
-              <div class="row"><span class="dot"></span><div><div class="t">One wants a conversation in January</div><div class="d">Named in your file · introduced in session 3</div></div></div>
-              <div class="row"><span class="dot"></span><div><div class="t">One passed, with a reason worth keeping</div><div class="d">Recorded in the decision log</div></div></div>
-              <div class="row"><span class="dot"></span><div><div class="t">Ten named, not yet approached</div><div class="d">The list is yours; nothing goes out without you</div></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ PREP ============ -->
-      <section class="view" id="v-prep">
-        <div class="lab">Before the meeting</div>
-        <h1 class="page">Interview prep</h1>
-        <p class="lede">Thursday, 14:00. The point is not to answer well — it is to be the person they remember when the room empties. Three questions, in order, then your gaps.</p>
-
-        <div class="grid g2">
-          <div class="card">
-            <div class="ch"><h3>The room</h3><span class="pill">1 hour</span></div>
-            <div class="rows">
-              <div class="row"><span class="pill">i</span><div><div class="t">What did the team look like before the second reorganisation?</div><div class="d">They ask this to see whether you understand what they lost.</div></div></div>
-              <div class="row"><span class="pill">ii</span><div><div class="t">Which decision here is deferred because it is political, not unclear?</div><div class="d">Answer with a question about who owns it, not with a plan.</div></div></div>
-              <div class="row"><span class="pill">iii</span><div><div class="t">If the role were re-scoped tomorrow, which three outcomes would you keep?</div><div class="d">This is the one that separates operators from candidates.</div></div></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="ch"><h3>Your gaps</h3><span class="sp">from your file</span></div>
-            <div class="rows">
-              <div class="row"><span class="pill warn">Hold</span><div><div class="t">Two-market P&amp;L depth</div><div class="d">You have run one market at size. Say so before they find it.</div></div></div>
-              <div class="row"><span class="pill warn">Hold</span><div><div class="t">Team rebuild after a reorg</div><div class="d">Your example is nine years old. Bring the more recent one.</div></div></div>
-              <div class="row"><span class="pill ok">Strong</span><div><div class="t">Cross-function negotiation</div><div class="d">Three examples, all verifiable.</div></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:14px">
-          <div class="ch"><h3>What LYC has on this room</h3><span class="sp">2 sources</span></div>
-          <div class="rows">
-            <div class="row"><span class="dot"></span><div><div class="t">Field note · who decides for China</div><div class="d">The reorganisation pattern in this group, and what it usually means for a new hire</div></div><div class="r"><button class="ghost" onclick="go('library')">Open</button></div></div>
-            <div class="row"><span class="dot"></span><div><div class="t">White paper · the second-market remit</div><div class="d">Six remits, what they had in common, and the two that failed</div></div><div class="r"><button class="ghost" onclick="go('library')">Open</button></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ REPORTS ============ -->
-      <section class="view" id="v-reports">
-        <div class="lab">The written record</div>
-        <h1 class="page">Written reports</h1>
-        <p class="lede">A report closes <b>every second session</b>, and one closes the engagement. They sit in your file, and are shared with nobody unless you send them.</p>
-
-        <div class="card pad0">
-          <table>
-            <thead><tr><th>Document</th><th style="width:118px">Closes</th><th style="width:132px">Date</th><th style="width:86px"></th></tr></thead>
-            <tbody>
-              <tr><td><b>Where you are, and what changed</b><div class="s">Target statement, market read, the first decision you named</div></td><td><span class="pill ok">Session 2</span></td><td class="num">12 Nov 2026</td><td><button class="ghost">Open</button></td></tr>
-              <tr><td><b>The room you are entering</b><div class="s">Three questions in order, your gaps, what to say about each</div></td><td><span class="pill mag">Session 4</span></td><td class="num">after Thursday</td><td><span class="pill">Queued</span></td></tr>
-              <tr><td><b>Two markets, one decision</b><div class="s">What the second market costs, and what it buys</div></td><td><span class="pill">Session 6</span></td><td class="num">—</td><td><span class="pill">Queued</span></td></tr>
-              <tr><td><b>Closing record</b><div class="s">The decision, the reasoning, and your first ninety days</div></td><td><span class="pill">Closing</span></td><td class="num">—</td><td><span class="pill">Queued</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ============ LIBRARY ============ -->
-      <section class="view" id="v-library">
-        <div class="lab">What the advisor reads</div>
-        <h1 class="page">The library</h1>
-        <p class="lede">Everything LYC has written and recorded: <b>field notes cut from real sessions</b>, white papers, interviews, webinars, and your own session notes. Every figure carries its source line.</p>
-
-        <div class="askbox" style="margin-bottom:14px">
-          <input id="libq" placeholder="Search — a market, a role, a decision, a company">
-          <div class="foot"><div class="sugg"><button onclick="fillLib('decision rights')">decision rights</button><button onclick="fillLib('second market')">second market</button><button onclick="fillLib('board seat')">board seat</button><button onclick="fillLib('team rebuild')">team rebuild</button></div></div>
-        </div>
-
-        <div class="filters">
-          <button class="chip on">All</button><button class="chip">Field notes</button><button class="chip">White papers</button><button class="chip">Interviews</button><button class="chip">Webinars</button><button class="chip">Your sessions</button>
-        </div>
-
-        <div class="card">
-          <div class="item"><div class="ico2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></div><div><div class="tt">Who decides for China</div><div class="mm">Field note · November 2026 · cut from one session · market table with source lines</div></div><div class="go">Open</div></div>
-          <div class="item"><div class="ico2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5h9l3 3v14H6z"/><path d="M15 3.5v3h3"/></svg></div><div><div class="tt">The second-market remit</div><div class="mm">White paper · six remits, what they had in common, the two that failed</div></div><div class="go">Open</div></div>
-          <div class="item"><div class="ico2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/></svg></div><div><div class="tt">Interview · a CHRO who rebuilt twice</div><div class="mm">Recorded · 41 minutes · with field note, quotes and data snapshot</div></div><div class="go">Open</div></div>
-          <div class="item"><div class="ico2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 12h8"/></svg></div><div><div class="tt">Webinar · the team you inherit</div><div class="mm">Recorded session · 58 minutes · checklist at the end</div></div><div class="go">Open</div></div>
-          <div class="item"><div class="ico2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M4 12h16"/></svg></div><div><div class="tt">Your session 2 · transcript and notes</div><div class="mm">Held in your file · seen only by you</div></div><div class="go">Open</div></div>
-        </div>
-      </section>
-
-      <!-- ============ PROFILE ============ -->
-      <section class="view" id="v-profile">
-        <div class="lab">What it knows about you</div>
-        <h1 class="page">My profile</h1>
-        <p class="lede">Written once, kept current, shared only where you say. This is the record every answer is built from.</p>
-
-        <div class="grid g2">
-          <div class="card">
-            <div class="ch"><h3>The record</h3><span class="pill ok">Current</span></div>
-            <div class="rows">
-              <div class="row"><div><div class="t">CV</div><div class="d">Standardised into the LYC format · last updated 8 December</div></div><div class="r"><span class="pill ok">Verified</span></div></div>
-              <div class="row"><div><div class="t">Role history</div><div class="d">Four roles, two markets, fourteen years</div></div><div class="r"><button class="ghost">Edit</button></div></div>
-              <div class="row"><div><div class="t">Board and advisory work</div><div class="d">Two seats, one advisory council</div></div><div class="r"><button class="ghost">Edit</button></div></div>
-              <div class="row"><div><div class="t">What you will not do</div><div class="d">The five refusals you gave in session 1 · the advisor holds them</div></div><div class="r"><button class="ghost">Edit</button></div></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="ch"><h3>Where you stand</h3><span class="sp">no numbers, by design</span></div>
-            <div class="bands">
-              <div class="band"><span class="nm">Cross-function reach</span><span class="sh"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="lv">Strong</span></div>
-              <div class="band"><span class="nm">Two-market P&amp;L</span><span class="sh"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><span class="lv">Developing</span></div>
-              <div class="band"><span class="nm">Team rebuild</span><span class="sh"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="lv">Developing</span></div>
-              <div class="band"><span class="nm">Board readiness</span><span class="sh"><i class="f"></i><i></i><i></i><i></i><i></i></span><span class="lv">To build</span></div>
-              <div class="band"><span class="nm">China market fluency</span><span class="sh"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="lv">Strong</span></div>
-            </div>
-            <p style="font-size:11px;color:var(--muted);line-height:1.6;margin:14px 0 0">Shapes, not scores. Ask in the advisor why, and it shows what it read.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ SETTINGS ============ -->
-      <section class="view" id="v-settings">
-        <div class="lab">The terms</div>
-        <h1 class="page">Privacy &amp; settings</h1>
-        <p class="lede">What is kept, who can see it, and how to end it. Nothing here is buried.</p>
-
-        <div class="card">
-          <div class="set"><div><div class="t">Your file is held for twelve months</div><div class="d">After the engagement closes the file stays readable to you for twelve months, then it is deleted unless you renew.</div></div><div class="ctl"><span class="pill">12 months</span></div></div>
-          <div class="set"><div><div class="t">Seen only by you</div><div class="d">Your advisor and the person advising you can read it. Nobody else at LYC, and no client, ever.</div></div><div class="ctl"><span class="pill ok">Private</span></div></div>
-          <div class="set"><div><div class="t">Delete in one tap</div><div class="d">Removes the file, the transcripts and the reports. No export, no copy held.</div></div><div class="ctl"><button class="ghost" style="color:#FF7FBF;border-color:#4A1130">Delete</button></div></div>
-          <div class="set"><div><div class="t">No score, ever</div><div class="d">You will never see a number attached to your fit. Shapes and plain language only.</div></div><div class="ctl"><span class="pill">By design</span></div></div>
-          <div class="set"><div><div class="t">Sign out</div><div class="d">Ends this session on this device. Your code stays valid until you ask us to change it.</div></div><div class="ctl"><button class="ghost">Sign out</button></div></div>
-        </div>
-      </section>
-
-    </div>
+    <div class="foot" id="foot"><b>Invitation only</b> · your file is seen only by you</div>
   </div>
 </div>
 
-<!-- ============ ONBOARDING ============ -->
-<div class="modal" id="tour">
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh">
+    <div class="t">Panels</div>
+    <button class="x" onclick="closeDrawer()" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="progress" onclick="openDrawer('progress')">Progress</button>
+    <button class="tab" data-p="plan" onclick="openDrawer('plan')">Plan</button>
+    <button class="tab" data-p="reports" onclick="openDrawer('reports')">Reports</button>
+    <button class="tab" data-p="library" onclick="openDrawer('library')">Library</button>
+    <button class="tab" data-p="profile" onclick="openDrawer('profile')">Profile</button>
+    <button class="tab" data-p="connect" onclick="openDrawer('connect')">Connect</button>
+  </div>
+
+  <div class="dbody">
+    <!-- progress -->
+    <div class="pane on" id="p-progress">
+      <div class="card mag">
+        <div class="ch"><h3>Where you are</h3><span class="sp">week 6</span></div>
+        <div class="stat"><div><div class="n">3 <em>/ 8</em></div><div class="l">sessions held</div></div></div>
+        <div class="bar"><i></i></div>
+        <div class="note" style="margin-top:9px">Session 3 is Thursday at 14:00. Prep is already open.</div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>What moved</h3><span class="sp">since Friday</span></div>
+        <div class="row"><span class="dot"></span><div><div class="tt">A new field note landed in the library</div><div class="dd">On China-speed decision rights, written from a November session.</div></div></div>
+        <div class="row"><span class="dot"></span><div><div class="tt">Your target statement has a second draft</div><div class="dd">The version that survives a board conversation.</div></div></div>
+        <div class="row"><span class="dot"></span><div><div class="tt">Two of your twelve companies answered</div><div class="dd">One wants a conversation in January. One passed, with a reason worth keeping.</div></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Open decisions</h3><span class="sp">2</span></div>
+        <div class="row"><span class="pill warn">Due this week</span><div><div class="tt">Whether to take the second-market remit seriously</div><div class="dd">Opened 12 March · last touched after session 2</div></div></div>
+        <div class="row"><span class="pill">Open</span><div><div class="tt">Board seat: wait for the right chair, or take the adjacent one now</div><div class="dd">Opened 4 November · no date set</div></div></div>
+      </div>
+    </div>
+
+    <!-- plan -->
+    <div class="pane" id="p-plan">
+      <div class="card">
+        <div class="ch"><h3>Eight sessions · one market</h3><span class="sp">16 weeks</span></div>
+        <table>
+          <thead><tr><th style="width:26px">#</th><th>What you leave holding</th><th style="width:56px"></th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Where you are, in writing</td><td><span class="pill ok">Held</span></td></tr>
+            <tr><td>2</td><td>The target statement, and the first report</td><td><span class="pill ok">Held</span></td></tr>
+            <tr><td>3</td><td>Three questions for the room, in order</td><td><span class="pill mag">Next</span></td></tr>
+            <tr><td>4</td><td>Twelve companies, ranked and named</td><td><span class="pill">Queued</span></td></tr>
+            <tr><td>5</td><td>The conversation, opened</td><td><span class="pill">Queued</span></td></tr>
+            <tr><td>6</td><td>Two markets, one written decision</td><td><span class="pill">Queued</span></td></tr>
+            <tr><td>7</td><td>Round-by-round prep</td><td><span class="pill">Queued</span></td></tr>
+            <tr><td>8</td><td>The decision, and your first ninety days</td><td><span class="pill">Queued</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Target statement</h3><span class="pill mag">v2</span></div>
+        <p class="big">A China-grown operator who can hold a P&amp;L in two markets, rebuild a team twice without losing the second layer, and say no to a strategy that only works in a spreadsheet.</p>
+      </div>
+    </div>
+
+    <!-- reports -->
+    <div class="pane" id="p-reports">
+      <div class="card">
+        <div class="ch"><h3>The written record</h3><span class="sp">every 2nd session</span></div>
+        <div class="row"><div><div class="tt">Where you are, and what changed</div><div class="dd">Closes session 2 · 12 Nov 2026</div></div><div style="margin-left:auto"><span class="pill ok">Ready</span></div></div>
+        <div class="row"><div><div class="tt">The room you are entering</div><div class="dd">Closes session 4 · after Thursday</div></div><div style="margin-left:auto"><span class="pill">Queued</span></div></div>
+        <div class="row"><div><div class="tt">Two markets, one decision</div><div class="dd">Closes session 6</div></div><div style="margin-left:auto"><span class="pill">Queued</span></div></div>
+        <div class="row"><div><div class="tt">Closing record</div><div class="dd">Decision, reasoning, first ninety days</div></div><div style="margin-left:auto"><span class="pill">Queued</span></div></div>
+      </div>
+    </div>
+
+    <!-- library -->
+    <div class="pane" id="p-library">
+      <div class="card">
+        <div class="ch"><h3>What the advisor reads</h3><span class="sp">searchable</span></div>
+        <input type="text" placeholder="Search — a market, a role, a decision" style="margin-bottom:10px">
+        <div class="row"><div><div class="tt">Who decides for China</div><div class="dd">Field note · November 2026 · market table with source lines</div></div></div>
+        <div class="row"><div><div class="tt">The second-market remit</div><div class="dd">White paper · six remits, two that failed</div></div></div>
+        <div class="row"><div><div class="tt">Interview · a CHRO who rebuilt twice</div><div class="dd">Recorded · 41 minutes</div></div></div>
+        <div class="row"><div><div class="tt">Webinar · the team you inherit</div><div class="dd">58 minutes · checklist at the end</div></div></div>
+        <div class="row"><div><div class="tt">Your session 2 · transcript</div><div class="dd">Held in your file · seen only by you</div></div></div>
+      </div>
+    </div>
+
+    <!-- profile -->
+    <div class="pane" id="p-profile">
+      <div class="card">
+        <div class="ch"><h3>The record</h3><span class="pill ok">Current</span></div>
+        <div class="row"><div><div class="tt">CV</div><div class="dd">Standardised · updated 8 December</div></div></div>
+        <div class="row"><div><div class="tt">Four roles, two markets, fourteen years</div><div class="dd">The spine every answer is built on</div></div></div>
+        <div class="row"><div><div class="tt">What you will not do</div><div class="dd">Five refusals you gave in session 1</div></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Where you stand</h3><span class="sp">no numbers, by design</span></div>
+        <div class="bands">
+          <div class="band"><span class="nm">Cross-function reach</span><span class="sh"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="lv">Strong</span></div>
+          <div class="band"><span class="nm">Two-market P&amp;L</span><span class="sh"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><span class="lv">Developing</span></div>
+          <div class="band"><span class="nm">Team rebuild</span><span class="sh"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="lv">Developing</span></div>
+          <div class="band"><span class="nm">Board readiness</span><span class="sh"><i class="f"></i><i></i><i></i><i></i><i></i></span><span class="lv">To build</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- connect -->
+    <div class="pane" id="p-connect">
+      <div class="card mag">
+        <div class="ch"><h3>Your own model</h3><span class="sp" id="llmState">not connected</span></div>
+        <p class="note" style="margin:0 0 10px">NEXUS can run on your key instead of ours. Your key stays in this browser and is sent only to the provider you choose — never to LYC.</p>
+        <button class="pillbtn" style="width:100%" onclick="openConnect()">Connect a model</button>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Use NEXUS elsewhere</h3><span class="sp">portable</span></div>
+        <div class="row"><div><div class="tt">Inside ChatGPT, Claude or Gemini</div><div class="dd">Copy the NEXUS system prompt into a custom GPT, a Claude project or a Gemini gem.</div></div></div>
+        <div class="row"><div><div class="tt">As an API</div><div class="dd">Point your own tools at the NEXUS endpoint and pass your key.</div></div></div>
+        <div class="row"><div><div class="tt">Across the ecosystem</div><div class="dd">The same advisor behind every room and every library you already have access to.</div></div></div>
+        <button class="ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="openPortable()">Open the portable kit</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- connect modal -->
+<div class="modal" id="connectModal">
   <div class="sheet">
-    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
-    <h2 id="tTitle">This is your career advisor.</h2>
-    <p id="tBody"></p>
-    <div class="nav2">
-      <button class="skiplink" onclick="closeTour()">Skip — I'll find my way</button>
-      <button class="pillbtn next" id="tNext" onclick="nextTour()">Next</button>
+    <div class="sh-h"><div class="t">Connect a model</div><button class="x" onclick="closeModal('connectModal')">×</button></div>
+    <div class="sh-b">
+      <div class="opt on" data-p="openai" onclick="pickProvider(this,'openai')"><div><div class="t">OpenAI</div><div class="d">api.openai.com · works directly from the browser</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
+      <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div><div class="t">OpenRouter</div><div class="d">One key, most models including Claude and Gemini</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
+      <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div><div class="t">Custom · OpenAI-compatible</div><div class="d">Azure, vLLM, your own gateway — any /chat/completions endpoint</div></div><div class="rt"><span class="pill">Advanced</span></div></div>
+      <div class="opt" data-p="anthropic" onclick="pickProvider(this,'anthropic')"><div><div class="t">Anthropic · Google</div><div class="d">Blocked from browsers by their CORS policy — needs our relay</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
+
+      <div class="field" style="margin-top:14px"><label>Base URL</label><input type="text" id="cBase" value="https://api.openai.com/v1"></div>
+      <div class="field"><label>Model</label><input type="text" id="cModel" value="gpt-4o-mini"></div>
+      <div class="field"><label>API key</label><input type="password" id="cKey" placeholder="sk-…" autocomplete="off"></div>
+      <p class="note" id="cNote">Stored in this browser only. Nothing is sent anywhere except your chosen provider.</p>
+    </div>
+    <div class="sh-f">
+      <button class="copy" onclick="clearKey()">Clear key</button>
+      <button class="pillbtn" style="margin-left:auto" onclick="saveKey()">Save &amp; test</button>
     </div>
   </div>
 </div>
+
+<!-- portable modal -->
+<div class="modal" id="portableModal">
+  <div class="sheet">
+    <div class="sh-h"><div class="t">Portable kit</div><button class="x" onclick="closeModal('portableModal')">×</button></div>
+    <div class="sh-b">
+      <div class="ch"><h3>1 · System prompt</h3><span class="sp">paste into any model</span></div>
+      <pre id="sysprompt"></pre>
+      <button class="copy" onclick="copySys()">Copy system prompt</button>
+
+      <div class="ch" style="margin-top:18px"><h3>2 · Endpoint</h3><span class="pill warn">Not live yet</span></div>
+      <pre>POST https://www.lyc-intelligence.app/api/nexus
+Authorization: Bearer &lt;your key&gt;
+Content-Type: application/json
+
+{ "messages": [{ "role": "user", "content": "…" }] }</pre>
+      <p class="note">The endpoint exists as a design, not as a service. Turning it on means a small server relay in front of the model, so keys never sit in a browser — that is a decision, not a click.</p>
+
+      <div class="ch" style="margin-top:18px"><h3>3 · Inside ChatGPT / Claude / Gemini</h3></div>
+      <p class="note">A custom GPT, a Claude project or a Gemini gem takes the system prompt above and behaves like NEXUS. The library it can reach is the limit: until the endpoint is live, it carries what you paste, not what LYC has written.</p>
+    </div>
+    <div class="sh-f"><button class="copy" style="margin-left:auto" onclick="closeModal('portableModal')">Close</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-var VIEWS=['home','advisor','plan','prep','reports','library','profile','settings'];
-var NAMES={home:'Home',advisor:'Ask your advisor',plan:'My plan',prep:'Interview prep',reports:'Written reports',library:'The library',profile:'My profile',settings:'Privacy & settings'};
+/* ---------- state ---------- */
+var LS_THEME='nx_theme', LS_LLM='nx_llm';
+var S={provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''};
 
-function go(v){
-  if(VIEWS.indexOf(v)<0) v='home';
-  for(var i=0;i<VIEWS.length;i++){
-    var el=document.getElementById('v-'+VIEWS[i]);
-    if(el) el.className='view'+(VIEWS[i]===v?' on':'');
+/* ---------- orb ---------- */
+function orbSVG(size){
+  var k=size/74;
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 100 100">'
+  +'<defs><radialGradient id="og'+size+'"><stop offset="0%" stop-color="var(--mag2)" stop-opacity=".95"/><stop offset="70%" stop-color="var(--mag)" stop-opacity=".25"/><stop offset="100%" stop-color="var(--mag)" stop-opacity="0"/></radialGradient></defs>'
+  +'<circle cx="50" cy="50" r="34" fill="url(#og'+size+')" opacity=".55"/>'
+  +'<g class="rot"><circle cx="50" cy="50" r="30" fill="none" stroke="var(--mag)" stroke-opacity=".38" stroke-width=".8" stroke-dasharray="2 5"/></g>'
+  +'<g class="rot2"><path d="M50 26 L74 50 L50 74 L26 50 Z" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width=".8"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width=".7"/>'
+  +'<circle cx="50" cy="26" r="2.1" fill="var(--mag)" class="pulse"/><circle cx="74" cy="50" r="1.7" fill="currentColor" class="p2"/>'
+  +'<circle cx="50" cy="74" r="1.9" fill="var(--mag)" class="p3"/><circle cx="26" cy="50" r="1.5" fill="currentColor" class="p4"/></g>'
+  +'<circle cx="50" cy="50" r="7" fill="var(--mag)" class="core" opacity=".92"/>'
+  +'<circle cx="50" cy="50" r="12" fill="none" stroke="var(--mag)" stroke-opacity=".5" stroke-width=".9"/>'
+  +'</svg>';
+}
+function mountOrbs(){
+  var a=document.getElementById('orbMain'); if(a) a.innerHTML=orbSVG(88);
+}
+mountOrbs();
+
+/* ---------- theme ---------- */
+var sunSVG='<path d="M12 4v2.2M12 17.8V20M4 12h2.2M17.8 12H20M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M6.2 17.8l1.6-1.6M16.2 7.8l1.6-1.6"/><circle cx="12" cy="12" r="3.4"/>';
+var moonSVG='<path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/>';
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  var ic=document.getElementById('themeIcon');
+  if(ic) ic.innerHTML=(t==='dark'?sunSVG:moonSVG);
+  try{localStorage.setItem(LS_THEME,t);}catch(e){}
+}
+function toggleTheme(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  applyTheme(cur==='dark'?'light':'dark');
+}
+window.toggleTheme=toggleTheme;
+(function(){
+  var t='dark';
+  try{ t=localStorage.getItem(LS_THEME)||'dark'; }catch(e){}
+  if(!t) t='dark';
+  applyTheme(t);
+})();
+
+/* ---------- drawer ---------- */
+function openDrawer(p){
+  document.getElementById('drawer').className='drawer on';
+  document.getElementById('scrim').className='scrim on';
+  document.getElementById('drawer').setAttribute('aria-hidden','false');
+  var panes=document.querySelectorAll('.pane');
+  for(var i=0;i<panes.length;i++) panes[i].className='pane'+(panes[i].id==='p-'+p?' on':'');
+  var tabs=document.querySelectorAll('.tab');
+  for(var j=0;j<tabs.length;j++) tabs[j].className='tab'+(tabs[j].getAttribute('data-p')===p?' on':'');
+}
+function closeDrawer(){
+  document.getElementById('drawer').className='drawer';
+  document.getElementById('scrim').className='scrim';
+  document.getElementById('drawer').setAttribute('aria-hidden','true');
+}
+window.openDrawer=openDrawer; window.closeDrawer=closeDrawer;
+
+/* ---------- modals ---------- */
+function openModal(id){ document.getElementById(id).className='modal on'; }
+function closeModal(id){ document.getElementById(id).className='modal'; }
+window.openModal=openModal; window.closeModal=closeModal;
+function openConnect(){ syncFields(); openModal('connectModal'); }
+window.openConnect=openConnect;
+function openPortable(){ document.getElementById('sysprompt').textContent=SYS; openModal('portableModal'); }
+window.openPortable=openPortable;
+
+var SYS='You are NEXUS, the career advisor of LYC Partners, for the leaders LYC works with.\nYou advise on executive transitions: a decision, a room the person is walking into, a market, or what LYC has seen before.\nRules:\n1. Be direct and specific. No motivational language.\n2. Never invent numbers, client names or outcomes. If you do not know, say so.\n3. When you use a source, name it in one line: your file, a session, or a written LYC note.\n4. Never show a numeric score or band value. Strengths are described in words.\n5. Anything that turns on a real decision goes to the person\'s human advisor, and you say so before being asked.\n6. Keep answers short enough to think about.';
+
+/* ---------- toast ---------- */
+var toastT=null;
+function toast(m){
+  var el=document.getElementById('toast');
+  el.textContent=m; el.className='toast on';
+  clearTimeout(toastT); toastT=setTimeout(function(){el.className='toast';},1900);
+}
+window.toast=toast;
+
+/* ---------- llm config ---------- */
+function loadLLM(){
+  try{
+    var raw=localStorage.getItem(LS_LLM);
+    if(raw){ var o=JSON.parse(raw); if(o&&o.base){ S=o; } }
+  }catch(e){}
+  syncFields(); paintState();
+}
+function syncFields(){
+  var b=document.getElementById('cBase'), m=document.getElementById('cModel'), k=document.getElementById('cKey');
+  if(b) b.value=S.base; if(m) m.value=S.model; if(k&&S.key) k.value=S.key;
+  var opts=document.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++) opts[i].className='opt'+(opts[i].getAttribute('data-p')===S.provider?' on':'');
+}
+function pickProvider(el,p){
+  var opts=document.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++) opts[i].className='opt';
+  el.className='opt on';
+  S.provider=p;
+  var b=document.getElementById('cBase');
+  if(p==='openai'){ b.value='https://api.openai.com/v1'; }
+  if(p==='openrouter'){ b.value='https://openrouter.ai/api/v1'; }
+  if(p==='anthropic'){ b.value='https://api.anthropic.com/v1'; }
+  document.getElementById('cNote').textContent=(p==='anthropic')
+    ? 'Anthropic and Google block browser calls. This needs a server relay before it can work — the field is here so the shape is clear, not because it is live.'
+    : 'Stored in this browser only. Nothing is sent anywhere except your chosen provider.';
+}
+window.pickProvider=pickProvider;
+function paintState(){
+  var st=document.getElementById('llmState');
+  var foot=document.getElementById('foot');
+  if(!st) return;
+  if(S.key){
+    st.textContent='connected · '+S.model;
+    st.className='sp';
+    if(foot) foot.innerHTML='<b>Your model</b> · '+S.model+' · your key stays in this browser';
+  } else {
+    st.textContent='not connected';
+    if(foot) foot.innerHTML='<b>Invitation only</b> · your file is seen only by you';
   }
-  var links=document.querySelectorAll('.nav a');
-  for(var j=0;j<links.length;j++){ links[j].className=(links[j].getAttribute('data-v')===v?'on':''); }
-  var c=document.getElementById('crumb'); if(c) c.textContent=NAMES[v];
-  var m=document.getElementById('mobnav'); if(m) m.value=v;
-  if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
-  window.scrollTo(0,0);
 }
-window.go=go;
-document.addEventListener('click',function(e){
-  var a=e.target.closest?e.target.closest('.nav a'):null;
-  if(a){ e.preventDefault(); go(a.getAttribute('data-v')); }
-});
-var mobnav=document.getElementById('mobnav');
-if(mobnav) mobnav.addEventListener('change',function(){ go(this.value); });
-
-/* tour */
-var TOUR=[
- ['This is your career advisor.','NEXUS is <b>the AI career advisor from LYC Partners</b>, for the leaders we work with. It is not a job board, not a course, and not an internal search tool. It holds one file — yours — and it answers from it.'],
- ['Start with a question.','Open <b>Ask your advisor</b> and ask what you would ask a person: a decision, a room you are walking into, a market, or what LYC has seen before. Every answer names its source, and you can press it for the reasoning.'],
- ['Then follow the plan.','<b>My plan</b> is the engagement: eight sessions, one market. Each row says what you leave holding. A written report closes every second session, and it appears under <b>Written reports</b>.'],
- ['Before a room, prep it.','Run <b>Interview prep</b> the day before: the three questions in the order they will come, your gaps, and the two things LYC has written that bear on that room. The rest — library, profile, privacy — is in the rail.']
-];
-var ti=0;
-function openTour(i){ ti=i||0; renderTour(); document.getElementById('tour').className='modal on'; }
-function closeTour(){ document.getElementById('tour').className='modal'; }
-function nextTour(){ if(ti<TOUR.length-1){ ti++; renderTour(); } else { closeTour(); } }
-function renderTour(){
-  document.getElementById('tTitle').innerHTML=TOUR[ti][0];
-  document.getElementById('tBody').innerHTML=TOUR[ti][1];
-  var d=document.querySelectorAll('.dots i');
-  for(var i=0;i<d.length;i++) d[i].className=(i<=ti?'on':'');
-  document.getElementById('tNext').innerHTML=(ti===TOUR.length-1?'Start':'Next');
+function saveKey(){
+  var base=document.getElementById('cBase').value.trim();
+  var model=document.getElementById('cModel').value.trim();
+  var key=document.getElementById('cKey').value.trim();
+  if(!key){ toast('Add a key first'); return; }
+  S.base=base.replace(/\/$/,''); S.model=model; S.key=key;
+  try{ localStorage.setItem(LS_LLM,JSON.stringify(S)); }catch(e){}
+  paintState();
+  toast('Saved · testing '+model);
+  closeModal('connectModal');
+  testLLM();
 }
-window.openTour=openTour; window.closeTour=closeTour; window.nextTour=nextTour;
+window.saveKey=saveKey;
+function clearKey(){
+  S.key='';
+  try{ localStorage.removeItem(LS_LLM); }catch(e){}
+  var k=document.getElementById('cKey'); if(k) k.value='';
+  paintState(); toast('Key cleared');
+}
+window.clearKey=clearKey;
 
-/* plan */
-var SESSIONS=[
- ['1','Where you are','A written read of your position: what you have, what it is worth, what it no longer buys'],
- ['2','The target statement','One sentence every later decision is measured against — and the first written report'],
- ['3','The room you are entering','Three questions in the order they will come, and what to say to each'],
- ['4','Twelve companies','Named, ranked, and the first three approached with your blessing'],
- ['5','The conversation','What to ask, what not to answer, and how to leave it open'],
- ['6','Two markets, one decision','What the second market costs, and what it buys — in writing'],
- ['7','Round-by-round prep','Process, panel, and the questions you will get twice'],
- ['8','The decision','Signed, recorded, and the first ninety days planned'],
- ['9','Second market · position','Repeat of session 3, priced for the second market'],
- ['10','Second market · companies','The list rebuilt for the second market'],
- ['11','Second market · the room','The panel, the politics, the order of questions'],
- ['12','Second market · the decision','One decision, two markets, one record']
-];
-function setForm(n,btn){
-  var seg=btn.parentNode.getElementsByTagName('button');
-  for(var i=0;i<seg.length;i++) seg[i].className='';
-  btn.className='on';
-  var body=document.getElementById('planRows'); body.innerHTML='';
-  var limit=(n===8?8:12);
-  for(var k=0;k<limit;k++){
-    var s=SESSIONS[k];
-    var pill=(k<2)?'<span class="pill ok">Held</span>':((k===2)?'<span class="pill mag">Next</span>':'<span class="pill">Queued</span>');
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td class="num">'+s[0]+'</td><td><b>'+s[1]+'</b></td><td><span style="color:var(--ink2)">'+s[2]+'</span></td><td>'+pill+'</td>';
-    body.appendChild(tr);
+/* ---------- chat ---------- */
+var msgs=[];
+var orbSpeaking=false;
+
+function setSpeaking(on){
+  var o=document.getElementById('orbMain');
+  if(o) o.className='orb'+(on?' speaking':'');
+}
+
+function addMsg(who,text,srcs){
+  var thread=document.getElementById('thread');
+  var wrap=document.createElement('div');
+  wrap.className='msg'+(who==='me'?' mine':'');
+  if(who==='me'){
+    wrap.innerHTML='<div class="body"><p></p></div>';
+    wrap.querySelector('p').textContent=text;
+  } else {
+    wrap.innerHTML='<div class="mini">'+orbSVG(20)+'</div><div class="body"><p></p></div>';
+    var ps=String(text).split('\n\n');
+    var body=wrap.querySelector('.body');
+    body.innerHTML='';
+    for(var i=0;i<ps.length;i++){
+      var p=document.createElement('p'); p.textContent=ps[i]; body.appendChild(p);
+    }
+    if(srcs&&srcs.length){
+      var s=document.createElement('div'); s.className='src';
+      for(var j=0;j<srcs.length;j++){
+        var t=document.createElement('span'); t.className='srct';
+        t.innerHTML='<i></i>'+srcs[j];
+        s.appendChild(t);
+      }
+      body.appendChild(s);
+    }
   }
-  var note=document.getElementById('formnote');
-  if(note) note.textContent=(n===8?'8 sessions · 16 weeks':'12 sessions · 24 weeks · four sessions repeat for the second market');
+  thread.appendChild(wrap);
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  return wrap;
 }
-window.setForm=setForm;
 
-/* advisor */
-function setAsk(id,t){ var el=document.getElementById(id); if(el){ el.value=t; el.focus(); } }
-function askNow(id){ var el=document.getElementById(id); if(el&&el.value.trim()){ go('advisor'); var a=document.getElementById('ask2'); if(a){ a.value=el.value; a.focus(); } } }
-function reply(id){
-  var el=document.getElementById(id); var q=el?el.value.trim():'';
+function typing(){
+  var thread=document.getElementById('thread');
+  var w=document.createElement('div');
+  w.className='msg'; w.id='typing';
+  w.innerHTML='<div class="mini">'+orbSVG(20)+'</div><div class="body"><div class="typing"><i></i><i></i><i></i></div></div>';
+  thread.appendChild(w);
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+function clearTyping(){ var t=document.getElementById('typing'); if(t) t.remove(); }
+
+var SCRIPT=[
+  {k:/thursday|three questions|room/i,t:'They will ask three things, in this order.\n\nFirst: what the team looked like before the second reorganisation. They are not testing your memory, they are testing whether you understand what they lost.\n\nSecond: which decision here is deferred because it is political, not unclear. Answer with a question about who owns it.\n\nThird: if the role were re-scoped tomorrow, which three outcomes would you keep. That one separates operators from candidates.',s:['Field note · decision rights, Nov 2026','Your file · session 2']},
+  {k:/reporting line|raise it|reorg/i,t:'Raise it, but not first.\n\nAsk what the team looked like before the second reorganisation, and let them describe the gap. If they describe it as a gap, say plainly that you have inherited teams twice and what you did in the first ninety days.\n\nIf they describe it as settled, do not argue. Note it, and price it into the decision — a team reorganised twice has usually not finished reorganising.',s:['Interview record · 14 first rounds','Your file · target statement v2']},
+  {k:/second.market|remit|abroad|two markets/i,t:'Two things are true at once.\n\nA second-market remit buys you a P&L that is genuinely yours and a story only a few people can tell. It also buys you a year where half your time is travel and the market you left runs on memory.\n\nThe written decision in session 6 exists for exactly this: what it costs, what it buys, and which of the two you are willing to pay for.',s:['White paper · the second-market remit','Your file · session 2']},
+  {k:/plan|where am i|progress|session/i,t:'You are on session 3 of 8, week six. Two reports are written and closed.\n\nSession 3 is the room on Thursday — prep is already open. Session 4 turns that room into twelve named companies, and session 5 is where the first conversation actually happens.',s:['Your file · engagement record']},
+  {k:/board|seat|chair/i,t:'The board seat is the one decision in your file with no date attached, and that is the tell.\n\nAn adjacent seat taken now costs you the chair conversation for two years, because boards read adjacency as preference. Waiting keeps it open, but only if you are visible in the meantime — one paper, one panel, one introduction a quarter.\n\nIf you want the chair, wait. If you want the room, take the seat and say why.',s:['Field note · board composition','Your file · open decision, 4 Nov']}
+];
+function scripted(q){
+  for(var i=0;i<SCRIPT.length;i++){ if(SCRIPT[i].k.test(q)) return SCRIPT[i]; }
+  return {t:'Short answer: it depends on who owns the decision, and that is the part most people skip.\n\nFrom what is in your file, the honest move is to name the decision out loud in the room, then let them tell you who owns it. Everything after that is cheaper.',s:['Your file · session 2']};
+}
+
+function send(){
+  var el=document.getElementById('input');
+  var q=(el.value||'').trim();
   if(!q) return;
-  var thread=document.querySelector('#v-advisor .thread');
-  var mine=document.createElement('div'); mine.className='msg mine';
-  mine.innerHTML='<div class="body"><p></p></div>';
-  mine.querySelector('p').textContent=q;
-  thread.appendChild(mine);
-  var ans=document.createElement('div'); ans.className='msg';
-  ans.innerHTML='<span class="who2">N</span><div class="body"><p>Short answer: it depends on who owns the decision, and that is the part most people skip.</p><p>From what is in your file, the honest move is to name the decision out loud in the room, then let them tell you who owns it. Everything after that is cheaper.</p><div class="src"><span class="srct"><i></i>Your file · session 2</span><span class="srct"><i></i>Field note · decision rights, Nov 2026</span></div></div>';
-  thread.appendChild(ans);
-  el.value='';
-  ans.scrollIntoView({behavior:'smooth',block:'center'});
+  el.value=''; el.style.height='auto';
+  addMsg('me',q);
+  var intro=document.getElementById('intro');
+  if(intro) intro.style.display='none';
+  if(S.key){ callLLM(q); } else { localAnswer(q); }
 }
-window.setAsk=setAsk; window.askNow=askNow; window.reply=reply;
-function fillLib(q){ var el=document.getElementById('libq'); if(el){ el.value=q; el.focus(); } }
-window.fillLib=fillLib;
+window.send=send;
+
+function localAnswer(q){
+  typing(); setSpeaking(true);
+  setTimeout(function(){
+    clearTyping(); setSpeaking(false);
+    var r=scripted(q);
+    addMsg('nexus',r.t,r.s.concat(['Sample answer · connect a model to make this live']));
+  },900);
+}
+
+function callLLM(q){
+  typing(); setSpeaking(true);
+  var url=S.base.replace(/\/$/,'')+'/chat/completions';
+  var body={model:S.model,messages:[{role:'system',content:SYS},{role:'user',content:q}],temperature:0.4};
+  var ctrl=new AbortController();
+  var to=setTimeout(function(){ctrl.abort();},30000);
+  fetch(url,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.key},body:JSON.stringify(body)})
+  .then(function(r){ return r.text().then(function(t){ return {ok:r.ok,status:r.status,t:t}; }); })
+  .then(function(res){
+    clearTimeout(to); clearTyping(); setSpeaking(false);
+    if(!res.ok){ addMsg('nexus','The model refused the call ('+res.status+'). Check the key, the base URL and the model name in Connect.\n\n'+res.t.slice(0,220),[]); return; }
+    var data={}; try{ data=JSON.parse(res.t); }catch(e){}
+    var text=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'';
+    if(!text){ addMsg('nexus','The model answered with nothing usable. Try a different model name.',[]); return; }
+    addMsg('nexus',text,['Your model · '+S.model]);
+  })
+  .catch(function(err){
+    clearTimeout(to); clearTyping(); setSpeaking(false);
+    addMsg('nexus','The call did not go through: '+err.message+'\n\nMost often it is the base URL or a key that has no access to that model. The demo answer still works in the meantime.',[]);
+  });
+}
+
+function testLLM(){
+  var url=S.base.replace(/\/$/,'')+'/chat/completions';
+  fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.key},
+    body:JSON.stringify({model:S.model,messages:[{role:'user',content:'Say NEXUS is connected, in five words.'}],max_tokens:24})})
+  .then(function(r){ return r.text().then(function(t){ return {ok:r.ok,status:r.status,t:t}; }); })
+  .then(function(res){
+    if(res.ok){ toast('Connected · '+S.model); }
+    else { toast('Refused '+res.status+' · check key, base URL, model'); }
+  })
+  .catch(function(e){ toast('No connection · '+e.message); });
+}
+
+function ask(t){
+  document.getElementById('input').value=t;
+  send();
+}
+window.ask=ask;
 
 (function(){
-  var h=(location.hash||'').replace('#','');
-  setForm(8,document.querySelector('.seg button'));
-  go(h||'home');
+  var ta=document.getElementById('input');
+  ta.addEventListener('input',function(){
+    ta.style.height='auto';
+    ta.style.height=Math.min(ta.scrollHeight,140)+'px';
+  });
+  ta.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeDrawer(); closeModal('connectModal'); closeModal('portableModal'); }
+    if(e.key==='/'&&document.activeElement!==ta){ e.preventDefault(); ta.focus(); }
+  });
   var g=document.getElementById('greet');
-  if(g){ var hr=new Date().getHours(); g.textContent=(hr<12?'Good morning':(hr<18?'Good afternoon':'Good evening')); }
-  var a1=document.getElementById('ask1');
-  if(a1) a1.addEventListener('keydown',function(e){ if(e.key==='Enter') askNow('ask1'); });
-  var a2=document.getElementById('ask2');
-  if(a2) a2.addEventListener('keydown',function(e){ if(e.key==='Enter') reply('ask2'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeTour(); });
-  try{ if(!localStorage.getItem('nx_seen') && location.search.indexOf('notour')<0){ setTimeout(function(){ openTour(0); },700); } }catch(err){}
+  var hr=new Date().getHours();
+  if(g) g.textContent=(hr<12?'Good morning':(hr<18?'Good afternoon':'Good evening'));
+  loadLLM();
 })();
 </script>
 </body>
