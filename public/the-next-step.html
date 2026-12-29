@@ -96,6 +96,11 @@ figure.photo figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.
 .stats b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
 .stats span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:10px}
 
+.stats.five{grid-template-columns:repeat(5,1fr)}
+.stats.five b{font-size:40px}
+@media(max-width:1080px){.stats.five{grid-template-columns:repeat(3,1fr)}.stats.five div:nth-child(3n){border-right:0}}
+@media(max-width:620px){.stats.five{grid-template-columns:1fr 1fr}.stats.five b{font-size:32px}}
+
 /* ---------- two column ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 
@@ -259,6 +264,31 @@ footer a:hover{color:var(--ink)!important}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+/* ---------- figures ---------- */
+.fig{background:#fff;border:1px solid var(--line);padding:26px 26px 22px}
+.fig.flat{background:transparent}
+.fig .cap{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:24px}
+.fig .cap b{font-weight:500;font-size:15.5px;line-height:1.35;max-width:34ch}
+.fig .cap i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.fig svg text{font-family:var(--mono)}
+.fig .note{margin-top:18px;font-size:13.5px;color:var(--soft);line-height:1.55;max-width:54ch}
+.legend{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.legend i{width:9px;height:9px;display:inline-block;margin-right:7px;vertical-align:-1px}
+.market-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:22px;margin-top:44px;align-items:stretch}
+.market-grid .fig{display:flex;flex-direction:column}
+.market-grid .fig .cap{margin-bottom:18px}
+.keep svg.ki{width:23px;height:23px;stroke:#E8A9DE;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+@media(max-width:1080px){.market-grid{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .fig{margin-left:-20px;margin-right:-20px;padding:20px 14px 16px;border-left:0;border-right:0}
+  .fig .cap{flex-direction:column;gap:5px;align-items:flex-start;padding:0 4px}
+  .fig .cap i{font-size:8.5px}
+  .fig .note{padding:0 4px}
+  .legend{padding:0 4px}
+}
+
+
 /* ---------- responsive ---------- */
 @media(max-width:1080px){
   .hero .grid{grid-template-columns:1fr;gap:38px}
@@ -328,6 +358,7 @@ footer a:hover{color:var(--ink)!important}
   <div class="nav">
     <a class="brand" href="/"><i></i>LYC PARTNERS <span>· Next Step</span></a>
     <div class="links">
+      <a href="#market">The market</a>
       <a href="#what">What we do</a>
       <a href="#room">The room</a>
       <a href="#china">China</a>
@@ -410,6 +441,83 @@ footer a:hover{color:var(--ink)!important}
     <div class="quote rv">
       <p>“It is not a course, and it is not a search. It is the hour and a half before a search, run by people who run searches.”</p>
       <cite>LYC Partners · Hong Kong</cite>
+    </div>
+  </div>
+</section>
+
+
+<section id="market">
+  <div class="wrap">
+    <p class="eyebrow">The market, as a picture</p>
+    <h2>Six ways a senior job reaches you. Five of them do not read your application.</h2>
+    <p class="lede">This is the part of the market nobody draws for you when you are inside a company. Two pictures: one of how the job arrives, one of where you currently sit in relation to it. Neither is a personality test.</p>
+
+    <div class="market-grid">
+      <div class="fig rv">
+        <div class="cap"><b>How a senior job actually arrives</b><i>Illustrative — the order, not the percentages</i></div>
+        <svg viewBox="0 0 560 306" role="img" aria-label="Six ordered routes by which a senior appointment reaches a candidate, from a personal recommendation down to a database search">
+          <g font-size="9" letter-spacing=".9" fill="#91887F">
+            <text x="0" y="12">SOMEONE YOU WORKED FOR SAYS YOUR NAME</text>
+            <text x="0" y="58">A SEARCH FIRM ALREADY HAS YOU IN ITS RECORD</text>
+            <text x="0" y="104">YOU MOVE INSIDE THE COMPANY</text>
+            <text x="0" y="150">AN INVESTOR OR A BOARD SEAT PLACES YOU</text>
+            <text x="0" y="196">YOU ANSWER AN ADVERTISEMENT</text>
+            <text x="0" y="242">A RECRUITER FINDS YOU IN A DATABASE</text>
+          </g>
+          <g>
+            <rect x="0" y="20" width="500" height="10" fill="#C108AB"/>
+            <rect x="0" y="66" width="392" height="10" fill="#1A0F1E" opacity=".78"/>
+            <rect x="0" y="112" width="300" height="10" fill="#1A0F1E" opacity=".6"/>
+            <rect x="0" y="158" width="212" height="10" fill="#1A0F1E" opacity=".44"/>
+            <rect x="0" y="204" width="120" height="10" fill="#1A0F1E" opacity=".28"/>
+            <rect x="0" y="250" width="64" height="10" fill="#1A0F1E" opacity=".16"/>
+          </g>
+          <line x1="0" y1="278" x2="500" y2="278" stroke="#E2DFDA"/>
+          <g font-size="8.5" letter-spacing=".8" fill="#B6ADA4">
+            <text x="0" y="294">MOST LIKELY</text>
+            <text x="500" y="294" text-anchor="end">LEAST LIKELY</text>
+          </g>
+        </svg>
+        <p class="note">The order is the argument: a name travels further than a file. It is why the morning works on who you know and what they would say about you, not on where to upload a CV.</p>
+      </div>
+
+      <div class="fig rv">
+        <div class="cap"><b>Where you probably are, honestly</b><i>Position map — not a score</i></div>
+        <svg viewBox="0 0 560 372" role="img" aria-label="Position map: four states defined by how ready your story is and how warm your network is">
+          <rect x="52" y="16" width="488" height="300" fill="none" stroke="#E2DFDA"/>
+          <line x1="296" y1="16" x2="296" y2="316" stroke="#EFEBE7"/>
+          <line x1="52" y1="166" x2="540" y2="166" stroke="#EFEBE7"/>
+          <g font-size="8" letter-spacing=".7" fill="#B6ADA4">
+            <text x="62" y="32">STORY READY · NETWORK WARM</text>
+            <text x="530" y="32" text-anchor="end">STORY OPEN · NETWORK WARM</text>
+            <text x="62" y="308">STORY READY · NETWORK COLD</text>
+            <text x="530" y="308" text-anchor="end">STORY OPEN · NETWORK COLD</text>
+          </g>
+          <circle cx="172" cy="96" r="40" fill="#C108AB"/>
+          <text x="172" y="103" text-anchor="middle" font-size="15" fill="#fff">01</text>
+          <circle cx="424" cy="98" r="32" fill="#760568" opacity=".92"/>
+          <text x="424" y="105" text-anchor="middle" font-size="14" fill="#fff">02</text>
+          <circle cx="176" cy="240" r="34" fill="#1A0F1E" opacity=".84"/>
+          <text x="176" y="247" text-anchor="middle" font-size="14" fill="#fff">03</text>
+          <circle cx="420" cy="242" r="46" fill="none" stroke="#C108AB" stroke-dasharray="3 3"/>
+          <circle cx="420" cy="242" r="30" fill="#1A0F1E" opacity=".14"/>
+          <text x="420" y="249" text-anchor="middle" font-size="15" fill="#14110F">04</text>
+          <g font-size="8" letter-spacing=".7" fill="#91887F">
+            <text transform="rotate(-90 22 166)" x="22" y="166" text-anchor="middle">how warm the network is</text>
+            <text x="296" y="340" text-anchor="middle">how ready the story is</text>
+          </g>
+          <g font-size="8.5" letter-spacing=".6" fill="#C108AB">
+            <text x="52" y="362">MOST PEOPLE ARRIVE AT 04 AND THINK THEY ARE AT 01</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span>01 · the move is a decision</span>
+          <span>02 · needs one page</span>
+          <span>03 · needs a map</span>
+          <span>04 · needs the twelve questions</span>
+        </div>
+        <p class="note">Four states, and only one of them needs an application. If you are at 04, the morning is the shortest road out; if you are at 01, it is ninety minutes you do not need yet.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -530,6 +638,13 @@ footer a:hover{color:var(--ink)!important}
     <p class="eyebrow">In the room</p>
     <h2>Twenty-five pieces of work, in five groups.</h2>
     <p class="lede">Five are taught in the room — one from each group, so that a person leaves with a whole page rather than one finished corner. The other twenty run as the practice grows. Every piece ends in something written, with a date against it.</p>
+    <div class="stats five rv" style="margin-top:38px;border-bottom:0">
+      <div><b>25</b><span>pieces of work</span></div>
+      <div><b>5</b><span>groups, in career order</span></div>
+      <div><b>5</b><span>taught in the room</span></div>
+      <div><b>90</b><span>minutes, in the room</span></div>
+      <div><b>1</b><span>page you leave with</span></div>
+    </div>
     <div class="groups">
       <details class="g" open>
         <summary><span class="gn">01</span><span class="gt">Where you stand — an honest read of your own career<span>What you have actually done, what it is worth, and what you want the next ten to twenty years to be for.</span></span><span class="plus">+</span></summary>
@@ -589,6 +704,48 @@ footer a:hover{color:var(--ink)!important}
   <div class="wrap">
     <p class="eyebrow">How it works</p>
     <h2>Three steps, one morning, and a date ninety days later.</h2>
+
+
+    <div class="fig rv" style="margin-top:38px">
+      <div class="cap"><b>Where the ninety minutes go</b><i>The design of the session</i></div>
+      <svg viewBox="0 0 560 148" role="img" aria-label="A stacked bar showing how the ninety minutes are divided across the five pieces of work">
+        <rect x="0" y="16" width="56" height="30" fill="#EFEBE7"/>
+        <rect x="56" y="16" width="83" height="30" fill="#C108AB"/>
+        <rect x="139" y="16" width="111" height="30" fill="#A00B90"/>
+        <rect x="250" y="16" width="83" height="30" fill="#760568"/>
+        <rect x="333" y="16" width="111" height="30" fill="#4A2A4F"/>
+        <rect x="444" y="16" width="56" height="30" fill="#1A0F1E"/>
+        <g font-size="8" letter-spacing=".7" fill="#fff">
+          <text x="64" y="35">15 MIN</text>
+          <text x="147" y="35">20 MIN</text>
+          <text x="258" y="35">15 MIN</text>
+          <text x="341" y="35">20 MIN</text>
+          <text x="452" y="35">10 MIN</text>
+        </g>
+        <text x="6" y="35" font-size="8" fill="#91887F" letter-spacing=".6">10</text>
+        <g font-size="9" letter-spacing=".8" fill="#14110F">
+          <text x="0" y="72">01 · WHERE YOU STAND</text>
+          <text x="0" y="94">02 · THE JOBS WORTH YOUR TIME</text>
+          <text x="0" y="116">03 · WHO YOU NEED TO KNOW</text>
+          <text x="0" y="138">04 · WHAT YOUR CHINA RECORD IS WORTH</text>
+        </g>
+        <g font-size="9" letter-spacing=".8" fill="#91887F">
+          <text x="560" y="72" text-anchor="end">05 · MAKING THE MOVE</text>
+          <text x="560" y="94" text-anchor="end">AND THE PAGE YOU LEAVE WITH</text>
+        </g>
+        <g font-size="8.5" letter-spacing=".7" fill="#B6ADA4">
+          <text x="0" y="8">OPENING · 10 MINUTES</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#C108AB"></i>piece 01</span>
+        <span><i style="background:#A00B90"></i>piece 02</span>
+        <span><i style="background:#760568"></i>piece 03</span>
+        <span><i style="background:#4A2A4F"></i>piece 04</span>
+        <span><i style="background:#1A0F1E"></i>piece 05</span>
+        <span><i style="background:#EFEBE7"></i>opening</span>
+      </div>
+    </div>
 
     <div class="tl rv">
       <svg viewBox="0 0 1000 120" role="img" aria-label="A timeline: twelve questions today, the room over three mornings in January, a review at ninety days">
@@ -706,6 +863,41 @@ footer a:hover{color:var(--ink)!important}
         <img src="/next-step/china-window.jpg" alt="A city skyline at dusk seen through office glass, with a lit bridge in the distance" width="1279" height="1600" loading="lazy">
         <figcaption>Dusk, from an office floor · China in every session</figcaption>
       </figure>
+    </div>
+
+    <div class="fig rv" style="margin-top:46px">
+      <div class="cap"><b>How your record travels between three rooms</b><i>Schematic — not to scale</i></div>
+      <svg viewBox="0 0 560 232" role="img" aria-label="A diagram of three nodes: headquarters in Zurich or London, the role in Shanghai, and the regional reading in Hong Kong and Singapore, with the reference check returning to headquarters">
+        <rect x="0.5" y="88" width="150" height="78" fill="#F7F5F1" stroke="#E2DFDA"/>
+        <rect x="205.5" y="88" width="150" height="78" fill="#FDF3FC" stroke="#C108AB"/>
+        <rect x="409.5" y="88" width="150" height="78" fill="#F7F5F1" stroke="#E2DFDA"/>
+        <g letter-spacing=".8" fill="#14110F">
+          <text x="16" y="116" font-size="9">ZURICH · LONDON</text>
+          <text x="221" y="116" font-size="9" fill="#760568">SHANGHAI</text>
+          <text x="425" y="116" font-size="8" letter-spacing=".5">HONG KONG · SINGAPORE</text>
+        </g>
+        <g font-size="8" letter-spacing=".7" fill="#91887F">
+          <text x="16" y="138">where it is approved</text>
+          <text x="221" y="138">where the role is</text>
+          <text x="425" y="138">where it is re-read</text>
+          <text x="16" y="156">the budget and the title</text>
+          <text x="221" y="156">the morning happens here</text>
+          <text x="425" y="156" font-size="7.5">the check starts here</text>
+        </g>
+        <g stroke="#91887F" fill="none">
+          <line x1="152" y1="126" x2="200" y2="126"/>
+          <path d="M200 126 l-7 -3 v6 z" fill="#91887F" stroke="none"/>
+          <line x1="357" y1="126" x2="404" y2="126"/>
+          <path d="M404 126 l-7 -3 v6 z" fill="#91887F" stroke="none"/>
+        </g>
+        <path d="M485 86 C470 48, 95 48, 78 86" fill="none" stroke="#C108AB" stroke-dasharray="4 4"/>
+        <path d="M78 86 l-2 -9 l9 5 z" fill="#C108AB" stroke="none"/>
+        <text x="280" y="38" text-anchor="middle" font-size="8" letter-spacing=".8" fill="#C108AB">THE REFERENCE CHECK TRAVELS BACK THIS WAY</text>
+        <g font-size="8.5" letter-spacing=".75" fill="#91887F">
+          <text x="0" y="196">A RECORD THAT ONLY WORKS IN ONE OF THE THREE WILL NOT CARRY YOU ACROSS THE OTHER TWO.</text>
+          <text x="0" y="218">THE MORNING WORKS ON THE SENTENCE THAT SURVIVES ALL THREE READINGS.</text>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
@@ -928,14 +1120,17 @@ footer a:hover{color:var(--ink)!important}
       </div>
       <div class="keep" style="grid-template-columns:1fr;border-top:0;margin-top:0;padding-top:0">
         <div>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="3.2"/><circle cx="18" cy="8" r="3.2"/><circle cx="12" cy="17" r="3.2"/><path d="M9 9.5l2 4M15 9.5l-2 4"/></svg>
           <h3>Twelve a morning, one per company</h3>
           <p>One person per company per morning, so nobody is performing for a colleague. No group discounts; a second chair is not for sale to the same firm.</p>
         </div>
         <div>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
           <h3>Nothing leaves the room</h3>
           <p>What you write is yours. We do not post attendance, do not name clients, and do not circulate your page. The session itself may be recorded for the room only.</p>
         </div>
         <div>
+          <svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/><path d="M19 5v14" stroke-dasharray="2 3"/></svg>
           <h3>It is not a recruitment process</h3>
           <p>No CV is forwarded, no candidate is put forward, and nobody in the room is a candidate for anyone else in it. When a search suits you, it comes as a separate conversation.</p>
         </div>
