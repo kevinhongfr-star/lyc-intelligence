@@ -17,10 +17,10 @@
 @font-face{font-family:'IBM Plex Mono';src:url('/fonts/IBMPlexMono-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
 
 :root{
-  --bg:#0A090C; --bg2:#100D13; --card:#16121A; --card2:#1D1723;
-  --line:#2C2334; --line2:#3A2D45;
-  --ink:#F4EFEE; --ink2:#D9D1D6; --muted:#9C92A4; --faint:#6C6274;
-  --mag:#C108AB; --mag2:#E040C8; --deep:#760568; --teal:#12A594; --amber:#E8A33D;
+  --bg:#FBFAF9; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#FAF6F5;
+  --line:#E9E3E1; --line2:#D8CFCD;
+  --ink:#17141A; --ink2:#3E373F; --muted:#6B626A; --faint:#948B92;
+  --mag:#B0089A; --mag2:#A50C8E; --deep:#6E0A63; --teal:#0E8577; --amber:#B98A4B;
   --serif:'Crimson Pro',Georgia,serif; --sans:'DM Sans',system-ui,Arial,sans-serif; --mono:'IBM Plex Mono',Menlo,monospace;
   --r:14px; --max:1180px;
 }
@@ -35,7 +35,8 @@ h2{font-size:clamp(27px,3.6vw,42px)}
 h3{font-size:clamp(21px,2.2vw,26px)}
 p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mag2);margin:0 0 14px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);margin:0 0 14px;padding-left:14px;position:relative}
+.kicker:before{content:"";position:absolute;left:0;top:6px;width:8px;height:1px;background:var(--mag)}
 .kicker.grey{color:var(--faint)}
 .lede{font-size:clamp(16.5px,1.6vw,19.5px);color:var(--ink2);max-width:70ch}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -44,7 +45,7 @@ p{margin:0}
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
 /* ---------- top bar ---------- */
-.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,9,12,.82);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(251,250,249,.9);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
 .logo .mk{width:30px;height:30px;flex:0 0 30px}
@@ -53,30 +54,33 @@ p{margin:0}
 .nav{display:flex;gap:20px;margin-left:auto;font-size:13.5px;color:var(--muted)}
 .nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--ink);border-color:var(--mag)}
-.topcta{background:var(--mag);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:100px}
-.topcta:hover{background:var(--mag2)}
+.topcta{background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:100px}
+.topcta:hover{background:var(--mag)}
 @media(max-width:900px){.nav{display:none}.topbar .in{padding:10px 16px}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .bg{position:absolute;inset:0}
-.hero video{width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(.7)}
-.hero .bg:after{content:"";position:absolute;inset:0;background:
-  radial-gradient(70% 90% at 15% 10%,rgba(193,8,171,.30),transparent 60%),
-  linear-gradient(180deg,rgba(10,9,12,.55),rgba(10,9,12,.96) 78%)}
-.hero .in{position:relative;padding:clamp(54px,7vw,96px) 22px clamp(40px,5vw,64px);max-width:var(--max);margin:0 auto}
-.hero h1{max-width:19ch}
+.hero{position:relative;border-bottom:1px solid var(--line);background:
+  radial-gradient(80% 60% at 0% 0%,#FBF1F7,transparent 55%),
+  linear-gradient(180deg,#FFFFFF,#FBFAF9)}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(28px,4vw,60px);align-items:center;padding:clamp(40px,5vw,76px) 22px clamp(34px,4vw,60px)}
+.hero-media{position:relative}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.hero-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;flex-wrap:wrap}
+.hero-cap .mono{font-size:10px;letter-spacing:.14em;color:var(--deep)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:32px 18px 28px}}
+.hero h1{max-width:20ch}
 .hero h1 em{font-style:italic;color:var(--mag2)}
-.hero .lede{margin-top:22px;max-width:62ch}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--mag);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:100px;border:0;cursor:pointer;font-family:var(--sans)}
-.btn:hover{background:var(--mag2)}
+.hero .lede{margin-top:20px;max-width:58ch;font-size:clamp(15.5px,1.4vw,17.5px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:100px;border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:var(--mag)}
 .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--mag);color:#fff}
-.hero .stamp{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.hero .stamp{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 /* ---------- section shell ---------- */
 section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:#FFFFFF}
 .sec-head{max-width:74ch;margin-bottom:clamp(28px,4vw,46px)}
 .sec-head h2{margin-bottom:14px}
 .grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,54px);align-items:start}
@@ -86,7 +90,7 @@ section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
 @media(min-width:981px) and (max-width:1180px){.grid4{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- cards ---------- */
-.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 .card .n{font-family:var(--mono);font-size:11px;color:var(--mag2);letter-spacing:.16em;margin-bottom:12px}
 .card h3{margin-bottom:10px}
 .card p{color:var(--muted);font-size:15.5px}
@@ -95,7 +99,7 @@ section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
 .card{transition:border-color .3s,transform .3s}
 
 /* ---------- stat band ---------- */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
 .stat{padding:22px 20px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat b{display:block;font-family:var(--mono);font-size:clamp(24px,2.6vw,34px);font-weight:500;color:var(--ink);letter-spacing:-.02em}
@@ -103,7 +107,7 @@ section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2n){border-right:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* ---------- figures ---------- */
-.fig{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .fig .cap{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:18px}
 .fig .cap b{font-size:14px;font-weight:600}
 .grow,.grow2,.grow3{width:0 !important;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -124,6 +128,8 @@ table.t td{padding:14px 14px 14px 0;border-top:1px solid var(--line);vertical-al
 table.t td:first-child{font-family:var(--mono);font-size:11px;color:var(--mag2);width:44px}
 table.t tr:hover td{background:rgba(193,8,171,.05)}
 .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fee-if{min-height:72px}
+@media(max-width:760px){.fee-if{min-height:0}}
 details.mod summary::-webkit-details-marker{display:none}
 details.mod[open] .pm{transform:rotate(45deg)}
 .pm{transition:transform .25s ease}
@@ -150,17 +156,17 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <header class="topbar">
   <div class="in">
     <a class="logo" href="#top">
-      <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#C108AB" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#E040C8"/></svg>
+      <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#B0089A" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#C963AC"/></svg>
       <span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span>
     </a>
     <nav class="nav">
       <a href="#trades">The two trades</a>
       <a href="#search">What a search is</a>
-      <a href="#fail">Where it fails</a>
+      <a href="#changes">What changes</a>
       <a href="#programme">Programme</a>
       <a href="#assess">Assessment</a>
       <a href="#packs">AI packs</a>
-      <a href="#fees">Dates &amp; fees</a>
+      <a href="#fees">Fees &amp; payment</a>
     </nav>
     <a class="topcta" href="#enrol">Enrol</a>
   </div>
@@ -170,16 +176,24 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 
 <!-- HERO -->
 <div class="hero">
-  <div class="bg"><video src="/hero-bg.mp4" autoplay muted loop playsinline poster=""></video></div>
-  <div class="in">
-    <p class="kicker">LYC Partners · Training institution · Established for 2027</p>
-    <h1>Hiring a senior executive in China: why the search fails, and <em>how to run it</em></h1>
-    <p class="lede">The Academy is a training institution for the people inside a company who decide who is appointed to its most senior roles in China. A company joins for a year, attends on a fixed calendar, and works to a published standard for how a senior search should be conducted. These appointments are usually run in the way recruitment is run, although the two are different businesses with different economics — a search takes place within a defined population of a few dozen people, most of whom are employed and not looking.</p>
-    <div class="cta">
-      <a class="btn" href="#enrol">Book a place</a>
-      <a class="btn ghost" href="#programme">See the programme</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">LYC Partners · Training institution · 2027 calendar</p>
+      <h1>Hiring a senior executive in China: why the search fails, and <em>how to run it</em></h1>
+      <p class="lede">The Academy is a training institution for the people inside a company who decide who is appointed to its most senior roles in China. A company joins for a year, attends on a fixed calendar, and works to a published standard for how a senior search should be conducted. These appointments are usually run in the way recruitment is run, although the two are different businesses with different economics — a search takes place within a defined population of a few dozen people, most of whom are employed and not looking.</p>
+      <div class="cta">
+        <a class="btn" href="#fees">See fees and choose a date</a>
+        <a class="btn ghost" href="#programme">See the programme</a>
+      </div>
+      <div class="stamp"><span>25 live sessions</span><span>90 minutes</span><span>12 dates in 2027</span><span>15 companies</span></div>
     </div>
-    <div class="stamp"><span>25 live sessions</span><span>90 minutes</span><span>12 dates in 2027</span><span>15 companies</span><span>Hong Kong time</span></div>
+    <div class="hero-media">
+      <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing a mandate document in a Hong Kong briefing room at dusk">
+      <div class="hero-cap">
+        <span class="mono">THE ROOM THIS IS TAUGHT FROM</span>
+        <span class="small">A senior mandate, reviewed with the person who owns the vacancy.</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -228,32 +242,32 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
       <div class="reveal"><div class="fig">
         <div class="cap"><b>What the fee actually buys</b><i>Illustrative</i></div>
         <svg viewBox="0 0 540 268" role="img" aria-label="Comparison of what an agency fee and a search fee purchase">
-          <g font-family="IBM Plex Mono" font-size="9.5" fill="#6C6274" letter-spacing="1.2">
+          <g font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B" letter-spacing="1.2">
             <text x="0" y="14">AGENCY · PAID ON PLACEMENT</text>
             <text x="0" y="128">SEARCH · PAID FOR THE MAP</text>
           </g>
-          <rect x="0" y="22" width="540" height="26" rx="3" fill="#16121A" stroke="#2C2334"/>
-          <rect class="grow" x="0" y="22" width="250" height="26" rx="3" fill="#3A2D45"/>
-          <text x="12" y="39" font-family="IBM Plex Mono" font-size="9.5" fill="#D9D1D6">CVS THAT ANSWERED</text>
-          <text x="262" y="39" font-family="IBM Plex Mono" font-size="9.5" fill="#6C6274">THE REST OF THE MARKET, UNREACHED</text>
-          <text x="0" y="66" font-family="DM Sans" font-size="11.5" fill="#9C92A4">reach is set by whoever happened to reply</text>
+          <rect x="0" y="22" width="540" height="26" rx="3" fill="#F4EEEC" stroke="#DED5D3"/>
+          <rect class="grow" x="0" y="22" width="250" height="26" rx="3" fill="#C6BBB9"/>
+          <text x="12" y="39" font-family="IBM Plex Mono" font-size="9.5" fill="#4C454C">CVS THAT ANSWERED</text>
+          <text x="262" y="39" font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B">THE REST OF THE MARKET, UNREACHED</text>
+          <text x="0" y="66" font-family="DM Sans" font-size="11.5" fill="#6E666D">reach is set by whoever happened to reply</text>
 
-          <rect x="0" y="136" width="540" height="26" rx="3" fill="#16121A" stroke="#2C2334"/>
-          <rect class="grow" x="0" y="136" width="150" height="26" fill="#760568"/>
-          <rect class="grow" x="150" y="136" width="140" height="26" fill="#C108AB"/>
-          <rect class="grow" x="290" y="136" width="140" height="26" fill="#E040C8"/>
-          <rect class="grow" x="430" y="136" width="110" height="26" fill="#12A594"/>
-          <text x="12" y="153" font-family="IBM Plex Mono" font-size="9" fill="#F4EFEE">MAP</text>
-          <text x="162" y="153" font-family="IBM Plex Mono" font-size="9" fill="#F4EFEE">NAMED</text>
-          <text x="302" y="153" font-family="IBM Plex Mono" font-size="9" fill="#2A0B26">PRICED</text>
-          <text x="442" y="153" font-family="IBM Plex Mono" font-size="9" fill="#04211E">JUDGED</text>
-          <text x="0" y="180" font-family="DM Sans" font-size="11.5" fill="#9C92A4">reach is set by the size of the population you defined</text>
+          <rect x="0" y="136" width="540" height="26" rx="3" fill="#F4EEEC" stroke="#DED5D3"/>
+          <rect class="grow" x="0" y="136" width="150" height="26" fill="#6E0A63"/>
+          <rect class="grow" x="150" y="136" width="140" height="26" fill="#B0089A"/>
+          <rect class="grow" x="290" y="136" width="140" height="26" fill="#C963AC"/>
+          <rect class="grow" x="430" y="136" width="110" height="26" fill="#0E8577"/>
+          <text x="12" y="153" font-family="IBM Plex Mono" font-size="9" fill="#17141A">MAP</text>
+          <text x="162" y="153" font-family="IBM Plex Mono" font-size="9" fill="#17141A">NAMED</text>
+          <text x="302" y="153" font-family="IBM Plex Mono" font-size="9" fill="#FFFFFF">PRICED</text>
+          <text x="442" y="153" font-family="IBM Plex Mono" font-size="9" fill="#FFFFFF">JUDGED</text>
+          <text x="0" y="180" font-family="DM Sans" font-size="11.5" fill="#6E666D">reach is set by the size of the population you defined</text>
 
-          <g font-family="IBM Plex Mono" font-size="9" fill="#6C6274">
-            <line x1="0" y1="204" x2="540" y2="204" stroke="#2C2334"/>
+          <g font-family="IBM Plex Mono" font-size="9" fill="#8C838B">
+            <line x1="0" y1="204" x2="540" y2="204" stroke="#DED5D3"/>
             <text x="0" y="222">0</text><text x="540" y="222" text-anchor="end">the whole population</text>
           </g>
-          <g font-family="DM Sans" font-size="12" fill="#D9D1D6">
+          <g font-family="DM Sans" font-size="12" fill="#4C454C">
             <text x="0" y="252">A fee paid on placement rewards one thing: the speed of a CV.</text>
             <text x="0" y="268">A fee paid for the map rewards the accuracy of the map.</text>
           </g>
@@ -264,34 +278,34 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
         <div class="fig" style="padding:0;overflow:hidden">
           <div class="cap" style="padding:20px 24px 0;margin-bottom:12px"><b>Which trade the appointment needs</b><i>Position map</i></div>
           <svg viewBox="0 0 560 400" role="img" aria-label="Position map of hiring approaches by market depth and decision complexity" style="padding:0 24px 20px">
-            <rect x="54" y="16" width="480" height="300" fill="#0E0B11" stroke="#2C2334"/>
-            <rect x="54" y="16" width="240" height="150" fill="rgba(58,45,69,.25)"/>
-            <rect x="294" y="16" width="240" height="150" fill="rgba(193,8,171,.10)"/>
-            <line x1="294" y1="16" x2="294" y2="316" stroke="#3A2D45"/>
-            <line x1="54" y1="166" x2="534" y2="166" stroke="#3A2D45"/>
-            <g font-family="IBM Plex Mono" font-size="9" fill="#6C6274" letter-spacing=".7">
+            <rect x="54" y="16" width="480" height="300" fill="#FBFAF9" stroke="#DED5D3"/>
+            <rect x="54" y="16" width="240" height="150" fill="rgba(23,20,26,.055)"/>
+            <rect x="294" y="16" width="240" height="150" fill="rgba(176,8,154,.07)"/>
+            <line x1="294" y1="16" x2="294" y2="316" stroke="#C6BBB9"/>
+            <line x1="54" y1="166" x2="534" y2="166" stroke="#C6BBB9"/>
+            <g font-family="IBM Plex Mono" font-size="9" fill="#8C838B" letter-spacing=".7">
               <text x="66" y="34">SPECIALIST RECRUITMENT</text>
-              <text x="306" y="34" fill="#E040C8">EXECUTIVE SEARCH</text>
+              <text x="306" y="34" fill="#C963AC">EXECUTIVE SEARCH</text>
               <text x="66" y="182">VOLUME RECRUITMENT</text>
               <text x="306" y="182">IN-HOUSE / INTERIM</text>
             </g>
-            <g font-family="DM Sans" font-size="11" fill="#6C6274">
+            <g font-family="DM Sans" font-size="11" fill="#8C838B">
               <text transform="rotate(-90 28 166)" x="28" y="166" text-anchor="middle">market depth (how many can do it)</text>
               <text x="294" y="348" text-anchor="middle">decision complexity (who must agree)</text>
             </g>
-            <g stroke="#0A090C" stroke-width="2">
-              <circle class="pop" cx="150" cy="236" r="34" fill="#3A2D45"/>
-              <circle class="pop" cx="172" cy="92" r="26" fill="#760568"/>
-              <circle class="pop" cx="418" cy="78" r="40" fill="#C108AB"/>
-              <circle class="pop" cx="420" cy="238" r="20" fill="#231B29"/>
+            <g stroke="#FFFFFF" stroke-width="2">
+              <circle class="pop" cx="150" cy="236" r="34" fill="#C6BBB9"/>
+              <circle class="pop" cx="172" cy="92" r="26" fill="#6E0A63"/>
+              <circle class="pop" cx="418" cy="78" r="40" fill="#B0089A"/>
+              <circle class="pop" cx="420" cy="238" r="20" fill="#EFE9EC"/>
             </g>
             <g font-family="DM Sans" font-size="10.5" text-anchor="middle">
-              <text x="150" y="234" fill="#D9D1D6">volume</text><text x="150" y="247" fill="#D9D1D6">agency</text>
+              <text x="150" y="234" fill="#4C454C">volume</text><text x="150" y="247" fill="#4C454C">agency</text>
               <text x="172" y="90" fill="#FFF">retained</text><text x="172" y="103" fill="#FFF">firm</text>
               <text x="418" y="74" fill="#FFF" font-size="11.5">search</text><text x="418" y="88" fill="#FFF" font-size="11.5">with China</text>
-              <text x="420" y="242" fill="#9C92A4">interim</text>
+              <text x="420" y="242" fill="#6E666D">interim</text>
             </g>
-            <g font-family="IBM Plex Mono" font-size="9" fill="#6C6274">
+            <g font-family="IBM Plex Mono" font-size="9" fill="#8C838B">
               <text x="54" y="378">the appointment sits top-right; the company usually engages bottom-left</text>
             </g>
           </svg>
@@ -333,39 +347,39 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
       <div class="reveal"><div class="fig">
         <div class="cap"><b>Where the senior population actually sits</b><i>Model, not a survey</i></div>
         <svg viewBox="0 0 560 360" role="img" aria-label="Bubble chart of executive population by compensation band and pool depth">
-          <g stroke="#2C2334">
+          <g stroke="#DED5D3">
             <line x1="70" y1="278" x2="544" y2="278"/><line x1="70" y1="60" x2="70" y2="278"/>
           </g>
-          <g stroke="#1D1723">
+          <g stroke="#EAE3E1">
             <line x1="70" y1="196" x2="544" y2="196"/><line x1="70" y1="116" x2="544" y2="116"/>
           </g>
-          <g font-family="IBM Plex Mono" font-size="9.5" fill="#6C6274" text-anchor="end">
+          <g font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B" text-anchor="end">
             <text x="62" y="281">0</text><text x="62" y="199">20</text><text x="62" y="119">40</text>
           </g>
-          <g font-family="IBM Plex Mono" font-size="9.5" fill="#6C6274">
+          <g font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B">
             <text x="70" y="296">1.5m</text><text x="230" y="296" text-anchor="middle">2.5m</text><text x="390" y="296" text-anchor="middle">4m</text><text x="544" y="296" text-anchor="end">6m</text>
             <text x="305" y="332" text-anchor="middle" letter-spacing=".9">ANNUAL PACKAGE, HKD  ·  BUBBLE SIZE = NUMBER OF PEOPLE</text>
             <text x="70" y="52" letter-spacing=".8">POOL SIZE ↑</text>
           </g>
-          <g stroke="#0A090C" stroke-width="1.5">
-            <circle class="bub" cx="122" cy="104" r="44" fill="#760568" fill-opacity=".55"/>
-            <circle class="bub" cx="243" cy="152" r="30" fill="#C108AB" fill-opacity=".45"/>
-            <circle class="bub" cx="302" cy="222" r="17" fill="#E040C8" fill-opacity=".45"/>
-            <circle class="bub" cx="452" cy="248" r="11" fill="#12A594" fill-opacity=".7"/>
+          <g stroke="#FFFFFF" stroke-width="1.5">
+            <circle class="bub" cx="122" cy="104" r="44" fill="#6E0A63" fill-opacity=".55"/>
+            <circle class="bub" cx="243" cy="152" r="30" fill="#B0089A" fill-opacity=".45"/>
+            <circle class="bub" cx="302" cy="222" r="17" fill="#C963AC" fill-opacity=".45"/>
+            <circle class="bub" cx="452" cy="248" r="11" fill="#0E8577" fill-opacity=".7"/>
           </g>
-          <g font-family="DM Sans" font-size="10.5" fill="#F4EFEE" text-anchor="middle">
+          <g font-family="DM Sans" font-size="10.5" fill="#17141A" text-anchor="middle">
             <text x="122" y="101">domestic</text><text x="122" y="114">champions</text>
             <text x="243" y="149">MNC China</text><text x="243" y="162">GMs</text>
           </g>
-          <g font-family="IBM Plex Mono" font-size="9" fill="#D9D1D6">
+          <g font-family="IBM Plex Mono" font-size="9" fill="#4C454C">
             <text x="324" y="226">PE portfolio COOs</text>
             <text x="468" y="252">family groups</text>
           </g>
-          <g font-family="DM Sans" font-size="9.5" fill="#6C6274">
+          <g font-family="DM Sans" font-size="9.5" fill="#8C838B">
             <text x="305" y="348" text-anchor="middle">cross-border returnees sit between the middle two, and are the hardest to read</text>
           </g>
         </svg>
-        <div class="legend"><span><i style="background:#760568"></i>domestic champions — the segment most searches miss</span><span><i style="background:#12A594"></i>family groups — the segment that rarely answers</span></div>
+        <div class="legend"><span><i style="background:#6E0A63"></i>domestic champions — the segment most searches miss</span><span><i style="background:#0E8577"></i>family groups — the segment that rarely answers</span></div>
       </div></div>
 
       <div class="reveal">
@@ -391,35 +405,35 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
     </div>
 
     <div class="grid3 reveal" style="gap:12px">
-      <div class="card" style="padding:20px"><div class="n">01</div><h3 style="font-size:18px">The role is described, the mandate is not</h3><p style="font-size:14px">A description records what the last holder did; it seldom states what this person changes in twelve months or decides alone.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: every list fails a review</span></div>
-      <div class="card" style="padding:20px"><div class="n">02</div><h3 style="font-size:18px">The market is treated as unlimited</h3><p style="font-size:14px">Someone says there must be someone in China who can do this, and the exercise becomes volume: advertise, screen, accept a lower standard.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: months of screening</span></div>
-      <div class="card" style="padding:20px"><div class="n">03</div><h3 style="font-size:18px">The market is not mapped</h3><p style="font-size:14px">No one can say which organisations employ these people or how deep each bench runs, so every approach is made without information.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: the candidate can tell</span></div>
-      <div class="card" style="padding:20px"><div class="n">04</div><h3 style="font-size:18px">Three firms compete on one brief</h3><p style="font-size:14px">The same candidates approached three times, the vacancy heard three times, and two fees buying overlap rather than coverage.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: the market hears you</span></div>
-      <div class="card" style="padding:20px"><div class="n">05</div><h3 style="font-size:18px">The range comes from a survey</h3><p style="font-size:14px">Surveys describe companies that elect to answer; the domestic firms that outbid the group generally do not.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: lost at week six</span></div>
-      <div class="card" style="padding:20px"><div class="n">06</div><h3 style="font-size:18px">Confidentiality is lost early</h3><p style="font-size:14px">The brief, the advertisement, the assistant booking interviews. The incumbent hears before the first conversation.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: the price moves</span></div>
-      <div class="card" style="padding:20px"><div class="n">07</div><h3 style="font-size:18px">No mandate, three different hires</h3><p style="font-size:14px">Business wants a builder, HR a stabiliser, the region a reporter — and nobody is named as the owner of the decision.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: three rejected lists</span></div>
-      <div class="card" style="padding:20px"><div class="n">08</div><h3 style="font-size:18px">The organisation is drawn first</h3><p style="font-size:14px">The structure is designed before anyone checks what the market can supply, then no candidate arrives inside the same quarter.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: a role nobody fills</span></div>
-      <div class="card" style="padding:20px"><div class="n">09</div><h3 style="font-size:18px">One approach, fast, as a pitch</h3><p style="font-size:14px">The strongest candidate does not need the job and reads haste as weakness. A company story is less persuasive than a role story.</p><span class="tag" style="color:#E040C8;border-color:rgba(224,64,200,.35)">Cost: the introduction</span></div>
+      <div class="card" style="padding:20px"><div class="n">01</div><h3 style="font-size:18px">The role is described, the mandate is not</h3><p style="font-size:14px">A description records what the last holder did; it seldom states what this person changes in twelve months or decides alone.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: every list fails a review</span></div>
+      <div class="card" style="padding:20px"><div class="n">02</div><h3 style="font-size:18px">The market is treated as unlimited</h3><p style="font-size:14px">Someone says there must be someone in China who can do this, and the exercise becomes volume: advertise, screen, accept a lower standard.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: months of screening</span></div>
+      <div class="card" style="padding:20px"><div class="n">03</div><h3 style="font-size:18px">The market is not mapped</h3><p style="font-size:14px">No one can say which organisations employ these people or how deep each bench runs, so every approach is made without information.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the candidate can tell</span></div>
+      <div class="card" style="padding:20px"><div class="n">04</div><h3 style="font-size:18px">Three firms compete on one brief</h3><p style="font-size:14px">The same candidates approached three times, the vacancy heard three times, and two fees buying overlap rather than coverage.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the market hears you</span></div>
+      <div class="card" style="padding:20px"><div class="n">05</div><h3 style="font-size:18px">The range comes from a survey</h3><p style="font-size:14px">Surveys describe companies that elect to answer; the domestic firms that outbid the group generally do not.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: lost at week six</span></div>
+      <div class="card" style="padding:20px"><div class="n">06</div><h3 style="font-size:18px">Confidentiality is lost early</h3><p style="font-size:14px">The brief, the advertisement, the assistant booking interviews. The incumbent hears before the first conversation.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the price moves</span></div>
+      <div class="card" style="padding:20px"><div class="n">07</div><h3 style="font-size:18px">No mandate, three different hires</h3><p style="font-size:14px">Business wants a builder, HR a stabiliser, the region a reporter — and nobody is named as the owner of the decision.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: three rejected lists</span></div>
+      <div class="card" style="padding:20px"><div class="n">08</div><h3 style="font-size:18px">The organisation is drawn first</h3><p style="font-size:14px">The structure is designed before anyone checks what the market can supply, then no candidate arrives inside the same quarter.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: a role nobody fills</span></div>
+      <div class="card" style="padding:20px"><div class="n">09</div><h3 style="font-size:18px">One approach, fast, as a pitch</h3><p style="font-size:14px">The strongest candidate does not need the job and reads haste as weakness. A company story is less persuasive than a role story.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the introduction</span></div>
     </div>
 
     <div class="grid2" style="margin-top:34px">
       <div class="reveal"><div class="fig">
         <div class="cap"><b>Where eight months go</b><i>Pattern across our own searches</i></div>
         <svg viewBox="0 0 560 300" role="img" aria-label="Bar chart of weeks consumed by each stage of a senior search">
-          <g font-family="DM Sans" font-size="12" fill="#D9D1D6">
+          <g font-family="DM Sans" font-size="12" fill="#4C454C">
             <text x="0" y="30">Brief and description</text><text x="0" y="70">Market map</text><text x="0" y="110">Approach and courtship</text><text x="0" y="150">Interviews</text><text x="0" y="190">Decision and approval</text><text x="0" y="230">Offer and notice</text>
           </g>
           <g>
-            <rect class="grow" x="215" y="16" width="70" height="18" rx="3" fill="#3A2D45"/><text x="293" y="30" font-family="IBM Plex Mono" font-size="11" fill="#9C92A4">3 w</text>
-            <rect class="grow" x="215" y="56" width="93" height="18" rx="3" fill="#760568"/><text x="316" y="70" font-family="IBM Plex Mono" font-size="11" fill="#9C92A4">4 w</text>
-            <rect class="grow" x="215" y="96" width="163" height="18" rx="3" fill="#C108AB"/><text x="386" y="110" font-family="IBM Plex Mono" font-size="11" fill="#9C92A4">7 w</text>
-            <rect class="grow" x="215" y="136" width="116" height="18" rx="3" fill="#E040C8"/><text x="339" y="150" font-family="IBM Plex Mono" font-size="11" fill="#9C92A4">5 w</text>
-            <rect class="grow" x="215" y="176" width="163" height="18" rx="3" fill="#E040C8"/><text x="386" y="190" font-family="IBM Plex Mono" font-size="11" fill="#9C92A4">7 w</text>
-            <rect class="grow" x="215" y="216" width="186" height="18" rx="3" fill="#12A594"/><text x="409" y="230" font-family="IBM Plex Mono" font-size="11" fill="#9C92A4">8 w</text>
+            <rect class="grow" x="215" y="16" width="70" height="18" rx="3" fill="#C6BBB9"/><text x="293" y="30" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">3 w</text>
+            <rect class="grow" x="215" y="56" width="93" height="18" rx="3" fill="#6E0A63"/><text x="316" y="70" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">4 w</text>
+            <rect class="grow" x="215" y="96" width="163" height="18" rx="3" fill="#B0089A"/><text x="386" y="110" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">7 w</text>
+            <rect class="grow" x="215" y="136" width="116" height="18" rx="3" fill="#C963AC"/><text x="339" y="150" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">5 w</text>
+            <rect class="grow" x="215" y="176" width="163" height="18" rx="3" fill="#C963AC"/><text x="386" y="190" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">7 w</text>
+            <rect class="grow" x="215" y="216" width="186" height="18" rx="3" fill="#0E8577"/><text x="409" y="230" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">8 w</text>
           </g>
-          <g font-family="IBM Plex Mono" font-size="11" fill="#F4EFEE">
+          <g font-family="IBM Plex Mono" font-size="11" fill="#17141A">
             <text x="0" y="272">TOTAL</text><text x="215" y="272" font-weight="500">34 weeks</text>
-            <text x="300" y="272" fill="#6C6274">· 8 months from approval to arrival</text>
+            <text x="300" y="272" fill="#8C838B">· 8 months from approval to arrival</text>
           </g>
         </svg>
       </div></div>
@@ -428,21 +442,21 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
         <div class="fig">
           <div class="cap"><b>Add a border, then add China</b><i>Four layers of friction</i></div>
           <svg viewBox="0 0 560 300" role="img" aria-label="Stacked friction layers: single market, cross-border, China, and the three compounding">
-            <g font-family="DM Sans" font-size="12" fill="#F4EFEE">
-              <rect x="0" y="0" width="560" height="58" rx="10" fill="#1D1723" stroke="#2C2334"/>
-              <text x="20" y="26" font-family="IBM Plex Mono" font-size="10" fill="#E040C8">L1 · ONE MARKET</text>
+            <g font-family="DM Sans" font-size="12" fill="#17141A">
+              <rect x="0" y="0" width="560" height="58" rx="10" fill="#EAE3E1" stroke="#DED5D3"/>
+              <text x="20" y="26" font-family="IBM Plex Mono" font-size="10" fill="#C963AC">L1 · ONE MARKET</text>
               <text x="20" y="46">Name the companies, the people, the range, and the owner.</text>
-              <rect x="16" y="66" width="544" height="58" rx="10" fill="#241B2A" stroke="#3A2D45"/>
-              <text x="36" y="92" font-family="IBM Plex Mono" font-size="10" fill="#E040C8">L2 · ACROSS A BORDER</text>
+              <rect x="16" y="66" width="544" height="58" rx="10" fill="#F1EBE9" stroke="#C6BBB9"/>
+              <text x="36" y="92" font-family="IBM Plex Mono" font-size="10" fill="#C963AC">L2 · ACROSS A BORDER</text>
               <text x="36" y="112">Two band systems, net against gross. The mandate travels worst.</text>
-              <rect x="32" y="132" width="528" height="58" rx="10" fill="#2E2135" stroke="#4A3757"/>
-              <text x="52" y="158" font-family="IBM Plex Mono" font-size="10" fill="#E040C8">L3 · CHINA ON TOP</text>
+              <rect x="32" y="132" width="528" height="58" rx="10" fill="#F7F0F5" stroke="#E5D2DE"/>
+              <text x="52" y="158" font-family="IBM Plex Mono" font-size="10" fill="#C963AC">L3 · CHINA ON TOP</text>
               <text x="52" y="178">Who holds the P&amp;L, who pays above the group, who else is circling.</text>
-              <rect x="48" y="198" width="512" height="58" rx="10" fill="#3A1F42" stroke="#6B3A78"/>
-              <text x="68" y="224" font-family="IBM Plex Mono" font-size="10" fill="#FFB8EE">L4 · THEY COMPOUND</text>
+              <rect x="48" y="198" width="512" height="58" rx="10" fill="#F2E4EE" stroke="#DCC3D3"/>
+              <text x="68" y="224" font-family="IBM Plex Mono" font-size="10" fill="#8E0578">L4 · THEY COMPOUND</text>
               <text x="68" y="244">A survey range, a mandate from abroad, one approach, made once.</text>
             </g>
-            <text x="48" y="284" font-family="IBM Plex Mono" font-size="10" fill="#6C6274">each layer narrows the population and raises the cost of a wrong move</text>
+            <text x="48" y="284" font-family="IBM Plex Mono" font-size="10" fill="#8C838B">each layer narrows the population and raises the cost of a wrong move</text>
           </svg>
         </div>
       </div>
@@ -450,7 +464,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 
     <div class="grid2 reveal" style="margin-top:38px;align-items:center">
       <div style="border-radius:14px;overflow:hidden;border:1px solid var(--line)">
-        <img src="/img/scorecard-desk.jpg" alt="Printed scorecards and a market map on a desk" style="width:100%;height:100%;object-fit:cover">
+        <img src="/img/scorecard-desk-light.jpg" alt="Printed scorecards and a market map on a desk" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div>
         <p class="kicker">Field note</p>
@@ -461,11 +475,62 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
     </div>
   </div>
 </section>
+<!-- WHAT CHANGES -->
+<section id="changes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">04 · What the year changes</p>
+      <h2>Four things change between February and December, and each one decides whether the appointment is filled and whether the person stays</h2>
+      <p class="lede" style="margin-top:16px">The programme is not a certificate and not a set of slides. Every session ends with a document for your own open vacancy, written in the session and reviewed by a second company before you leave; by December a company holds twenty-five of them.</p>
+    </div>
+
+    <div class="grid4 reveal">
+      <div class="card">
+        <div class="n">01 · THE POPULATION</div>
+        <h3 style="font-size:20px;margin-bottom:10px">The vacancy becomes a defined population</h3>
+        <p>You leave able to state how many people in the market could do the work, which organisations employ them, how deep each bench runs, and what each is paid. The shortlist stops being a matter of who applied or who someone happened to know.</p>
+        <span class="tag">You hold: the count</span>
+      </div>
+      <div class="card">
+        <div class="n">02 · THE PRICE</div>
+        <h3 style="font-size:20px;margin-bottom:10px">The number is settled before the negotiation</h3>
+        <p>A band built from named companies, on both sides of the border, net and gross, with a written rule for the exception. The most expensive outcome in these searches is not the fee — it is a settlement above the band that resets the price of every hire after it.</p>
+        <span class="tag">You hold: the band and the rule</span>
+      </div>
+      <div class="card">
+        <div class="n">03 · THE DECISION</div>
+        <h3 style="font-size:20px;margin-bottom:10px">One owner, one document, one hire</h3>
+        <p>The mandate names the person who decides and states what the new executive owns in the first ninety days. Panels that were producing three different hires from three different readings of the role stop doing it, because there is one page to disagree with.</p>
+        <span class="tag">You hold: the mandate</span>
+      </div>
+      <div class="card">
+        <div class="n">04 · THE INSTRUMENTS</div>
+        <h3 style="font-size:20px;margin-bottom:10px">The work stays in the company</h3>
+        <p>Mandate template, market map, compensation band, interview scorecard, reference script and six AI packs. The next three senior appointments start from these rather than from an empty page — which is the difference between buying a result and building a capability.</p>
+        <span class="tag">You hold: the instruments</span>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:38px">
+      <p class="kicker">The change, side by side</p>
+      <table class="t">
+        <tr><th></th><th style="width:40%">Before the year</th><th>After the year</th></tr>
+        <tr><td>01</td><td>The population is a phrase: there must be someone in China who can do this.</td><td>The population is a count, with the organisations and the bench depth written down.</td></tr>
+        <tr><td>02</td><td>The shortlist is whoever applied, or whoever the network already knew.</td><td>The shortlist is drawn from the map, including the people who are not applying.</td></tr>
+        <tr><td>03</td><td>The range comes from a survey that the companies paying above it did not answer.</td><td>The band is constructed from named employers, across the border, on a net and a gross basis.</td></tr>
+        <tr><td>04</td><td>Three people believe they own the decision, and three lists are rejected.</td><td>One mandate, one owner, and a page the board can approve or refuse.</td></tr>
+        <tr><td>05</td><td>The approach is made in a week, by whoever is available, as a pitch.</td><td>The approach is written once, in the candidate's language, and paced over weeks.</td></tr>
+        <tr><td>06</td><td>The first ninety days are discussed after the person arrives.</td><td>The first ninety days are written before the first name is spoken.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- PROGRAMME -->
 <section id="programme">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">04 · The programme</p>
+      <p class="kicker">05 · The programme</p>
       <h2>Five modules, in the order in which a search is actually conducted</h2>
       <p class="lede" style="margin-top:16px">The first module concerns the definition of the appointment; the fifth concerns the arrival of the person appointed. A company may join for one module or for all five. Every session is ninety minutes, live, cameras on, with one page produced for your own vacancy.</p>
     </div>
@@ -478,21 +543,21 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
         <h3 style="margin-bottom:18px">Same structure every session, so the room knows what to expect</h3>
         <svg viewBox="0 0 560 150" role="img" aria-label="Timeline of a ninety minute session" style="width:100%;height:auto">
           <g>
-            <rect x="0" y="40" width="68" height="26" rx="4" fill="#760568"/><text x="34" y="57" font-family="IBM Plex Mono" font-size="9" fill="#fff" text-anchor="middle">0–10</text>
-            <rect x="72" y="40" width="128" height="26" rx="4" fill="#C108AB"/><text x="136" y="57" font-family="IBM Plex Mono" font-size="9" fill="#fff" text-anchor="middle">10–30</text>
-            <rect x="204" y="40" width="128" height="26" rx="4" fill="#E040C8"/><text x="268" y="57" font-family="IBM Plex Mono" font-size="9" fill="#0A090C" text-anchor="middle">30–50</text>
-            <rect x="336" y="40" width="156" height="26" rx="4" fill="#12A594"/><text x="414" y="57" font-family="IBM Plex Mono" font-size="9" fill="#04211E" text-anchor="middle">50–80</text>
-            <rect x="496" y="40" width="64" height="26" rx="4" fill="#3A2D45"/><text x="528" y="57" font-family="IBM Plex Mono" font-size="9" fill="#D9D1D6" text-anchor="middle">80–90</text>
+            <rect x="0" y="40" width="68" height="26" rx="4" fill="#6E0A63"/><text x="34" y="57" font-family="IBM Plex Mono" font-size="9" fill="#fff" text-anchor="middle">0–10</text>
+            <rect x="72" y="40" width="128" height="26" rx="4" fill="#B0089A"/><text x="136" y="57" font-family="IBM Plex Mono" font-size="9" fill="#fff" text-anchor="middle">10–30</text>
+            <rect x="204" y="40" width="128" height="26" rx="4" fill="#C963AC"/><text x="268" y="57" font-family="IBM Plex Mono" font-size="9" fill="#FFFFFF" text-anchor="middle">30–50</text>
+            <rect x="336" y="40" width="156" height="26" rx="4" fill="#0E8577"/><text x="414" y="57" font-family="IBM Plex Mono" font-size="9" fill="#0B3B34" text-anchor="middle">50–80</text>
+            <rect x="496" y="40" width="64" height="26" rx="4" fill="#C6BBB9"/><text x="528" y="57" font-family="IBM Plex Mono" font-size="9" fill="#4C454C" text-anchor="middle">80–90</text>
           </g>
-          <g font-family="DM Sans" font-size="11" fill="#9C92A4">
+          <g font-family="DM Sans" font-size="11" fill="#6E666D">
             <text x="0" y="88">The failure</text><text x="0" y="104">and its cost</text>
             <text x="72" y="88">The mechanism</text><text x="72" y="104">one real search</text>
             <text x="204" y="88">Two practices</text><text x="204" y="104">compared</text>
             <text x="336" y="88">You write it for your</text><text x="336" y="104">own vacancy</text>
             <text x="496" y="88">Peer</text><text x="496" y="104">review</text>
           </g>
-          <line x1="0" y1="126" x2="560" y2="126" stroke="#2C2334"/>
-          <text x="560" y="144" font-family="IBM Plex Mono" font-size="10" fill="#6C6274" text-anchor="end">15 companies · one page out · no selling</text>
+          <line x1="0" y1="126" x2="560" y2="126" stroke="#DED5D3"/>
+          <text x="560" y="144" font-family="IBM Plex Mono" font-size="10" fill="#8C838B" text-anchor="end">15 companies · one page out · no selling</text>
         </svg>
       </div>
 
@@ -500,7 +565,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
         <p class="kicker">What you leave with</p>
         <div class="card" style="padding:24px">
           <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
-            <svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="32" fill="none" stroke="#2C2334" stroke-width="8"/><circle id="ring" cx="38" cy="38" r="32" fill="none" stroke="#C108AB" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 38 38)"/></svg>
+            <svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="32" fill="none" stroke="#DED5D3" stroke-width="8"/><circle id="ring" cx="38" cy="38" r="32" fill="none" stroke="#B0089A" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 38 38)"/></svg>
             <div><b class="mono" id="ringText" style="font-size:22px">0/5</b><p class="small">documents, one per module</p></div>
           </div>
           <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px;color:var(--ink2)">
@@ -520,7 +585,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <section id="assess">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">05 · Assessment</p>
+      <p class="kicker">06 · Assessment</p>
       <h2>Fifteen questions about the vacancy you have open, scored across the five modules</h2>
       <p class="lede" style="margin-top:16px">Answer yes, partly or no. Nothing is stored and no contact details are asked for. The result is a maturity index out of 100, a profile across the five modules, and the session to begin with — not a score for its own sake, but a named gap you can act on.</p>
     </div>
@@ -531,8 +596,8 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
           <div class="cap"><b>Your search profile</b><i id="quizState">Not started</i></div>
           <svg id="radar" viewBox="0 0 400 318" role="img" aria-label="Radar chart of search maturity across five modules">
             <g id="radarGrid"></g>
-            <polygon id="radarShape" points="" fill="rgba(193,8,171,.28)" stroke="#E040C8" stroke-width="2"/>
-            <g id="radarLabels" font-family="DM Sans" font-size="10.5" fill="#9C92A4" text-anchor="middle"></g>
+            <polygon id="radarShape" points="" fill="rgba(176,8,154,.16)" stroke="#B0089A" stroke-width="2"/>
+            <g id="radarLabels" font-family="DM Sans" font-size="10.5" fill="#6E666D" text-anchor="middle"></g>
           </svg>
           <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px">
             <div><span class="mono" id="idxVal" style="font-size:34px;color:var(--ink)">—</span><span class="mono small"> /100</span><p class="small" style="margin-top:2px">maturity index</p></div>
@@ -548,7 +613,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <section id="packs">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">06 · AI packs</p>
+      <p class="kicker">07 · AI packs</p>
       <h2>Every instrument in the programme travels with a prompt pack you can run in your own model</h2>
       <p class="lede" style="margin-top:16px">Six packs, written as instructions for whatever assistant your company already uses — ChatGPT, Claude, Gemini, Copilot. Each one asks the model to produce the same artefact the session produces, from the material you paste in. They are yours to keep, inside the company and with the search partner you work with.</p>
     </div>
@@ -561,12 +626,12 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <section id="dates">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">07 · Calendar</p>
+      <p class="kicker">08 · Calendar</p>
       <h2>Twelve dates in 2027, the last Wednesday of each month, 09:00–10:30 Hong Kong</h2>
       <p class="lede" style="margin-top:16px">One module per date, in sequence; when the sequence concludes it begins again, so a company joining in September meets the February group a year later.</p>
     </div>
     <div class="reveal" id="cal"></div>
-    <div class="card reveal" style="margin-top:22px;border-color:#4A3757;background:linear-gradient(180deg,#1E1424,#120E15)">
+    <div class="card reveal" style="margin-top:22px;border-color:#E5D2DE;background:linear-gradient(180deg,#F9F0F6,#FFFFFF)">
       <div class="n">THE FIRST DATE · 24 FEBRUARY 2027</div>
       <h3 style="margin-bottom:10px">Modules one and two in a single sitting</h3>
       <p style="color:var(--ink2)">The definition of the appointment, then the identification of who in China can do the work, inside ninety minutes. A company that wishes to attend once before joining should take this date rather than a single later session.</p>
@@ -579,38 +644,98 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <section id="fees">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">08 · Fees</p>
-      <h2>Three ways to join, priced per company rather than per seat</h2>
-      <p class="lede" style="margin-top:16px">Fees are charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. Up to three people from one company may attend a session; five on the year tier.</p>
+      <p class="kicker">09 · Fees and payment</p>
+      <h2>Three entry points, what each one includes, and the three questions companies use to choose between them</h2>
+      <p class="lede" style="margin-top:16px">Fees are charged to the company rather than to the person attending, invoiced in Hong Kong dollars and payable by bank transfer within thirty days. There is no placement fee, no commission and no per-seat charge; the fee buys the sessions and the documents, not a result that depends on a hire.</p>
     </div>
+
     <div class="grid3 reveal">
-      <div class="card">
+      <div class="card" style="display:flex;flex-direction:column">
         <div class="n">ONE SESSION</div>
-        <h3 style="margin-bottom:6px">HKD 18,000</h3>
-        <p class="small" style="margin-bottom:16px">a single session, any one of the twenty-five</p>
+        <p class="small fee-if" style="margin-bottom:6px">Choose this if you have one vacancy open now and want to see how the work is done before committing further.</p>
+        <h3 style="margin:10px 0 4px;font-size:26px">HKD 18,000</h3>
+        <p class="small" style="margin-bottom:16px">one session, any one of the twenty-five</p>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px;color:var(--ink2)">
-          <li>· Up to three people from your company</li><li>· The one-page document made in the session</li><li>· Recording and captions</li>
+          <li>· Up to three people from your company</li>
+          <li>· The one-page document made in the session</li>
+          <li>· Recording and captions</li>
         </ul>
-        <a class="btn ghost" href="#enrol" style="margin-top:20px;width:100%;justify-content:center">Enrol</a>
+        <p class="small" style="margin-top:14px;color:var(--muted)">Invoice HKD 18,000 · thirty days · bank transfer</p>
+        <div style="margin-top:auto;padding-top:18px"><a class="btn ghost" href="#enrol" style="width:100%;justify-content:center">Reserve a session</a></div>
       </div>
-      <div class="card" style="border-color:#6B3A78;background:linear-gradient(180deg,#25142C,#140E17)">
+      <div class="card" style="display:flex;flex-direction:column;border-color:#DCC3D3;background:linear-gradient(180deg,#FDF7FB,#FFFFFF)">
         <div class="n">ONE MODULE · MOST COMPANIES</div>
-        <h3 style="margin-bottom:6px">HKD 68,000</h3>
+        <p class="small fee-if" style="margin-bottom:6px">Choose this if one function is being rebuilt and you need the whole sequence for it, from the definition of the role to the approach.</p>
+        <h3 style="margin:10px 0 4px;font-size:26px">HKD 68,000</h3>
         <p class="small" style="margin-bottom:16px">five sessions, one module</p>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px;color:var(--ink2)">
-          <li>· The five sessions of one module</li><li>· Five documents, one per session</li><li>· One advisory call on a live vacancy</li><li>· The six AI packs, with updates</li>
+          <li>· The five sessions of one module</li>
+          <li>· Five documents, one per session</li>
+          <li>· One advisory call on a live vacancy</li>
+          <li>· The six AI packs, with updates</li>
         </ul>
-        <a class="btn" href="#enrol" style="margin-top:20px;width:100%;justify-content:center">Enrol</a>
+        <p class="small" style="margin-top:14px;color:var(--muted)">Invoice HKD 68,000 · thirty days · bank transfer</p>
+        <div style="margin-top:auto;padding-top:18px"><a class="btn" href="#enrol" style="width:100%;justify-content:center">Reserve a module</a></div>
       </div>
-      <div class="card">
+      <div class="card" style="display:flex;flex-direction:column">
         <div class="n">ALL FIVE MODULES</div>
-        <h3 style="margin-bottom:6px">HKD 240,000</h3>
+        <p class="small fee-if" style="margin-bottom:6px">Choose this if two or more senior appointments will be made this year, or if hiring in China is becoming a standing capability rather than one search.</p>
+        <h3 style="margin:10px 0 4px;font-size:26px">HKD 240,000</h3>
         <p class="small" style="margin-bottom:16px">the year</p>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px;color:var(--ink2)">
-          <li>· All twenty-five sessions, any date</li><li>· Up to five people from your company</li><li>· Two advisory calls per quarter</li><li>· A review of one live search per quarter</li>
+          <li>· All twenty-five sessions, any date</li>
+          <li>· Up to five people from your company</li>
+          <li>· Two advisory calls per quarter</li>
+          <li>· A review of one live search per quarter</li>
         </ul>
-        <a class="btn ghost" href="#enrol" style="margin-top:20px;width:100%;justify-content:center">Enrol</a>
+        <p class="small" style="margin-top:14px;color:var(--muted)">Invoice HKD 240,000 · thirty days · bank transfer</p>
+        <div style="margin-top:auto;padding-top:18px"><a class="btn ghost" href="#enrol" style="width:100%;justify-content:center">Reserve the year</a></div>
       </div>
+    </div>
+
+    <div class="grid2 reveal" style="margin-top:40px">
+      <div>
+        <p class="kicker">The three questions</p>
+        <h3 style="margin-bottom:16px">How the choice is actually made</h3>
+        <div style="display:grid;gap:12px">
+          <div class="card" style="padding:18px 20px"><div class="mono small" style="color:var(--deep);letter-spacing:.12em">QUESTION 01</div><p style="margin-top:8px;color:var(--ink)">How many senior appointments will you make in the next twelve months?</p><p class="small" style="margin-top:6px">One, and only one: the single session is enough to see the standard applied to it.</p></div>
+          <div class="card" style="padding:18px 20px"><div class="mono small" style="color:var(--deep);letter-spacing:.12em">QUESTION 02</div><p style="margin-top:8px;color:var(--ink)">Is one function being rebuilt, or is the whole organisation hiring?</p><p class="small" style="margin-top:6px">One function: the module that covers it. Several functions: the year, because the modules depend on each other in sequence.</p></div>
+          <div class="card" style="padding:18px 20px"><div class="mono small" style="color:var(--deep);letter-spacing:.12em">QUESTION 03</div><p style="margin-top:8px;color:var(--ink)">Who else needs to be able to run this without you?</p><p class="small" style="margin-top:6px">If the answer is more than one person, the seats matter more than the sessions, and the year tier carries five.</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Payment and terms</p>
+        <h3 style="margin-bottom:16px">What the invoice covers, and what it does not</h3>
+        <div class="card" style="padding:24px">
+          <p class="mono small" style="color:var(--deep);letter-spacing:.12em">INCLUDED</p>
+          <ul style="list-style:none;padding:0;margin:10px 0 20px;display:grid;gap:8px;font-size:14.5px;color:var(--ink2)">
+            <li>· The sessions on the calendar, live, with cameras on</li>
+            <li>· The document produced in each session, for your own vacancy</li>
+            <li>· The recordings and captions for the companies that attended</li>
+            <li>· Seats for three people, five on the year tier — not priced per head</li>
+          </ul>
+          <p class="mono small" style="color:var(--deep);letter-spacing:.12em">NOT INCLUDED</p>
+          <ul style="list-style:none;padding:0;margin:10px 0 20px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)">
+            <li>· No placement fee, no commission, no success fee on a hire</li>
+            <li>· No retainer on top of the fee, and no per-seat charge for the second and third attendee</li>
+            <li>· Cancellation and transfer terms are stated on the invoice</li>
+          </ul>
+          <hr class="rule" style="margin:0 0 18px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <div><b style="font-size:15px">Invoiced by LYC Partners, Hong Kong</b><p class="small" style="margin-top:4px">HKD · thirty days · bank transfer</p></div>
+            <a class="btn" href="#enrol">Request an invoice</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:40px;border-radius:16px;background:#17141A;color:#F6F1F3;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:1.4fr .6fr;gap:26px;align-items:center">
+      <div>
+        <p class="mono" style="font-size:11px;letter-spacing:.16em;color:#E7C7E0;margin:0 0 10px">THE FIRST DATE · 24 FEBRUARY 2027</p>
+        <h3 style="font-size:clamp(21px,2.4vw,28px);margin-bottom:10px">Modules one and two in one sitting — the date most companies take first</h3>
+        <p style="color:#CFC6CD;font-size:15.5px;margin:0">The appointment is defined, then the population that can do the work is identified, inside the same ninety minutes. A company that wants to see the standard before committing to a module should take this date.</p>
+      </div>
+      <div style="text-align:right"><a class="btn" href="#enrol" style="background:#FFFFFF;color:#17141A">Book 24 February</a></div>
     </div>
   </div>
 </section>
@@ -620,16 +745,16 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
   <div class="wrap">
     <div class="grid2">
       <div class="reveal">
-        <p class="kicker">09 · Why us</p>
+        <p class="kicker">10 · Why us</p>
         <h2 style="margin-bottom:18px">We teach the standard because we run these searches</h2>
         <p class="lede">LYC Partners places people into senior roles across China and the region, and sits in the hiring conversation on the employer's side. That is the ground the material is taught from: the searches, the candidate assessments, the recorded interviews with executives who run China businesses. A company can check any of it against its own record.</p>
         <p class="lede" style="margin-top:14px">We teach the standard rather than sell around it, because a market that buys recruitment for search work is a market in which no search, including ours, can be conducted properly — and a company that knows the standard can hold us, and every other firm, to it.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn ghost" href="https://lyc-partners.ai" target="_blank" rel="noopener">lyc-partners.ai</a></div>
       </div>
       <div class="reveal" style="display:grid;gap:12px">
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">95%</b><span class="small">executive retention</span></div><div style="height:5px;border-radius:3px;background:#241B2A;margin-top:14px"><div style="width:95%;height:100%;border-radius:3px;background:var(--mag)"></div></div><p class="small" style="margin-top:10px">As published by LYC Partners on its cross-border placements.</p></div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">500+</b><span class="small">cross-border placements</span></div><div style="height:5px;border-radius:3px;background:#241B2A;margin-top:14px"><div style="width:82%;height:100%;border-radius:3px;background:var(--mag2)"></div></div><p class="small" style="margin-top:10px">Across APAC, with offices in Hong Kong and Shanghai.</p></div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">15+</b><span class="small">markets covered</span></div><div style="height:5px;border-radius:3px;background:#241B2A;margin-top:14px"><div style="width:64%;height:100%;border-radius:3px;background:var(--teal)"></div></div><p class="small" style="margin-top:10px">The network the searches are run through.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">95%</b><span class="small">executive retention</span></div><div style="height:5px;border-radius:3px;background:#F1EBE9;margin-top:14px"><div style="width:95%;height:100%;border-radius:3px;background:var(--mag)"></div></div><p class="small" style="margin-top:10px">As published by LYC Partners on its cross-border placements.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">500+</b><span class="small">cross-border placements</span></div><div style="height:5px;border-radius:3px;background:#F1EBE9;margin-top:14px"><div style="width:82%;height:100%;border-radius:3px;background:var(--mag2)"></div></div><p class="small" style="margin-top:10px">Across APAC, with offices in Hong Kong and Shanghai.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">15+</b><span class="small">markets covered</span></div><div style="height:5px;border-radius:3px;background:#F1EBE9;margin-top:14px"><div style="width:64%;height:100%;border-radius:3px;background:var(--teal)"></div></div><p class="small" style="margin-top:10px">The network the searches are run through.</p></div>
       </div>
     </section>
 
@@ -638,7 +763,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
   <div class="wrap">
     <div class="grid2">
       <div class="reveal">
-        <p class="kicker">10 · Enrolment</p>
+        <p class="kicker">11 · Enrolment</p>
         <h2 style="margin-bottom:16px">Register your company for a date</h2>
         <p class="lede">The company registers and the company pays. You will receive an invoice and the joining link within two working days; if the date is full, the next available date is offered.</p>
         <div style="margin-top:26px;display:grid;gap:14px">
@@ -650,13 +775,13 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
       <div class="reveal">
         <div class="card" style="padding:26px">
           <form id="reg">
-            <label class="small">Company</label><input name="org" required placeholder="Company name" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-family:var(--sans);font-size:15px">
-            <label class="small">Your name</label><input name="name" required placeholder="Full name" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px">
-            <label class="small">Your role</label><select name="role" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px"><option>CHRO</option><option>HR director</option><option>Talent / recruitment lead</option><option>Hiring manager</option><option>Other</option></select>
-            <label class="small">Work email</label><input name="email" type="email" required placeholder="name@company.com" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px">
-            <label class="small">Which date</label><select name="date_choice" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px"><option>24 Feb 2027 — Modules 1 and 2</option><option>31 Mar 2027 — Module 2</option><option>Later in 2027</option><option>Undecided</option></select>
-            <label class="small">What you are buying</label><select name="enrolment" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px"><option>One session — HKD 18,000</option><option>One module — HKD 68,000</option><option>All five modules — HKD 240,000</option><option>Undecided</option></select>
-            <label class="small">The vacancy you would work on</label><input name="vacancy" placeholder="Job title, city, how long it has been open" style="width:100%;margin:6px 0 14px;background:#0E0B11;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px">
+            <label class="small">Company</label><input name="org" required placeholder="Company name" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-family:var(--sans);font-size:15px">
+            <label class="small">Your name</label><input name="name" required placeholder="Full name" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px">
+            <label class="small">Your role</label><select name="role" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px"><option>CHRO</option><option>HR director</option><option>Talent / recruitment lead</option><option>Hiring manager</option><option>Other</option></select>
+            <label class="small">Work email</label><input name="email" type="email" required placeholder="name@company.com" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px">
+            <label class="small">Which date</label><select name="date_choice" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px"><option>24 Feb 2027 — Modules 1 and 2</option><option>31 Mar 2027 — Module 2</option><option>Later in 2027</option><option>Undecided</option></select>
+            <label class="small">What you are buying</label><select name="enrolment" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px"><option>One session — HKD 18,000</option><option>One module — HKD 68,000</option><option>All five modules — HKD 240,000</option><option>Undecided</option></select>
+            <label class="small">The vacancy you would work on</label><input name="vacancy" placeholder="Job title, city, how long it has been open" style="width:100%;margin:6px 0 14px;background:#FBFAF9;border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:15px">
             <p id="regerr" style="display:none;color:#FF8A80;font-size:13.5px;margin:0 0 10px"></p>
             <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:6px">Send request</button>
           </form>
@@ -674,7 +799,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <!-- FAQ -->
 <section id="faq" style="border-bottom:0">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="kicker">11 · Questions</p><h2>The questions people ask before joining</h2></div>
+    <div class="sec-head reveal"><p class="kicker">12 · Questions</p><h2>The questions people ask before joining</h2></div>
     <div class="reveal" style="display:grid;gap:10px">
       <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Is this a course?</summary><p style="margin-top:10px;color:var(--muted)">No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
       <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Who should attend from one company?</summary><p style="margin-top:10px;color:var(--muted)">The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
@@ -689,7 +814,7 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 <footer style="padding:44px 0 60px">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
     <div>
-      <div class="logo" style="margin-bottom:10px"><svg class="mk" viewBox="0 0 32 32"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#C108AB" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#E040C8"/></svg><span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span></div>
+      <div class="logo" style="margin-bottom:10px"><svg class="mk" viewBox="0 0 32 32"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#B0089A" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#C963AC"/></svg><span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span></div>
       <p class="small">Hong Kong · Shanghai · no selling takes place during a session.</p>
     </div>
     <p class="small mono" style="letter-spacing:.12em">© 2026 LYC PARTNERS · <a href="https://lyc-partners.ai" target="_blank" rel="noopener" style="color:var(--muted)">lyc-partners.ai</a></p>
@@ -819,7 +944,7 @@ quizEl.innerHTML=QS.map((q,i)=>`
   <div style="display:flex;gap:12px"><span class="mono" style="font-size:11px;color:var(--mag2);padding-top:3px">${String(i+1).padStart(2,'0')}</span>
   <div style="flex:1"><p style="font-size:15px;color:var(--ink2)">${q[0]}</p>
   <div style="display:flex;gap:8px;margin-top:10px" data-i="${i}">
-    ${["Yes","Partly","No"].map((l,k)=>`<button type="button" class="qa" data-v="${k}" style="background:#0E0B11;border:1px solid var(--line);color:var(--muted);border-radius:100px;padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:var(--sans)">${l}</button>`).join('')}
+    ${["Yes","Partly","No"].map((l,k)=>`<button type="button" class="qa" data-v="${k}" style="background:#FBFAF9;border:1px solid var(--line);color:var(--muted);border-radius:100px;padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:var(--sans)">${l}</button>`).join('')}
   </div></div></div></div>`).join('');
 
 /* radar scaffolding */
@@ -827,8 +952,8 @@ const C={x:200,y:156,r:100};
 const ang=i=>(-90+i*72)*Math.PI/180;
 const pt=(i,f)=>[C.x+Math.cos(ang(i))*C.r*f,C.y+Math.sin(ang(i))*C.r*f];
 let grid='';
-[.25,.5,.75,1].forEach(f=>{grid+=`<polygon points="${[0,1,2,3,4].map(i=>pt(i,f).join(',')).join(' ')}" fill="none" stroke="#2C2334"/>`;});
-[0,1,2,3,4].forEach(i=>{const p=pt(i,1);grid+=`<line x1="${C.x}" y1="${C.y}" x2="${p[0]}" y2="${p[1]}" stroke="#2C2334"/>`;});
+[.25,.5,.75,1].forEach(f=>{grid+=`<polygon points="${[0,1,2,3,4].map(i=>pt(i,f).join(',')).join(' ')}" fill="none" stroke="#DED5D3"/>`;});
+[0,1,2,3,4].forEach(i=>{const p=pt(i,1);grid+=`<line x1="${C.x}" y1="${C.y}" x2="${p[0]}" y2="${p[1]}" stroke="#DED5D3"/>`;});
 document.getElementById('radarGrid').innerHTML=grid;
 const SHORT=["Definition","Population","Price","Authority","Approach"];
 document.getElementById('radarLabels').innerHTML=SHORT.map((n,i)=>{const p=pt(i,1.26);const a=i===0?'middle':(i<3?'start':'end');return `<text x="${p[0]}" y="${p[1]+3}" text-anchor="${a}">${n}</text>`}).join('');
@@ -847,14 +972,14 @@ function paint(){
   document.getElementById('weakVal').textContent='Module '+(w+1)+' · '+MODNAMES[w];
   const first={1:"24 Feb 2027",2:"24 Feb 2027",3:"31 Mar 2027",4:"28 Apr 2027",5:"26 May 2027"}[w+1];
   document.getElementById('advice').innerHTML=answered<15
-    ? `Provisional profile after ${answered} answers. The gap is widest in <b style="color:#E040C8">Module ${w+1}</b>.`
-    : `The widest gap is <b style="color:#E040C8">Module ${w+1} — ${MODNAMES[w]}</b>. Begin on ${first}.`;
+    ? `Provisional profile after ${answered} answers. The gap is widest in <b style="color:#C963AC">Module ${w+1}</b>.`
+    : `The widest gap is <b style="color:#C963AC">Module ${w+1} — ${MODNAMES[w]}</b>. Begin on ${first}.`;
 }
 quizEl.addEventListener('click',e=>{
   const b=e.target.closest('.qa'); if(!b)return;
   const i=+b.parentElement.dataset.i;
   ans[i]=+b.dataset.v;
-  [...b.parentElement.children].forEach(c=>{const on=c===b;c.style.background=on?'#C108AB':'#0E0B11';c.style.borderColor=on?'#C108AB':'#2C2334';c.style.color=on?'#fff':'#9C92A4';});
+  [...b.parentElement.children].forEach(c=>{const on=c===b;c.style.background=on?'#17141A':'#FBFAF9';c.style.borderColor=on?'#17141A':'#DED5D3';c.style.color=on?'#fff':'#6E666D';});
   paint();
 });
 
