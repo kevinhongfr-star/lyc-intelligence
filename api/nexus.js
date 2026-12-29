@@ -421,9 +421,11 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
       <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div><div class="t">Custom · OpenAI-compatible</div><div class="d">Azure, vLLM, your own gateway — any /chat/completions endpoint</div></div><div class="rt"><span class="pill">Advanced</span></div></div>
       <div class="opt" data-p="anthropic" onclick="pickProvider(this,'anthropic')"><div><div class="t">Anthropic · Google</div><div class="d">Blocked from browsers by their CORS policy — needs our relay</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
 
+      <div id="keyFields">
       <div class="field" style="margin-top:14px"><label>Base URL</label><input type="text" id="cBase" value="https://api.openai.com/v1"></div>
       <div class="field"><label>Model</label><input type="text" id="cModel" value="gpt-4o-mini"></div>
       <div class="field"><label>API key</label><input type="password" id="cKey" placeholder="sk-…" autocomplete="off"></div>
+      </div>
       <p class="note" id="cNote">Stored in this browser only. Nothing is sent anywhere except your chosen provider.</p>
     </div>
     <div class="sh-f">
@@ -552,10 +554,14 @@ function loadLLM(){
 function syncFields(){
   var b=document.getElementById('cBase'), m=document.getElementById('cModel'), k=document.getElementById('cKey');
   if(b) b.value=S.base; if(m) m.value=S.model; if(k&&S.key) k.value=S.key;
+  var kf=document.getElementById('keyFields');
+  if(kf) kf.style.display=(S.provider==='lyc'?'none':'block');
   var opts=document.querySelectorAll('.opt');
   for(var i=0;i<opts.length;i++) opts[i].className='opt'+(opts[i].getAttribute('data-p')===S.provider?' on':'');
 }
 function pickProvider(el,p){
+  var kf=document.getElementById('keyFields');
+  if(kf) kf.style.display=(S.provider==='lyc'?'none':'block');
   var opts=document.querySelectorAll('.opt');
   for(var i=0;i<opts.length;i++) opts[i].className='opt';
   el.className='opt on';
