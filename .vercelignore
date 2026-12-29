@@ -1,0 +1,6 @@
+# The Hobby plan caps a deployment at 12 serverless functions.
+# These two files were superseded by api/tea/[action].js (which serves the same
+# /api/tea/advisors and /api/tea/apply URLs from api/_lib/tea/), so they are kept
+# in the repository but not deployed.
+api/tea/advisors.js
+api/tea/apply.js
