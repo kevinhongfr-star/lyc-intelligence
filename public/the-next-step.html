@@ -252,6 +252,12 @@ select option{background:#241626;color:#fff}
 .done{display:none;font-size:14px;color:#E8A9DE;line-height:1.6}
 .done.on{display:block}
 
+.after{margin-top:26px;padding-top:22px;border-top:1px solid #3A2A3E}
+.after p.mono{color:#8E7E8C;margin-bottom:14px}
+.after ol{list-style:none;counter-reset:a;display:grid;gap:12px}
+.after li{counter-increment:a;font-size:13.5px;line-height:1.6;color:#B9ACB6;padding-left:26px;position:relative}
+.after li:before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#E8A9DE}
+.after b{color:#EFE9EC;font-weight:500}
 /* ---------- footer ---------- */
 footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px}
@@ -270,6 +276,15 @@ footer a:hover{color:var(--ink)!important}
 .glance p.eyebrow{margin-bottom:12px}
 .glance p:last-child{font-size:15.5px;line-height:1.65;color:var(--soft)}
 @media(max-width:820px){.glance{grid-template-columns:1fr}.glance>div{border-right:0;border-bottom:1px solid var(--line);padding:24px 0}.glance>div:last-child{border-bottom:0}}
+/* ---------- mobile dock ---------- */
+.dock{display:none}
+@media(max-width:620px){
+  .dock{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(247,245,241,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px 18px;transform:translateY(115%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .dock.on{transform:none}
+  .dock span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);line-height:1.5}
+  .dock .btn{padding:11px 16px;font-size:13px;white-space:nowrap}
+  body{padding-bottom:64px}
+}
 /* ---------- figures ---------- */
 .fig{background:#fff;border:1px solid var(--line);padding:26px 26px 22px}
 .fig.flat{background:transparent}
@@ -1241,6 +1256,14 @@ footer a:hover{color:var(--ink)!important}
         <div class="field"><label for="w">What are you deciding?</label><textarea id="w" name="what" placeholder="One or two lines. A new job, a bigger one, a move into China, or a plan for the next ten years."></textarea></div>
         <button class="btn" type="submit">Send the application</button>
         <p class="fine">Sending opens a pre-addressed email from your own account. Nothing is stored on this page.</p>
+        <div class="after">
+          <p class="mono">If you send four lines</p>
+          <ol>
+            <li><b>A reply within two working days</b> from a partner, with one question back if the answer changes which morning suits you.</li>
+            <li><b>An invoice and a place</b> if the room is right; a straight no and a suggestion if it is not.</li>
+            <li><b>The twelve questions by email</b>, four minutes of your time, so you arrive with the page half-written.</li>
+          </ol>
+        </div>
         <p class="done" id="done">Your email app should have opened with the details in it. If it did not, write to <a href="mailto:contact@lyc-partners.ai" style="color:#fff;text-decoration:underline">contact@lyc-partners.ai</a> with the same four lines.</p>
       </form>
     </div>
@@ -1248,6 +1271,11 @@ footer a:hover{color:var(--ink)!important}
 </section>
 
 </main>
+
+<div class="dock" id="dock">
+  <span>Shanghai · 5–7 January<br>12 places a morning</span>
+  <a class="btn" href="#apply">Request a place</a>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1286,6 +1314,14 @@ footer a:hover{color:var(--ink)!important}
     },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
     Array.prototype.forEach.call(rv,function(el){ io.observe(el); });
   } else { Array.prototype.forEach.call(rv,function(el){ el.classList.add('in'); }); }
+
+  var dock=document.getElementById('dock'), applySec=document.getElementById('apply');
+  function dockState(){
+    if(!dock) return;
+    var near=applySec? (applySec.getBoundingClientRect().top < window.innerHeight-80) : false;
+    if(window.scrollY>700 && !near){ dock.classList.add('on'); } else { dock.classList.remove('on'); }
+  }
+  window.addEventListener('scroll',dockState,{passive:true}); dockState();
 
   var f=document.getElementById('appForm');
   if(f){
