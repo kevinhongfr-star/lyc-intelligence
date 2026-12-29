@@ -1,4 +1,6 @@
 import crypto from 'crypto';
+import { INDEX } from '../nexus-engine/_build/index.mjs';
+import { CORE } from '../nexus-engine/_build/system.mjs';
 
 // NEXUS 2.0 members page. One shared code, server-side check, 30-day cookie.
 const PASS_HASH = '2b3576320ead277aa5f13d452ef55e30f1d448748fdc30447c50a2f69b371b1f';
@@ -411,7 +413,8 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   <div class="sheet">
     <div class="sh-h"><div class="t">Connect a model</div><button class="x" onclick="closeModal('connectModal')">×</button></div>
     <div class="sh-b">
-      <div class="opt on" data-p="openai" onclick="pickProvider(this,'openai')"><div><div class="t">OpenAI</div><div class="d">api.openai.com · works directly from the browser</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
+      <div class="opt on" data-p="lyc" onclick="pickProvider(this,'lyc')"><div><div class="t">NEXUS · the LYC model</div><div class="d">The engine in the repo, read through the library. No key needed</div></div><div class="rt"><span class="pill ok">Default</span></div></div>
+      <div class="opt" data-p="openai" onclick="pickProvider(this,'openai')"><div><div class="t">OpenAI</div><div class="d">api.openai.com · works directly from the browser</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
       <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div><div class="t">OpenRouter</div><div class="d">One key, most models including Claude and Gemini</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
       <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div><div class="t">Doubao · Volcengine Ark</div><div class="d">OpenAI-compatible endpoint · your own Doubao key</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
       <div class="opt" data-p="coze" onclick="pickProvider(this,'coze')"><div><div class="t">Coze</div><div class="d">Bots on Coze speak their own API — needs a small adapter</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
@@ -459,7 +462,7 @@ Content-Type: application/json
 <script>
 /* ---------- state ---------- */
 var LS_THEME='nx_theme', LS_LLM='nx_llm';
-var S={provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''};
+var S={provider:'lyc',base:'',model:'doubao-seed-1-6',key:''};
 
 /* ---------- orb ---------- */
 function orbSVG(size){
@@ -561,10 +564,15 @@ function pickProvider(el,p){
   if(p==='openai'){ b.value='https://api.openai.com/v1'; }
   if(p==='openrouter'){ b.value='https://openrouter.ai/api/v1'; }
   if(p==='anthropic'){ b.value='https://api.anthropic.com/v1'; }
+  if(p==='lyc'){ b.value='(server-side)'; document.getElementById('cModel').value='doubao-seed-1-6'; }
   if(p==='ark'){ b.value='https://ark.cn-beijing.volces.com/api/v3'; document.getElementById('cModel').value='doubao-seed-1-6'; }
   if(p==='coze'){ b.value='https://api.coze.cn/v3'; document.getElementById('cModel').value='bot_id_here'; }
   if(p==='coze'){
     document.getElementById('cNote').innerHTML='Coze bots are not OpenAI-shaped: the call is <b>POST /v3/chat</b> with a bot_id, then polling <b>/v3/chat/retrieve</b> and <b>/v3/conversation/message/list</b> for the reply. That is a 40-line adapter, not a setting. Fields are here so the shape is clear.';
+    return;
+  }
+  if(p==='lyc'){
+    document.getElementById('cNote').innerHTML='The LYC model runs on the live site: the stored engine prompt plus retrieval over the corpus, called through our own route. It needs no key, and it only works where the route exists — on <b>www.lyc-intelligence.app/Nexus</b>, not in this preview.';
     return;
   }
   if(p==='ark'){
@@ -580,6 +588,12 @@ function paintState(){
   var st=document.getElementById('llmState');
   var foot=document.getElementById('foot');
   if(!st) return;
+  if(S.provider==='lyc'){
+    st.textContent='LYC model · server-side';
+    st.className='sp';
+    if(foot) foot.innerHTML='<b>LYC model</b> · answers read the corpus · no key needed';
+    return;
+  }
   if(S.key){
     st.textContent='connected · '+S.model;
     st.className='sp';
@@ -736,7 +750,15 @@ function send(){
   addMsg('me',q);
   var intro=document.getElementById('intro');
   if(intro) intro.style.display='none';
-  if(S.key){ callLLM(q); } else { localAnswer(q); }
+  if(S.provider==='lyc'){
+    st.textContent='LYC model · server-side';
+    st.className='sp';
+    if(foot) foot.innerHTML='<b>LYC model</b> · answers read the corpus · no key needed';
+    return;
+  }
+  if(S.provider==='lyc'){ callLYC(q); }
+  else if(S.key){ callLLM(q); }
+  else { localAnswer(q); }
 }
 window.send=send;
 
@@ -767,6 +789,36 @@ function localAnswer(q){
     addMsg('nexus',r.t,r.s.concat(['Sample answer · connect a model to make this live']));
   },900);
 }
+
+function endpointURL(){
+  if(/\/Nexus\/?$/.test(location.pathname)) return location.pathname.replace(/\/$/,'');
+  return 'https://www.lyc-intelligence.app/Nexus';
+}
+
+function callLYC(q){
+  typing(); setSpeaking(true);
+  var p=buildSystem(q);
+  var hist=[{role:'user',content:q}];
+  var body={messages:hist,mode:MODE,ground:LIBONLY};
+  fetch(endpointURL(),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)})
+  .then(function(r){ return r.text().then(function(t){ return {ok:r.ok,status:r.status,t:t}; }); })
+  .then(function(res){
+    clearTyping(); setSpeaking(false);
+    var data={}; try{ data=JSON.parse(res.t); }catch(e){}
+    if(!res.ok||data.error){
+      var msg=(data&&data.message)?data.message:('The LYC model route answered '+res.status+'.');
+      addMsg('nexus','The LYC model is not reachable from here.\n\n'+msg+'\n\nIt runs on the live site, not in this preview build. Connect your own key below and this chat works anywhere.',['LYC model · not reachable']);
+      return;
+    }
+    var srcs=(data.sources&&data.sources.length)?data.sources.map(function(x){return x.title;}):['LYC model · '+((data.model)||'')];
+    addMsg('nexus',data.reply,srcs);
+  })
+  .catch(function(err){
+    clearTyping(); setSpeaking(false);
+    addMsg('nexus','The LYC model did not answer: '+err.message+'.\n\nThis is a preview build on a different host, so the server route does not exist here. On www.lyc-intelligence.app/Nexus it does.',['LYC model · not reachable']);
+  });
+}
+window.callLYC=callLYC;
 
 function callLLM(q){
   typing(); setSpeaking(true);
@@ -889,10 +941,135 @@ function loginPage(err) {
   return LOGIN.replace('__ERR__', err ? '<div class="err">' + err + '</div>' : '');
 }
 
+
+// ---------- NEXUS chat: retrieval over the engine corpus, then one model call ----------
+const STOPW = new Set('the a an and or of to in for on at by with is are was were be been being this that these those i you your my we our it its as from not no do does did what which who whom how why when where there their they he she them us can could should would will about into than then once if but so because just also more most other some such only own same very s t don now'.split(' '));
+const TALKS = Number(process.env.NEXUS_K || 6);
+
+function tokenise(text) {
+  const out = [];
+  const seen = new Set();
+  for (const w of String(text).toLowerCase().replace(/[^a-z0-9\s']/g, ' ').split(/\s+/)) {
+    if (w.length > 3 && !STOPW.has(w) && !seen.has(w)) { seen.add(w); out.push(w); }
+  }
+  return out;
+}
+
+function retrieve(query, k) {
+  const terms = tokenise(query);
+  if (!terms.length || !INDEX.docs.length) return [];
+  const idf = {};
+  const n = INDEX.n || INDEX.docs.length;
+  for (const t of terms) idf[t] = Math.log((n + 1) / ((INDEX.df[t] || 0) + 1));
+  const scored = [];
+  for (const d of INDEX.docs) {
+    let sc = 0;
+    for (const t of terms) if (INDEX.df[t] && d.tokens.indexOf(t) >= 0) sc += idf[t];
+    if (sc > 0) scored.push({ d, sc: sc / Math.sqrt(d.tokens.length + 12) });
+  }
+  scored.sort(function (a, b) { return b.sc - a.sc; });
+  return scored.slice(0, k).map(function (x) { return x.d; });
+}
+
+const MODES = {
+  advise: '\n\nMODE — ADVISE: you may recommend, but name the trade-off in the same breath and say when this belongs with the person\'s human advisor.',
+  plan: '\n\nMODE — PLAN: work on the engagement. Use GROW as the rail: where the person wants to end up, where they actually are, what the options are, what they will do first. Close with the single next action and the date it has to happen by.',
+  reflect: '\n\nMODE — REFLECT: do not advise. Reflect back what you heard in their words, name the pattern you notice, then ask one clean open question. Maximum 120 words. No lists, no recommendations.'
+};
+
+function buildChatSystem(mode, hits, ground) {
+  let sys = CORE + (MODES[mode] || MODES.advise);
+  sys += '\n\nEvery answer names its source in one line: the person\'s file, a session, or a written LYC note. Never invent numbers, names or outcomes.';
+  if (!hits.length) return sys;
+  sys += '\n\n' + (ground ? 'LIBRARY — the only material you may use:\n' : 'REFERENCE — material from the LYC corpus that bears on this:\n');
+  hits.forEach(function (h, i) {
+    const body = h.text.length > 1200 ? h.text.slice(0, 1200) + '…' : h.text;
+    sys += '[' + (i + 1) + '] ' + h.title + ' (' + h.src + ')\n' + body + '\n\n';
+  });
+  sys += ground
+    ? 'Answer only from the material above, citing it by its number and title. If it does not answer the question, say plainly that the corpus does not cover it, and stop.'
+    : 'Use the material above where it applies, and cite the number and title. If it is silent on the question, say so rather than filling the gap.';
+  return sys;
+}
+
+async function callModel(body) {
+  const base = (process.env.NEXUS_API_BASE || 'https://ark.cn-beijing.volces.com/api/v3').replace(/\/$/, '');
+  const key = process.env.NEXUS_API_KEY || '';
+  const model = process.env.NEXUS_MODEL || 'doubao-seed-1-6';
+  if (!key) return { error: 'not_configured', message: 'NEXUS_API_KEY is not set on this deployment.' };
+  const r = await fetch(base + '/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({
+      model: model,
+      messages: body.messages,
+      temperature: typeof body.temperature === 'number' ? body.temperature : 0.4,
+      max_tokens: body.max_tokens || 900
+    })
+  });
+  const text = await r.text();
+  if (!r.ok) return { error: 'upstream', status: r.status, message: text.slice(0, 400) };
+  let data = null;
+  try { data = JSON.parse(text); } catch (e) { return { error: 'upstream_parse' }; }
+  const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  return { reply: reply || '', model: (data && data.model) || model, usage: (data && data.usage) || null };
+}
+
+function readJson(req, limit) {
+  return new Promise(function (resolve, reject) {
+    let raw = '';
+    req.on('data', function (c) { raw += c; if (raw.length > limit) { req.destroy(); reject(new Error('too_large')); } });
+    req.on('end', function () { try { resolve(JSON.parse(raw || '{}')); } catch (e) { reject(new Error('bad_json')); } });
+    req.on('error', reject);
+  });
+}
+
+async function handleChat(req, res, authed) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  if (!authed) { res.statusCode = 401; res.end(JSON.stringify({ error: 'gate', message: 'Sign in first.' })); return; }
+  let body;
+  try { body = await readJson(req, 40000); }
+  catch (e) { res.statusCode = 400; res.end(JSON.stringify({ error: String(e.message) })); return; }
+
+  const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
+  const last = messages.length ? String(messages[messages.length - 1].content || '') : '';
+  if (!last.trim()) { res.statusCode = 400; res.end(JSON.stringify({ error: 'empty' })); return; }
+
+  const ground = body.ground === true;
+  const hits = retrieve(last, ground ? 6 : 3);
+  if (ground && !hits.length) {
+    res.statusCode = 200;
+    res.end(JSON.stringify({ reply: 'The corpus does not cover that. Nothing in the notes, the papers or the sessions answers it, and I will not fill the gap from memory.', sources: [], grounded: true, model: null }));
+    return;
+  }
+
+  const sys = buildChatSystem(body.mode, hits, ground);
+  const out = await callModel({ messages: [{ role: 'system', content: sys }].concat(messages), max_tokens: body.max_tokens });
+  if (out.error) {
+    res.statusCode = out.error === 'not_configured' ? 503 : 502;
+    res.end(JSON.stringify({ error: out.error, message: out.message || 'The model call failed.', sources: hits.map(function (h) { return { title: h.title, src: h.src }; }) }));
+    return;
+  }
+  res.statusCode = 200;
+  res.end(JSON.stringify({
+    reply: out.reply,
+    model: out.model,
+    usage: out.usage,
+    grounded: ground,
+    sources: hits.map(function (h) { return { title: h.title, src: h.src }; })
+  }));
+}
+
 export default (req, res) => {
   const cookie = req.headers.cookie || '';
   const hit = cookie.split(';').map(function (s) { return s.trim(); }).find(function (s) { return s.indexOf(COOKIE + '=') === 0; });
   const ok = hit && hit.slice(COOKIE.length + 1) === TOKEN;
+
+  // JSON POST = the advisor talking. Form POST = the gate. Same route, same function budget.
+  if (req.method === 'POST' && String(req.headers['content-type'] || '').indexOf('application/json') === 0) {
+    return handleChat(req, res, ok);
+  }
 
   if (req.method === 'POST') {
     let body = '';
