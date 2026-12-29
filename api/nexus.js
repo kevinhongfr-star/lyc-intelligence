@@ -473,32 +473,32 @@ html{-webkit-text-size-adjust:100%}
 <!-- ============ FIRST OPEN ============ -->
 <div class="first on" id="first">
   <div class="fw">
-    <div class="eyebrow">NEXUS 2.0 · LYC Partners</div>
+    <div class="eyebrow">NEXUS 2.0 · the companion for the LYC community</div>
     <h1>NEXUS 2.0</h1>
-    <div class="ld">The member app of LYC Partners. A private career advisor for executives already working with us — not a course, a degree, a job board, or a recruiter’s shortlist.</div>
+    <div class="ld">The companion for the community of leaders around LYC. It holds your file, knows what we have published and taught, and helps you decide what comes next — then opens the door. Not an internal search tool, not a job board, not a course.</div>
     <div class="fr">
       <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></div>
-      <div><b>Who it's for</b><span>CHROs, C-suite and senior leaders already inside LYC: Council and Academy members, GEA clients.</span></div>
+      <div><b>Who it's for</b><span>GEA clients, Council and Academy members, Next Step users, Leaders in Motion listeners and newsletter subscribers — and senior leaders deciding their next move.</span></div>
     </div>
     <div class="fr">
       <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg></div>
-      <div><b>What it is</b><span>One advisor that holds your file.</span></div>
+      <div><b>What it is</b><span>An agent that holds your own file, and has read the whole library.</span></div>
     </div>
     <div class="fr">
       <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
-      <div><b>How it works</b><span>It opens with what moved. You ask. It answers from your file.</span></div>
+      <div><b>How it works</b><span>It opens with what moved. You ask. It answers from your file and names the source.</span></div>
     </div>
     <div class="fr">
       <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div>
-      <div><b>What you get</b><span>You walk in prepared, not surprised.</span></div>
+      <div><b>What you get</b><span>One answer, then the door: the session, the paper, the advisor.</span></div>
     </div>
     <div class="fr">
       <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-      <div><b>What it isn’t</b><span>A course, a degree, a job board, a recruiter’s shortlist.</span></div>
+      <div><b>What it isn’t</b><span>An internal search tool, a client portal, a job board, a course.</span></div>
     </div>
     <div class="fb">
       <button class="btn w" onclick="closeFirst()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Start</button>
-      <div class="fn">Members only · no public sign-up</div>
+      <div class="fn">Community only · no public sign-up</div>
       <button class="gate" onclick="openApply()"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Request invitation</button>
     </div>
   </div>
@@ -534,22 +534,22 @@ html{-webkit-text-size-adjust:100%}
   <div class="hero">
     <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YtG0bnChgoTbm4xykQ8c5N69nEd" alt="">
     <div class="ov">
-      <div class="eyebrow">NEXUS 2.0 · the member app of LYC Partners</div>
-      <h1 class="disp">Your advisor</h1>
-      <div class="sub">For CHROs, C-suite and senior leaders already working with LYC. It remembers.</div>
+      <div class="eyebrow">NEXUS 2.0 · the companion for the LYC community</div>
+      <h1 class="disp">Your companion</h1>
+      <div class="sub">For GEA clients, Council and Academy members, Next Step users, listeners and subscribers. Senior leaders deciding what comes next. It remembers.</div>
     </div>
   </div>
 
   <div class="wrap section" data-col="main">
     <div class="shead anim" style="--i:1"><span class="n">I</span><h2>What this is</h2><span class="fill"></span></div>
     <div class="info anim" style="--i:2">
-      <div class="lead">The member app of LYC Partners — a private career advisor, not a course or a job board.</div>
-      <div class="ir"><em>Who</em><span>CHROs, C-suite and senior leaders already inside LYC: Council, Academy and GEA members. Everyone else applies for an invitation.</span></div>
-      <div class="ir"><em>What</em><span>One advisor that holds your file — and the door to the Council, the Academy, the Next Step, GEA, the podcast and roles.</span></div>
-      <div class="ir"><em>How</em><span>It opens with what moved. You ask. It answers from your file and shows what it read.</span></div>
-      <div class="ir"><em>Gain</em><span>You walk into the board conversation prepared, not surprised.</span></div>
+      <div class="lead">The LYC companion — an agent that holds your own file, knows everything we have published and taught, and helps you decide what comes next.</div>
+      <div class="ir"><em>Who</em><span>GEA clients, Council and Academy members, Next Step users, Leaders in Motion listeners and newsletter subscribers. If you are not on that list, ask for an invitation.</span></div>
+      <div class="ir"><em>What</em><span>An agent that holds your own file, reads the library — field notes, white papers, the podcast, webinars, sessions — and opens the six doors.</span></div>
+      <div class="ir"><em>How</em><span>It opens with what moved. You ask. It answers from your file and names the source.</span></div>
+      <div class="ir"><em>Gain</em><span>One answer, then the door. You walk into the conversation prepared, not surprised.</span></div>
     </div>
-    <button class="gline anim" style="--i:3" onclick="openApply()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Members only · <b>Request invitation</b></span></button>
+    <button class="gline anim" style="--i:3" onclick="openApply()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Community only · <b>Request invitation</b></span></button>
   </div>
 
   <div class="wrap" data-col="side">
@@ -1014,9 +1014,9 @@ html{-webkit-text-size-adjust:100%}
   <div class="grab"></div>
   <button class="x" onclick="closeAll()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="pad" style="padding-bottom:6px">
-    <div class="eyebrow g">For LYC members · two minutes</div>
+    <div class="eyebrow g">For the LYC community · two minutes</div>
     <h2>What this is</h2>
-    <p style="font-size:13.5px;line-height:1.7;color:var(--ink2);margin-top:12px">NEXUS 2.0 is the member app of LYC Partners: a private career advisor for CHROs, C-suite and senior leaders already working with us. It holds your file and speaks first — not a course, a degree, a job board or a recruiter’s shortlist.</p>
+    <p style="font-size:13.5px;line-height:1.7;color:var(--ink2);margin-top:12px">NEXUS 2.0 is the companion for the community of leaders around LYC: GEA clients, Council and Academy members, Next Step users, Leaders in Motion listeners and newsletter subscribers. It holds your own file, knows what we have published and taught, and helps you decide what comes next — then opens the door. Not an internal search tool, not a client portal, not a job board, not a course. It never shows another person’s file, or a client’s mandate.</p>
   </div>
   <div class="tour">
     <div class="tcard">
@@ -1059,7 +1059,7 @@ html{-webkit-text-size-adjust:100%}
     <h2>Request invitation</h2>
     <div class="gatenote">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      <span>NEXUS is held for members of the Council, the Academy and GEA. Everyone else applies. We read every request and answer within five working days, by hand.</span>
+      <span>NEXUS is for the LYC community: GEA clients, Council and Academy members, Next Step users, Leaders in Motion listeners and newsletter subscribers. If you are not on that list, ask — we read every request and answer within five working days, by hand.</span>
     </div>
     <div class="frms">
       <label><em>Name</em><input id="ap-name" placeholder="Your full name"></label>
@@ -1378,7 +1378,7 @@ html{-webkit-text-size-adjust:100%}
 const LOGIN = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS 2.0 — members</title>
+<title>NEXUS 2.0 — the LYC companion</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -1400,13 +1400,13 @@ font-family:Inter,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:u
 </style></head><body>
 <form class="card" method="POST" action="/Nexus">
   <div class="eyebrow">NEXUS 2.0 · LYC Partners</div>
-  <h1>Members enter</h1>
-  <p class="lede">This is the working draft of the members’ app. Two codes exist today: yours, and the one we gave your colleague. There is no public sign-up.</p>
+  <h1>Community entrance</h1>
+  <p class="lede">NEXUS is the companion for the LYC community: GEA clients, Council and Academy members, Next Step users, Leaders in Motion listeners and newsletter subscribers. One code opens it. There is no public sign-up.</p>
   <label for="c">Access code</label>
   <input id="c" name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <button type="submit">Enter</button>
   __ERR__
-  <div class="fn">Lost it, or need a third code? Ask, and we reissue.<br>Wrong door? <a href="/">The house is at lyc-intelligence.app</a></div>
+  <div class="fn">Lost the code, or not sure you are on the list? Ask, and we send it.<br>Wrong door? <a href="/">The house is at lyc-intelligence.app</a></div>
 </form></body></html>`;
 
 function loginPage(err) {
