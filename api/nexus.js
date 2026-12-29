@@ -102,6 +102,13 @@ textarea::placeholder{color:var(--faint)}
 .send{width:34px;height:34px;border-radius:50%;border:0;background:var(--mag);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .send:hover{background:var(--mag2)}
 .send:disabled{opacity:.45;cursor:default}
+.modes{display:flex;align-items:center;gap:3px;padding:0 2px 8px;border-bottom:1px solid var(--line2);margin-bottom:7px}
+.mode{border:1px solid transparent;background:transparent;color:var(--muted);font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer}
+.mode:hover{color:var(--ink)}
+.mode.on{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+.libtoggle{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.libtoggle input{accent-color:var(--mag);width:13px;height:13px;cursor:pointer}
+.libtoggle.on{color:var(--ink)}
 .row2{display:flex;align-items:center;gap:6px;padding:6px 0 2px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent);padding-right:12px}
 .chips::-webkit-scrollbar{display:none}
@@ -205,7 +212,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   color:var(--ink2);white-space:pre-wrap;word-break:break-word;margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:210px;overflow:auto}
 .copy{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:10.5px;color:var(--ink2);cursor:pointer}
 .copy:hover{border-color:var(--mag);color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);
+.toast{position:fixed;left:50%;bottom:132px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);
   padding:9px 14px;border-radius:999px;font-size:11.5px;opacity:0;transition:.22s;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -249,6 +256,12 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
 <div class="composer">
   <div class="cwrap">
     <div class="box">
+      <div class="modes">
+        <button class="mode on" data-m="advise" onclick="setMode('advise')">Advise</button>
+        <button class="mode" data-m="plan" onclick="setMode('plan')">Plan</button>
+        <button class="mode" data-m="reflect" onclick="setMode('reflect')">Reflect</button>
+        <label class="libtoggle" id="libWrap"><input type="checkbox" id="libOnly" onchange="setLib(this.checked)"><span>Library only</span></label>
+      </div>
       <div class="row1">
         <textarea id="input" rows="1" placeholder="Ask NEXUS anything — a decision, a room, a market…"></textarea>
         <button class="send" id="sendBtn" onclick="send()" title="Send">
@@ -400,6 +413,8 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
     <div class="sh-b">
       <div class="opt on" data-p="openai" onclick="pickProvider(this,'openai')"><div><div class="t">OpenAI</div><div class="d">api.openai.com · works directly from the browser</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
       <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div><div class="t">OpenRouter</div><div class="d">One key, most models including Claude and Gemini</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
+      <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div><div class="t">Doubao · Volcengine Ark</div><div class="d">OpenAI-compatible endpoint · your own Doubao key</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
+      <div class="opt" data-p="coze" onclick="pickProvider(this,'coze')"><div><div class="t">Coze</div><div class="d">Bots on Coze speak their own API — needs a small adapter</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
       <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div><div class="t">Custom · OpenAI-compatible</div><div class="d">Azure, vLLM, your own gateway — any /chat/completions endpoint</div></div><div class="rt"><span class="pill">Advanced</span></div></div>
       <div class="opt" data-p="anthropic" onclick="pickProvider(this,'anthropic')"><div><div class="t">Anthropic · Google</div><div class="d">Blocked from browsers by their CORS policy — needs our relay</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
 
@@ -509,10 +524,10 @@ function closeModal(id){ document.getElementById(id).className='modal'; }
 window.openModal=openModal; window.closeModal=closeModal;
 function openConnect(){ syncFields(); openModal('connectModal'); }
 window.openConnect=openConnect;
-function openPortable(){ document.getElementById('sysprompt').textContent=SYS; openModal('portableModal'); }
+function openPortable(){ document.getElementById('sysprompt').textContent=buildSystem('').sys; openModal('portableModal'); }
 window.openPortable=openPortable;
 
-var SYS='You are NEXUS, the career advisor of LYC Partners, for the leaders LYC works with.\nYou advise on executive transitions: a decision, a room the person is walking into, a market, or what LYC has seen before.\nRules:\n1. Be direct and specific. No motivational language.\n2. Never invent numbers, client names or outcomes. If you do not know, say so.\n3. When you use a source, name it in one line: your file, a session, or a written LYC note.\n4. Never show a numeric score or band value. Strengths are described in words.\n5. Anything that turns on a real decision goes to the person\'s human advisor, and you say so before being asked.\n6. Keep answers short enough to think about.';
+var SYS='You are NEXUS, the career advisor of LYC Partners, for the leaders LYC works with.\nYou work on executive transitions: a decision, a room the person is walking into, a market, or what LYC has seen before.\nRules:\n1. Be direct and specific. No motivational language.\n2. Never invent numbers, client names or outcomes. If you do not know, say so.\n3. When you use a source, name it in one line: the person\'s file, a session, or a written LYC note.\n4. Never show a numeric score or band value. Strengths are described in words.\n5. Anything that turns on a real decision goes to the person\'s human advisor, and you say so before being asked.\n6. Keep answers short enough to think about.\n7. The person does the thinking, not you. Listen for what is not said, summarise before you ask, and ask one open question at a time.\n8. Hold the person\'s own agenda. Do not sell LYC, do not widen the question, do not answer a question they did not ask.\n9. Close every exchange with what they will do and by when — a commitment in their words, not a suggestion in yours.';
 
 /* ---------- toast ---------- */
 var toastT=null;
@@ -546,6 +561,16 @@ function pickProvider(el,p){
   if(p==='openai'){ b.value='https://api.openai.com/v1'; }
   if(p==='openrouter'){ b.value='https://openrouter.ai/api/v1'; }
   if(p==='anthropic'){ b.value='https://api.anthropic.com/v1'; }
+  if(p==='ark'){ b.value='https://ark.cn-beijing.volces.com/api/v3'; document.getElementById('cModel').value='doubao-seed-1-6'; }
+  if(p==='coze'){ b.value='https://api.coze.cn/v3'; document.getElementById('cModel').value='bot_id_here'; }
+  if(p==='coze'){
+    document.getElementById('cNote').innerHTML='Coze bots are not OpenAI-shaped: the call is <b>POST /v3/chat</b> with a bot_id, then polling <b>/v3/chat/retrieve</b> and <b>/v3/conversation/message/list</b> for the reply. That is a 40-line adapter, not a setting. Fields are here so the shape is clear.';
+    return;
+  }
+  if(p==='ark'){
+    document.getElementById('cNote').innerHTML='Ark is OpenAI-compatible, so this works today: key from the Volcengine console, and a model name or endpoint id (ep-…) in the model field.';
+    return;
+  }
   document.getElementById('cNote').textContent=(p==='anthropic')
     ? 'Anthropic and Google block browser calls. This needs a server relay before it can work — the field is here so the shape is clear, not because it is live.'
     : 'Stored in this browser only. Nothing is sent anywhere except your chosen provider.';
@@ -587,6 +612,63 @@ window.clearKey=clearKey;
 
 /* ---------- chat ---------- */
 var msgs=[];
+
+var MODE='advise', LIBONLY=false;
+function setMode(m){
+  MODE=m;
+  var b=document.querySelectorAll('.mode');
+  for(var i=0;i<b.length;i++) b[i].className='mode'+(b[i].getAttribute('data-m')===m?' on':'');
+}
+window.setMode=setMode;
+function setLib(v){
+  LIBONLY=!!v;
+  var w=document.getElementById('libWrap');
+  if(w) w.className='libtoggle'+(LIBONLY?' on':'');
+  var cb=document.getElementById('libOnly'); if(cb) cb.checked=LIBONLY;
+  toast(LIBONLY?'Answers will use the library only':'Library restriction off');
+}
+window.setLib=setLib;
+
+/* the sample library this build ships with — in production this is an index, not ten strings */
+var KB=[
+ {s:'Field note · Who decides for China',t:'In the sessions behind this note, the companies that moved fastest had a single decision owner for China sitting outside the region. Where the owner sat inside the region, approval cycles ran three to four weeks longer. Four lessons, each with what was heard, why it matters, and the action to take before the next board cycle.'},
+ {s:'White paper · The second-market remit',t:'Six second-market remits were studied and two failed. Both failures shared one shape: the remit reported into the market it was meant to open, and the first-year targets were set by that market. The four that worked had their own P&L line and a chair-level sponsor.'},
+ {s:'Interview · a CHRO who rebuilt twice',t:'Rebuilding a team after two reorganisations in eighteen months: keep the second layer, change the first; name the losses out loud in the first week; do not re-run the old operating rhythm for the first ninety days.'},
+ {s:'Field note · board composition',t:'Boards read an adjacent seat as a preference. Taking the adjacent chair usually closes the path to the chair itself for two to three years. Visibility while waiting — one paper, one panel, one introduction a quarter — is what keeps the chair conversation alive.'},
+ {s:'Your file · session 2',t:'Target statement v2: a China-grown operator who can hold a P&L in two markets, rebuild a team twice without losing the second layer, and say no to a strategy that only works in a spreadsheet. Twelve companies named, three to approach first.'},
+ {s:'Field note · interviews, 14 first rounds',t:'Across fourteen first rounds, the question that separated operators from candidates was: if the role were re-scoped tomorrow, which three outcomes would you keep. Candidates who answered with outcomes were advanced twice as often as those who answered with scope.'},
+ {s:'Your session 1 · transcript',t:'Five refusals recorded: no pure advisory roles, no turnaround without a mandate, no reporting into a market owner, no relocation before the second-market decision, no board seat without a chair conversation.'},
+ {s:'Webinar · the team you inherit',t:'An inherited team needs three things in the first ninety days: a written account of what changed, one visible decision made in public, and a reason for the second layer to stay.'}
+];
+
+function kbHits(q){
+  var stop='the a an and or of to in for on at by with is are was were be been being this that these those i you your my we our it its as from not no do does did what which who whom how why when where there their they he she them us can could should would will about into than then once'.split(' ');
+  var terms=String(q).toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w.length>3 && stop.indexOf(w)<0;});
+  var out=[];
+  for(var i=0;i<KB.length;i++){
+    var t=KB[i].t.toLowerCase(), sc=0;
+    for(var j=0;j<terms.length;j++){ if(t.indexOf(terms[j])>=0) sc++; }
+    if(sc>0) out.push({s:KB[i].s,t:KB[i].t,sc:sc});
+  }
+  out.sort(function(a,b){return b.sc-a.sc;});
+  return out.slice(0,3).filter(function(x){return x.sc>=2;});
+}
+
+function buildSystem(q){
+  var base=SYS;
+  if(MODE==='plan'){ base+='\n\nMODE — PLAN: work on the engagement plan. Use GROW as the rail: where the person wants to end up, where they actually are, what the options are, what they will do first. Close with the single next action and the date it has to happen by.'; }
+  else if(MODE==='reflect'){ base+='\n\nMODE — REFLECT: do not advise. Reflect back what you heard in their words, name the pattern you notice, then ask one clean open question. Maximum 120 words. No lists, no recommendations.'; }
+  else { base+='\n\nMODE — ADVISE: you may recommend, but name the trade-off in the same breath and say when this belongs with the human advisor.'; }
+  if(LIBONLY){
+    var h=kbHits(q);
+    if(!h.length){ return {sys:base,hits:[],grounded:true}; }
+    var ctx='\n\nLIBRARY — the only material you may use:\n';
+    for(var i=0;i<h.length;i++){ ctx+='['+(i+1)+'] '+h[i].s+' — '+h[i].t+'\n'; }
+    ctx+='\nAnswer only from the material above, citing it by its bracketed number and name. If it does not answer the question, say plainly that the library does not cover it, and stop.';
+    return {sys:base+ctx,hits:h,grounded:true};
+  }
+  return {sys:base,hits:[],grounded:false};
+}
 var orbSpeaking=false;
 
 function setSpeaking(on){
@@ -659,6 +741,25 @@ function send(){
 window.send=send;
 
 function localAnswer(q){
+  var p=buildSystem(q);
+  if(LIBONLY && !p.hits.length){
+    setTimeout(function(){
+      addMsg('nexus','The library does not cover that. Nothing in the notes, the papers or your sessions answers it, and I am not going to fill the gap from memory.\n\nAsk me something the material does speak to, or switch Library only off and I will reason from what I know — flagged as mine, not LYC\'s.',['No source · nothing matched']);
+    },500);
+    return;
+  }
+  if(LIBONLY && p.hits.length){
+    setTimeout(function(){
+      var text='With the library restriction on, this is what the notes return for that question. I am not answering it yet, because there is no model attached to reason over them — but this is exactly the material a model would be given, and nothing else.\n\n';
+      for(var i=0;i<p.hits.length;i++){
+        var t=p.hits[i].t;
+        if(t.length>240) t=t.slice(0,240)+'…';
+        text+='['+(i+1)+'] '+p.hits[i].s+'\n\n'+t+'\n\n';
+      }
+      addMsg('nexus',text,p.hits.map(function(x){return x.s;}));
+    },600);
+    return;
+  }
   typing(); setSpeaking(true);
   setTimeout(function(){
     clearTyping(); setSpeaking(false);
@@ -670,7 +771,12 @@ function localAnswer(q){
 function callLLM(q){
   typing(); setSpeaking(true);
   var url=S.base.replace(/\/$/,'')+'/chat/completions';
-  var body={model:S.model,messages:[{role:'system',content:SYS},{role:'user',content:q}],temperature:0.4};
+  var p=buildSystem(q);
+  if(LIBONLY && !p.hits.length){
+    addMsg('nexus','The library does not cover that. I have not called the model, because with the restriction on there is nothing I am allowed to reason from.\n\nTurn Library only off if you want my own read — it will be mine, not LYC\'s.',['No source · nothing matched']);
+    return;
+  }
+  var body={model:S.model,messages:[{role:'system',content:p.sys},{role:'user',content:q}],temperature:0.4};
   var ctrl=new AbortController();
   var to=setTimeout(function(){ctrl.abort();},30000);
   fetch(url,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.key},body:JSON.stringify(body)})
@@ -681,7 +787,8 @@ function callLLM(q){
     var data={}; try{ data=JSON.parse(res.t); }catch(e){}
     var text=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'';
     if(!text){ addMsg('nexus','The model answered with nothing usable. Try a different model name.',[]); return; }
-    addMsg('nexus',text,['Your model · '+S.model]);
+    var srcs=p.hits.length?p.hits.map(function(x){return x.s;}):['Your model · '+S.model];
+    addMsg('nexus',text,srcs);
   })
   .catch(function(err){
     clearTimeout(to); clearTyping(); setSpeaking(false);
