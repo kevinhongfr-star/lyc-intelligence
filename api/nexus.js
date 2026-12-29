@@ -227,6 +227,17 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   .top{padding:0 12px}
   .wm i{display:none}
 }
+
+.chint{margin:0 auto 14px;max-width:520px;display:flex;align-items:center;gap:9px;justify-content:center;
+  font:500 12px/1.4 var(--sans);letter-spacing:.02em;color:#e6e2df;background:rgba(236,0,140,.09);
+  border:1px solid rgba(236,0,140,.35);padding:9px 14px;cursor:pointer}
+.chint:hover{background:rgba(236,0,140,.16)}
+.chint .pin{width:6px;height:6px;border-radius:50%;background:var(--mag);box-shadow:0 0 8px var(--mag)}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pgrid .opt{margin:0;padding:10px 11px;flex-direction:column;gap:2px}
+.pgrid .opt .t{font-size:12px;font-weight:600}
+.pgrid .opt .d{font-size:10.5px;margin-top:1px}
 </style>
 </head>
 <body>
@@ -249,7 +260,8 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   <div class="intro" id="intro">
     <span class="orb" id="orbMain"></span>
     <h1><span id="greet">Good afternoon</span>, Kevin.</h1>
-    <p><b>A senior-level thinking partner, from LYC Partners.</b> Career architecture, board readiness, cross-border roles, interview preparation — and the patterns underneath them. Every answer names where it came from; the panels hold your plan, your reports and your record.</p>
+    <p><b>A senior-level thinking partner, from LYC Partners.</b> Career architecture, board readiness, cross-border roles, interview preparation — and the patterns underneath them. Every answer names where it came from, and it runs on your own model — your key stays in this browser. The panels hold your plan, your reports and your record.</p>
+    <div class="chint" id="chint" onclick="openConnect()"><span class="pin"></span>Connect your model to start — one key, forty seconds. Until then the answers are samples.</div>
   </div>
 
   <div class="thread" id="thread"></div>
@@ -395,7 +407,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
     <div class="pane" id="p-connect">
       <div class="card mag">
         <div class="ch"><h3>Your own model</h3><span class="sp" id="llmState">not connected</span></div>
-        <p class="note" style="margin:0 0 10px">NEXUS can run on your key instead of ours. Your key stays in this browser and is sent only to the provider you choose — never to LYC.</p>
+        <p class="note" style="margin:0 0 10px">NEXUS runs on the model you already pay for. Paste a key once — it stays in this browser, goes only to that provider, and never reaches LYC. The engine, the corpus and the coaching voice travel with it.</p>
         <button class="pillbtn" style="width:100%" onclick="openConnect()">Connect a model</button>
       </div>
       <div class="card">
@@ -412,22 +424,24 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
 <!-- connect modal -->
 <div class="modal" id="connectModal">
   <div class="sheet">
-    <div class="sh-h"><div class="t">Connect a model</div><button class="x" onclick="closeModal('connectModal')">×</button></div>
+    <div class="sh-h"><div class="t">Connect your model</div><button class="x" onclick="closeModal('connectModal')">×</button></div>
     <div class="sh-b">
-      <div class="opt on" data-p="lyc" onclick="pickProvider(this,'lyc')"><div><div class="t">NEXUS · the LYC model</div><div class="d">The engine in the repo, read through the library. No key needed</div></div><div class="rt"><span class="pill ok">Default</span></div></div>
-      <div class="opt" data-p="openai" onclick="pickProvider(this,'openai')"><div><div class="t">OpenAI</div><div class="d">api.openai.com · works directly from the browser</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
-      <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div><div class="t">OpenRouter</div><div class="d">One key, most models including Claude and Gemini</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
-      <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div><div class="t">Doubao · Volcengine Ark</div><div class="d">OpenAI-compatible endpoint · your own Doubao key</div></div><div class="rt"><span class="pill ok">Works now</span></div></div>
-      <div class="opt" data-p="coze" onclick="pickProvider(this,'coze')"><div><div class="t">Coze</div><div class="d">Bots on Coze speak their own API — needs a small adapter</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
-      <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div><div class="t">Custom · OpenAI-compatible</div><div class="d">Azure, vLLM, your own gateway — any /chat/completions endpoint</div></div><div class="rt"><span class="pill">Advanced</span></div></div>
-      <div class="opt" data-p="anthropic" onclick="pickProvider(this,'anthropic')"><div><div class="t">Anthropic · Google</div><div class="d">Blocked from browsers by their CORS policy — needs our relay</div></div><div class="rt"><span class="pill warn">Needs relay</span></div></div>
+      <div class="pgrid">
+        <div class="opt on" data-p="openai" onclick="pickProvider(this,'openai')"><div class="t">OpenAI</div><div class="d">works from the browser</div></div>
+        <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div class="t">OpenRouter</div><div class="d">one key, most models</div></div>
+        <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div class="t">Doubao · Ark</div><div class="d">OpenAI-compatible</div></div>
+        <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div class="t">Custom</div><div class="d">any /chat/completions</div></div>
+        <div class="opt" data-p="coze" onclick="pickProvider(this,'coze')"><div class="t">Coze</div><div class="d">needs a relay</div></div>
+        <div class="opt" data-p="anthropic" onclick="pickProvider(this,'anthropic')"><div class="t">Claude · Gemini</div><div class="d">needs a relay</div></div>
+      </div>
 
+      <div class="field" style="margin-top:6px"><label>API key</label><input type="password" id="cKey" placeholder="paste your key" autocomplete="off"></div>
       <div id="keyFields">
-      <div class="field" style="margin-top:14px"><label>Base URL</label><input type="text" id="cBase" value="https://api.openai.com/v1"></div>
-      <div class="field"><label>Model</label><input type="text" id="cModel" value="gpt-4o-mini"></div>
-      <div class="field"><label>API key</label><input type="password" id="cKey" placeholder="sk-…" autocomplete="off"></div>
+        <div class="field"><label>Model</label><input type="text" id="cModel" value="gpt-4o-mini"></div>
+        <div class="field"><label>Base URL</label><input type="text" id="cBase" value="https://api.openai.com/v1"></div>
       </div>
       <p class="note" id="cNote">Stored in this browser only. Nothing is sent anywhere except your chosen provider.</p>
+      <p class="note" style="color:var(--dim)">The NEXUS engine travels with your key — the prompt, the voice and the corpus passages are assembled here before the call.</p>
     </div>
     <div class="sh-f">
       <button class="copy" onclick="clearKey()">Clear key</button>
@@ -465,7 +479,7 @@ Content-Type: application/json
 <script>
 /* ---------- state ---------- */
 var LS_THEME='nx_theme', LS_LLM='nx_llm';
-var S={provider:'lyc',base:'',model:'doubao-seed-1-6',key:''};
+var S={provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''};
 
 /* ---------- orb ---------- */
 function orbSVG(size){
@@ -601,13 +615,15 @@ function paintState(){
     if(foot) foot.innerHTML='<b>LYC model</b> · answers read the corpus · no key needed';
     return;
   }
+  var ch=document.getElementById('chint');
+  if(ch) ch.style.display=(S.key?'none':'flex');
   if(S.key){
     st.textContent='connected · '+S.model;
     st.className='sp';
-    if(foot) foot.innerHTML='<b>Your model</b> · '+S.model+' · your key stays in this browser';
+    if(foot) foot.innerHTML='<b>Your model</b> · '+S.model+' · reading the LYC corpus';
   } else {
     st.textContent='not connected';
-    if(foot) foot.innerHTML='<b>Invitation only</b> · your file is seen only by you';
+    if(foot) foot.innerHTML='<b>Sample answers</b> · connect your model to make it live';
   }
 }
 function saveKey(){
@@ -688,6 +704,12 @@ function buildSystem(q){
     ctx+='\nAnswer only from the material above, citing it by its bracketed number and name. If it does not answer the question, say plainly that the library does not cover it, and stop.';
     return {sys:base+ctx,hits:h,grounded:true};
   }
+  var r=kbHits(q);
+  if(r.length){
+    var rc='\n\nMATERIAL FROM THE LYC CORPUS — use it where it applies, and say when you are reasoning beyond it:\n';
+    for(var j=0;j<r.length;j++){ rc+='['+(j+1)+'] '+r[j].s+' — '+r[j].t+'\n'; }
+    return {sys:base+rc,hits:r,grounded:false};
+  }
   return {sys:base,hits:[],grounded:false};
 }
 var orbSpeaking=false;
@@ -764,7 +786,10 @@ function send(){
   if(intro) intro.style.display='none';
   if(S.provider==='lyc'){ callLYC(q); }
   else if(S.key){ callLLM(q); }
-  else { localAnswer(q); }
+  else {
+    localAnswer(q);
+    setTimeout(function(){ toast('NEXUS is running on a sample answer · connect your model'); openConnect(); },420);
+  }
 }
 window.send=send;
 
