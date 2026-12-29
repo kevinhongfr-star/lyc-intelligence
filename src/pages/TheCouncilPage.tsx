@@ -61,70 +61,70 @@ const sessions = [
   [
     'C1',
     '27 January 2027',
-    'Which China strategy your company is really running, and who has to sign it',
-    'Four growth strategies are working in China at the moment, and each one needs a signature in China and a signature at headquarters. This session is for executives who cannot tell which of the four their company is actually running. By the end, each participant has named the one in place and the person abroad who has to agree to it.',
+    'Why headquarters does not hear what China reports, and what makes it listen',
+    'Paper behind it: Get HQ to Listen, and the Get HQ on Board playbook. The regional leader usually has the evidence and not the language, so the argument arrives as a complaint and is filed as one. This session is for anyone whose last three escalations were answered with "let us look at it globally". Members leave with the same case written three ways — cost, risk, growth — and the version that gets a meeting.',
   ],
   [
     'C2',
     '24 February 2027',
-    'What the China profit and loss contains, and who decides how it is divided',
-    'One country total hides which part of the business is paying for the rest. This session is for the executive who reports that total upwards and is then asked why margin is thin. Participants split their own numbers three ways and leave knowing which lines they can change without approval.',
+    'The mandate is smaller than the job: how to measure the gap and ask for the rest',
+    'Papers behind it: A Mandate Too Small, and How to Give a China Head a Job That Can Be Done. Most China roles are written at headquarters for a market nobody in the room has run, so the person appointed is accountable for an outcome the role does not authorise. This session is for executives who have already discovered that. Members map their own mandate against their own accountabilities and leave with the specific delegation to request.',
   ],
   [
     'C3',
     '31 March 2027',
-    'The decision has moved to China but the budget has not: what to ask for, and what to trade',
-    'Companies keep the authority in the region long after they have moved the work to China. This session is for executives whose local team owns the outcome but not the money. Participants leave with the specific request to put to their regional office, and what they are prepared to give in return.',
+    'Who actually decides for China: mapping decision rights between the region and the centre',
+    'Paper behind it: Who Decides for China. Companies describe one decision process and operate three, and the map in the org chart is not the map anyone uses. This session is for executives who cannot say where a decision stops without checking. Members draw their real decision map — names, not boxes — and identify the two places where authority can be moved without a reorganisation.',
   ],
   [
     'C4',
     '28 April 2027',
-    'Why one approval takes nine weeks, and where those nine weeks actually go',
-    'The delay is not paperwork. It is a series of meetings held in another time zone, on another company calendar. This session is for anyone who has been told a decision is "in the process" since the summer. Participants map their own approval chain and remove two steps without losing a required signature.',
+    'The local clock and the authorised clock run at different speeds: how to compress the gap',
+    'Papers behind it: The China Clock / The China Shock. The problem is not that China is fast and the West is slow; it is that feedback arrives in weeks and authorisation returns in quarters, and capital review and policy events reset the assumptions in between. This session is for executives whose market moves faster than their approval cycle. Members cost the gap on their own decisions and leave with the pre-agreed trigger that lets a decision stand without returning to committee.',
   ],
   [
     'C5',
     '26 May 2027',
-    'What a year of disagreement between headquarters and China costs, in money',
-    'When the two ends of a company disagree, the cost rarely appears in the market. It appears in the year that passes. This session is for executives preparing to defend a decision that has already been delayed. Participants price that delay on their own figures and take the number back into the room.',
+    'Why China leaders leave, what the company loses, and the seat nobody fills',
+    'Papers behind it: China Leadership Exits, and The Convenient Empty Seat. Departures are read as individual failures and recorded as such, so the pattern behind them is never priced. This session is for the executive who is either the person leaving or the person inheriting the vacancy. Members leave with the succession arithmetic for their own team, written down, and a named successor with a date.',
   ],
   [
     'C6',
     '30 June 2027',
-    'What changed in six months, against what each participant said would change in January',
-    'At the first session every participant writes down what they expect to move by June. This closing session is for the same twenty people, to compare the prediction with the result. It is the only session that requires having attended the first, and it is where the season becomes evidence rather than conversation.',
+    'What six months changed, and how to say it to a board that has never been to the market',
+    'Papers behind it: The Gravitas Shift, and each member’s own January page. At the first meeting everyone writes what they expect to move by June; by the last, the evidence exists and the audience does not. This session is for the same twenty people, closing the season in front of a board-level argument rather than a status update. It is the only meeting that requires having attended the first, and it is where the association becomes a record rather than a conversation.',
   ],
 ] as const;
 
 /** Six ways to take part, each stated as what it is and who it suits. */
 const fees = [
   [
-    'The one-page review, free',
+    'Associate, free',
     'The single page every session is built around: four rows, one decision, who signs it, what waiting costs. You can request it without joining the programme, and keep it either way.',
     'Free',
   ],
   [
-    'One session, recorded',
+    'Correspondent',
     'A recording of one session, chaptered, sent a week after the live date. For executives who cannot attend at 16:00 Hong Kong time, or who want to pass one session to a colleague.',
     '1,480',
   ],
   [
-    'One live place',
+    'Member',
     'A seat in one live session, one of twenty, one per company. For a decision you want examined in the room rather than on a recording.',
     '5,800',
   ],
   [
-    'Four sessions, one company',
+    'Company member',
     'Four consecutive sessions for up to ten people from one company, with the page defended three times across the four. For a leadership team that needs to agree among itself before it argues upward.',
     '24,000',
   ],
   [
-    'One closed session',
+    'Private session',
     'Ninety minutes, closed, with the two people who actually sign: one in China, one at headquarters. For a decision that has already failed to clear once.',
     '45,000',
   ],
   [
-    'Advisory, one year',
+    'Patron',
     'Monthly access for twelve months outside the public programme, capped at three companies so the time is real. For a company that wants the argument rehearsed before it is made.',
     '220,000',
   ],
@@ -134,28 +134,28 @@ const fees = [
 const classes = [
   [
     '1',
-    'Money: what the China profit and loss really contains',
-    'Five sessions on how a country result is built and where it is decided. Each one ends with a one-page split of your own numbers, in a form headquarters recognises. For finance directors and country managers asked for margin they cannot explain.',
+    'Money: what the China result contains, and who is allowed to change it',
+    'Working group on how a country profit is built and where the split is decided, built on Who Decides for China and Designed to Fail. Each session ends with a one-page split of your own numbers that headquarters recognises. For finance directors and country managers asked for margin they cannot explain.',
   ],
   [
     '2',
-    'Authority: who can approve what, and how long it takes',
-    'Five sessions on where a decision actually stops in a company run from another country. Each one ends with a named approval map: who signs, in what order, on which dates. For executives who hold the result but not the change.',
+    'Authority: how to be heard upward without becoming the problem',
+    'Working group on influence, built on Get HQ to Listen, the Get HQ on Board playbook and A Mandate Too Small. Each session ends with one escalation rewritten in the language of the person who has to sign it. For executives whose case is right and whose argument keeps failing.',
   ],
   [
     '3',
-    'Capability: what a local competitor can copy, and what it cannot',
-    'Five sessions on what localisation buys and what it only appears to buy. Each one ends with two short lists: what to protect, and what to stop funding. For executives under pressure to localise everything at once, or nothing at all.',
+    'Capability: what actually transfers, and what only looks transferred',
+    'Working group on capability transfer and localisation, built on The Peyrefitte Test and China Position. Each session ends with two lists: what the local organisation can now do alone, and what it cannot. For leaders told to localise, or told they are not localising fast enough.',
   ],
   [
     '4',
-    'People: who you cannot afford to lose this year',
-    'Five sessions on a team too small to have a bench, and on what an expatriate package costs both sides. Each one ends with a named successor and a date. For leaders who know the risk sits with two or three people and have not written it down.',
+    'People: who you cannot afford to lose, and the seat left open on purpose',
+    'Working group on succession and retention, built on China Leadership Exits, The Convenient Empty Seat and Wisdom Needs Younger Company. Each session ends with a named successor, a date and the reason the vacancy has stayed convenient. For leaders whose risk sits with two or three people and who have not written it down.',
   ],
   [
     '5',
-    'Career: what the China role costs, and what it qualifies you for next',
-    'Five sessions on the job itself: the travel, the time zone, the fact that the role is often localised around the person doing it. Each one ends with a written case for the next role, in the language of the people who decide it. For executives deciding whether to stay another cycle.',
+    'Career and presence: what the role costs, and how it is read in the room',
+    'Working group on career and board presence, built on The Gravitas Shift, Leadership Across Cultures and the Cultural Intelligence material. Each session ends with a written case for the next role and a rehearsal of it in front of the group. For executives deciding whether to stay another cycle, and what to be seen as if they do.',
   ],
 ] as const;
 
@@ -311,6 +311,31 @@ export const TheCouncilPage: React.FC = () => {
         </div>
       </section>
 
+      {/* ── Why an association ─────────────────────────────── */}
+      <section style={section}>
+        <div style={container}>
+          <span style={eyebrow}>Why an association, and why this one</span>
+          <h2 style={h2}>Chambers organise companies, schools teach management, and nobody organises the person in between</h2>
+          <p style={body}>
+            The chambers of commerce — American, French, Benelux, Swedish — organise companies:
+            advocacy, market access, a room where members meet each other. Business schools teach
+            management as a discipline: functions, frameworks, a credential at the end. Neither
+            organises the individual whose job is to translate between a China operation and a
+            foreign head office, and neither treats that translation as a skill to be researched and
+            taught. That role is learned empirically, by doing it and by getting it wrong in public,
+            with no shared vocabulary, no published evidence and no peers to test an argument
+            against. The Council exists to make it a discipline: papers published, meetings recorded,
+            a standard of practice stated, and twenty people who hold each other to it.
+          </p>
+          <p style={{ ...body, marginBottom: 0 }}>
+            So it borrows the chamber's form rather than the school's: members, a season, standing
+            working groups, published research, and a stated standard. A chamber is judged by who
+            belongs to it and what it can say on their behalf; this is judged by whether its members
+            can move a decision that was stuck before they joined.
+          </p>
+        </div>
+      </section>
+
       {/* ── What a session is ──────────────────────────────── */}
       <section style={section}>
         <div style={container}>
@@ -369,10 +394,10 @@ export const TheCouncilPage: React.FC = () => {
           <span style={eyebrow}>The six meetings of the 2027 season</span>
           <h2 style={h2}>Six meetings, six decisions, each one complete on its own</h2>
           <p style={body}>
-            You can enter at any month; each session stands alone except the last, which compares
-            what participants predicted in January with what actually moved. Every title below says
-            what the session settles and who it is for, so you can judge in one reading whether the
-            month concerns you.
+            You can enter at any month; each meeting stands alone except the last, which compares
+            what members predicted in January with what actually moved. Every meeting is built on a
+            paper we have published, named under the title, so the argument exists in writing before
+            anyone enters the room and can be read in advance by a member's own headquarters.
           </p>
           <div style={{ marginTop: 26 }}>
             {sessions.map(([code, date, title, text]) => (
@@ -407,11 +432,13 @@ export const TheCouncilPage: React.FC = () => {
           <span style={eyebrow}>The working groups: twenty-five sessions a year</span>
           <h2 style={h2}>Five working groups, one for each part of the job, and every session ends with a document you can send</h2>
           <p style={body}>
-            Between and beyond the six live sessions, the programme is organised around the five
-            things a China executive is actually judged on. Each part has five ninety-minute
-            sessions and each session produces something concrete: a number, a map, a list, a name,
-            a written case. Ten of the twenty-five have a complete timed run sheet; ten are outlines
-            with the output fixed; five are booked as live sessions through June 2027.
+            Between and beyond the six meetings, the association works in five standing groups, one
+            for each part of the job. Each group has five sessions a year and each session produces
+            something a member can send: a number, a map, two lists, a name and a date, a written
+            case. Every group is built on a published paper rather than on opinion, and the papers
+            are the ones we have already written and can hand over — the two HQ papers, the mandate
+            papers, the decision-rights paper, the clock, the exits and the empty seat, the
+            Peyrefitte test, the gravitas brief, the cultural-intelligence work.
           </p>
           <div style={{ marginTop: 24 }}>
             {classes.map(([n, name, text]) => (
