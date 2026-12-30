@@ -428,8 +428,8 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
     <div class="sh-h"><div class="t">Connect your model</div><button class="x" onclick="closeModal('connectModal')">×</button></div>
     <div class="sh-b">
       <div class="pgrid">
-        <div class="opt on" data-p="openai" onclick="pickProvider(this,'openai')"><div class="t">OpenAI</div><div class="d">works from the browser</div></div>
-        <div class="opt" data-p="deepseek" onclick="pickProvider(this,'deepseek')"><div class="t">DeepSeek</div><div class="d">cheapest, works in browser</div></div>
+        <div class="opt" data-p="openai" onclick="pickProvider(this,'openai')"><div class="t">OpenAI</div><div class="d">works from the browser</div></div>
+        <div class="opt on" data-p="deepseek" onclick="pickProvider(this,'deepseek')"><div class="t">DeepSeek</div><div class="d">default · works in browser</div></div>
         <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div class="t">OpenRouter</div><div class="d">one key, most models</div></div>
         <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div class="t">Doubao · Ark</div><div class="d">OpenAI-compatible</div></div>
         <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div class="t">Custom</div><div class="d">any /chat/completions</div></div>
@@ -482,7 +482,7 @@ Content-Type: application/json
 <script>
 /* ---------- state ---------- */
 var LS_THEME='nx_theme', LS_LLM='nx_llm';
-var S={provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''};
+var S={provider:'deepseek',base:'https://api.deepseek.com/v1',model:'deepseek-chat',key:''};
 
 /* ---------- orb ---------- */
 function orbSVG(size){
