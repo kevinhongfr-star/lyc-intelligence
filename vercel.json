@@ -33,6 +33,33 @@
   },
   "headers": [
     {
+      "source": "/gea/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/global-executive-advisory/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/global-executive-advisory",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(login|signup|reset-password|auth/:path*)",
       "headers": [
         {
@@ -663,7 +690,8 @@
     {
       "source": "/dex-ai-candidate/:path*",
       "destination": "https://dex-candidate-app.vercel.app/:path*"
-    },    {
+    },
+    {
       "source": "/api/academy-login",
       "destination": "/api/academy/login"
     },
@@ -674,7 +702,8 @@
     {
       "source": "/api/academy-register",
       "destination": "/api/academy/register"
-    },    {
+    },
+    {
       "source": "/((?!api/|assets/|og-image/|sitemap.xml$|robots.txt$|favicon.ico$|favicon\\..*|manifest.webmanifest$).*)",
       "destination": "/"
     }
