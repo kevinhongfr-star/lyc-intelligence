@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Academy — LYC Partners | Hiring a senior executive in China</title>
-<meta name="description" content="The Academy is LYC Partners' training institution for the people who decide who is appointed to senior roles in China. 25 live sessions a year, five modules, a published standard for how a senior search is run.">
+<title>LYC Academy — C-suite recruiting in China, taught to the people who do it</title>
+<meta name="description" content="LYC Academy is the training institution of LYC Partners for HR leaders and recruiters in China: 25 live sessions a year on how a C-suite appointment is actually run, from transactional hiring to a seat at the table.">
 <link rel="icon" href="/favicon-32.png">
 <style>
 @font-face{font-family:'Crimson Pro';src:url('/fonts/CrimsonPro-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -35,6 +35,30 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.07}
 h3{font-size:clamp(18px,1.8vw,23px);line-height:1.15}
 p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+/* motion */
+.marq{overflow:hidden;background:#0F1115;color:#F6F1F3;border:0}
+.marq .track{display:flex;gap:0;white-space:nowrap;will-change:transform;animation:mq 46s linear infinite}
+.marq .track:hover{animation-play-state:paused}
+.marq i{font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:13px 26px;display:inline-flex;align-items:center;gap:26px}
+.marq i:before{content:"";width:5px;height:5px;background:var(--mag);display:inline-block;transform:rotate(45deg)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.nav a{position:relative}
+.nav a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.nav a:hover:after{transform:scaleX(1)}
+.card:hover{transform:translateY(-3px)}
+.fig{transition:border-color .3s}
+.fig:hover{border-color:var(--line2)}
+.shift{border-top:1px solid var(--ink);margin-top:34px}
+.shift-h,.shift-r{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);padding:14px 0;border-bottom:1px solid var(--line)}
+.shift-h span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.shift-r p{margin:0;font-size:16.5px;line-height:1.5}
+.shift-r p:first-child{color:var(--muted);font-size:15.5px}
+.shift-r p:last-child{color:var(--ink);font-weight:600;font-size:17px}
+@media(max-width:760px){
+  .shift-h,.shift-r{grid-template-columns:1fr;gap:8px}
+  .shift-r p:first-child{font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.marq .track{animation:none}.card:hover{transform:none}}
 .q{background:transparent;border:0;border-top:1px solid var(--line);padding:20px 2px;display:block}
 .q:last-child{border-bottom:1px solid var(--line)}
 .q summary{cursor:pointer;font-weight:600;font-size:17px;letter-spacing:-.005em;list-style:none;display:flex;gap:14px;align-items:baseline}
@@ -187,7 +211,7 @@ function dlInstruments(el){
     <a class="logo" href="https://www.lyc-partners.ai" target="_blank" rel="noopener" aria-label="LYC Partners">
       <img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:30px;width:auto;display:block">
       <span class="div" aria-hidden="true"></span>
-      <span class="sub" style="margin-top:3px">The Academy</span>
+      <span class="sub" style="margin-top:3px">LYC Academy</span>
     </a>
     <nav class="nav">
       <a href="#search">What a search is</a>
@@ -206,9 +230,9 @@ function dlInstruments(el){
 <div class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">Training institution · 2027 calendar</p>
-      <h1>Hiring a senior executive in China is not recruitment — it is a search, and it is run differently</h1>
-      <p class="lede" style="margin-top:22px">The Academy trains the people who decide who is appointed to a company's most senior roles in China. A year, a fixed calendar, and one published standard for how that appointment is run.</p>
+      <p class="kicker">Training institution · C-suite recruiting in China · 2027</p>
+      <h1>The C-suite hire in China has become a strategic decision, and the function that runs it is still trained as if it were administration</h1>
+      <p class="lede" style="margin-top:22px">LYC Academy trains HR leaders and recruiters in China, and across the border, to move from running a process to owning an appointment. Twenty-five live sessions a year, in English, on the mechanics of an executive search rather than its vocabulary.</p>
       <div class="cta">
         <a class="btn" href="#fees">See fees and choose a date</a>
         <a class="btn ghost" href="#programme">See the programme</a>
@@ -224,6 +248,8 @@ function dlInstruments(el){
     </div>
   </div>
 </div>
+
+<div class="marq" aria-hidden="true"><div class="track"><i>What the job actually is</i><i>Who in China can do the work</i><i>What it costs to fill</i><i>Who decides, and who can stop it</i><i>Getting a yes, and getting the person to arrive</i><i>What the job actually is</i><i>Who in China can do the work</i><i>What it costs to fill</i><i>Who decides, and who can stop it</i><i>Getting a yes, and getting the person to arrive</i></div></div>
 
 <!-- AT A GLANCE -->
 <section id="glance">
@@ -251,6 +277,30 @@ function dlInstruments(el){
             <p class="mono small" style="color:var(--mag2);letter-spacing:.14em">WHO THIS IS FOR</p>
             <p style="margin-top:8px;color:var(--ink2)">CHROs, HR directors, talent leads, and the hiring manager who owns the vacancy — in multinationals, family groups and founder-led companies hiring their first senior leader in China.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section id="why-now">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="reveal">
+        <p class="kicker">Why now</p>
+        <h2>The hiring that used to be administrative is now the decision the board argues about</h2>
+        <p class="lede" style="margin-top:16px">The C-suite in China has turned over faster than the market that supplies it. Roles that once went to whoever was available are now argued in committee, priced across two tax systems, and decided by people who have never run a search.</p>
+        <p class="lede" style="margin-top:14px">The function that owns that hiring spent the same decade measured on time-to-fill and cost-per-hire — numbers that describe a process rather than an appointment. LYC Academy exists for the people in the middle of it: HR leaders and recruiters now asked to sit at the table on appointments they were trained to administer.</p>
+      </div>
+      <div class="reveal">
+        <div class="shift">
+          <div class="shift-h"><span>What the function was measured on</span><span>What the appointment now asks for</span></div>
+          <div class="shift-r"><p>A requisition arrives, and the job is to fill it</p><p>The appointment is defined, and written down, before anyone is approached</p></div>
+          <div class="shift-r"><p>Success is time-to-fill and cost-per-hire</p><p>Success is the person still in the seat eighteen months later</p></div>
+          <div class="shift-r"><p>The market is whatever the last search taught you</p><p>The population is counted, named and priced before the first conversation</p></div>
+          <div class="shift-r"><p>The decision belongs to the hiring manager, and the rest is administration</p><p>One owner, one mandate, and every veto in the committee mapped in advance</p></div>
+          <div class="shift-r"><p>Hiring stops at the offer</p><p>The close is designed, including what the company cannot promise</p></div>
         </div>
       </div>
     </div>
@@ -827,6 +877,20 @@ function dlInstruments(el){
 </section>
 
 <!-- FAQ -->
+<section id="closing" style="border-bottom:0;background:#0F1115;color:#F6F1F3;padding:clamp(46px,5vw,74px) 0">
+  <div class="wrap" style="display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,4vw,56px);align-items:end" class="closing-grid">
+    <div class="reveal">
+      <p class="kicker" style="color:#B9B4BE">The 2027 year</p>
+      <h2 style="color:#F6F1F3;max-width:20ch">Twelve doors. Fifteen companies at each.</h2>
+      <p style="margin-top:14px;color:#C9C4CD;max-width:52ch">One session costs HKD 18,000 and settles one vacancy. The year costs HKD 240,000 and changes how every senior appointment after it is run.</p>
+    </div>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+      <a class="btn" href="#enrol" style="background:#F6F1F3;color:#0F1115;border-color:#F6F1F3">Enrol a company</a>
+      <a class="btn ghost" href="#fees" style="background:transparent;color:#F6F1F3;border-color:#4A4550">Compare the three entry points</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="border-bottom:0">
   <div class="wrap">
     <div class="sec-head reveal"><p class="kicker">12 · Questions</p><h2>The questions people ask before joining</h2></div>
@@ -844,7 +908,7 @@ function dlInstruments(el){
 <footer style="padding:44px 0 60px">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
     <div>
-      <div class="logo" style="margin-bottom:10px"><img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:24px;width:auto;display:block"><span class="div" aria-hidden="true"></span><span class="sub" style="margin-top:3px">The Academy</span></div>
+      <div class="logo" style="margin-bottom:10px"><img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:24px;width:auto;display:block"><span class="div" aria-hidden="true"></span><span class="sub" style="margin-top:3px">LYC Academy</span></div>
       <p class="small">Headquarters Shanghai · practice points London and Singapore · <a href="mailto:contact@lyc-partners.ai" style="color:var(--muted)">contact@lyc-partners.ai</a></p>
       <p class="small" style="margin-top:6px">The Hong Kong and Shanghai desks run the searches this programme is taught from. No selling takes place during a session.</p>
     </div>
