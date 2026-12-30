@@ -24,12 +24,23 @@ async function valid(token, secret) {
 }
 
 export default async function middleware(req) {
+  const url = new URL(req.url);
+  // Global Executive Advisory: open while it is being reviewed, no passcode.
+  // Set GEA_LOCKED=1 in the project environment to put the passcode back.
+  if (
+    !process.env.GEA_LOCKED &&
+    (url.pathname === '/global-executive-advisory' ||
+      url.pathname.startsWith('/global-executive-advisory/') ||
+      url.pathname.startsWith('/gea/') ||
+      url.pathname === '/api/tea/advisors' ||
+      url.pathname === '/api/tea/apply')
+  ) return;
+
   const secret = process.env.SESSION_SECRET || '';
   const cookie = req.headers.get('cookie') || '';
   const m = cookie.match(/(?:^|;\s*)lyc_session=([^;]+)/);
   if (secret && m && (await valid(decodeURIComponent(m[1]), secret))) return;
 
-  const url = new URL(req.url);
   const next = url.pathname + url.search;
   const LOGIN = url.pathname.startsWith('/dex-ai-corporate') ? LOGIN_APP : LOGIN_ACADEMY;
   const target = new URL(LOGIN, url.origin);
