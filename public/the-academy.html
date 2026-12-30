@@ -54,8 +54,8 @@ p{margin:0}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(251,250,249,.9);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
-.logo{display:flex;align-items:center;gap:13px;text-decoration:none;flex:0 0 auto}
-.logo .div{width:1px;height:19px;background:var(--line2);display:block}
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none;flex:0 0 auto}
+.logo .div{display:none}
 .logo .sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
 .logo .mk{width:30px;height:30px;flex:0 0 30px}
 .logo .ty{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink);line-height:1.35}
@@ -78,8 +78,8 @@ p{margin:0}
 .hero-cap .mono{font-size:10px;letter-spacing:.14em;color:var(--deep)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:32px 18px 28px}}
 @media(max-width:760px){
-  .logo img{height:19px!important}
-  .logo .div,.logo .sub{display:none}
+  .logo img{height:22px!important}
+  .logo .sub{display:none}
   .topbar .in{padding:10px 16px}
   .topcta{padding:9px 14px;font-size:12.5px}
 }
@@ -185,9 +185,9 @@ function dlInstruments(el){
 <header class="topbar">
   <div class="in">
     <a class="logo" href="https://www.lyc-partners.ai" target="_blank" rel="noopener" aria-label="LYC Partners">
-      <img src="/brand/lyc-wordmark.png" alt="LYC Partners" style="height:26px;width:auto;display:block">
+      <img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:30px;width:auto;display:block">
       <span class="div" aria-hidden="true"></span>
-      <span class="sub">The Academy</span>
+      <span class="sub" style="margin-top:3px">The Academy</span>
     </a>
     <nav class="nav">
       <a href="#search">What a search is</a>
@@ -844,7 +844,7 @@ function dlInstruments(el){
 <footer style="padding:44px 0 60px">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
     <div>
-      <div class="logo" style="margin-bottom:10px"><img src="/brand/lyc-wordmark.png" alt="LYC Partners" style="height:20px;width:auto;display:block"><span class="div" aria-hidden="true"></span><span class="sub">The Academy</span></div>
+      <div class="logo" style="margin-bottom:10px"><img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:24px;width:auto;display:block"><span class="div" aria-hidden="true"></span><span class="sub" style="margin-top:3px">The Academy</span></div>
       <p class="small">Headquarters Shanghai · practice points London and Singapore · <a href="mailto:contact@lyc-partners.ai" style="color:var(--muted)">contact@lyc-partners.ai</a></p>
       <p class="small" style="margin-top:6px">The Hong Kong and Shanghai desks run the searches this programme is taught from. No selling takes place during a session.</p>
     </div>
