@@ -29,6 +29,10 @@
     "api/workers/[job].ts": {
       "memory": 1024,
       "maxDuration": 30
+    },
+    "api/dex.ts": {
+      "memory": 1024,
+      "maxDuration": 15
     }
   },
   "headers": [
@@ -682,14 +686,6 @@
     {
       "source": "/dex-ai-corporate/:path*",
       "destination": "https://lyc-client-portal.vercel.app/dex-ai-corporate/:path*"
-    },
-    {
-      "source": "/dex-ai-candidate",
-      "destination": "https://dex-candidate-app.vercel.app/"
-    },
-    {
-      "source": "/dex-ai-candidate/:path*",
-      "destination": "https://dex-candidate-app.vercel.app/:path*"
     },
     {
       "source": "/api/academy-login",
