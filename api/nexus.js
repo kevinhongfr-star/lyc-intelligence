@@ -238,6 +238,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
 .pgrid .opt{margin:0;padding:10px 11px;flex-direction:column;gap:2px}
 .pgrid .opt .t{font-size:12px;font-weight:600}
 .pgrid .opt .d{font-size:10.5px;margin-top:1px}
+.pgrid .opt:last-child:nth-child(odd){grid-column:span 2}
 </style>
 </head>
 <body>
@@ -428,6 +429,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
     <div class="sh-b">
       <div class="pgrid">
         <div class="opt on" data-p="openai" onclick="pickProvider(this,'openai')"><div class="t">OpenAI</div><div class="d">works from the browser</div></div>
+        <div class="opt" data-p="deepseek" onclick="pickProvider(this,'deepseek')"><div class="t">DeepSeek</div><div class="d">cheapest, works in browser</div></div>
         <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div class="t">OpenRouter</div><div class="d">one key, most models</div></div>
         <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div class="t">Doubao · Ark</div><div class="d">OpenAI-compatible</div></div>
         <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div class="t">Custom</div><div class="d">any /chat/completions</div></div>
@@ -582,6 +584,8 @@ function pickProvider(el,p){
   el.className='opt on';
   S.provider=p;
   var b=document.getElementById('cBase');
+  if(p==='deepseek'){ b.value='https://api.deepseek.com/v1'; document.getElementById('cModel').value='deepseek-chat';
+    document.getElementById('cNote').innerHTML='DeepSeek is OpenAI-compatible and allows browser calls, so this works with no relay. <b>deepseek-chat</b> is the fast one; <b>deepseek-reasoner</b> thinks longer and costs more, which for a coaching conversation usually buys nothing.'; return; }
   if(p==='openai'){ b.value='https://api.openai.com/v1'; }
   if(p==='openrouter'){ b.value='https://openrouter.ai/api/v1'; }
   if(p==='anthropic'){ b.value='https://api.anthropic.com/v1'; }
