@@ -35,5 +35,13 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/data.js": {
+      "maxDuration": 30
+    },
+    "api/decide.js": {
+      "maxDuration": 30
+    }
+  }
 }

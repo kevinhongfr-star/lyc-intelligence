@@ -414,7 +414,7 @@ module.exports = async (req, res) => {
   try {
     // A refresh must never outlive the page: if the database is stalled, give the caller what we
     // already hold (cache or build-time snapshot) rather than a request that sits open for a minute.
-    const data = await withTimeout(build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes), 7000, null);
+    const data = await withTimeout(build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes), 24000, null);
     if (!data) throw new Error("database not responding");
     CACHE.set(key, { at: Date.now(), data });
     return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date().toISOString(), timing: data.timing }, out(data)));

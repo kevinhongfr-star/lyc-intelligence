@@ -84,7 +84,7 @@ function clients() {
 // Supabase has stalled twice this week (every table, 12-40s). A read that cannot finish in
 // SB_MS fails instead of holding the request open, so the caller can fall back to the
 // build-time snapshot. Never let a database hiccup become a page that takes a minute.
-const SB_MS = Number(process.env.SB_TIMEOUT_MS || 5500);
+const SB_MS = Number(process.env.SB_TIMEOUT_MS || 12000);
 const signal = (ms) => (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 
 async function sb(path) {
