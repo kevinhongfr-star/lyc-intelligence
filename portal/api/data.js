@@ -1,5 +1,8 @@
 const { clients, isStaff, sb, sbAll, sbPage, readSession, json } = require("../lib/portal");
-const SEED = require("./seed.json");
+// The warm snapshot is optional: it is a fallback for when Supabase is slow, and it is
+// deliberately kept out of the repo, so the function must run without it.
+let SEED = {};
+try { SEED = require("./seed.json"); } catch (e) { SEED = {}; }
 
 const STAGE_LABEL = { Identified: "Probe", MAPPED: "Grid", SWING: "Sweep", DEEP: "Deep", WAVE: "Wave", CLIENT: "Lens", HOLD: "On hold", REJECTED: "Rejected" };
 const STAGE_RANK = { Identified: 0, MAPPED: 1, SWING: 2, DEEP: 3, WAVE: 4, CLIENT: 5 };
