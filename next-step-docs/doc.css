@@ -1,9 +1,9 @@
-@font-face{font-family:'Crimson Pro';src:url('../fonts/CrimsonPro-Regular.woff2') format('woff2');font-weight:400;font-style:normal}
-@font-face{font-family:'Crimson Pro';src:url('../fonts/CrimsonPro-Italic.woff2') format('woff2');font-weight:400;font-style:italic}
-@font-face{font-family:'DM Sans';src:url('../fonts/DMSans-Regular.woff2') format('woff2');font-weight:400}
-@font-face{font-family:'DM Sans';src:url('../fonts/DMSans-Medium.woff2') format('woff2');font-weight:500}
-@font-face{font-family:'DM Sans';src:url('../fonts/DMSans-SemiBold.woff2') format('woff2');font-weight:600}
-@font-face{font-family:'IBM Plex Mono';src:url('../fonts/IBMPlexMono-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Crimson Pro';src:url('../public/fonts/CrimsonPro-Regular.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Crimson Pro';src:url('../public/fonts/CrimsonPro-Italic.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'DM Sans';src:url('../public/fonts/DMSans-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'DM Sans';src:url('../public/fonts/DMSans-Medium.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'DM Sans';src:url('../public/fonts/DMSans-SemiBold.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'IBM Plex Mono';src:url('../public/fonts/IBMPlexMono-Regular.woff2') format('woff2');font-weight:400}
 @page{size:A4;margin:20mm 18mm 18mm}
 :root{--ink:#14110F;--soft:#4A443E;--faint:#8A827A;--line:#DCD8D1;--mag:#C108AB}
 *{box-sizing:border-box}
