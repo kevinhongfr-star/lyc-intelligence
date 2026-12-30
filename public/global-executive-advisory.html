@@ -301,8 +301,8 @@ $("#adv-list").innerHTML=D.advisors.map(advCard).join("");
 
 // advisors come from Supabase at run time; data.js is only the fallback
 fetch("/api/tea/advisors").then(r=>r.ok?r.json():null).then(j=>{
-  if(!j||!j.advisors||!j.advisors.length)return;
-  D.advisors=j.advisors;
+  const rows=((j&&j.advisors)||[]).filter(x=>x&&x.prob&&x.did&&x.ctx);if(!rows.length)return;
+  D.advisors=rows;
   $("#home-adv").innerHTML=D.advisors.slice(0,3).map(advCard).join("");
   $("#adv-list").innerHTML=D.advisors.map(advCard).join("");
 }).catch(()=>{});
