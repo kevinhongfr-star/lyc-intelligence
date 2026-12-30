@@ -507,7 +507,7 @@ nav.tabs{display:none}
     if(playing==ep){stopAll();return;}
     stopAll();playing=ep;btn.classList.add('playing');btn.querySelector('.tt').textContent='Playing…';
     var start=parseInt(a.t,10)||0;
-    AU.src=a.mp3;
+    AU.src='/api/tea/clip?u='+encodeURIComponent(a.mp3);
     AU.onloadedmetadata=function(){try{AU.currentTime=start}catch(e){}};
     AU.onerror=function(){stopAll();btn.querySelector('.tt').textContent='Open the interview ↗';btn.onclick=null;};
     btn.querySelector('.tt').textContent='Loading…';
