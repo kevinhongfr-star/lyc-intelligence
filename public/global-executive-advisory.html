@@ -501,15 +501,28 @@ nav.tabs{display:none}
 
   /* ---------- audio (one at a time) ---------- */
   var AU=document.createElement('audio');AU.preload='none';AU.style.display='none';document.body.appendChild(AU);var playing=null;
+  function failBtn(a){
+    var b=document.querySelector('.play[data-ep="'+a.ep+'"]');
+    var l=document.querySelector('.play.playing[data-ep="'+a.ep+'"]');
+    if(b){b.classList.remove('playing');b.querySelector('.tt').textContent='Open the interview ↗';
+      if(a.link){var w=document.createElement('a');w.className='play';w.href=a.link;w.target='_blank';w.rel='noopener';
+        w.innerHTML=PLAYBAR+'<span class="tt">Open the interview ↗</span>';b.replaceWith(w);}}
+  }
   function stopAll(){ if(playing){var b=document.querySelector('.play[data-ep="'+playing+'"]');if(b){b.classList.remove('playing');b.querySelector('.tt').textContent=b.dataset.label} playing=null;} AU.pause(); }
   function playBtn(btn){
     var ep=btn.dataset.ep,a=A.filter(function(x){return x.ep==ep})[0];if(!a||!a.mp3)return;
     if(playing==ep){stopAll();return;}
     stopAll();playing=ep;btn.classList.add('playing');btn.querySelector('.tt').textContent='Playing…';
     var start=parseInt(a.t,10)||0;
-    AU.src=a.mp3;
+    AU.dataset.fb='';
+    AU.src='/api/tea/clip?u='+encodeURIComponent(a.mp3);
     AU.onloadedmetadata=function(){try{AU.currentTime=start}catch(e){}};
-    AU.onerror=function(){stopAll();btn.querySelector('.tt').textContent='Open the interview ↗';btn.onclick=null;};
+    // If the proxy refuses, try the podcast host directly once; then give up and send the reader to the episode.
+    AU.onerror=function(){
+      if(!AU.dataset.fb){ AU.dataset.fb='1'; AU.src=a.mp3; AU.load(); var q=AU.play();
+        if(q&&q.catch)q.catch(function(){stopAll();failBtn(a);}); return; }
+      stopAll();failBtn(a);
+    };
     btn.querySelector('.tt').textContent='Loading…';
     AU.oncanplay=function(){ if(playing==ep){var l=document.querySelector('.play[data-ep="'+ep+'"]');if(l)l.querySelector('.tt').textContent='Playing · '+mmss(parseInt(a.t,10)||0)} };
     var p=AU.play();
