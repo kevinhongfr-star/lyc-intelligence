@@ -35,8 +35,15 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.07}
 h3{font-size:clamp(18px,1.8vw,23px);line-height:1.15}
 p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);margin:0 0 14px;padding-left:14px;position:relative}
-.kicker:before{content:"";position:absolute;left:0;top:6px;width:8px;height:1px;background:var(--mag)}
+.q{background:transparent;border:0;border-top:1px solid var(--line);padding:20px 2px;display:block}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q summary{cursor:pointer;font-weight:600;font-size:17px;letter-spacing:-.005em;list-style:none;display:flex;gap:14px;align-items:baseline}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:"+";font-family:var(--mono);font-weight:400;color:var(--muted);font-size:15px;line-height:1}
+.q[open] summary::before{content:"–"}
+.q p{margin-top:10px;color:var(--ink2);max-width:780px;padding-left:25px}
+.kicker{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.kicker:before{content:none}
 .kicker.grey{color:var(--faint)}
 .lede{font-size:clamp(16.5px,1.6vw,19.5px);color:var(--ink2);max-width:70ch}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -47,7 +54,9 @@ p{margin:0}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(251,250,249,.9);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:13px;text-decoration:none;flex:0 0 auto}
+.logo .div{width:1px;height:19px;background:var(--line2);display:block}
+.logo .sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
 .logo .mk{width:30px;height:30px;flex:0 0 30px}
 .logo .ty{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink);line-height:1.35}
 .logo .ty b{display:block;font-weight:500;color:var(--ink)}
@@ -68,6 +77,12 @@ p{margin:0}
 .hero-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;flex-wrap:wrap}
 .hero-cap .mono{font-size:10px;letter-spacing:.14em;color:var(--deep)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:32px 18px 28px}}
+@media(max-width:760px){
+  .logo img{height:19px!important}
+  .logo .div,.logo .sub{display:none}
+  .topbar .in{padding:10px 16px}
+  .topcta{padding:9px 14px;font-size:12.5px}
+}
 .hero h1{max-width:27ch}
 .hero h1 em{font-style:normal;color:var(--mag)}
 .hero .lede{margin-top:20px;max-width:58ch;font-size:clamp(15.5px,1.4vw,17.5px)}
@@ -79,7 +94,7 @@ p{margin:0}
 .hero .stamp{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 /* ---------- section shell ---------- */
-section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+section{padding:clamp(40px,4.6vw,64px) 0;border-bottom:1px solid var(--line)}
 section:nth-of-type(even){background:#FFFFFF}
 .sec-head{max-width:74ch;margin-bottom:clamp(28px,4vw,46px)}
 .sec-head h2{margin-bottom:14px}
@@ -169,9 +184,10 @@ function dlInstruments(el){
 
 <header class="topbar">
   <div class="in">
-    <a class="logo" href="#top">
-      <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#B0089A" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#C963AC"/></svg>
-      <span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span>
+    <a class="logo" href="https://www.lyc-partners.ai" target="_blank" rel="noopener" aria-label="LYC Partners">
+      <img src="/brand/lyc-wordmark.png" alt="LYC Partners" style="height:26px;width:auto;display:block">
+      <span class="div" aria-hidden="true"></span>
+      <span class="sub">The Academy</span>
     </a>
     <nav class="nav">
       <a href="#search">What a search is</a>
@@ -190,7 +206,7 @@ function dlInstruments(el){
 <div class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">LYC Partners · Training institution · 2027 calendar</p>
+      <p class="kicker">Training institution · 2027 calendar</p>
       <h1>Hiring a senior executive in China is not recruitment — it is a search, and it is run differently</h1>
       <p class="lede" style="margin-top:22px">The Academy trains the people who decide who is appointed to a company's most senior roles in China. A year, a fixed calendar, and one published standard for how that appointment is run.</p>
       <div class="cta">
@@ -213,10 +229,10 @@ function dlInstruments(el){
 <section id="glance">
   <div class="wrap">
     <div class="reveal"><div class="stats">
-      <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of placed executives still in seat at two years</span></div>
-      <div class="stat"><b data-count="500" data-suffix="+">500+</b><span>cross-border placements</span></div>
-      <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>markets covered</span></div>
-      <div class="stat"><b data-count="2">2</b><span>offices — Hong Kong and Shanghai</span></div>
+      <div class="stat"><b data-count="92" data-suffix="%">92%</b><span>retention at eighteen months</span></div>
+      <div class="stat"><b data-count="47">47</b><span>markets</span></div>
+      <div class="stat"><b data-count="40" data-suffix="+">40+</b><span>regional presidents placed</span></div>
+      <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>years, since 2009</span></div>
       <div class="stat"><b style="font-family:var(--sans);font-weight:600;font-size:clamp(14px,1.5vw,18px);letter-spacing:-.01em;white-space:nowrap">HKD 18,000</b><span>the entry point, per company</span></div>
     </div></div>
 
@@ -228,8 +244,8 @@ function dlInstruments(el){
       </div>
       <div class="reveal">
         <div class="card" style="padding:0;overflow:hidden">
-          <div style="aspect-ratio:16/9;position:relative;background:#000">
-            <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing a mandate document in a daylight briefing room" style="width:100%;height:100%;object-fit:cover">
+          <div style="height:clamp(210px,22vw,280px);position:relative;background:#000">
+            <img src="/img/scorecard-desk-light.jpg" alt="A written scorecard and a market map on a desk" style="width:100%;height:100%;object-fit:cover">
           </div>
           <div style="padding:20px 22px">
             <p class="mono small" style="color:var(--mag2);letter-spacing:.14em">WHO THIS IS FOR</p>
@@ -765,9 +781,9 @@ function dlInstruments(el){
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn ghost" href="https://lyc-partners.ai" target="_blank" rel="noopener">lyc-partners.ai</a></div>
       </div>
       <div class="reveal" style="display:grid;gap:12px">
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">95%</b><span class="small">executive retention</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:95%;height:100%;border-radius:0;background:var(--mag)"></div></div><p class="small" style="margin-top:10px">As published by LYC Partners on its cross-border placements.</p></div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">500+</b><span class="small">cross-border placements</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:82%;height:100%;border-radius:0;background:var(--mag2)"></div></div><p class="small" style="margin-top:10px">Across APAC, with offices in Hong Kong and Shanghai.</p></div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">15+</b><span class="small">markets covered</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:64%;height:100%;border-radius:0;background:var(--teal)"></div></div><p class="small" style="margin-top:10px">The network the searches are run through.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">92%</b><span class="small">retention at 18 months</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:92%;height:100%;border-radius:0;background:var(--ink)"></div></div><p class="small" style="margin-top:10px">As published by LYC Partners on its cross-border placements.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">47</b><span class="small">markets</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:94%;height:100%;border-radius:0;background:var(--ink)"></div></div><p class="small" style="margin-top:10px">Across APAC, EMEA and the Americas, since 2009.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">40+</b><span class="small">regional presidents placed</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:64%;height:100%;border-radius:0;background:var(--teal)"></div></div><p class="small" style="margin-top:10px">Placed across APAC, EMEA and cross-border expansions.</p></div>
       </div>
     </section>
 
@@ -814,13 +830,13 @@ function dlInstruments(el){
 <section id="faq" style="border-bottom:0">
   <div class="wrap">
     <div class="sec-head reveal"><p class="kicker">12 · Questions</p><h2>The questions people ask before joining</h2></div>
-    <div class="reveal" style="display:grid;gap:10px">
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Is this a course?</summary><p style="margin-top:10px;color:var(--muted)">No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Who should attend from one company?</summary><p style="margin-top:10px;color:var(--muted)">The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Will competitors be in the room?</summary><p style="margin-top:10px;color:var(--muted)">Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Can we start with one session?</summary><p style="margin-top:10px;color:var(--muted)">Yes — HKD 18,000, any session, up to three people. Most companies take 24 February first, because it carries two modules.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Is the material in English?</summary><p style="margin-top:10px;color:var(--muted)">Sessions run in English. The documents you produce are in whichever language your board reads, and the AI packs work in both.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">What happens to what we write?</summary><p style="margin-top:10px;color:var(--muted)">It belongs to your company. LYC keeps the recording for the companies that attended, and nothing else.</p></details>
+    <div class="reveal" style="display:grid;gap:0">
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Is this a course?</summary><p style="margin-top:10px;color:var(--muted)">No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Who should attend from one company?</summary><p style="margin-top:10px;color:var(--muted)">The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Will competitors be in the room?</summary><p style="margin-top:10px;color:var(--muted)">Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Can we start with one session?</summary><p style="margin-top:10px;color:var(--muted)">Yes — HKD 18,000, any session, up to three people. Most companies take 24 February first, because it carries two modules.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Is the material in English?</summary><p style="margin-top:10px;color:var(--muted)">Sessions run in English. The documents you produce are in whichever language your board reads, and the AI packs work in both.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">What happens to what we write?</summary><p style="margin-top:10px;color:var(--muted)">It belongs to your company. LYC keeps the recording for the companies that attended, and nothing else.</p></details>
     </div>
   </div>
 </section>
@@ -828,8 +844,9 @@ function dlInstruments(el){
 <footer style="padding:44px 0 60px">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
     <div>
-      <div class="logo" style="margin-bottom:10px"><svg class="mk" viewBox="0 0 32 32"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#B0089A" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#C963AC"/></svg><span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span></div>
-      <p class="small">Hong Kong · Shanghai · no selling takes place during a session.</p>
+      <div class="logo" style="margin-bottom:10px"><img src="/brand/lyc-wordmark.png" alt="LYC Partners" style="height:20px;width:auto;display:block"><span class="div" aria-hidden="true"></span><span class="sub">The Academy</span></div>
+      <p class="small">Headquarters Shanghai · practice points London and Singapore · <a href="mailto:contact@lyc-partners.ai" style="color:var(--muted)">contact@lyc-partners.ai</a></p>
+      <p class="small" style="margin-top:6px">The Hong Kong and Shanghai desks run the searches this programme is taught from. No selling takes place during a session.</p>
     </div>
     <p class="small mono" style="letter-spacing:.12em">© 2026 LYC PARTNERS · <a href="https://lyc-partners.ai" target="_blank" rel="noopener" style="color:var(--muted)">lyc-partners.ai</a></p>
   </div>
