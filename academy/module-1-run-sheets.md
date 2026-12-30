@@ -10,11 +10,13 @@ This document is the operating script for the five sessions. It is written to be
 
 The ninety minutes do not vary. A company that has attended one session knows the shape of all twenty-five.
 
+The split is deliberate: fifteen minutes of teaching and thirty minutes of writing. A mandate is not understood by listening to an argument about mandates, and a company given twenty-five minutes to write will produce a description of duties and then run out of time to correct it.
+
 | Minutes | What happens | Who is speaking |
 |---|---|---|
 | 0–5 | The question the session answers is stated once, in one sentence, and written on the screen | Facilitator |
-| 5–25 | The teaching segment: one idea, argued, with the evidence behind it | Facilitator |
-| 25–50 | The writing block: every company writes the same page for its own open vacancy | Companies, in silence |
+| 5–20 | The teaching segment: one idea, argued, with the evidence behind it | Facilitator |
+| 20–50 | The writing block: every company writes the same page for its own open vacancy | Companies, in silence |
 | 50–75 | The review: each page is read by one other company, against three fixed questions | Companies |
 | 75–88 | One thing changes: every company revises one line in response to the review and says what changed | Companies |
 | 88–90 | What to bring next time, stated as a task with a deadline | Facilitator |
