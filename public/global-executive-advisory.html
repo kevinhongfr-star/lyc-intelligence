@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0
 .shell{display:flex;min-height:100vh}
 aside{position:sticky;top:0;height:100vh;width:250px;flex:0 0 250px;padding:26px 22px;
   border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:2px}
-aside .wordmark{height:14px;width:auto;margin-bottom:16px}
+aside .wordmark{height:26px;width:auto;margin-bottom:18px}
 aside .brand{font-family:var(--serif);font-size:19px;line-height:1.2;margin-bottom:22px;color:var(--ink)}
 .nav{display:flex;align-items:center;gap:11px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;
   color:var(--ink2);transition:background .15s,color .15s}
@@ -69,10 +69,46 @@ header{display:none}
 .hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.1;margin:12px 0 18px}
 .hero p{font-size:17px;line-height:1.62;color:#E9E4DA;margin:0 0 14px;max-width:60ch}
 .hero .lb{color:#F0B9C4}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
 .stat b{display:block;font-family:var(--serif);font-size:26px;line-height:1}
 .stat span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#CFC7B8;margin-top:6px}
+
+/* ---------- landing: what / who / why / ambition ---------- */
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.btn.ghost{background:transparent;color:#fff;border:1.4px solid rgba(255,255,255,.32);font-weight:600}
+.btn.ghost:hover{border-color:rgba(255,255,255,.6)}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.edu .c{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--sh)}
+.edu .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.edu .ic svg{width:21px;height:21px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.edu h3{font-size:18px;margin:0 0 7px}
+.edu p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who .c{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.who .ic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#F4F1E9;display:flex;align-items:center;justify-content:center}
+.who .ic svg{width:18px;height:18px;fill:none;stroke:var(--ink2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.who b{display:block;font-size:15px;margin-bottom:3px}
+.who p{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why .c{padding:24px 26px 24px 0;border-right:1px solid var(--line2)}
+.why .c:last-child{border-right:0;padding-right:0}
+.why b{display:block;font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-.02em}
+.why i{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:8px 0 8px}
+.why p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.ambition{background:#141312;color:#fff;border-radius:16px;padding:32px 34px;margin-top:18px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+.ambition .lb{color:#F0B9C4}
+.ambition h3{color:#fff;font-size:25px;line-height:1.22;margin:10px 0 10px}
+.ambition p{color:#CFC7B8;font-size:15px;line-height:1.6;margin:0}
+.ambition svg{width:100%;height:auto;fill:none;stroke:#CFC7B8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ambition svg text{fill:#F2EDE3;stroke:none;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.ambition svg .hot{stroke:#F0B9C4}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.values .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.values .ic{width:26px;height:26px;margin-bottom:10px}
+.values .ic svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.values b{display:block;font-size:15px;margin-bottom:4px}
+.values p{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
 
 /* ---------- facts ---------- */
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:18px}
@@ -224,7 +260,7 @@ nav.tabs{display:none}
   aside{display:none}
   header{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:rgba(251,250,247,.94);
     backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
-  header .mark{height:26px;width:auto}
+  header .mark{height:19px;width:auto}
   header .t{font-size:16px;font-weight:600;letter-spacing:.02em}
   header .t small{display:block;font-size:9.5px;letter-spacing:.13em;color:var(--mute);font-weight:600;text-transform:uppercase}
   header .sp{flex:1}
@@ -241,6 +277,15 @@ nav.tabs{display:none}
   .stats{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}
   .stat{padding:10px}
   .stat b{font-size:21px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:19px}
+  .edu,.who,.why,.values,.ambition{grid-template-columns:1fr}
+  .edu .c,.values .c{padding:16px}
+  .why .c{border-right:0;border-bottom:1px solid var(--line2);padding:16px 0}
+  .why .c:last-child{border-bottom:0}
+  .why b{font-size:32px}
+  .ambition{padding:22px 18px}
+  .ambition h3{font-size:21px}
   .facts{grid-template-columns:1fr;gap:0}
   .facts .r{grid-template-columns:78px 1fr;gap:10px;padding:14px 0}
   .sect{margin:38px 0 12px}
@@ -274,7 +319,7 @@ nav.tabs{display:none}
 <body>
 <div class="shell">
   <aside>
-    <img class="wordmark" src="/gea/img/wordmark.png" alt="LYC Partners">
+    <img class="wordmark" src="/gea/img/logo.png" alt="LYC Partners">
     <div class="brand serif">Global Executive<br>Advisory</div>
     <a class="nav on" href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1z"/></svg>Home</a>
     <a class="nav" href="#advisors" data-v="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M16 11a3 3 0 100-6"/></svg>Advisors</a>
@@ -285,8 +330,7 @@ nav.tabs{display:none}
 
   <main>
   <header>
-    <img class="mark" src="/gea/img/mark.png" alt="LYC Partners">
-    <div class="t">GEA<small>Global Executive Advisory</small></div>
+    <img class="mark" src="/gea/img/logo.png" alt="LYC Partners">
     <div class="sp"></div><div class="pill">Open</div>
   </header>
 
@@ -297,25 +341,63 @@ nav.tabs{display:none}
         <img class="bg" src="/gea/img/hero.jpg" alt="">
         <div class="ov"></div>
         <div class="in">
-          <div class="lb">Paid membership · twenty members</div>
-          <h1>One decision in.<br>One written answer back.</h1>
-          <p>Global Executive Advisory is twenty operators — people who run a company, a business unit or a country in Hong Kong, China or Southeast Asia — each paying HK$9,800 a year. You write down the decision you are facing. Within 48 hours one member who has already made that decision writes back what they did, what it cost them, and what they would do again.</p>
-          <p>Most China decisions are made on thin, second-hand evidence. The people who actually did it are next door, and none of them will say it with their name attached. That is the whole reason this exists.</p>
+          <div class="lb">Private membership · twenty seats</div>
+          <h1>Someone a mile away has already made the decision you are facing.</h1>
+          <p>Twenty operators who run companies, business units and countries in Hong Kong, China and Southeast Asia. You write down the decision. One of them writes back what they did, what it cost, and what they would not repeat — inside 48 hours.</p>
+          <div class="cta">
+            <a class="btn g" href="#apply">Ask to join</a>
+            <a class="btn ghost" href="#advisors">Read the 27 records</a>
+          </div>
           <div class="stats">
-            <div class="stat"><b>20</b><span>Operators</span></div>
+            <div class="stat"><b>20</b><span>Seats</span></div>
             <div class="stat"><b>27</b><span>On record</span></div>
+            <div class="stat"><b>48h</b><span>To an answer</span></div>
             <div class="stat"><b>0</b><span>Names shown</span></div>
           </div>
         </div>
       </div>
 
-      <div class="facts">
-        <div class="r"><div class="k">What</div><div class="v">A paid membership of twenty operators. You describe the decision in front of you. One of them writes back what they did when they faced it.</div></div>
-        <div class="r"><div class="k">Who</div><div class="v">People who run a country, a business unit, or their own company in Hong Kong, China or Southeast Asia. You have hired, cut, and carried a number.</div></div>
-        <div class="r"><div class="k">Why</div><div class="v">The decisions that matter most are the ones you cannot say out loud to your board, your team, or the people you compete with.</div></div>
-        <div class="r"><div class="k">How long</div><div class="v">An answer inside <b>48 hours</b>. Two live sessions a month. The written archive stays open to you.</div></div>
-        <div class="r"><div class="k">Cost</div><div class="v"><b>HK$9,800 a year.</b> Nothing per question. Live sessions and workshops come out of a credit balance you top up once.</div></div>
-        <div class="r"><div class="k">Not</div><div class="v">Not a course, not an EMBA, not a job board, not a recruiter's shortlist. Search is a separate business paid by clients, which is why nothing here is for sale.</div></div>
+      <div class="sect"><div><div class="lb">What this is</div><h2>A record of decisions, not a list of contacts</h2></div></div>
+      <div class="edu">
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v5h5"/><path d="M10 13h5M10 16.5h3"/></svg></div><h3>Somebody already did it</h3><p>Twenty-seven interviews with operators who ran the decision themselves. Each record ends in what they actually did — not what they think about it.</p></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/></svg></div><h3>You describe, it matches</h3><p>You write the problem, not a job title or a company. The record is matched to the situation: governance, team, career, or the technical call.</p></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 1.8"/></svg></div><h3>An answer in writing</h3><p>One member who lived it replies in writing inside 48 hours. No calendar, no call, no pitch. You read it when you want.</p></div>
+      </div>
+
+      <div class="sect"><div><div class="lb">Who it is for</div><h2>Four people this was built for</h2></div></div>
+      <div class="who">
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.6 2.6 2.6 13.4 0 16M12 4c-2.6 2.6-2.6 13.4 0 16"/></svg></div><div><b>Leaders running a market</b><p>Country head or GM in China, Hong Kong or Southeast Asia. You carry the number and a board you cannot fully open up to.</p></div></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M18 6h-6.5M18 6v6.5"/></svg></div><div><b>China-grown leaders going global</b><p>You are taking a Chinese business into Europe or Southeast Asia and need the other side's playbook, not a translation of yours.</p></div></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M16 11a3 3 0 100-6"/></svg></div><div><b>Hiring managers and HR</b><p>You build the leadership pipeline and need to know what this market actually rewards before you hire for it.</p></div></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-4h4v4"/></svg></div><div><b>Boards</b><p>You are assessing management against a China strategy and want the evidence under the decision, not a consultant's deck.</p></div></div>
+      </div>
+
+      <div class="sect"><div><div class="lb">Why now</div><h2>What the 27 records keep showing</h2></div></div>
+      <div class="why">
+        <div class="c"><b>70%</b><i>Deals that fail after signing</i><p>The failure is not in diligence. It is in the year after close, when two organisations keep running as two.</p></div>
+        <div class="c"><b>17 of 27</b><i>Turned on governance</i><p>Most of these decisions were not about product or price. They were about who decides, who reports to whom, and who leaves.</p></div>
+        <div class="c"><b>12</b><i>Markets these operators ran</i><p>The evidence exists and it is scattered across the region. Nobody has written it down where you can reach it.</p></div>
+      </div>
+
+      <div class="ambition">
+        <div>
+          <div class="lb">What we are building</div>
+          <h3>Bridge leaders: people who can run a Chinese business and explain it to a European board — and the reverse.</h3>
+          <p>That is the ambition, and it is a five-year job, not a launch. GEA is the first room where the evidence for it is recorded, and where the person who did it answers the person about to.</p>
+        </div>
+        <svg viewBox="0 0 240 130" role="img" aria-label="Bridge leaders: the overlap between a China operator and a global operator">
+          <circle cx="88" cy="60" r="44"/>
+          <circle class="hot" cx="152" cy="60" r="44"/>
+          <text x="88" y="14" text-anchor="middle">CHINA</text>
+          <text x="152" y="14" text-anchor="middle">GLOBAL</text>
+          <text x="120" y="64" text-anchor="middle">BRIDGE</text>
+        </svg>
+      </div>
+
+      <div class="values">
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v5h5"/><path d="M10 13h5M10 16.5h3"/></svg></div><b>Record over opinion</b><p>Every claim on this page comes from a recorded interview or a number inside one.</p></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V6.5z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div><b>No names, either side</b><p>You know what someone ran and how big it was. Never who they are, and they never learn who asked.</p></div>
+        <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2M12 15.6v.4"/></svg></div><b>We show the gaps</b><p>Twenty-seven records, eight member profiles written. The other twelve say so on the card.</p></div>
       </div>
 
       <div class="sect"><div><div class="lb">What is on record</div><h2>Twenty-seven decisions, and where they were taken</h2></div></div>
