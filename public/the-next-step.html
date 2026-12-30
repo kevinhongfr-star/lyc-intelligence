@@ -26,11 +26,59 @@ img{display:block;max-width:100%}
 
 /* device shell */
 .shell{max-width:470px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;overflow:hidden}
-@media(min-width:900px){
- body{background:#EDEAE4;padding:22px 0;height:100vh;overflow:hidden}
- .shell{max-width:440px;margin:0 auto;height:calc(100vh - 44px);overflow-y:auto;overscroll-behavior:contain;border-radius:32px;box-shadow:0 30px 80px rgba(15,17,21,.18);border:1px solid #E2DED7}
- .shell::-webkit-scrollbar{width:0}
- .nav,.cta{max-width:440px}
+/* header nav, hidden on the phone */
+.topnav{display:none}
+.topbook{display:none;font-size:13px;font-weight:600;color:#fff;background:var(--ink);border-radius:99px;padding:10px 18px;text-decoration:none;white-space:nowrap}
+.cols>.col{min-width:0}
+.hero{display:block}
+
+/* tablet */
+@media(min-width:760px){
+ body{background:var(--paper)}
+ .shell{max-width:860px;margin:0 auto;background:var(--paper);box-shadow:none;border:0}
+ .apphead{padding:14px 32px;gap:22px}
+ .logo svg{width:22px}
+ .logo .t{line-height:1.12;font-size:12.5px}
+ nav.tabs,.cta{display:none!important}
+ .topnav{display:flex;gap:20px;align-items:center}
+ .topnav button{background:none;border:0;padding:6px 0;font-family:var(--sans);font-size:13px;color:var(--mut);cursor:pointer;border-bottom:1.5px solid transparent}
+ .topnav button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--mag)}
+ .topbook{display:inline-block}
+ .pad{padding:26px 32px 0;max-width:860px;margin:0 auto}
+ .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start;margin-bottom:8px}
+ h1{font-size:34px;line-height:1.08}
+ h2{font-size:19px}
+ .hero-card{margin-top:0!important}
+ .facts{margin-top:14px}
+ .days{grid-template-columns:1fr 1fr}
+ #book .pad,#read .pad{max-width:720px}
+ footer{padding:26px 32px 40px;max-width:860px;margin:24px auto 0}
+}
+
+/* laptop */
+@media(min-width:1080px){
+ body{background:#F2EFEA}
+ .shell{max-width:1180px;box-shadow:0 30px 90px rgba(15,17,21,.10);min-height:100vh}
+ .apphead{padding:16px 56px;position:sticky;top:0}
+ .topnav{gap:26px;margin-left:18px}
+ .topnav button{font-size:13.5px}
+ .pad{padding:36px 56px 0;max-width:1180px}
+ .hero{grid-template-columns:1.05fr .95fr;gap:48px}
+ h1{font-size:42px;line-height:1.06}
+ h2{font-size:22px;letter-spacing:-.01em}
+ p{font-size:15px;line-height:1.66}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:22px}
+ .cols .col>h2:first-child{margin-top:0!important}
+ .days{grid-template-columns:repeat(3,1fr);gap:14px}
+ .outs{grid-template-columns:1fr 1fr}
+ .facts{margin-top:16px}
+ .facts b{font-size:24px}
+ .hero-card .t h2{font-size:19px}
+ #read .pad{max-width:980px}
+ #book .pad{max-width:600px}
+ footer{padding:30px 56px 56px;max-width:1180px}
+ footer p{font-size:12px}
+ .topbook{padding:11px 22px;font-size:13.5px}
 }
 .apphead{position:sticky;top:0;z-index:40;background:rgba(251,250,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:8px}
@@ -55,7 +103,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .muted{color:var(--mut)}
 .note{font-family:var(--mono);font-size:8.4px;line-height:1.6;color:var(--faint)}
 
-.hero-card{border-radius:var(--r2);overflow:hidden;background:var(--plum);color:#fff;position:relative}
+.hero-card{margin-top:16px;border-radius:var(--r2);overflow:hidden;background:var(--plum);color:#fff;position:relative}
 .hero-card img{width:100%;height:176px;object-fit:cover;opacity:.85}
 .hero-card .t{padding:16px 16px 18px}
 .hero-card h2{color:#fff;font-size:19px;line-height:1.24}
@@ -185,35 +233,50 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
       <svg viewBox="0 0 99 120" aria-hidden="true"><path d="M0 36 L43 0 L43 78 L0 78 Z"/><path d="M57 36 L99 36 L99 82 L57 120 Z"/></svg>
       <span class="t">LYC CAREER<i>The Next Step</i></span>
     </a>
+    <nav class="topnav" id="topnav">
+      <button data-go="home" class="on">Home</button>
+      <button data-go="read">Your read</button>
+      <button data-go="programme">Programme</button>
+      <button data-go="book">Book</button>
+    </nav>
     <div class="sp"></div>
     <span class="seat">36 places · Jan</span>
+    <a class="topbook" href="#book" data-go="book">Book a place</a>
   </div>
 
   <main>
     <!-- HOME -->
     <section class="screen on" id="home">
       <div class="pad">
-        <p class="eyebrow">Shanghai · 5–7 January 2027</p>
-        <h1>You know what you have done. What you don't know is <em>what it is worth here.</em></h1>
-        <p style="margin-top:10px">Three mornings, twelve senior leaders, ninety minutes each. You leave with one written page: where you stand, ten companies worth your time, five people who would recommend you, and the date you look again.</p>
-
-        <div class="hero-card" style="margin-top:16px">
-          <img src="/img/briefing-room-light.jpg" alt="Two senior executives reading a record together">
-          <div class="t"><h2>Not a course. Not a coach. A read of your record, by people who hire for a living.</h2>
-          <p>In person, in Shanghai. Nothing recorded, nothing forwarded.</p></div>
-        </div>
-
+        <div class="hero">
+          <div class="heroL">
+            <p class="eyebrow">Shanghai · 5–7 January 2027</p>
+            <h1>You know what you have done. What you don't know is <em>what it is worth here.</em></h1>
+            <p style="margin-top:10px">Three mornings, twelve senior leaders, ninety minutes each. You leave with one written page: where you stand, ten companies worth your time, five people who would recommend you, and the date you look again.</p>
         <div class="facts">
           <div><b>3</b><span>mornings, 90 min</span></div>
           <div><b>12</b><span>leaders a morning</span></div>
           <div><b>48h</b><span>to your page</span></div>
         </div>
+          </div>
+          <div class="heroR">
+        <div class="hero-card">
+          <img src="/img/briefing-room-light.jpg" alt="Two senior executives reading a record together">
+          <div class="t"><h2>Not a course. Not a coach. A read of your record, by people who hire for a living.</h2>
+          <p>In person, in Shanghai. Nothing recorded, nothing forwarded.</p></div>
+        </div>
+          </div>
+        </div>
 
+        <div class="cols">
+        <div class="col">
         <h2 style="margin-top:22px">Start with the question you actually have.</h2>
         <p class="muted" style="margin-top:6px;font-size:12.6px">Six questions come up in almost every conversation. Pick yours and you'll see what we do about it, and what you walk away with.</p>
 
         <div class="qs" id="questions"></div>
+        </div>
 
+        <div class="col">
         <h2 style="margin-top:24px">Why this exists now</h2>
         <p class="muted" style="margin-top:6px;font-size:12.6px">The ladder you were promised has been shortened, and the shortening is measurable.</p>
 
@@ -250,7 +313,11 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
             <b>The date you look again</b><span>Ninety days, on the page, with a review booked</span>
           </div>
         </div>
+        </div>
+        </div>
 
+        <div class="cols">
+        <div class="col">
         <h2 style="margin-top:22px">Who sits in the room</h2>
         <div class="card">
           <p><b>Half the room</b> — the country or business-unit leader who has run a P&amp;L of a hundred million or more in China and has not applied for a job in fifteen years.</p>
@@ -258,12 +325,16 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <p><b>Two or three</b> — the well-placed executive whose next rung has disappeared, planning a move inside the company or out of it.</p>
         </div>
 
+        </div>
+        <div class="col">
         <h2 style="margin-top:22px">What it costs</h2>
         <div class="card">
           <div class="price"><div><b>One morning in Shanghai</b><span>Everything below, and your page in 48 hours</span></div><i>HK$2,800</i></div>
           <div class="price"><div><b>The morning + ninety days</b><span>Plus the written review, five AI packs, one call</span></div><i>HK$3,200</i></div>
           <div class="price"><div><b>A year of the desk</b><span>Plus two reviews and priority on new dates</span></div><i>HK$3,600</i></div>
           <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 / 4,000 / 4,400. One person per company.</p>
+        </div>
+        </div>
         </div>
       </div>
     </section>
@@ -341,6 +412,8 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           </div>
         </div>
 
+        <div class="cols">
+        <div class="col">
         <h2 style="margin-top:22px">What's included</h2>
         <div class="card">
           <ul style="list-style:none;padding:0;margin:0">
@@ -352,12 +425,16 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           </ul>
         </div>
 
+        </div>
+        <div class="col">
         <h2 style="margin-top:22px">Prices</h2>
         <div class="card">
           <div class="price"><div><b>The room</b><span>One morning, the page in 48 hours, the twelve questions</span></div><i>HK$2,800</i></div>
           <div class="price"><div><b>The room + the review</b><span>Adds the ninety-day review, all five packs, one call</span></div><i>HK$3,200</i></div>
           <div class="price"><div><b>The year</b><span>Adds a year on call, and two reviews</span></div><i>HK$3,600</i></div>
           <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 / 4,000 / 4,400.</p>
+        </div>
+        </div>
         </div>
 
         <h2 style="margin-top:22px">Add what you need</h2>
@@ -519,7 +596,7 @@ function ctaFor(screen){
 }
 function go(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
-  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
+  document.querySelectorAll('nav.tabs button,nav.topnav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
   if(id==='read') fillRead();
   ctaFor(id);
   var h=id+(state.q?('/'+state.q):'');
@@ -536,7 +613,8 @@ ctaFor('home');
 
 (function(){
   var h=(location.hash||'').replace('#','');
-  if(h){var p=h.split('/'); if(p[0]) {if(p[1]) state.q=p[1]; go(p[0]);}}
+  if(h){var p=h.split('/'); if(p[0]) {if(p[1]) state.q=p[1]; go(p[0]);
+    setTimeout(function(){window.scrollTo(0,0)},80);}}
 })();
 document.getElementById('send').addEventListener('click',function(){
   var g=function(id){return (document.getElementById(id).value||'').trim()};
