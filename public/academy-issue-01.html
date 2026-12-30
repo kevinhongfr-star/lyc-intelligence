@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYC Academy · Issue 01 · December 2026</title>
+<meta name="description" content="The first issue of the LYC Academy review: what a C-suite seat costs in time, why the last hire left at sixteen months, and a field note from a live search in China.">
+<link rel="icon" href="/favicon-32.png">
+<style>
+@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url('/fonts/CrimsonPro-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url('/fonts/CrimsonPro-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{
+  --bg:#FBFAF8;--paper:#FFFFFF;--ink:#0F1115;--ink2:#33363D;--muted:#6A6D75;--faint:#9598A0;
+  --line:#E6E1DE;--line2:#D2CBC7;--mag:#C108AB;
+  --sans:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --serif:'Crimson Pro',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:24px;width:auto;display:block}
+.brand span{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--ink)}
+
+.masthead{padding:54px 0 26px;border-bottom:1px solid var(--ink)}
+.mast-meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mast-title{font-family:var(--sans);font-weight:600;font-size:clamp(38px,9vw,64px);line-height:.98;letter-spacing:-.035em;margin:16px 0 0}
+.mast-stand{font-family:var(--serif);font-style:italic;font-size:clamp(19px,4.4vw,24px);line-height:1.35;color:var(--ink2);margin:14px 0 0;max-width:30ch}
+
+.lead{padding:38px 0 10px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mag);margin:0 0 12px}
+h1.story{font-family:var(--serif);font-weight:400;font-size:clamp(32px,7.4vw,52px);line-height:1.06;letter-spacing:-.015em;margin:0}
+.dek{font-family:var(--sans);font-size:19px;line-height:1.5;color:var(--ink2);margin:16px 0 0;max-width:46ch}
+.byline{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:18px 0 0}
+.story-body{margin-top:26px;max-width:38em}
+.story-body p{margin:0 0 18px;font-size:18px;line-height:1.65;color:var(--ink)}
+.story-body p.lede-p:first-letter{font-family:var(--serif);font-size:58px;line-height:.86;float:left;padding:2px 8px 0 0;color:var(--mag)}
+.pull{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.4vw,30px);line-height:1.28;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0;margin:30px 0}
+
+.rule{border:0;border-top:1px solid var(--line);margin:44px 0}
+section{padding:6px 0 8px}
+h2.sec{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.12;letter-spacing:-.01em;margin:0 0 8px}
+.steps{border-top:1px solid var(--ink);margin:26px 0 10px}
+.steps div{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;color:var(--mag);padding-top:4px}
+.steps span{font-size:16.5px;color:var(--ink2);line-height:1.5}
+.steps strong{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:2px}
+
+.fieldnote{background:var(--ink);color:#F4EFF3;padding:34px 26px;margin:36px -22px}
+.fieldnote .kicker{color:#E0A9D4}
+.fieldnote h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;margin:0 0 12px;color:#F4EFF3}
+.fieldnote p{color:#D5CFD8;margin:0 0 14px;font-size:16.5px}
+.fieldnote p:last-child{margin-bottom:0}
+
+.briefs{display:grid;gap:0;margin-top:22px}
+.brief{border-top:1px solid var(--line);padding:16px 0}
+.brief b{display:block;font-size:16.5px;font-weight:600;margin-bottom:4px}
+.brief p{margin:0;color:var(--muted);font-size:15.5px}
+
+.cta{margin:44px 0 0;border-top:1px solid var(--ink);padding-top:22px}
+.cta h3{font-family:var(--sans);font-weight:600;font-size:24px;letter-spacing:-.02em;margin:0 0 8px}
+.cta p{color:var(--muted);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#FBF7FA;text-decoration:none;font-weight:600;font-size:15px;padding:14px 22px;border:1px solid var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);margin-top:44px}
+footer .fin{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 20px}
+footer p{color:var(--muted);font-size:14px;margin:12px 0 0}
+@media(max-width:600px){
+  body{font-size:16.5px}
+  .brand span{display:none}
+  .back{font-size:10px;letter-spacing:.09em}
+  header.top .in{padding:10px 16px;gap:12px}
+  .brand img{height:20px}
+  .fieldnote{margin:32px -22px;padding:28px 22px}
+  .story-body p{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="the-academy.html"><img src="/brand/lyc-lockup.png" alt="LYC Partners"><span>LYC Academy</span></a>
+    <a class="back" href="the-academy.html">← The Academy</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="masthead">
+    <div class="mast-meta"><span>Issue 01</span><span>December 2026</span><span>Hong Kong</span><span>Quarterly</span></div>
+    <h1 class="mast-title">The appointment, not the vacancy</h1>
+    <p class="mast-stand">Four pieces on why a C-suite seat in China takes the time it takes, written for the people who have to answer for it.</p>
+  </div>
+
+  <article class="lead">
+    <p class="kicker">Cover</p>
+    <h1 class="story">From recruiter to strategic partner, and what actually changes on the way</h1>
+    <p class="dek">The promotion is usually announced before the training exists. This is the shortest honest account of the distance between the two jobs.</p>
+    <p class="byline">LYC Partners · Hong Kong</p>
+
+    <div class="story-body">
+      <p class="lede-p">A recruiter is measured on a requisition closing. A strategic partner is measured on an appointment working. Between those two sentences sit four skills nobody hands over at the point of promotion: counting a market, building a price, mapping a committee, and closing a person who has options.</p>
+      <p>The first is arithmetic that feels like research. For a senior role in China the relevant population is a few dozen people across a known set of employers. Until someone writes that number down — how many, in which companies, how deep the bench behind each — every later conversation is conducted against a market that has not been measured. Most processes fail here and blame the market later.</p>
+      <p>The second is a number with two sides. A band is built from named comparators, net and gross, across two tax systems, and it states the gap it cannot close. A survey figure is an average of unlike things; quoting one at a committee is how a company discovers in month five that its price was never real.</p>
+      <p>The third is the part that surprises people promoted from recruiting. The appointment is not decided where the interview happens. It is decided by a group that includes someone who can stop it and does not have to say so in the meeting. Mapping that group in advance is preparation, not politics.</p>
+      <p>The fourth is the close, which is not the offer. It is the six weeks between the yes and the first day, in which a candidate with options changes their mind for reasons that were predictable and were not asked about.</p>
+      <p>None of this is a argument against recruiting. It is an argument that the job changed and the training did not follow it.</p>
+    </div>
+
+    <div class="pull">The promotion is announced in a quarter. The capability takes a year, and it is built on real appointments rather than case studies.</div>
+  </article>
+
+  <hr class="rule">
+
+  <section>
+    <p class="kicker">Anatomy</p>
+    <h2 class="sec">Where eight months actually go</h2>
+    <p style="color:var(--ink2);max-width:44ch">A search that runs long rarely runs long in one place. It loses weeks at five points, and each of them is a decision that was postponed rather than taken.</p>
+
+    <div class="steps">
+      <div><b>WEEKS 1–6</b><span><strong>The role is described rather than defined</strong>The document records the last holder's duties, so every candidate is measured against a person who has left, for reasons that are still unexplained.</span></div>
+      <div><b>WEEKS 5–12</b><span><strong>The market is assumed rather than counted</strong>Approaches begin before anyone knows how many people could do the job. When the first three say no, there is no way to tell whether that is a market problem or a message problem.</span></div>
+      <div><b>WEEKS 10–20</b><span><strong>The band is quoted rather than built</strong>A number arrives from a survey or from the last hire. It is presented to a candidate who is taxed elsewhere, and the conversation restarts from the difference.</span></div>
+      <div><b>WEEKS 18–28</b><span><strong>The committee meets before it is mapped</strong>One member has an objection nobody has heard in advance. The candidate is told the process is paused, and interprets that as rejection.</span></div>
+      <div><b>WEEKS 26–34</b><span><strong>The offer is made, and the close is not designed</strong>The yes arrives and then erodes: a counter-offer, a family constraint, a title that was promised verbally and never written.</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:15.5px;margin-top:10px">The sequence is not a failure of effort. It is what happens when five decisions are left to the moment they become urgent.</p>
+  </section>
+
+  <section class="fieldnote">
+    <p class="kicker">Field note</p>
+    <h3>A general manager in Suzhou, and the question that had no answer</h3>
+    <p>A family group had been looking for a plant general manager for seven months. Three finalists had withdrawn. The role had been described as "running the site", and each candidate had asked the same question in a different form: what can this person decide without the founder?</p>
+    <p>Nobody had written it down. When the founder was asked directly, he named three decisions and one he would never delegate. Two of the withdrawn finalists had wanted exactly that one.</p>
+    <p>The search restarted with a four-line mandate. It closed in five weeks, with a candidate who had refused the role in the first round.</p>
+  </section>
+
+  <section>
+    <p class="kicker">Sixteen months</p>
+    <h2 class="sec">The exit that was decided before the start date</h2>
+    <div class="story-body">
+      <p>A senior hire who leaves inside eighteen months is usually described as a bad fit. The more useful description is that the appointment was made against a definition that was never written, and both sides discovered the difference after the contract was signed.</p>
+      <p>Three things predict the exit, and all three are visible before the offer. Whether the role's authority was written or implied. Whether the first ninety days had commitments with dates attached. Whether the people who would have to work with the new person had been in the room during the selection.</p>
+      <p>None of them is a personality question, which is why personality tests do not catch them.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">In brief</p>
+    <div class="briefs">
+      <div class="brief"><b>The next issue</b><p>Compensation across the border: what a Shanghai package costs a Hong Kong balance sheet, and where the gap is usually hidden.</p></div>
+      <div class="brief"><b>From the programme</b><p>Module three builds a band from named comparators. Module four maps the committee. Both are taught against a live vacancy.</p></div>
+      <div class="brief"><b>Reading</b><p>Nothing on this page is a case study of a company that agreed to be named. Every example is anonymised and altered in detail.</p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h3>The year begins on 24 February 2027</h3>
+    <p>Twenty-five live sessions, fifteen companies a session, one page out of each. Issue 02 goes to companies enrolled for the year first.</p>
+    <a class="btn" href="the-academy.html#fees">See the dates and fees</a>
+    <a class="btn ghost" href="the-academy.html">Back to the Academy</a>
+  </div>
+
+  <footer>
+    <div class="fin"><span>LYC Academy · Issue 01</span><span>© 2026 LYC Partners</span><span>lyc-partners.ai</span><span>contact@lyc-partners.ai</span></div>
+    <p>Headquarters Shanghai · practice points London and Singapore. LYC Academy is the training institution of LYC Partners.</p>
+  </footer>
+</main>
+</body>
+</html>

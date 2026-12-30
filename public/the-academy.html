@@ -59,6 +59,25 @@ p{margin:0}
   .shift-r p:first-child{font-size:14.5px}
 }
 @media(prefers-reduced-motion:reduce){.marq .track{animation:none}.card:hover{transform:none}}
+.steps{margin:6px 0 14px;border-top:1px solid var(--line)}
+.steps div{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.steps b{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--mag2);letter-spacing:.04em}
+.steps span{font-size:15.5px;color:var(--ink2)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px);margin-top:32px}
+.qcard{border-top:1px solid var(--line);padding:22px 0 24px;display:flex;gap:14px}
+.qcard .qm{font-family:var(--serif);font-size:30px;line-height:1;color:var(--mag);flex:0 0 auto}
+.qcard p{margin:0;font-size:17.5px;line-height:1.45;color:var(--ink)}
+.gap3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.modality{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:30px}
+.modality div{padding:18px 0 20px}
+.modality b{display:block;font-family:var(--sans);font-weight:600;font-size:26px;letter-spacing:-.02em}
+.modality span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+@media(max-width:760px){
+  .qgrid{grid-template-columns:1fr}
+  .qcard p{font-size:16px}
+  .gap3{grid-template-columns:1fr}
+  .modality{grid-template-columns:1fr 1fr}
+}
 .q{background:transparent;border:0;border-top:1px solid var(--line);padding:20px 2px;display:block}
 .q:last-child{border-bottom:1px solid var(--line)}
 .q summary{cursor:pointer;font-weight:600;font-size:17px;letter-spacing:-.005em;list-style:none;display:flex;gap:14px;align-items:baseline}
@@ -189,6 +208,19 @@ details.mod summary:hover{background:rgba(193,8,171,.06)}
 }
 .quote{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;line-height:1.3}
 details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-size:21px!important;letter-spacing:-.025em}
+
+@media(max-width:760px){
+  .rail,#packGrid,#fees>.wrap>.grid3{
+    display:flex!important;grid-template-columns:none!important;gap:12px;
+    overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin-left:-16px;margin-right:-16px;padding:2px 16px 14px;
+  }
+  #packGrid>*{flex:0 0 84%;scroll-snap-align:start}
+  .cal{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:2px 16px 14px}
+  .cal>.card{flex:0 0 84%;scroll-snap-align:start}
+  #fees>.wrap>.grid3>*{flex:0 0 88%;scroll-snap-align:start}
+  section{padding:40px 0}
+}
 </style>
 </head>
 <body>
@@ -214,11 +246,11 @@ function dlInstruments(el){
       <span class="sub" style="margin-top:3px">LYC Academy</span>
     </a>
     <nav class="nav">
-      <a href="#search">What a search is</a>
-      <a href="#changes">What changes</a>
-      <a href="#programme">Programme</a>
-      <a href="#assess">Assessment</a>
-      <a href="#fees">Fees &amp; payment</a>
+      <a href="#questions">Your questions</a>
+      <a href="#outcomes">What you leave with</a>
+      <a href="#programme">How it runs</a>
+      <a href="#fees">Fees &amp; dates</a>
+      <a href="academy-issue-01.html">Issue 01</a>
     </nav>
     <a class="topcta" href="#enrol">Enrol</a>
   </div>
@@ -230,9 +262,9 @@ function dlInstruments(el){
 <div class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">Training institution · C-suite recruiting in China · 2027</p>
-      <h1>The C-suite hire in China has become a strategic decision, and the function that runs it is still trained as if it were administration</h1>
-      <p class="lede" style="margin-top:22px">LYC Academy trains HR leaders and recruiters in China, and across the border, to move from running a process to owning an appointment. Twenty-five live sessions a year, in English, on the mechanics of an executive search rather than its vocabulary.</p>
+      <p class="kicker">LYC Academy · 2027 · Hong Kong and Shanghai</p>
+      <h1>From recruiter to strategic partner</h1>
+      <p class="lede" style="margin-top:22px">You are the person the board now asks why a C-suite seat has been empty for eight months. This is the year that gives you an answer: twenty-five live sessions, built from searches we run, taught on your own open role.</p>
       <div class="cta">
         <a class="btn" href="#fees">See fees and choose a date</a>
         <a class="btn ghost" href="#programme">See the programme</a>
@@ -264,9 +296,9 @@ function dlInstruments(el){
 
     <div class="grid2" style="margin-top:34px">
       <div class="reveal">
-        <p class="kicker">What this is</p>
-        <h2>An institution with a calendar, not a course you buy a seat in</h2>
-        <p class="lede" style="margin-top:16px">A company joins for a year. Three people can attend the same session; five on the year tier. Every session ends with one page written for your own open vacancy, reviewed by a second company before you leave. There is no certificate mill and no completion badge — the output is a document you can use in a board meeting on Monday.</p>
+        <p class="kicker">What you are joining</p>
+        <h2>You join for a year, and every session is about a role you already have open</h2>
+        <p class="lede" style="margin-top:16px">Not a case study of somebody else's hiring problem. You bring the vacancy you are stuck on, and you leave each session with one page written about it, reviewed by another company before the call ends. Three people from your company can attend the same session, five on the year tier. There is no certificate and no completion badge. The output is a document you can take into a board meeting on Monday.</p>
       </div>
       <div class="reveal">
         <div class="card" style="padding:0;overflow:hidden">
@@ -274,7 +306,7 @@ function dlInstruments(el){
             <img src="/img/scorecard-desk-light.jpg" alt="A written scorecard and a market map on a desk" style="width:100%;height:100%;object-fit:cover">
           </div>
           <div style="padding:20px 22px">
-            <p class="mono small" style="color:var(--mag2);letter-spacing:.14em">WHO THIS IS FOR</p>
+            <p class="mono small" style="color:var(--mag2);letter-spacing:.14em">WHO IS IN THE ROOM</p>
             <p style="margin-top:8px;color:var(--ink2)">CHROs, HR directors, talent leads, and the hiring manager who owns the vacancy — in multinationals, family groups and founder-led companies hiring their first senior leader in China.</p>
           </div>
         </div>
@@ -283,324 +315,78 @@ function dlInstruments(el){
   </div>
 </section>
 
-<!-- WHY NOW -->
-<section id="why-now">
+<!-- QUESTIONS -->
+<section id="questions">
   <div class="wrap">
-    <div class="grid2">
+    <div class="sec-head reveal">
+      <p class="kicker">01 · What lands on your desk</p>
+      <h2>These questions have no recruiting answer — and you are the one being asked</h2>
+      <p class="lede" style="margin-top:16px">They arrive from a country manager, a founder, a group HR director, a board member who has flown in for a week. Every one of them is about an appointment, not a vacancy, and none of them was in the training you were given.</p>
+    </div>
+    <div class="qgrid reveal">
+      <div class="qcard"><span class="qm">“</span><p>Why has this seat been open eight months when the last one took four?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>Who else in this market could actually do this job — not who applied, who could?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>What should we be paying, net and gross, when the candidate is taxed somewhere else?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>Is this shortlist the whole market, or just the people who answered an advert?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>Why did the last person we hired leave before eighteen months?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>Should we promote from inside, or is nobody actually ready?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>Why does the one we want keep saying no at the offer stage?</p></div>
+      <div class="qcard"><span class="qm">“</span><p>Who on that committee can stop this, and what do they want to hear?</p></div>
+    </div>
+    <p class="reveal" style="margin-top:26px;max-width:60ch;color:var(--ink2)">Each of these needs a method before it needs a candidate. That is what the year is for.</p>
+  </div>
+</section>
+
+<!-- THE GAP -->
+<section id="gap">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">02 · Why the playbook you were given does not answer them</p>
+      <h2>You were trained for a job that is no longer the job</h2>
+    </div>
+    <div class="gap3">
+      <div class="card reveal"><span class="tag">01 · Measured on speed</span><h3 style="margin-top:14px">Time-to-fill measures the paperwork, not the appointment</h3><p style="margin-top:10px;color:var(--ink2)">You were judged on how fast a requisition closed. The board judges the hire eighteen months after the start date, and by then the number you were praised for is irrelevant.</p></div>
+      <div class="card reveal"><span class="tag">02 · Working from applicants</span><h3 style="margin-top:14px">A job board tells you who responded, not who exists</h3><p style="margin-top:10px;color:var(--ink2)">For a senior role in China the population is a few dozen people. Working from applications means you see the ones who happened to be looking, and never learn the size of the market you are buying from.</p></div>
+      <div class="card reveal"><span class="tag">03 · Handing over the decision</span><h3 style="margin-top:14px">You were the process; someone else owned the appointment</h3><p style="margin-top:10px;color:var(--ink2)">Now you are asked to define the role, price it, map the committee and close the person. Those are four different skills, and none of them is administration.</p></div>
+    </div>
+    <p class="reveal" style="margin-top:24px;max-width:62ch;color:var(--muted)">None of this is a failure of effort. It is a gap in training, and it can be closed inside a year.</p>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">03 · What you can do at the end of it</p>
+      <h2>Five things you will be able to do that you cannot do today</h2>
+      <p class="lede" style="margin-top:16px">Not topics covered. Capabilities, each with the document that proves it and the meeting where it gets used.</p>
+    </div>
+    <div class="grid2" style="margin-top:32px">
       <div class="reveal">
-        <p class="kicker">Why now</p>
-        <h2>The hiring that used to be administrative is now the decision the board argues about</h2>
-        <p class="lede" style="margin-top:16px">The C-suite in China has turned over faster than the market that supplies it. Roles that once went to whoever was available are now argued in committee, priced across two tax systems, and decided by people who have never run a search.</p>
-        <p class="lede" style="margin-top:14px">The function that owns that hiring spent the same decade measured on time-to-fill and cost-per-hire — numbers that describe a process rather than an appointment. LYC Academy exists for the people in the middle of it: HR leaders and recruiters now asked to sit at the table on appointments they were trained to administer.</p>
+        <div class="card" style="border-top:2px solid var(--ink);margin-bottom:16px"><span class="tag">01 · Count a market</span><h3 style="margin-top:12px">Size and name the population before anyone is approached</h3><p style="margin-top:8px;color:var(--ink2)">You can answer "how many people could do this job" with a number, the employers they sit in, and the bench behind them — and defend it in a committee that expects a shortlist.</p></div>
+        <div class="card" style="border-top:2px solid var(--ink);margin-bottom:16px"><span class="tag">02 · Build a band</span><h3 style="margin-top:12px">Price a role instead of quoting a survey</h3><p style="margin-top:8px;color:var(--ink2)">Net and gross, across two tax systems, with named comparators and the gap stated honestly. You will know what the exception above the band would cost you next year.</p></div>
+        <div class="card" style="border-top:2px solid var(--ink)"><span class="tag">03 · Read a career</span><h3 style="margin-top:12px">Judge scope, not title</h3><p style="margin-top:8px;color:var(--ink2)">You can tell who has run a P&amp;L from who has worked near one, and you can name what a CV does not answer before the interview rather than after.</p></div>
       </div>
       <div class="reveal">
-        <div class="shift">
-          <div class="shift-h"><span>What the function was measured on</span><span>What the appointment now asks for</span></div>
-          <div class="shift-r"><p>A requisition arrives, and the job is to fill it</p><p>The appointment is defined, and written down, before anyone is approached</p></div>
-          <div class="shift-r"><p>Success is time-to-fill and cost-per-hire</p><p>Success is the person still in the seat eighteen months later</p></div>
-          <div class="shift-r"><p>The market is whatever the last search taught you</p><p>The population is counted, named and priced before the first conversation</p></div>
-          <div class="shift-r"><p>The decision belongs to the hiring manager, and the rest is administration</p><p>One owner, one mandate, and every veto in the committee mapped in advance</p></div>
-          <div class="shift-r"><p>Hiring stops at the offer</p><p>The close is designed, including what the company cannot promise</p></div>
-        </div>
+        <div class="card" style="border-top:2px solid var(--ink);margin-bottom:16px"><span class="tag">04 · Own the close</span><h3 style="margin-top:12px">Map the vetoes and design the offer</h3><p style="margin-top:8px;color:var(--ink2)">One named owner, every committee member's objection written down in advance, and a close that includes what your company cannot promise.</p></div>
+        <div class="card" style="border-top:2px solid var(--ink);margin-bottom:16px"><span class="tag">05 · Sit at the table</span><h3 style="margin-top:12px">Walk into the meeting with a document</h3><p style="margin-top:8px;color:var(--ink2)">One page per session, written for your own open role and reviewed by another company before you leave the call. By December you have twenty-five of them.</p></div>
+        <div class="card" style="background:#0F1115;color:#F6F1F3;border-color:#0F1115"><span class="tag" style="border-top-color:#F6F1F3;color:#F6F1F3">The line that matters</span><p style="margin-top:10px;color:#D8D3DC">The result is not a certificate. It is that the next C-suite appointment in your company is run by you, on your method, and the board stops asking why it is slow.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- THE TWO TRADES -->
-<section id="trades">
+<!-- AI PACKS -->
+<section id="packs">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">01 · The distinction nobody explains</p>
-      <h2>A recruitment agency and an executive search firm are paid on different events, and only one of them can fill this appointment</h2>
-      <p class="lede" style="margin-top:16px">The names sound alike, the websites read alike, and in both cases the fee arrives as a percentage of salary. But they are paid on different events, they work from different inputs and produce different outputs — and a company that engages the wrong one does not lose money on the invoice so much as eight months of the appointment.</p>
+      <p class="kicker">04 · What travels with you</p>
+      <h2>Six instruments, and six prompt packs you can run in the model your company already uses</h2>
+      <p class="lede" style="margin-top:16px">These are the take-home half of the year. Six packs, written as instructions for whatever assistant your company already uses — ChatGPT, Claude, Gemini, Copilot. Each one asks the model to produce the same artefact the session produces, from the material you paste in. They are yours to keep, inside the company and with the search partner you work with.</p>
     </div>
-
-    <div class="grid2">
-      <div class="reveal"><div class="fig">
-        <div class="cap"><b>What the fee actually buys</b><i>Illustrative</i></div>
-        <svg viewBox="0 0 540 268" role="img" aria-label="Comparison of what an agency fee and a search fee purchase">
-          <g font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B" letter-spacing="1.2">
-            <text x="0" y="14">AGENCY · PAID ON PLACEMENT</text>
-            <text x="0" y="128">SEARCH · PAID FOR THE MAP</text>
-          </g>
-          <rect x="0" y="22" width="540" height="26" rx="0" fill="#F4EEEC" stroke="#DED5D3"/>
-          <rect class="grow" x="0" y="22" width="250" height="26" rx="0" fill="#C6BBB9"/>
-          <text x="12" y="39" font-family="IBM Plex Mono" font-size="9.5" fill="#4C454C">CVS THAT ANSWERED</text>
-          <text x="262" y="39" font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B">THE REST OF THE MARKET, UNREACHED</text>
-          <text x="0" y="66" font-family="DM Sans" font-size="11.5" fill="#6E666D">reach is set by whoever happened to reply</text>
-
-          <rect x="0" y="136" width="540" height="26" rx="0" fill="#F4EEEC" stroke="#DED5D3"/>
-          <rect class="grow" x="0" y="136" width="150" height="26" fill="#6E0A63"/>
-          <rect class="grow" x="150" y="136" width="140" height="26" fill="#B0089A"/>
-          <rect class="grow" x="290" y="136" width="140" height="26" fill="#C963AC"/>
-          <rect class="grow" x="430" y="136" width="110" height="26" fill="#0E8577"/>
-          <text x="12" y="153" font-family="IBM Plex Mono" font-size="9" fill="#0F1115">MAP</text>
-          <text x="162" y="153" font-family="IBM Plex Mono" font-size="9" fill="#0F1115">NAMED</text>
-          <text x="302" y="153" font-family="IBM Plex Mono" font-size="9" fill="#FFFFFF">PRICED</text>
-          <text x="442" y="153" font-family="IBM Plex Mono" font-size="9" fill="#FFFFFF">JUDGED</text>
-          <text x="0" y="180" font-family="DM Sans" font-size="11.5" fill="#6E666D">reach is set by the size of the population you defined</text>
-
-          <g font-family="IBM Plex Mono" font-size="9" fill="#8C838B">
-            <line x1="0" y1="204" x2="540" y2="204" stroke="#DED5D3"/>
-            <text x="0" y="222">0</text><text x="540" y="222" text-anchor="end">the whole population</text>
-          </g>
-          <g font-family="DM Sans" font-size="12" fill="#4C454C">
-            <text x="0" y="252">A fee paid on placement rewards one thing: the speed of a CV.</text>
-            <text x="0" y="268">A fee paid for the map rewards the accuracy of the map.</text>
-          </g>
-        </svg>
-      </div></div>
-
-      <div class="reveal">
-        <div class="fig" style="padding:0;overflow:hidden">
-          <div class="cap" style="padding:20px 24px 0;margin-bottom:12px"><b>Which trade the appointment needs</b><i>Position map</i></div>
-          <svg viewBox="0 0 560 400" role="img" aria-label="Position map of hiring approaches by market depth and decision complexity" style="padding:0 24px 20px">
-            <rect x="54" y="16" width="480" height="300" fill="#FBFAF9" stroke="#DED5D3"/>
-            <rect x="54" y="16" width="240" height="150" fill="rgba(23,20,26,.055)"/>
-            <rect x="294" y="16" width="240" height="150" fill="rgba(176,8,154,.07)"/>
-            <line x1="294" y1="16" x2="294" y2="316" stroke="#C6BBB9"/>
-            <line x1="54" y1="166" x2="534" y2="166" stroke="#C6BBB9"/>
-            <g font-family="IBM Plex Mono" font-size="9" fill="#8C838B" letter-spacing=".7">
-              <text x="66" y="34">SPECIALIST RECRUITMENT</text>
-              <text x="306" y="34" fill="#C963AC">EXECUTIVE SEARCH</text>
-              <text x="66" y="182">VOLUME RECRUITMENT</text>
-              <text x="306" y="182">IN-HOUSE / INTERIM</text>
-            </g>
-            <g font-family="DM Sans" font-size="11" fill="#8C838B">
-              <text transform="rotate(-90 28 166)" x="28" y="166" text-anchor="middle">market depth (how many can do it)</text>
-              <text x="294" y="348" text-anchor="middle">decision complexity (who must agree)</text>
-            </g>
-            <g stroke="#FFFFFF" stroke-width="2">
-              <circle class="pop" cx="150" cy="236" r="34" fill="#C6BBB9"/>
-              <circle class="pop" cx="172" cy="92" r="26" fill="#6E0A63"/>
-              <circle class="pop" cx="418" cy="78" r="40" fill="#B0089A"/>
-              <circle class="pop" cx="420" cy="238" r="20" fill="#EFE9EC"/>
-            </g>
-            <g font-family="DM Sans" font-size="10.5" text-anchor="middle">
-              <text x="150" y="234" fill="#4C454C">volume</text><text x="150" y="247" fill="#4C454C">agency</text>
-              <text x="172" y="90" fill="#FFF">retained</text><text x="172" y="103" fill="#FFF">firm</text>
-              <text x="418" y="74" fill="#FFF" font-size="11.5">search</text><text x="418" y="88" fill="#FFF" font-size="11.5">with China</text>
-              <text x="420" y="242" fill="#6E666D">interim</text>
-            </g>
-            <g font-family="IBM Plex Mono" font-size="9" fill="#8C838B">
-              <text x="54" y="378">the appointment sits top-right; the company usually engages bottom-left</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="reveal" style="margin-top:34px">
-      <table class="t">
-        <tr><th></th><th>Agency</th><th>Search firm</th></tr>
-        <tr><td>01</td><td>Paid when you hire. Its economics reward speed and volume: advertise, collect, submit.</td><td>Paid for the work either way — commencement, shortlist, joining — because what you buy is a map of the market.</td></tr>
-        <tr><td>02</td><td>Shows you who applied.</td><td>Tells you who exists, including the people not looking.</td></tr>
-        <tr><td>03</td><td>Racing three is ordinary practice.</td><td>Racing two destroys the product: same candidates, vacancy heard twice, overlap paid for twice.</td></tr>
-        <tr><td>04</td><td>Works where a hundred people can do the job.</td><td>Works where a few dozen can, and only some would move.</td></tr>
-        <tr><td>05</td><td>Medium-sized companies stay here after the job grows up.</td><td>The line is crossed when the title becomes country head, president or CFO — usually without noticing.</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-<!-- WHAT A SEARCH IS -->
-<section id="search">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">02 · The standard</p>
-      <h2>In a search, the work is finished before the first approach: establish how many people could do the job, and what they are paid</h2>
-      <p class="lede" style="margin-top:16px">For a senior appointment in China the relevant population is small — a few dozen people across the market, only a proportion of whom would consider a move at any given time. Every practice below follows from that constraint.</p>
-    </div>
-
-    <div class="grid3 reveal">
-      <div class="card"><div class="n">01 · POPULATION</div><h3>The population is defined before it is approached</h3><p>How many people could do the work, where they sit, what would make them move. Until that number exists, the appointment is judged by applications received.</p><span class="tag">Deliverable: the count</span></div>
-      <div class="card"><div class="n">02 · INTELLIGENCE</div><h3>Market intelligence precedes candidate names</h3><p>Which organisations employ them, how deep each bench runs, who has held the role rather than worked near it, what each is paid, where else they could go.</p><span class="tag">Deliverable: the map</span></div>
-      <div class="card"><div class="n">03 · COMPENSATION</div><h3>The range is constructed, not looked up</h3><p>Named companies, across borders on a net and a gross basis, against adjacent functions and the value chain, and examined for the difference between men and women holding the same title.</p><span class="tag">Deliverable: the band</span></div>
-      <div class="card"><div class="n">04 · DISCRETION</div><h3>Confidentiality is part of the service, not a courtesy</h3><p>A senior vacancy changes behaviour. Leak it through the brief, an advertisement or the interview schedule and the incumbent hears, the team reviews its position, the price moves.</p><span class="tag">Deliverable: the need-to-know list</span></div>
-      <div class="card"><div class="n">05 · DISCIPLINE</div><h3>Pay discipline in one appointment protects the next</h3><p>Settled above the range, it resolves one search and sets a precedent: later vacancies begin at the new figure and every offer after it is priced against it.</p><span class="tag">Deliverable: the exception rule</span></div>
-      <div class="card"><div class="n">06 · APPROACH</div><h3>One approach, paced, in the candidate's language</h3><p>The strongest candidates are employed, not applying, and will consider one approach. What persuades them is a specific account of what they would be responsible for, over weeks, with listening.</p><span class="tag">Deliverable: the first message</span></div>
-    </div>
-
-    <div class="grid2" style="margin-top:34px">
-      <div class="reveal"><div class="fig">
-        <div class="cap"><b>Where the senior population actually sits</b><i>Model, not a survey</i></div>
-        <svg viewBox="0 0 560 360" role="img" aria-label="Bubble chart of executive population by compensation band and pool depth">
-          <g stroke="#DED5D3">
-            <line x1="70" y1="278" x2="544" y2="278"/><line x1="70" y1="60" x2="70" y2="278"/>
-          </g>
-          <g stroke="#EAE3E1">
-            <line x1="70" y1="196" x2="544" y2="196"/><line x1="70" y1="116" x2="544" y2="116"/>
-          </g>
-          <g font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B" text-anchor="end">
-            <text x="62" y="281">0</text><text x="62" y="199">20</text><text x="62" y="119">40</text>
-          </g>
-          <g font-family="IBM Plex Mono" font-size="9.5" fill="#8C838B">
-            <text x="70" y="296">1.5m</text><text x="230" y="296" text-anchor="middle">2.5m</text><text x="390" y="296" text-anchor="middle">4m</text><text x="544" y="296" text-anchor="end">6m</text>
-            <text x="305" y="332" text-anchor="middle" letter-spacing=".9">ANNUAL PACKAGE, HKD  ·  BUBBLE SIZE = NUMBER OF PEOPLE</text>
-            <text x="70" y="52" letter-spacing=".8">POOL SIZE ↑</text>
-          </g>
-          <g stroke="#FFFFFF" stroke-width="1.5">
-            <circle class="bub" cx="122" cy="104" r="44" fill="#6E0A63" fill-opacity=".55"/>
-            <circle class="bub" cx="243" cy="152" r="30" fill="#B0089A" fill-opacity=".45"/>
-            <circle class="bub" cx="302" cy="222" r="17" fill="#C963AC" fill-opacity=".45"/>
-            <circle class="bub" cx="452" cy="248" r="11" fill="#0E8577" fill-opacity=".7"/>
-          </g>
-          <g font-family="DM Sans" font-size="10.5" fill="#0F1115" text-anchor="middle">
-            <text x="122" y="101">domestic</text><text x="122" y="114">champions</text>
-            <text x="243" y="149">MNC China</text><text x="243" y="162">GMs</text>
-          </g>
-          <g font-family="IBM Plex Mono" font-size="9" fill="#4C454C">
-            <text x="324" y="226">PE portfolio COOs</text>
-            <text x="468" y="252">family groups</text>
-          </g>
-          <g font-family="DM Sans" font-size="9.5" fill="#8C838B">
-            <text x="305" y="348" text-anchor="middle">cross-border returnees sit between the middle two, and are the hardest to read</text>
-          </g>
-        </svg>
-        <div class="legend"><span><i style="background:#6E0A63"></i>domestic champions — the segment most searches miss</span><span><i style="background:#0E8577"></i>family groups — the segment that rarely answers</span></div>
-      </div></div>
-
-      <div class="reveal">
-        <p class="kicker">Why the pool matters</p>
-        <h3 style="margin-bottom:14px">A recruitment market has a hundred applicants. This one has a short list, and every habit built for the hundred fails here.</h3>
-        <p class="lede" style="margin-top:0">Which is why a company can recruit brilliantly at every other level and still lose these appointments — the techniques are not wrong, they are answering a different question. The programme teaches the arithmetic first, then the instruments that follow from it.</p>
-        <div class="grid2" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
-          <div class="card" style="padding:18px"><div class="n">PAID ON PLACEMENT</div><p style="font-size:14px">Rewards speed: the faster the CV lands, the sooner the fee.</p></div>
-          <div class="card" style="padding:18px"><div class="n">PAID FOR THE MAP</div><p style="font-size:14px">Rewards accuracy: the map is the product, and it is checked by the client.</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHERE IT FAILS -->
-<section id="fail">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">03 · The failure modes</p>
-      <h2>Nine practices that are appropriate to recruitment and expensive when the appointment is a search</h2>
-      <p class="lede" style="margin-top:16px">None of these is a failure of diligence. Each is a technique that works when a hundred people apply, applied to an appointment in which a few dozen are qualified — which is why the same companies recruit well and search badly at the same time.</p>
-    </div>
-
-    <div class="grid3 reveal" style="gap:12px">
-      <div class="card" style="padding:20px"><div class="n">01</div><h3 style="font-size:18px">The role is described, the mandate is not</h3><p style="font-size:14px">A description records what the last holder did; it seldom states what this person changes in twelve months or decides alone.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: every list fails a review</span></div>
-      <div class="card" style="padding:20px"><div class="n">02</div><h3 style="font-size:18px">The market is treated as unlimited</h3><p style="font-size:14px">Someone says there must be someone in China who can do this, and the exercise becomes volume: advertise, screen, accept a lower standard.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: months of screening</span></div>
-      <div class="card" style="padding:20px"><div class="n">03</div><h3 style="font-size:18px">The market is not mapped</h3><p style="font-size:14px">No one can say which organisations employ these people or how deep each bench runs, so every approach is made without information.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the candidate can tell</span></div>
-      <div class="card" style="padding:20px"><div class="n">04</div><h3 style="font-size:18px">Three firms compete on one brief</h3><p style="font-size:14px">The same candidates approached three times, the vacancy heard three times, and two fees buying overlap rather than coverage.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the market hears you</span></div>
-      <div class="card" style="padding:20px"><div class="n">05</div><h3 style="font-size:18px">The range comes from a survey</h3><p style="font-size:14px">Surveys describe companies that elect to answer; the domestic firms that outbid the group generally do not.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: lost at week six</span></div>
-      <div class="card" style="padding:20px"><div class="n">06</div><h3 style="font-size:18px">Confidentiality is lost early</h3><p style="font-size:14px">The brief, the advertisement, the assistant booking interviews. The incumbent hears before the first conversation.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the price moves</span></div>
-      <div class="card" style="padding:20px"><div class="n">07</div><h3 style="font-size:18px">No mandate, three different hires</h3><p style="font-size:14px">Business wants a builder, HR a stabiliser, the region a reporter — and nobody is named as the owner of the decision.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: three rejected lists</span></div>
-      <div class="card" style="padding:20px"><div class="n">08</div><h3 style="font-size:18px">The organisation is drawn first</h3><p style="font-size:14px">The structure is designed before anyone checks what the market can supply, then no candidate arrives inside the same quarter.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: a role nobody fills</span></div>
-      <div class="card" style="padding:20px"><div class="n">09</div><h3 style="font-size:18px">One approach, fast, as a pitch</h3><p style="font-size:14px">The strongest candidate does not need the job and reads haste as weakness. A company story is less persuasive than a role story.</p><span class="tag" style="color:#C963AC;border-color:rgba(224,64,200,.35)">Cost: the introduction</span></div>
-    </div>
-
-    <div class="grid2" style="margin-top:34px">
-      <div class="reveal"><div class="fig">
-        <div class="cap"><b>Where eight months go</b><i>Pattern across our own searches</i></div>
-        <svg viewBox="0 0 560 300" role="img" aria-label="Bar chart of weeks consumed by each stage of a senior search">
-          <g font-family="DM Sans" font-size="12" fill="#4C454C">
-            <text x="0" y="30">Brief and description</text><text x="0" y="70">Market map</text><text x="0" y="110">Approach and courtship</text><text x="0" y="150">Interviews</text><text x="0" y="190">Decision and approval</text><text x="0" y="230">Offer and notice</text>
-          </g>
-          <g>
-            <rect class="grow" x="215" y="16" width="70" height="18" rx="0" fill="#C6BBB9"/><text x="293" y="30" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">3 w</text>
-            <rect class="grow" x="215" y="56" width="93" height="18" rx="0" fill="#6E0A63"/><text x="316" y="70" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">4 w</text>
-            <rect class="grow" x="215" y="96" width="163" height="18" rx="0" fill="#B0089A"/><text x="386" y="110" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">7 w</text>
-            <rect class="grow" x="215" y="136" width="116" height="18" rx="0" fill="#C963AC"/><text x="339" y="150" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">5 w</text>
-            <rect class="grow" x="215" y="176" width="163" height="18" rx="0" fill="#C963AC"/><text x="386" y="190" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">7 w</text>
-            <rect class="grow" x="215" y="216" width="186" height="18" rx="0" fill="#0E8577"/><text x="409" y="230" font-family="IBM Plex Mono" font-size="11" fill="#6E666D">8 w</text>
-          </g>
-          <g font-family="IBM Plex Mono" font-size="11" fill="#0F1115">
-            <text x="0" y="272">TOTAL</text><text x="215" y="272" font-weight="500">34 weeks</text>
-            <text x="300" y="272" fill="#8C838B">· 8 months from approval to arrival</text>
-          </g>
-        </svg>
-      </div></div>
-
-      <div class="reveal">
-        <div class="fig">
-          <div class="cap"><b>Add a border, then add China</b><i>Four layers of friction</i></div>
-          <svg viewBox="0 0 560 300" role="img" aria-label="Stacked friction layers: single market, cross-border, China, and the three compounding">
-            <g font-family="DM Sans" font-size="12" fill="#0F1115">
-              <rect x="0" y="0" width="560" height="58" rx="0" fill="#EAE3E1" stroke="#DED5D3"/>
-              <text x="20" y="26" font-family="IBM Plex Mono" font-size="10" fill="#C963AC">L1 · ONE MARKET</text>
-              <text x="20" y="46">Name the companies, the people, the range, and the owner.</text>
-              <rect x="16" y="66" width="544" height="58" rx="0" fill="#F1EBE9" stroke="#C6BBB9"/>
-              <text x="36" y="92" font-family="IBM Plex Mono" font-size="10" fill="#C963AC">L2 · ACROSS A BORDER</text>
-              <text x="36" y="112">Two band systems, net against gross. The mandate travels worst.</text>
-              <rect x="32" y="132" width="528" height="58" rx="0" fill="#F7F0F5" stroke="#E5D2DE"/>
-              <text x="52" y="158" font-family="IBM Plex Mono" font-size="10" fill="#C963AC">L3 · CHINA ON TOP</text>
-              <text x="52" y="178">Who holds the P&amp;L, who pays above the group, who else is circling.</text>
-              <rect x="48" y="198" width="512" height="58" rx="0" fill="#F2E4EE" stroke="#DCC3D3"/>
-              <text x="68" y="224" font-family="IBM Plex Mono" font-size="10" fill="#8E0578">L4 · THEY COMPOUND</text>
-              <text x="68" y="244">A survey range, a mandate from abroad, one approach, made once.</text>
-            </g>
-            <text x="48" y="284" font-family="IBM Plex Mono" font-size="10" fill="#8C838B">each layer narrows the population and raises the cost of a wrong move</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid2 reveal" style="margin-top:38px;align-items:center">
-      <div style="border-radius:0;overflow:hidden;border:1px solid var(--line)">
-        <img src="/img/scorecard-desk-light.jpg" alt="Printed scorecards and a market map on a desk" style="width:100%;height:100%;object-fit:cover">
-      </div>
-      <div>
-        <p class="kicker">Field note</p>
-        <h3 class="quote" style="margin-bottom:14px;font-size:clamp(20px,2.1vw,27px)">Three firms return the same shortlist, and the company reads the overlap as confirmation</h3>
-        <p class="lede" style="margin-top:0">It is not confirmation. It is the same advertisement producing the same applicants, bought three times. The search that would have produced a different list — the named population, the people who are not applying — was never run.</p>
-        <p class="small" style="margin-top:14px">From the searches behind this programme, run across Hong Kong, Shanghai and Singapore.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- WHAT CHANGES -->
-<section id="changes">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">04 · What the year changes</p>
-      <h2>Four things change between February and December, and each one decides whether the appointment is filled and whether the person stays</h2>
-      <p class="lede" style="margin-top:16px">The programme is not a certificate and not a set of slides. Every session ends with a document for your own open vacancy, written in the session and reviewed by a second company before you leave; by December a company holds twenty-five of them.</p>
-    </div>
-
-    <div class="grid4 reveal">
-      <div class="card">
-        <div class="n">01 · THE POPULATION</div>
-        <h3 style="font-size:20px;margin-bottom:10px">The vacancy becomes a defined population</h3>
-        <p>You leave able to state how many people in the market could do the work, which organisations employ them, how deep each bench runs, and what each is paid. The shortlist stops being a matter of who applied or who someone happened to know.</p>
-        <span class="tag">You hold: the count</span>
-      </div>
-      <div class="card">
-        <div class="n">02 · THE PRICE</div>
-        <h3 style="font-size:20px;margin-bottom:10px">The number is settled before the negotiation</h3>
-        <p>A band built from named companies, on both sides of the border, net and gross, with a written rule for the exception. The most expensive outcome in these searches is not the fee — it is a settlement above the band that resets the price of every hire after it.</p>
-        <span class="tag">You hold: the band and the rule</span>
-      </div>
-      <div class="card">
-        <div class="n">03 · THE DECISION</div>
-        <h3 style="font-size:20px;margin-bottom:10px">One owner, one document, one hire</h3>
-        <p>The mandate names the person who decides and states what the new executive owns in the first ninety days. Panels that were producing three different hires from three different readings of the role stop doing it, because there is one page to disagree with.</p>
-        <span class="tag">You hold: the mandate</span>
-      </div>
-      <div class="card">
-        <div class="n">04 · THE INSTRUMENTS</div>
-        <h3 style="font-size:20px;margin-bottom:10px">The work stays in the company</h3>
-        <p>Mandate template, market map, compensation band, interview scorecard, reference script and six AI packs. The next three senior appointments start from these rather than from an empty page — which is the difference between buying a result and building a capability.</p>
-        <span class="tag">You hold: the instruments</span>
-      </div>
-    </div>
-
-    <div class="reveal" style="margin-top:38px">
-      <p class="kicker">The change, side by side</p>
-      <table class="t">
-        <tr><th></th><th style="width:40%">Before the year</th><th>After the year</th></tr>
-        <tr><td>01</td><td>The population is a phrase: there must be someone in China who can do this.</td><td>The population is a count, with the organisations and the bench depth written down.</td></tr>
-        <tr><td>02</td><td>The shortlist is whoever applied, or whoever the network already knew.</td><td>The shortlist is drawn from the map, including the people who are not applying.</td></tr>
-        <tr><td>03</td><td>The range comes from a survey that the companies paying above it did not answer.</td><td>The band is constructed from named employers, across the border, on a net and a gross basis.</td></tr>
-        <tr><td>04</td><td>Three people believe they own the decision, and three lists are rejected.</td><td>One mandate, one owner, and a page the board can approve or refuse.</td></tr>
-        <tr><td>05</td><td>The approach is made in a week, by whoever is available, as a pitch.</td><td>The approach is written once, in the candidate's language, and paced over weeks.</td></tr>
-        <tr><td>06</td><td>The first ninety days are discussed after the person arrives.</td><td>The first ninety days are written before the first name is spoken.</td></tr>
-      </table>
-    </div>
+    <div class="grid3 reveal" id="packGrid"></div>
+    <p style="margin-top:22px"><button class="btn ghost" onclick="dlInstruments(this)">Download the six instruments, blank</button></p>
+    <p class="small reveal" style="margin-top:18px">Packs are plain text files. Nothing you paste leaves your own session; LYC does not receive it.</p>
   </div>
 </section>
 
@@ -608,7 +394,7 @@ function dlInstruments(el){
 <section id="programme">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">05 · The programme</p>
+      <p class="kicker">05 · How it runs</p>
       <h2>Five modules, in the order in which a search is actually conducted</h2>
       <p class="lede" style="margin-top:16px">The first module concerns the definition of the appointment; the fifth concerns the arrival of the person appointed. A company may join for one module or for all five. Every session is ninety minutes, live, cameras on, with one page produced for your own vacancy.</p>
     </div>
@@ -619,24 +405,15 @@ function dlInstruments(el){
       <div class="reveal">
         <p class="kicker">The ninety minutes</p>
         <h3 style="margin-bottom:18px">Same structure every session, so the room knows what to expect</h3>
-        <svg viewBox="0 0 560 150" role="img" aria-label="Timeline of a ninety minute session" style="width:100%;height:auto">
-          <g>
-            <rect x="0" y="40" width="68" height="26" rx="0" fill="#6E0A63"/><text x="34" y="57" font-family="IBM Plex Mono" font-size="9" fill="#fff" text-anchor="middle">0–10</text>
-            <rect x="72" y="40" width="128" height="26" rx="0" fill="#B0089A"/><text x="136" y="57" font-family="IBM Plex Mono" font-size="9" fill="#fff" text-anchor="middle">10–30</text>
-            <rect x="204" y="40" width="128" height="26" rx="0" fill="#C963AC"/><text x="268" y="57" font-family="IBM Plex Mono" font-size="9" fill="#FFFFFF" text-anchor="middle">30–50</text>
-            <rect x="336" y="40" width="156" height="26" rx="0" fill="#0E8577"/><text x="414" y="57" font-family="IBM Plex Mono" font-size="9" fill="#0B3B34" text-anchor="middle">50–80</text>
-            <rect x="496" y="40" width="64" height="26" rx="0" fill="#C6BBB9"/><text x="528" y="57" font-family="IBM Plex Mono" font-size="9" fill="#4C454C" text-anchor="middle">80–90</text>
-          </g>
-          <g font-family="DM Sans" font-size="11" fill="#6E666D">
-            <text x="0" y="88">The failure</text><text x="0" y="104">and its cost</text>
-            <text x="72" y="88">The mechanism</text><text x="72" y="104">one real search</text>
-            <text x="204" y="88">Two practices</text><text x="204" y="104">compared</text>
-            <text x="336" y="88">You write it for your</text><text x="336" y="104">own vacancy</text>
-            <text x="496" y="88">Peer</text><text x="496" y="104">review</text>
-          </g>
-          <line x1="0" y1="126" x2="560" y2="126" stroke="#DED5D3"/>
-          <text x="560" y="144" font-family="IBM Plex Mono" font-size="10" fill="#8C838B" text-anchor="end">15 companies · one page out · no selling</text>
-        </svg>
+        <div class="steps">
+          <div><b>2 min</b><span>Close of the last session, and what you owe the room</span></div>
+          <div><b>5 min</b><span>Questions from the room, answered straight</span></div>
+          <div><b>15 min</b><span>The mechanism, taught against one real search</span></div>
+          <div><b>30 min</b><span>You write it for your own vacancy, in the room</span></div>
+          <div><b>25 min</b><span>Peer review with one other company, out loud</span></div>
+          <div><b>13 min</b><span>You rewrite the one line they disagreed with</span></div>
+        </div>
+        <p class="small">Ninety minutes, live, cameras on. Fifteen companies, no two from the same industry. Nothing is sold to you during a session.</p>
       </div>
 
       <div class="reveal">
@@ -663,8 +440,8 @@ function dlInstruments(el){
 <section id="assess">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">06 · Assessment</p>
-      <h2>Fifteen questions about the vacancy you have open, scored across the five modules</h2>
+      <p class="kicker">06 · Before you commit
+      <h2>Score the vacancy you have open now, in ten minutes, before you spend a year on it</h2>
       <p class="lede" style="margin-top:16px">Answer yes, partly or no. Nothing is stored and no contact details are asked for. The result is a maturity index out of 100, a profile across the five modules, and the session to begin with — not a score for its own sake, but a named gap you can act on.</p>
     </div>
     <div class="grid2">
@@ -687,25 +464,11 @@ function dlInstruments(el){
     </div>
   </div>
 </section>
-<!-- AI PACKS -->
-<section id="packs">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">07 · AI packs</p>
-      <h2>Every instrument in the programme travels with a prompt pack you can run in your own model</h2>
-      <p class="lede" style="margin-top:16px">Six packs, written as instructions for whatever assistant your company already uses — ChatGPT, Claude, Gemini, Copilot. Each one asks the model to produce the same artefact the session produces, from the material you paste in. They are yours to keep, inside the company and with the search partner you work with.</p>
-    </div>
-    <div class="grid3 reveal" id="packGrid"></div>
-    <p style="margin-top:22px"><button class="btn ghost" onclick="dlInstruments(this)">Download the six instruments, blank</button></p>
-    <p class="small reveal" style="margin-top:18px">Packs are plain text files. Nothing you paste leaves your own session; LYC does not receive it.</p>
-  </div>
-</section>
-
 <!-- DATES -->
 <section id="dates">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">08 · Calendar</p>
+      <p class="kicker">07 · Calendar</p>
       <h2>Twelve dates in 2027, the last Wednesday of each month, 09:00–10:30 Hong Kong</h2>
       <p class="lede" style="margin-top:16px">One module per date, in sequence; when the sequence concludes it begins again, so a company joining in September meets the February group a year later.</p>
     </div>
@@ -723,7 +486,7 @@ function dlInstruments(el){
 <section id="fees">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">09 · Fees and payment</p>
+      <p class="kicker">08 · Fees and payment</p>
       <h2>Three entry points, what each one includes, and the three questions companies use to choose between them</h2>
       <p class="lede" style="margin-top:16px">Fees are charged to the company rather than to the person attending, invoiced in Hong Kong dollars and payable by bank transfer within thirty days. There is no placement fee, no commission and no per-seat charge; the fee buys the sessions and the documents, not a result that depends on a hire.</p>
     </div>
@@ -824,7 +587,7 @@ function dlInstruments(el){
   <div class="wrap">
     <div class="grid2">
       <div class="reveal">
-        <p class="kicker">10 · Why us</p>
+        <p class="kicker">09 · Who teaches it</p>
         <h2 style="margin-bottom:18px">We teach the standard because we run these searches</h2>
         <p class="lede">LYC Partners places people into senior roles across China and the region, and sits in the hiring conversation on the employer's side. That is the ground the material is taught from: the searches, the candidate assessments, the recorded interviews with executives who run China businesses. A company can check any of it against its own record.</p>
         <p class="lede" style="margin-top:14px">We teach the standard rather than sell around it, because a market that buys recruitment for search work is a market in which no search, including ours, can be conducted properly — and a company that knows the standard can hold us, and every other firm, to it.</p>
@@ -842,7 +605,7 @@ function dlInstruments(el){
   <div class="wrap">
     <div class="grid2">
       <div class="reveal">
-        <p class="kicker">11 · Enrolment</p>
+        <p class="kicker">10 · Enrolment</p>
         <h2 style="margin-bottom:16px">Register your company for a date</h2>
         <p class="lede">The company registers and the company pays. You will receive an invoice and the joining link within two working days; if the date is full, the next available date is offered.</p>
         <div style="margin-top:26px;display:grid;gap:14px">
@@ -893,7 +656,7 @@ function dlInstruments(el){
 
 <section id="faq" style="border-bottom:0">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="kicker">12 · Questions</p><h2>The questions people ask before joining</h2></div>
+    <div class="sec-head reveal"><p class="kicker">11 · Questions</p><h2>The questions people ask before joining</h2></div>
     <div class="reveal" style="display:grid;gap:0">
       <details class="q"><summary style="cursor:pointer;font-weight:600">Is this a course?</summary><p style="margin-top:10px;color:var(--muted)">No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
       <details class="q"><summary style="cursor:pointer;font-weight:600">Who should attend from one company?</summary><p style="margin-top:10px;color:var(--muted)">The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
