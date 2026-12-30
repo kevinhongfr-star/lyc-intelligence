@@ -169,7 +169,7 @@ fs.writeFileSync(path.join(OUT_DIR, 'system.mjs'),
   'export const CORE = ' + JSON.stringify(CORE) + ';\n');
 // Browser bundle: same chunks, trimmed, so retrieval also runs client-side
 // when a member brings their own model.
-const KB = docs.map(d => [d.title, d.src, d.text.slice(0, 620)]);
+const KB = docs.map(d => [d.title, d.src, d.text.slice(0, 520)]);
 fs.writeFileSync(path.join(OUT_DIR, 'kb.mjs'),
   'export const KB = ' + JSON.stringify(KB) + ';\n' +
   'export const DF = ' + JSON.stringify(df) + ';\n' +

@@ -1,0 +1,423 @@
+const { clients, isStaff, sb, sbAll, sbPage, readSession, json } = require("../lib/portal");
+const SEED = require("./seed.json");
+
+const STAGE_LABEL = { Identified: "Probe", MAPPED: "Grid", SWING: "Sweep", DEEP: "Deep", WAVE: "Wave", CLIENT: "Lens", HOLD: "On hold", REJECTED: "Rejected" };
+const STAGE_RANK = { Identified: 0, MAPPED: 1, SWING: 2, DEEP: 3, WAVE: 4, CLIENT: 5 };
+const STAGE_PCT = { Identified: 15, MAPPED: 28, SWING: 38, DEEP: 52, WAVE: 70, CLIENT: 86 };
+const inList = (a) => "(" + a.map((x) => '"' + String(x).replace(/"/g, "") + '"').join(",") + ")";
+const clean = (t) => String(t || "").replace(/^SWEEP:\s*/i, "").replace(/\s+—.*$/, "").trim();
+
+const CACHE = new Map();
+const TTL = 30 * 60 * 1000;
+const BOOT = {};
+
+function bandKey(b, s) {
+  const n = s == null || s === "" ? null : Number(s);
+  if (n != null && !isNaN(n)) return n >= 75 ? "gold" : n >= 60 ? "silver" : "below";
+  const k = String(b || "").toLowerCase();
+  if (k === "green" || k === "good") return "gold";
+  if (k === "blue" || k === "fair") return "silver";
+  if (k) return "below";
+  return "";
+}
+
+function recapOf(o) {
+  const bits = [];
+  if (o.headline) bits.push(o.headline);
+  else if (o.company) bits.push(o.company);
+  if (o.location) bits.push(o.location);
+  if (o.years) bits.push(o.years + " yrs in market");
+  if (o.company && o.headline && o.headline.indexOf(o.company) === -1) bits.push(o.company);
+  return bits.join(" · ");
+}
+
+function yearOf(v) {
+  const m = String(v == null ? "" : v).match(/(19|20)\d{2}/);
+  return m ? Number(m[0]) : null;
+}
+
+function careerList(h) {
+  if (!Array.isArray(h)) return [];
+  const out = [];
+  h.slice(0, 9).forEach((r) => {
+    const role = r.title || r.role || "";
+    const org = r.organization || r.company || "";
+    if (!role && !org) return;
+    const a = yearOf(r.start);
+    const b = /^none$/i.test(String(r.end == null ? "" : r.end)) ? null : yearOf(r.end);
+    out.push({ role: String(role), org: String(org), from: a, to: b, span: a || b ? String(a || "?") + "–" + (b || "now") : "" });
+  });
+  return out;
+}
+
+function careerText(h) {
+  if (!h) return "";
+  if (Array.isArray(h)) {
+    return h.slice(0, 8).map((r) => {
+      const t = r.title || r.role || "";
+      const o = r.organization || r.company || "";
+      const a0 = String(r.start || "").slice(0, 4), b0 = String(r.end || "").slice(0, 4);
+      const a = /^none$/i.test(a0) ? "" : a0, b = /^none$/i.test(b0) ? "" : b0;
+      const span = a || b ? " (" + (a || "?") + "–" + (b || "now") + ")" : "";
+      return [t, o].filter(Boolean).join(" · ") + span;
+    }).filter(Boolean).join("\n").slice(0, 900);
+  }
+  if (typeof h === "object") return "";
+  return String(h).slice(0, 900);
+}
+
+// ── the CV ────────────────────────────────────────────────────────────────
+// House convention (NEXUS CV Writer, Dec 2026): every role with dates and what it produced,
+// then education, certifications, languages. Compensation and contact details never go on the
+// CV sheet — they sit in the internal read instead.
+const NOW_YEAR = (() => { const d = new Date(); return d.getFullYear() + (d.getMonth() + d.getDate() / 30) / 12; })();
+
+function monthYear(v) {
+  const t = String(v == null ? "" : v).trim();
+  if (!t || /^none$/i.test(t)) return null;
+  const m = t.match(/(19|20)\d{2}(?:[.\-/](\d{1,2}))?/);
+  if (!m) return null;
+  const y = Number(m[0].slice(0, 4));
+  const mo = m[1] ? Math.min(12, Math.max(1, Number(m[1]))) : 1;
+  return y + (mo - 1) / 12;
+}
+
+function expList(c) {
+  const pick = (o, keys) => { for (const k of keys) if (o && o[k]) return String(o[k]); return ""; };
+  const out = [];
+  const src = Array.isArray(c.linkedin_experience) && c.linkedin_experience.length
+    ? c.linkedin_experience
+    : Array.isArray(c.career_history) ? c.career_history : [];
+
+  src.forEach((r) => {
+    if (!r || typeof r !== "object") return;
+    const role = pick(r, ["title", "role", "position", "job_title"]);
+    const org = pick(r, ["company", "organization", "employer", "org"]);
+    if (!role && !org) return;
+    const a = monthYear(pick(r, ["start", "from", "start_date"]));
+    const endRaw = pick(r, ["end", "to", "end_date"]);
+    const b = /^none$/i.test(endRaw) || /^present$/i.test(endRaw) ? null : monthYear(endRaw);
+    const desc = pick(r, ["description", "summary", "details"]);
+    out.push({
+      role, org,
+      from: a, to: b,
+      span: (a ? String(Math.floor(a)) : "?") + " — " + (b ? String(Math.floor(b)) : "now"),
+      years: a ? Math.round((Math.max(0, (b || NOW_YEAR) - a)) * 10) / 10 : null,
+      now: !b,
+      bullets: desc ? desc.split(/\n+|•|\u2022/).map((x) => x.trim()).filter((x) => x.length > 18).map((x) => (x.length > 260 ? x.slice(0, 257).replace(/\s+\S*$/, "") + "…" : x)).slice(0, 4) : []
+    });
+  });
+
+  // some records keep the path as one text blob — "Role · Company (2019–2021)" per line
+  if (!out.length && typeof c.career_history === "string" && c.career_history.trim()) {
+    c.career_history.split(/\n+|;\s*/).forEach((line) => {
+      const t = line.trim();
+      if (t.length < 6) return;
+      const years = t.match(/\((\d{4})\s*[–\-—]\s*(\d{4}|now|present)\)/i);
+      const head = years ? t.slice(0, years.index).trim() : t;
+      const bits = head.split(/\s+·\s+|\s+at\s+|\s+@\s+/);
+      const role = (bits[0] || "").replace(/[,\s]+$/, "");
+      const org = (bits[1] || "").replace(/[,\s]+$/, "");
+      const a = years ? Number(years[1]) : null;
+      const b = years && /^\d{4}$/.test(years[2]) ? Number(years[2]) : null;
+      if (!role && !org) return;
+      out.push({
+        role, org, from: a, to: b,
+        span: a ? a + " — " + (b ? b : "now") : "",
+        years: a ? Math.round((Math.max(0, (b || NOW_YEAR) - a)) * 10) / 10 : null,
+        now: a ? !b : false,
+        bullets: []
+      });
+    });
+  }
+
+  return out
+    .sort((x, y) => (y.from || 0) - (x.from || 0))
+    .slice(0, 14);
+}
+
+function eduList(c) {
+  const src = Array.isArray(c.linkedin_education) && c.linkedin_education.length
+    ? c.linkedin_education
+    : Array.isArray(c.education) ? c.education : [];
+  return src.filter((e) => e && (e.school || e.degree)).slice(0, 4).map((e) => ({
+    school: String(e.school || e.institution || ""),
+    degree: [e.degree, e.field].filter(Boolean).join(", "),
+    span: [String(e.start || "").slice(0, 4), String(e.end || "").slice(0, 4)].filter(Boolean).join("–")
+  }));
+}
+
+function asList(v, cap) {
+  if (Array.isArray(v)) return v.map((x) => String(typeof x === "object" && x ? (x.name || x.skill || "") : x)).filter(Boolean).slice(0, cap || 10);
+  if (typeof v === "string" && v.trim()) return v.split(/[,;|]/).map((x) => x.trim()).filter(Boolean).slice(0, cap || 10);
+  return [];
+}
+
+function compText(v) {
+  if (v == null || v === "") return "";
+  if (typeof v === "number") return String(v);
+  const t = String(v).trim();
+  return t.length > 40 ? t.slice(0, 40) : t;
+}
+
+async function withTimeout(p, ms, fallback) {
+  let t;
+  const guard = new Promise((res) => { t = setTimeout(() => res(fallback), ms); });
+  try { return await Promise.race([p, guard]); } finally { clearTimeout(t); }
+}
+
+async function build(scope, detailed, staff) {
+  const owner = new Map();
+  const ids = [];
+  scope.forEach((c) => (c.mandates || []).forEach((m) => { if (!owner.has(m)) { owner.set(m, c.id); ids.push(m); } }));
+  if (!ids.length) return { mandates: [], candidates: [], timing: {} };
+  const T0 = Date.now();
+
+  // Stage 1: mandates + every profile already released to the client (stage CLIENT).
+  const [mrows, clientRows] = await Promise.all([
+    sb(`mandates?select=id,title,location,status,total_candidates,shortlisted_count&id=in.${inList(ids)}`),
+    detailed
+      ? sb(`candidate_pipeline?select=id,mandate_id,contact_id,stage,score,score_band,updated_at&mandate_id=in.${inList(ids)}&stage=eq.CLIENT&limit=400`).catch(() => [])
+      : Promise.resolve([])
+  ]);
+  // The mandates.total_candidates column is stale for some searches (Pandrol Sales Director reads 0
+  // against 379 real pipeline rows). Count the rows we actually hold instead.
+  let pipeCount = new Map();
+  try {
+    const pc = await sbAll(`candidate_pipeline?select=mandate_id&mandate_id=in.${inList(ids)}&order=id`, 8);
+    (Array.isArray(pc) ? pc : []).forEach((r) => pipeCount.set(r.mandate_id, (pipeCount.get(r.mandate_id) || 0) + 1));
+  } catch (e) { pipeCount = null; }
+  const t1 = Date.now() - T0;
+
+  const rows = Array.isArray(clientRows) ? clientRows : [];
+  const byMandate = new Map();
+  rows.forEach((r) => {
+    const arr = byMandate.get(r.mandate_id) || [];
+    arr.push(r);
+    byMandate.set(r.mandate_id, arr);
+  });
+
+  // No shortlist released yet: fall back to the strongest wave profiles so the page is never blank.
+  const bare = ids.filter((id) => !(byMandate.get(id) || []).length);
+  // The wave fallback exists so staff are never looking at a blank page. A client only ever sees
+  // profiles we have actually released, so it stays off for client sessions.
+  if (detailed && staff && bare.length) {
+    const w = await sb(`candidate_pipeline?select=id,mandate_id,contact_id,stage,score,score_band,updated_at&mandate_id=in.${inList(bare)}&stage=eq.WAVE&score=not.is.null&order=score.desc&limit=${Math.min(120, bare.length * 8)}`).catch(() => []);
+    (Array.isArray(w) ? w : []).forEach((r) => {
+      const arr = byMandate.get(r.mandate_id) || [];
+      if (arr.length < 8) arr.push(r);
+      byMandate.set(r.mandate_id, arr);
+    });
+  }
+
+  const picks = [];
+  ids.forEach((id) => { for (const r of byMandate.get(id) || []) picks.push(r); });
+  const topPicks = picks.slice(0, 400);
+  const contactIds = [...new Set(topPicks.map((p) => p.contact_id).filter(Boolean))];
+
+  // Stage 2: contacts for the released profiles (one read). NEXUS dims are optional.
+  let contacts = [], assess = [];
+  const T2 = Date.now();
+  if (contactIds.length) {
+    const out = await Promise.all([
+      sb(`contacts?select=id,name,headline,current_title,location,city,country,years_of_experience,avatar_url,linkedin_url,current_company,company_name,summary,career_history,canvas_pdf_url,linkedin_experience,linkedin_education,education,linkedin_languages,languages,linkedin_certifications,skills,comp_current,comp_expected,career_tier,data_confidence,proximity&id=in.${inList(contactIds)}`),
+      withTimeout(
+        sb(`candidate_assessments?select=contact_id,score,results&contact_id=in.${inList(contactIds)}&assessment_type=eq.nexus&limit=200`).catch(() => []),
+        2500, []
+      )
+    ]);
+    contacts = out[0] || []; assess = Array.isArray(out[1]) ? out[1] : [];
+  }
+  const t2 = Date.now() - T2;
+
+  const cMap = new Map(contacts.map((c) => [c.id, c]));
+  const aMap = new Map();
+  assess.forEach((a) => { if (!aMap.has(a.contact_id)) aMap.set(a.contact_id, a); });
+
+  const candidates = [];
+  const seen = new Set();
+  topPicks.forEach((p) => {
+    if (seen.has(p.id)) return;
+    seen.add(p.id);
+    const c = cMap.get(p.contact_id) || {};
+    // A profile only reaches the client if it carries something to read or a score.
+    const thin = p.score == null && !c.headline && !c.current_title && !c.summary;
+    const a = aMap.get(p.contact_id);
+    let dims = null;
+    const raw = a && a.results && a.results.dims;
+    if (Array.isArray(raw) && raw.length) {
+      const o = {};
+      raw.slice(0, 5).forEach((d) => {
+        const max = Number(d.max) || 100;
+        o[String(d.k || "").slice(0, 14)] = Math.round((Number(d.v) || 0) / max * 100);
+      });
+      dims = o;
+    }
+    const company = c.current_company || c.company_name || (String(c.headline || "").split(/\s+at\s+/i)[1] || "");
+    const career_list = careerList(c.career_history);
+    const firstYear = career_list.reduce((m, r) => (r.from && (!m || r.from < m) ? r.from : m), null);
+    const yrs = c.years_of_experience || (firstYear ? Math.max(1, new Date().getFullYear() - firstYear) : null);
+    const strengths = dims ? Object.entries(dims).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([k]) => k) : [];
+    candidates.push({
+      id: p.id,
+      contact_id: p.contact_id || null,
+      mandate_id: p.mandate_id,
+      name: c.name || "Profile",
+      headline: c.headline || c.current_title || "",
+      company,
+      location: [c.city, c.country].filter(Boolean).join(", ") || c.location || "",
+      years: yrs,
+      score: p.score == null ? (a ? a.score : null) : Math.round(p.score),
+      band: bandKey(p.score_band, p.score == null ? (a ? a.score : null) : p.score),
+      stage: STAGE_LABEL[p.stage] || p.stage || "",
+      thin: !!thin,
+      summary_auto: !(c.summary && String(c.summary).trim()),
+      summary: (c.summary || "").replace(/\s+/g, " ").slice(0, 200) || recapOf({ headline: c.headline || c.current_title, company, location: [c.city, c.country].filter(Boolean).join(", ") || c.location, years: yrs }),
+      dims,
+      strengths,
+      career_list,
+      cv_url: c.canvas_pdf_url || "",
+      linkedin_url: c.linkedin_url && c.linkedin_url.indexOf("linkedin.com/in") > -1 ? c.linkedin_url.split(",")[0] : "",
+      photo_url: c.avatar_url || "",
+      career: careerText(c.career_history),
+      experience: expList(c),
+      education: eduList(c),
+      certs: asList(c.linkedin_certifications, 6),
+      languages: asList(c.linkedin_languages || c.languages, 6),
+      skills: asList(c.skills, 10),
+      comp: { current: compText(c.comp_current), expected: compText(c.comp_expected) },
+      confidence: c.data_confidence == null ? null : Number(c.data_confidence),
+      updated: p.updated_at
+    });
+  });
+
+  const mandates = (mrows || []).map((m) => {
+    const rows2 = byMandate.get(m.id) || [];
+    const own = candidates.filter((c) => c.mandate_id === m.id);
+    const rel = rows2.filter((r) => r.stage === "CLIENT").length;
+    // "Presented" is what we have actually released, never the staff fallback.
+    const pres = rel;
+    const best = rows2.length ? Math.max.apply(null, rows2.map((r) => STAGE_RANK[r.stage] == null ? -1 : STAGE_RANK[r.stage])) : 2;
+    let stageKey = Object.keys(STAGE_RANK).find((k) => STAGE_RANK[k] === Math.max(best, 2)) || "SWING";
+    if (pres > 0) stageKey = "CLIENT";
+    const topScore = own.length ? Math.max.apply(null, own.map((c) => c.score || 0)) : null;
+    const done = /complete|closed|placed/i.test(String(m.status || ""));
+    return {
+      id: m.id,
+      client_id: owner.get(m.id),
+      title: clean(m.title),
+      role: "Executive search",
+      location: m.location || "",
+      stage: STAGE_LABEL[stageKey],
+      progress: done ? 100 : Math.min(88, STAGE_PCT[stageKey] + Math.min(5, own.length)),
+      counts: {
+        screened: pipeCount ? (pipeCount.get(m.id) || 0) : (Number(m.total_candidates) || 0),
+        presented: pres,
+        shortlist: own.length,
+        released: rel,
+        top_score: topScore
+      },
+      summary: "",
+      target_close: null
+    };
+  }).sort((a, b) => b.progress - a.progress);
+
+  const nonEmpty = mandates.filter((m) => m.counts.shortlist > 0 || (m.counts.presented || 0) > 0);
+  if (nonEmpty.length) {
+    const keep = new Set(nonEmpty.map((m) => m.id));
+    for (let i = mandates.length - 1; i >= 0; i--) if (!keep.has(mandates[i].id)) mandates.splice(i, 1);
+  }
+
+  candidates.forEach((c) => {
+    const ys = (c.experience || []).map((r) => r.years).filter((y) => y && y > 0.4);
+    const avg = ys.length ? Math.round((ys.reduce((x, y) => x + y, 0) / ys.length) * 10) / 10 : null;
+    c.tenure = {
+      roles: (c.experience || []).length,
+      avg: avg,
+      read: avg == null ? "" : avg < 1.8 ? "Fast mover" : avg < 3 ? "Steps every ~2 years" : "Long tenure"
+    };
+    const nRoles = (c.experience || []).length;
+    const nEdu = (c.education || []).length;
+    c.confirmed = !!(nRoles >= 2 || (nRoles >= 1 && nEdu >= 1));
+    c.missing = [
+      nRoles ? null : "career history",
+      nEdu ? null : "education",
+      c.summary ? null : "profile note"
+    ].filter(Boolean);
+    if (!staff) c.comp = null;
+  });
+
+  candidates.sort((a, b) => (b.score || 0) - (a.score || 0));
+
+  // A client never receives a number or a band value — only what is written and the strength
+  // shapes. (Band words like Gold/Silver read as a grade, so they stay internal.)
+  if (!staff) {
+    candidates.forEach((c) => { delete c.score; delete c.band; });
+    mandates.forEach((m) => { m.counts.top_score = null; });
+  }
+
+  return { mandates, candidates, timing: { mandates_ms: t1, profiles_ms: t2, total_ms: Date.now() - T0 } };
+}
+
+// Snapshot payloads were baked from staff views, so they still carry scores and band words.
+// Any payload going to a non-staff session is scrubbed again on the way out.
+function scrub(d) {
+  return Object.assign({}, d, {
+    candidates: (d.candidates || []).map((c) => { const x = Object.assign({}, c); delete x.score; delete x.band; x.comp = null; return x; }),
+    mandates: (d.mandates || []).map((m) => Object.assign({}, m, { counts: Object.assign({}, m.counts || {}, { top_score: null }) }))
+  });
+}
+
+module.exports = async (req, res) => {
+  const s = readSession(req);
+  if (!s) return json(res, 401, { error: "not signed in" });
+
+  const all = clients();
+  const q = (req.url || "").split("?")[1] || "";
+  const params = new URLSearchParams(q);
+  const want = params.get("client");
+  const force = params.get("refresh") === "1";
+  const staff = s.role === "admin" || s.role === "partner";
+  const throughClientEyes = !!(staff && want && params.get("as") === "1");
+  const scope = staff ? (want ? all.filter((c) => c.id === want) : all) : all.filter((c) => c.id === s.client);
+  const clientList = scope.map((c) => ({ id: c.id, name: c.name }));
+  const key = scope.map((c) => c.id).join("|") + (throughClientEyes ? ":as" : want || s.role !== "admin" ? ":full" : ":lens");
+
+  const out = (d) => (staff && !throughClientEyes ? d : scrub(d));
+  const hit = CACHE.get(key);
+  const fresh = hit && Date.now() - hit.at < TTL;
+
+  // Serve stale immediately and refresh in the background: no one waits twice.
+  if (hit && fresh && !force) {
+    return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date(hit.at).toISOString(), cached: true }, out(hit.data)));
+  }
+  // Cold start: answer from the build-time snapshot instantly, refresh in the background.
+  if (!hit && SEED[key] && !force) {
+    const d = SEED[key];
+    if (!BOOT[key] || Date.now() - BOOT[key] > 60000) {
+      BOOT[key] = Date.now();
+      build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes).then((fresh) => CACHE.set(key, { at: Date.now(), data: fresh })).catch(() => { BOOT[key] = false; });
+    }
+    return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date().toISOString(), cached: true, stale: true, seed: true }, out(d)));
+  }
+  if (hit && !force) {
+    if (!hit.refreshing) {
+      hit.refreshing = true;
+      build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes).then((d) => CACHE.set(key, { at: Date.now(), data: d })).catch(() => {});
+    }
+    return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date(hit.at).toISOString(), cached: true, stale: true }, out(hit.data)));
+  }
+
+  try {
+    // A refresh must never outlive the page: if the database is stalled, give the caller what we
+    // already hold (cache or build-time snapshot) rather than a request that sits open for a minute.
+    const data = await withTimeout(build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes), 7000, null);
+    if (!data) throw new Error("database not responding");
+    CACHE.set(key, { at: Date.now(), data });
+    return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date().toISOString(), timing: data.timing }, out(data)));
+  } catch (e) {
+    if (hit) return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date(hit.at).toISOString(), cached: true, stale: true }, out(hit.data)));
+    if (SEED[key]) return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date().toISOString(), cached: true, stale: true, seed: true }, out(SEED[key])));
+    return json(res, 200, { clients: clientList, mandates: [], candidates: [], warmed: false, degraded: String(e.message || e) });
+  }
+};

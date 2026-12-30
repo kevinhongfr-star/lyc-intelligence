@@ -35,8 +35,15 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.07}
 h3{font-size:clamp(18px,1.8vw,23px);line-height:1.15}
 p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);margin:0 0 14px;padding-left:14px;position:relative}
-.kicker:before{content:"";position:absolute;left:0;top:6px;width:8px;height:1px;background:var(--mag)}
+.q{background:transparent;border:0;border-top:1px solid var(--line);padding:20px 2px;display:block}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q summary{cursor:pointer;font-weight:600;font-size:17px;letter-spacing:-.005em;list-style:none;display:flex;gap:14px;align-items:baseline}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:"+";font-family:var(--mono);font-weight:400;color:var(--muted);font-size:15px;line-height:1}
+.q[open] summary::before{content:"–"}
+.q p{margin-top:10px;color:var(--ink2);max-width:780px;padding-left:25px}
+.kicker{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.kicker:before{content:none}
 .kicker.grey{color:var(--faint)}
 .lede{font-size:clamp(16.5px,1.6vw,19.5px);color:var(--ink2);max-width:70ch}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -47,7 +54,9 @@ p{margin:0}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(251,250,249,.9);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none;flex:0 0 auto}
+.logo .div{display:none}
+.logo .sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
 .logo .mk{width:30px;height:30px;flex:0 0 30px}
 .logo .ty{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink);line-height:1.35}
 .logo .ty b{display:block;font-weight:500;color:var(--ink)}
@@ -68,6 +77,12 @@ p{margin:0}
 .hero-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;flex-wrap:wrap}
 .hero-cap .mono{font-size:10px;letter-spacing:.14em;color:var(--deep)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:32px 18px 28px}}
+@media(max-width:760px){
+  .logo img{height:22px!important}
+  .logo .sub{display:none}
+  .topbar .in{padding:10px 16px}
+  .topcta{padding:9px 14px;font-size:12.5px}
+}
 .hero h1{max-width:27ch}
 .hero h1 em{font-style:normal;color:var(--mag)}
 .hero .lede{margin-top:20px;max-width:58ch;font-size:clamp(15.5px,1.4vw,17.5px)}
@@ -79,7 +94,7 @@ p{margin:0}
 .hero .stamp{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 /* ---------- section shell ---------- */
-section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+section{padding:clamp(40px,4.6vw,64px) 0;border-bottom:1px solid var(--line)}
 section:nth-of-type(even){background:#FFFFFF}
 .sec-head{max-width:74ch;margin-bottom:clamp(28px,4vw,46px)}
 .sec-head h2{margin-bottom:14px}
@@ -153,13 +168,26 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js");
+/* the six instruments, as a blank set anyone can take */
+function dlInstruments(el){
+  const t=['# The six instruments, blank','','Fill these six pages and a company can describe a senior appointment precisely enough to search for it.','',
+  '## 1. The mandate','- What the person owns (one to three nouns, with the unit or asset named):','- Decisions taken alone (three, each with the cost of getting it wrong):','- Decisions taken jointly (each with the counterpart named):','- What they are measured on (one primary number, one interval):','- The first ninety days (three commitments, each dated and numbered):','- Signatures (owner of the vacancy, veto holder, chief executive where the first review sits above the hiring manager):','',
+  '## 2. The size test','- Budget owned, and whether cost or revenue:','- Headcount inside the role:','- Independent decisions per quarter:','- Longest interval worked unsupervised:','- The smallest acceptable evidence that a candidate has carried this size:','- A named company where such a person works today:','',
+  '## 3. The compensation band','- Band net (base, guaranteed cash, cash genuinely expected):','- Band gross (employer cost including statutory contributions):','- Structure (fixed and variable split; contractual or discretionary):','- Comparison set (three companies of similar scope, named, with the source):','- The gap (percentage and direction):','- The exception rule (written before any candidate exists):','',
+  '## 4. The CV reading sheet','- Scope carried (budget, headcount, interval):','- What the person decided:','- What the document does not answer:','- Which of my three mandate decisions has this person already taken, at this size?','',
+  '## 5. The first approach message','- Who is writing, and for which company:','- The one thing the role owns, in one sentence:','- Why this person was thought of, in a sentence that could not go to anyone else:','- The next step, with a date:','- What happens if the answer is no:','- Who to reply to:','',
+  '## 6. The scorecard and the reference script','- Scorecard: the three decisions, the ninety-day commitments, the size test; evidence column and question column; no aggregate before the panel meets.','- References, two, one not nominated by the candidate: what did they decide that you disagreed with, and what happened; what did they own that they could have lost; who did they fail to bring with them, and why; what was true of the business after two years that was not true before; would you work for them again.',''].join('\n');
+  try{const b=new Blob([t],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='the-six-instruments.md';a.click();URL.revokeObjectURL(a.href);el.textContent='Saved';setTimeout(()=>el.textContent='Download the six instruments, blank',1800);}catch(e){el.textContent='Copy from the kit';}
+}
+</script>
 
 <header class="topbar">
   <div class="in">
-    <a class="logo" href="#top">
-      <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#B0089A" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#C963AC"/></svg>
-      <span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span>
+    <a class="logo" href="https://www.lyc-partners.ai" target="_blank" rel="noopener" aria-label="LYC Partners">
+      <img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:30px;width:auto;display:block">
+      <span class="div" aria-hidden="true"></span>
+      <span class="sub" style="margin-top:3px">The Academy</span>
     </a>
     <nav class="nav">
       <a href="#search">What a search is</a>
@@ -178,7 +206,7 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
 <div class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">LYC Partners · Training institution · 2027 calendar</p>
+      <p class="kicker">Training institution · 2027 calendar</p>
       <h1>Hiring a senior executive in China is not recruitment — it is a search, and it is run differently</h1>
       <p class="lede" style="margin-top:22px">The Academy trains the people who decide who is appointed to a company's most senior roles in China. A year, a fixed calendar, and one published standard for how that appointment is run.</p>
       <div class="cta">
@@ -201,10 +229,10 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
 <section id="glance">
   <div class="wrap">
     <div class="reveal"><div class="stats">
-      <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of placed executives still in seat at two years</span></div>
-      <div class="stat"><b data-count="500" data-suffix="+">500+</b><span>cross-border placements</span></div>
-      <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>markets covered</span></div>
-      <div class="stat"><b data-count="2">2</b><span>offices — Hong Kong and Shanghai</span></div>
+      <div class="stat"><b data-count="92" data-suffix="%">92%</b><span>retention at eighteen months</span></div>
+      <div class="stat"><b data-count="47">47</b><span>markets</span></div>
+      <div class="stat"><b data-count="40" data-suffix="+">40+</b><span>regional presidents placed</span></div>
+      <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>years, since 2009</span></div>
       <div class="stat"><b style="font-family:var(--sans);font-weight:600;font-size:clamp(14px,1.5vw,18px);letter-spacing:-.01em;white-space:nowrap">HKD 18,000</b><span>the entry point, per company</span></div>
     </div></div>
 
@@ -216,8 +244,8 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
       </div>
       <div class="reveal">
         <div class="card" style="padding:0;overflow:hidden">
-          <div style="aspect-ratio:16/9;position:relative;background:#000">
-            <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing a mandate document in a daylight briefing room" style="width:100%;height:100%;object-fit:cover">
+          <div style="height:clamp(210px,22vw,280px);position:relative;background:#000">
+            <img src="/img/scorecard-desk-light.jpg" alt="A written scorecard and a market map on a desk" style="width:100%;height:100%;object-fit:cover">
           </div>
           <div style="padding:20px 22px">
             <p class="mono small" style="color:var(--mag2);letter-spacing:.14em">WHO THIS IS FOR</p>
@@ -618,6 +646,7 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
       <p class="lede" style="margin-top:16px">Six packs, written as instructions for whatever assistant your company already uses — ChatGPT, Claude, Gemini, Copilot. Each one asks the model to produce the same artefact the session produces, from the material you paste in. They are yours to keep, inside the company and with the search partner you work with.</p>
     </div>
     <div class="grid3 reveal" id="packGrid"></div>
+    <p style="margin-top:22px"><button class="btn ghost" onclick="dlInstruments(this)">Download the six instruments, blank</button></p>
     <p class="small reveal" style="margin-top:18px">Packs are plain text files. Nothing you paste leaves your own session; LYC does not receive it.</p>
   </div>
 </section>
@@ -635,7 +664,7 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
       <div class="n">THE FIRST DATE · 24 FEBRUARY 2027</div>
       <h3 style="margin-bottom:10px">Modules one and two in a single sitting</h3>
       <p style="color:var(--ink2)">The definition of the appointment, then the identification of who in China can do the work, inside ninety minutes. A company that wishes to attend once before joining should take this date rather than a single later session.</p>
-      <a class="btn" href="#enrol" style="margin-top:18px">Book 24 February</a>
+      <button class="btn" style="margin-top:18px" onclick="pickDate('24 Feb 2027 — Modules 1 and 2')">Book 24 February</button>
     </div>
   </div>
 </section>
@@ -752,9 +781,9 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn ghost" href="https://lyc-partners.ai" target="_blank" rel="noopener">lyc-partners.ai</a></div>
       </div>
       <div class="reveal" style="display:grid;gap:12px">
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">95%</b><span class="small">executive retention</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:95%;height:100%;border-radius:0;background:var(--mag)"></div></div><p class="small" style="margin-top:10px">As published by LYC Partners on its cross-border placements.</p></div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">500+</b><span class="small">cross-border placements</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:82%;height:100%;border-radius:0;background:var(--mag2)"></div></div><p class="small" style="margin-top:10px">Across APAC, with offices in Hong Kong and Shanghai.</p></div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">15+</b><span class="small">markets covered</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:64%;height:100%;border-radius:0;background:var(--teal)"></div></div><p class="small" style="margin-top:10px">The network the searches are run through.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">92%</b><span class="small">retention at 18 months</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:92%;height:100%;border-radius:0;background:var(--ink)"></div></div><p class="small" style="margin-top:10px">As published by LYC Partners on its cross-border placements.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">47</b><span class="small">markets</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:94%;height:100%;border-radius:0;background:var(--ink)"></div></div><p class="small" style="margin-top:10px">Across APAC, EMEA and the Americas, since 2009.</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:30px">40+</b><span class="small">regional presidents placed</span></div><div style="height:5px;border-radius:0;background:#F1EBE9;margin-top:14px"><div style="width:64%;height:100%;border-radius:0;background:var(--teal)"></div></div><p class="small" style="margin-top:10px">Placed across APAC, EMEA and cross-border expansions.</p></div>
       </div>
     </section>
 
@@ -789,6 +818,7 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
             <div class="n">REQUEST RECEIVED</div>
             <h3 style="margin-bottom:10px">Thank you — the request is in</h3>
             <p class="small">An invoice and the joining link follow within two working days. If the date is full, the next available date is offered.</p>
+            <p class="small mono" data-ref style="margin-top:12px;color:var(--muted)"></p>
           </div>
         </div>
       </div>
@@ -800,13 +830,13 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
 <section id="faq" style="border-bottom:0">
   <div class="wrap">
     <div class="sec-head reveal"><p class="kicker">12 · Questions</p><h2>The questions people ask before joining</h2></div>
-    <div class="reveal" style="display:grid;gap:10px">
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Is this a course?</summary><p style="margin-top:10px;color:var(--muted)">No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Who should attend from one company?</summary><p style="margin-top:10px;color:var(--muted)">The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Will competitors be in the room?</summary><p style="margin-top:10px;color:var(--muted)">Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Can we start with one session?</summary><p style="margin-top:10px;color:var(--muted)">Yes — HKD 18,000, any session, up to three people. Most companies take 24 February first, because it carries two modules.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">Is the material in English?</summary><p style="margin-top:10px;color:var(--muted)">Sessions run in English. The documents you produce are in whichever language your board reads, and the AI packs work in both.</p></details>
-      <details class="card" style="padding:18px 22px"><summary style="cursor:pointer;font-weight:600">What happens to what we write?</summary><p style="margin-top:10px;color:var(--muted)">It belongs to your company. LYC keeps the recording for the companies that attended, and nothing else.</p></details>
+    <div class="reveal" style="display:grid;gap:0">
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Is this a course?</summary><p style="margin-top:10px;color:var(--muted)">No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Who should attend from one company?</summary><p style="margin-top:10px;color:var(--muted)">The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Will competitors be in the room?</summary><p style="margin-top:10px;color:var(--muted)">Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Can we start with one session?</summary><p style="margin-top:10px;color:var(--muted)">Yes — HKD 18,000, any session, up to three people. Most companies take 24 February first, because it carries two modules.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">Is the material in English?</summary><p style="margin-top:10px;color:var(--muted)">Sessions run in English. The documents you produce are in whichever language your board reads, and the AI packs work in both.</p></details>
+      <details class="q"><summary style="cursor:pointer;font-weight:600">What happens to what we write?</summary><p style="margin-top:10px;color:var(--muted)">It belongs to your company. LYC keeps the recording for the companies that attended, and nothing else.</p></details>
     </div>
   </div>
 </section>
@@ -814,8 +844,9 @@ details.mod summary b{font-family:var(--sans)!important;font-weight:600;font-siz
 <footer style="padding:44px 0 60px">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
     <div>
-      <div class="logo" style="margin-bottom:10px"><svg class="mk" viewBox="0 0 32 32"><path d="M4 27V7l9 8 9-8v20" fill="none" stroke="#B0089A" stroke-width="2.2"/><circle cx="27.5" cy="9.5" r="3" fill="#C963AC"/></svg><span class="ty"><b>LYC PARTNERS</b>THE ACADEMY</span></div>
-      <p class="small">Hong Kong · Shanghai · no selling takes place during a session.</p>
+      <div class="logo" style="margin-bottom:10px"><img src="/brand/lyc-lockup.png" alt="LYC Partners" style="height:24px;width:auto;display:block"><span class="div" aria-hidden="true"></span><span class="sub" style="margin-top:3px">The Academy</span></div>
+      <p class="small">Headquarters Shanghai · practice points London and Singapore · <a href="mailto:contact@lyc-partners.ai" style="color:var(--muted)">contact@lyc-partners.ai</a></p>
+      <p class="small" style="margin-top:6px">The Hong Kong and Shanghai desks run the searches this programme is taught from. No selling takes place during a session.</p>
     </div>
     <p class="small mono" style="letter-spacing:.12em">© 2026 LYC PARTNERS · <a href="https://lyc-partners.ai" target="_blank" rel="noopener" style="color:var(--muted)">lyc-partners.ai</a></p>
   </div>
@@ -895,7 +926,38 @@ document.getElementById('cal').innerHTML=`<div class="cal">`+CAL.map((c,i)=>`
   <b style="font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-.02em">${c[0]}</b>
   <p class="small" style="margin-top:6px">${c[2]}</p>
   <p class="mono" style="font-size:10px;color:var(--faint);margin-top:10px">WED · 09:00–10:30 HKT</p>
-</div>`).join('')+`</div><p class="small" style="margin-top:12px">All dates fall on a Wednesday morning, Hong Kong time. Sessions are recorded for companies that attended.</p>`;
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:14px;flex-wrap:wrap">
+    <span class="mono" data-seats="${c[0]}" style="font-size:10px;color:var(--muted)">15 PLACES · HKD 18,000</span>
+    <button class="btn" style="padding:7px 12px;font-size:12px" onclick="pickDate('${c[0]} — ${c[1]}')">Register</button>
+  </div>
+</div>`).join('')+`</div><p class="small" style="margin-top:12px">All dates fall on a Wednesday morning, Hong Kong time. Fifteen companies per date. Sessions are recorded for companies that attended.</p>`;
+
+/* the date field is built from the calendar so the two can never disagree */
+const dsel=document.querySelector('select[name="date_choice"]');
+if(dsel){dsel.innerHTML=CAL.map(c=>`<option>${c[0]} — ${c[1]}</option>`).join('')+'<option>Undecided</option>';}
+
+function pickDate(label){
+  const sel=document.querySelector('select[name="date_choice"]');
+  if(sel){[...sel.options].forEach(o=>{if(o.text===label)sel.value=o.value;});}
+  const t=document.getElementById('enrol');
+  if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{const f=document.querySelector('#reg input[name="org"]');if(f)f.focus();},600);
+}
+
+/* seats, when the registration endpoint is live; silent when it is not */
+(async function seats(){
+  try{
+    const r=await fetch('/api/academy/seats');
+    if(!r.ok)return;
+    const d=await r.json();
+    const counts=(d&&d.counts)||{};
+    document.querySelectorAll('[data-seats]').forEach(el=>{
+      const n=counts[el.dataset.seats]||0, left=Math.max(0,15-n);
+      el.textContent = left===0 ? 'FULL — NEXT DATE' : `${left} OF 15 PLACES · HKD 18,000`;
+      if(left===0)el.style.color='var(--mag)';
+    });
+  }catch(e){}
+})();
 
 /* ---------- packs ---------- */
 const PACKS=[
@@ -1018,8 +1080,13 @@ form.addEventListener('submit',async e=>{
   const err=document.getElementById('regerr');
   try{
     const r=await fetch('/api/academy/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(!r.ok)throw new Error('failed');
-    form.style.display='none';document.getElementById('ok').style.display='block';
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok){if(data&&data.error){err.textContent=data.error;err.style.display='block';return;}throw new Error('failed');}
+    form.style.display='none';
+    const ok=document.getElementById('ok');
+    const ref=ok.querySelector('[data-ref]');
+    if(ref&&data&&data.reference)ref.textContent='Your reference is '+data.reference+'. Quote it on the transfer.';
+    ok.style.display='block';
   }catch(x){err.textContent='That did not go through. Try again, or write to us directly.';err.style.display='block';}
 });
 </script>
