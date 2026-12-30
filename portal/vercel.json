@@ -1,0 +1,39 @@
+{
+  "rewrites": [
+    {
+      "source": "/dex-ai-corporate",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dex-ai-corporate/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dex-ai-corporate/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/dex-ai-corporate/assets/(.*)",
+      "destination": "/assets/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
