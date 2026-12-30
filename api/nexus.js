@@ -261,7 +261,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   <div class="intro" id="intro">
     <span class="orb" id="orbMain"></span>
     <h1><span id="greet">Good afternoon</span>, Kevin.</h1>
-    <p><b>A senior-level thinking partner, from LYC Partners.</b> Career architecture, board readiness, cross-border roles, interview preparation — and the patterns underneath them. Every answer names where it came from, and it runs on your own model — your key stays in this browser. The panels hold your plan, your reports and your record.</p>
+    <p><b>A senior-level thinking partner, from LYC Partners. Career architecture, board readiness, cross-border roles, interview preparation — and the patterns underneath them. Every answer names where it came from, and the model is included: nothing to install, no key to paste. The panels hold your plan, your reports and your record.</p>
     <div class="chint" id="chint" onclick="openConnect()"><span class="pin"></span>Connect your model to start — one key, forty seconds. Until then the answers are samples.</div>
   </div>
 
@@ -428,8 +428,9 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
     <div class="sh-h"><div class="t">Connect your model</div><button class="x" onclick="closeModal('connectModal')">×</button></div>
     <div class="sh-b">
       <div class="pgrid">
+        <div class="opt" data-p="lyc" onclick="pickProvider(this,'lyc')"><div class="t">NEXUS · LYC model</div><div class="d">included · no key needed</div></div>
         <div class="opt" data-p="openai" onclick="pickProvider(this,'openai')"><div class="t">OpenAI</div><div class="d">works from the browser</div></div>
-        <div class="opt on" data-p="deepseek" onclick="pickProvider(this,'deepseek')"><div class="t">DeepSeek</div><div class="d">default · works in browser</div></div>
+        <div class="opt" data-p="deepseek" onclick="pickProvider(this,'deepseek')"><div class="t">DeepSeek</div><div class="d">works in browser · own key</div></div>
         <div class="opt" data-p="openrouter" onclick="pickProvider(this,'openrouter')"><div class="t">OpenRouter</div><div class="d">one key, most models</div></div>
         <div class="opt" data-p="ark" onclick="pickProvider(this,'ark')"><div class="t">Doubao · Ark</div><div class="d">OpenAI-compatible</div></div>
         <div class="opt" data-p="custom" onclick="pickProvider(this,'custom')"><div class="t">Custom</div><div class="d">any /chat/completions</div></div>
@@ -437,15 +438,15 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
         <div class="opt" data-p="anthropic" onclick="pickProvider(this,'anthropic')"><div class="t">Claude · Gemini</div><div class="d">needs a relay</div></div>
       </div>
 
-      <div class="field" style="margin-top:6px"><label>API key</label><input type="password" id="cKey" placeholder="paste your key" autocomplete="off"></div>
+      <div class="field" id="keyField1" style="margin-top:6px"><label>API key</label><input type="password" id="cKey" placeholder="paste your key" autocomplete="off"></div>
       <div id="keyFields">
         <div class="field"><label>Model</label><input type="text" id="cModel" value="gpt-4o-mini"></div>
         <div class="field"><label>Base URL</label><input type="text" id="cBase" value="https://api.openai.com/v1"></div>
       </div>
       <p class="note" id="cNote">Stored in this browser only. Nothing is sent anywhere except your chosen provider.</p>
-      <p class="note" style="color:var(--dim)">The NEXUS engine travels with your key — the prompt, the voice and the corpus passages are assembled here before the call.</p>
+      <p class="note" id="note2" style="color:var(--dim)">The NEXUS engine travels with your key — the prompt, the voice and the corpus passages are assembled here before the call.</p>
     </div>
-    <div class="sh-f">
+    <div class="sh-f" id="shfKey">
       <button class="copy" onclick="clearKey()">Clear key</button>
       <button class="pillbtn" style="margin-left:auto" onclick="saveKey()">Save &amp; test</button>
     </div>
@@ -482,7 +483,7 @@ Content-Type: application/json
 <script>
 /* ---------- state ---------- */
 var LS_THEME='nx_theme', LS_LLM='nx_llm';
-var S={provider:'deepseek',base:'https://api.deepseek.com/v1',model:'deepseek-chat',key:''};
+var S={provider:'lyc',base:'(server-side)',model:'deepseek-chat',key:''};
 
 /* ---------- orb ---------- */
 function orbSVG(size){
@@ -574,12 +575,17 @@ function syncFields(){
   if(b) b.value=S.base; if(m) m.value=S.model; if(k&&S.key) k.value=S.key;
   var kf=document.getElementById('keyFields');
   if(kf) kf.style.display=(S.provider==='lyc'?'none':'block');
+  var k1=document.getElementById('keyField1'); if(k1) k1.style.display=(S.provider==='lyc'?'none':'block');
   var opts=document.querySelectorAll('.opt');
   for(var i=0;i<opts.length;i++) opts[i].className='opt'+(opts[i].getAttribute('data-p')===S.provider?' on':'');
+  var n2=document.getElementById('note2'); if(n2) n2.style.display=(S.provider==='lyc'?'none':'block');
+  var f1=document.getElementById('shfKey'); if(f1) f1.style.display=(S.provider==='lyc'?'none':'flex');
+  if(S.provider==='lyc'){ document.getElementById('cNote').innerHTML='Included with your invitation — no key, nothing to install. The answers run on our own route: the NEXUS engine prompt, your mode, and retrieval over the library, assembled server-side. It is live on <b>www.lyc-intelligence.app/Nexus</b>; on this preview link it falls back to the built-in engine. Connect your own key below only if you would rather use your own model.'; }
 }
 function pickProvider(el,p){
   var kf=document.getElementById('keyFields');
   if(kf) kf.style.display=(S.provider==='lyc'?'none':'block');
+  var k1=document.getElementById('keyField1'); if(k1) k1.style.display=(S.provider==='lyc'?'none':'block');
   var opts=document.querySelectorAll('.opt');
   for(var i=0;i<opts.length;i++) opts[i].className='opt';
   el.className='opt on';
@@ -598,7 +604,7 @@ function pickProvider(el,p){
     return;
   }
   if(p==='lyc'){
-    document.getElementById('cNote').innerHTML='The LYC model runs on the live site: the stored engine prompt plus retrieval over the corpus, called through our own route. It needs no key, and it only works where the route exists — on <b>www.lyc-intelligence.app/Nexus</b>, not in this preview.';
+    document.getElementById('cNote').innerHTML='Included with your invitation — no key, nothing to install. The answers run on our own route: the NEXUS engine prompt, your mode, and retrieval over the library, assembled server-side. It is live on <b>www.lyc-intelligence.app/Nexus</b>; on this preview link it falls back to the built-in engine. Connect your own key below only if you would rather use your own model.';
     return;
   }
   if(p==='ark'){
@@ -611,10 +617,13 @@ function pickProvider(el,p){
 }
 window.pickProvider=pickProvider;
 function paintState(){
+  var chHint=document.getElementById('chint'); if(chHint && S.provider==='lyc') chHint.style.display='none';
   var st=document.getElementById('llmState');
   var foot=document.getElementById('foot');
   if(!st) return;
+  var ch0=document.getElementById('chint');
   if(S.provider==='lyc'){
+    if(ch0) ch0.style.display='none';
     st.textContent='LYC model · server-side';
     st.className='sp';
     if(foot) foot.innerHTML='<b>LYC model</b> · answers read the corpus · no key needed';
@@ -1066,9 +1075,9 @@ function buildChatSystem(mode, hits, ground) {
 }
 
 async function callModel(body) {
-  const base = (process.env.NEXUS_API_BASE || 'https://ark.cn-beijing.volces.com/api/v3').replace(/\/$/, '');
-  const key = process.env.NEXUS_API_KEY || '';
-  const model = process.env.NEXUS_MODEL || 'doubao-seed-1-6';
+  const base = (process.env.NEXUS_API_BASE || process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1').replace(/\/$/, '');
+  const key = process.env.NEXUS_API_KEY || process.env.DEEPSEEK_API_KEY || '';
+  const model = process.env.NEXUS_MODEL || process.env.DEEPSEEK_MODEL || 'deepseek-chat';
   if (!key) return { error: 'not_configured', message: 'NEXUS_API_KEY is not set on this deployment.' };
   const r = await fetch(base + '/chat/completions', {
     method: 'POST',
