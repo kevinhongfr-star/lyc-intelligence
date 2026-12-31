@@ -444,6 +444,14 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .dim{grid-template-columns:104px minmax(0,1fr) 34px;gap:9px}
 .dim .v{font-variant-numeric:tabular-nums}
 .cv-facts div{padding-bottom:7px}
+/* The facts strip sat flush against the card edge on both sides — give every cell air. */
+.cv-glance{background:var(--surface-2);border:1px solid var(--line)}
+.cv-glance div{padding:11px 14px;min-width:104px;border-right:1px solid var(--line)}
+.cv-glance div:last-child{border-right:none}
+.cv-glance span{white-space:nowrap;font-size:8.5px;letter-spacing:.1em;margin-bottom:3px}
+.cv-glance b{font-size:14px}
+.dblock{background:var(--surface);border:1px solid var(--line);padding:16px 20px;margin-top:14px}
+.dblock .sc-row{padding:8px 0}
 .cv-glance div:last-child b{word-break:break-word}
 .wrow{grid-template-columns:40px minmax(0,1.5fr) minmax(0,1fr) 84px}
 .seg{align-items:center}
@@ -1191,7 +1199,12 @@ function fitBlock(c) {
 function scoreBlock(c) {
   const m = mandates().find((x) => x.id === c.mandate_id) || currentMandate();
   const b = m && m.brief;
-  let crit = (b && Array.isArray(b.must) ? b.must : []).slice(0, 4).map((x) => String(x).slice(0, 60));
+  const shorten = (t) => {
+    const x = String(t || "").replace(/\s+/g, " ").trim();
+    if (x.length <= 44) return x;
+    return x.slice(0, 44).replace(/[\s,;:.]+\S*$/, "") + "…";
+  };
+  let crit = (b && Array.isArray(b.must) ? b.must : []).slice(0, 4).map(shorten);
   if (!crit.length) crit = ["Fit to the brief", "Sector and market", "Track record", "Availability"];
   const overall = c.score == null ? "" : Math.round(Number(c.score) / 10);
   return `<div class="dblock sc" id="scorecard">
