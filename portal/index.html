@@ -338,6 +338,20 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .asbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .asbar-in{background:#1b1b1b;color:#fff;font-size:12.5px;padding:9px 14px;border-radius:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .asbar-in button{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:0;padding:3px 10px;font:inherit;font-size:11.5px;cursor:pointer}
+
+/* the written introduction */
+.recap.intro{color:var(--ink-2);font-size:12.5px;line-height:1.5}
+.recap.thread{color:var(--muted);font-size:11.5px;margin-top:2px;display:flex;gap:6px;align-items:baseline}
+.recap.thread .lbl{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.intro-sec .byline{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-left:8px}
+.intro-lede{font-size:13.5px;line-height:1.62;color:var(--ink);margin:2px 0 14px;max-width:68ch}
+.iblocks{display:grid;gap:0}
+.ib{display:grid;grid-template-columns:168px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.ib:first-child{border-top:0;padding-top:0}
+.ib span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.ib p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.ib.watch p{color:#6B4A11}
+@media(max-width:720px){.ib{grid-template-columns:1fr;gap:4px}}
 </style>
 <style>
 .cand-grid{align-items:start}
@@ -437,7 +451,7 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .cand-grid{align-items:stretch}
 .cand{height:100%}
 .cand .foot{margin-top:0}
-.cand .dims{margin-top:auto}
+.cand .dims{margin-top:12px}.cand .foot{margin-top:auto}
 .brief ul{list-style:none;margin:8px 0 0;padding:0}
 .brief li{position:relative;padding-left:14px;margin-bottom:5px}
 .brief li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:1px;background:var(--faint)}
@@ -633,7 +647,9 @@ async function login() {
   } finally { $("#btn-login").disabled = false; }
 }
 
-function cacheKey(id) { return "lyc_portal_" + (id || "self"); }
+// Bump when the shape of the payload changes, so a browser never renders last week's structure.
+const CACHE_VER = "2026-12-31-intro";
+function cacheKey(id) { return "lyc_portal_" + CACHE_VER + "_" + (id || "self"); }
 
 function readCache(id) {
   try {
@@ -808,7 +824,8 @@ function candCard(c) {
       ${c.company ? `<span>${esc(c.company)}</span>` : ""}
       ${c.location ? `<i></i><span>${esc(c.location)}</span>` : ""}
     </div>
-    ${c.summary && !c.summary_auto ? `<div class="recap" style="color:var(--muted)">${esc(c.summary)}</div>` : ""}
+    ${c.intro && c.intro.card ? `<div class="recap intro">${esc(c.intro.card)}</div>` : ""}
+    ${c.intro && c.intro.thread ? `<div class="recap thread"><span class="lbl">Thread</span>${esc(c.intro.thread)}</div>` : ""}
     <div class="dims">${dimRows}</div>
     <div class="foot">
       <div class="tags">
@@ -1183,13 +1200,24 @@ function wireDecision(c) {
 
 
 // Why this person is on the list — the reasoning, in words, before any number.
+// The written introduction: one paragraph in our own words, then the four facts behind it.
+function introSection(c) {
+  const i = c.intro;
+  if (!i || !Array.isArray(i.blocks) || !i.blocks.length) return "";
+  return `<div class="cv-sec intro-sec">
+    <div class="cv-h">Introduction <span class="byline">written by LYC for this search</span></div>
+    ${i.lede ? `<p class="intro-lede">${esc(i.lede)}</p>` : ""}
+    <div class="iblocks">${i.blocks.map((b) => `<div class="ib ${b.k === "watch" ? "watch" : ""}">
+      <span>${esc(b.label)}</span><p>${esc(b.t)}</p></div>`).join("")}</div>
+  </div>`;
+}
+
 function fitBlock(c) {
   const fit = Array.isArray(c.fit) ? c.fit : [];
   if (!fit.length) return "";
   if (!c.fit_intro && c.fit_intro !== "") c.fit_intro = "";
   return `<div class="fit">
-    <h5>Why this candidate</h5>
-    ${c.fit_intro ? `<p class="fit-lede">${esc(c.fit_intro)}</p>` : ""}
+    <h5>Signals from the record</h5>
     <ul>${fit.map((f) => `<li class="${f.k === "watch" ? "watch" : ""}"><i>${f.k === "watch" ? "!" : "+"}</i><span>${esc(f.t)}</span></li>`).join("")}</ul>
   </div>`;
 }
@@ -1306,10 +1334,7 @@ function openDossier(id) {
       ${c.confirmed === false ? `<div class="cv-nc"><b style="display:block;font-weight:600;margin-bottom:2px">Draft profile — not yet confirmed with the candidate</b>
         ${c.missing && c.missing.length ? "We hold " + esc(c.missing.join(" and ")) + " only — this is the record as it stands. " : ""}The full history is completed and confirmed with the candidate before any interview.</div>` : ""}
 
-      <div class="cv-sec">
-        <div class="cv-h">Profile</div>
-        <div class="cv-body">${esc(c.summary || "Not captured yet — this profile is still being read.")}</div>
-      </div>
+      ${introSection(c)}
 
       ${(c.experience && c.experience.length) ? `<div class="cv-sec">
         <div class="cv-h">Career path${c.tenure && c.tenure.read ? " · " + esc(c.tenure.read) : ""}</div>

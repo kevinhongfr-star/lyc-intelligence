@@ -39,9 +39,9 @@ a{color:inherit;text-decoration:none}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(251,250,247,.97);
   backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom)}
-.nav .in{display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav);max-width:760px;margin:0 auto}
+.nav .in{display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav);max-width:760px;margin:0 auto}
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  font-family:var(--sans);font-size:10px;letter-spacing:.06em;color:var(--mut)}
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.04em;color:var(--mut)}
 .nav a.on{color:var(--accent)}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
@@ -140,6 +140,44 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
   border:1px solid rgba(163,32,53,.28);padding:4px 8px;border-radius:2px;white-space:nowrap}
 .open{font-family:var(--sans);font-size:12px;color:var(--ink);display:flex;align-items:center;gap:5px}
 .open svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+/* match */
+.mform{margin-top:6px}
+.mform .btn{margin-top:10px}
+.mout{margin-top:6px}
+.mload{display:flex;gap:10px;align-items:center;font-family:var(--sans);font-size:13px;color:var(--mut);padding:22px 0}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.msec{padding:26px 0 0;border-top:1px solid var(--line);margin-top:26px}
+.msec:first-child{border-top:0;margin-top:0;padding-top:6px}
+.readback{font-size:19px;line-height:1.42;border-left:2px solid var(--accent);padding-left:14px;margin:10px 0 16px;color:var(--ink)}
+.sigrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.sigtag{font-family:var(--sans);font-size:11.5px;padding:5px 9px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.sigtag b{font-weight:600;color:var(--ink)}
+.cov{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);padding:14px;margin:12px 0 0}
+.cov .b{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);padding:6px 9px;white-space:nowrap}
+.cov .b.deep{background:var(--accent)}
+.cov .b.none{background:#8A867E}
+.cov p{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
+.bub{background:#fff;border:1px solid var(--line);padding:10px 8px 4px;margin-top:12px}
+.bub svg{width:100%;height:auto;display:block;overflow:visible}
+.bubcap{font-family:var(--sans);font-size:11.5px;line-height:1.5;color:var(--mut);margin-top:8px}
+.bubcap i{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin:0 4px 0 0;vertical-align:-1px}
+.bubcap u{text-decoration:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:#D9D3C6;margin:0 4px 0 10px;vertical-align:-1px}
+.why{font-size:16px;line-height:1.5;color:var(--ink);margin:2px 0 10px}
+.hits{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.hit{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--accent);border:1px solid rgba(163,32,53,.26);padding:3px 7px;white-space:nowrap}
+.hit.n{color:var(--ink2);border-color:var(--line)}
+.mc .ft{flex-wrap:nowrap;gap:10px}
+.mc .ft .tag{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc .ft .open{flex:0 0 auto;white-space:nowrap}
+.req{background:#fff;border:1px solid var(--line);padding:16px;margin-top:18px}
+.req .btn{margin-top:12px;width:100%}
+.mini{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;display:block}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.how div{background:#fff;border:1px solid var(--line);padding:12px}
+.how b{font-family:var(--sans);font-size:13px;display:block;margin-bottom:3px}
+.how p{font-family:var(--sans);font-size:11.5px;line-height:1.45;color:var(--mut)}
 
 /* detail sheet */
 .sheet{position:fixed;inset:0;z-index:80;background:var(--paper);display:none;overflow-y:auto;
@@ -246,6 +284,7 @@ footer b{color:var(--ink);font-weight:600}
     <a href="#home"><img src="/advisory/img/logo.png" alt="LYC Partners"></a>
     <nav class="topnav">
       <a href="#home" data-t="home">Home</a>
+      <a href="#match" data-t="match">Match</a>
       <a href="#advisors" data-t="advisors">Advisors</a>
       <a href="#issue" data-t="issue">Issue 01</a>
       <a href="#apply" data-t="apply">Apply</a>
@@ -262,7 +301,7 @@ footer b{color:var(--ink);font-weight:600}
       <h1>Global executive advisors, on demand.</h1>
       <p class="lede">You have a decision in China or Asia. Twenty-seven Council members have already made it and written down how. <span data-cnt></span> senior operators are on call when you need a person, not a page.</p>
       <div class="btns">
-        <a href="#start" class="btn solid">Start with your decision
+        <a href="#match" class="btn solid">Start with your decision
           <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
         <a href="#advisors" class="btn line">Meet the Council</a>
       </div>
@@ -379,6 +418,31 @@ footer b{color:var(--ink);font-weight:600}
   </div>
 </main>
 
+<!-- MATCH -->
+<main class="view" id="v-match">
+  <div class="wrap">
+    <div class="hero" style="padding-bottom:8px">
+      <span class="label">Match</span>
+      <h1 style="margin-bottom:10px">Tell us the decision.</h1>
+      <p class="lede">Five fields. What you are deciding, the context it sits in, and what you are measured on. What comes back is a named record or a named gap — not a score.</p>
+    </div>
+    <form class="form mform" id="mform">
+      <div class="f"><label for="mc">Company</label><input id="mc" placeholder="A name, or “a German industrial group”"></div>
+      <div class="f"><label for="mt">Your title</label><input id="mt" placeholder="Regional CEO, Asia"></div>
+      <div class="f"><label for="md">The decision in front of you</label>
+        <textarea id="md" required placeholder="One or two sentences. What you are deciding, by when, and what happens if you get it wrong."></textarea></div>
+      <div class="f"><label for="mx">The context</label><input id="mx" placeholder="Post-merger integration, Shanghai, 400 staff, 3 plants"></div>
+      <div class="f"><label for="mo">What you are measured on</label><input id="mo" placeholder="Keeping the OEM customers through the transition"></div>
+      <button class="btn solid" type="submit" id="mgo">Find who has been through it</button>
+    </form>
+    <div class="how">
+      <div><b>Nothing is stored</b><p>Your words go to our server, get read, and are not saved. No profile, no account, no follow-up sequence.</p></div>
+      <div><b>Names come later</b><p>You see records, not a database. An advisor learns your name only when you ask for the introduction, after an NDA.</p></div>
+    </div>
+    <div class="mout" id="mout"></div>
+  </div>
+</main>
+
 <!-- ISSUE -->
 <main class="view" id="v-issue">
   <div class="wrap">
@@ -462,6 +526,7 @@ footer b{color:var(--ink);font-weight:600}
 <nav class="nav">
   <div class="in">
     <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Home</a>
+    <a href="#match" data-tab="match"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M8.5 11h5"/></svg>Match</a>
     <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c1.2-3.6 3.4-5.2 6-5.2s4.8 1.6 6 5.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 19c.6-2.4 1.8-3.6 3.5-3.6"/></svg>Advisors</a>
     <a href="#issue" data-tab="issue"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Issue</a>
     <a href="#apply" data-tab="apply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Apply</a>
@@ -496,11 +561,16 @@ const SCEN = [
 const scen = document.getElementById('scen');
 SCEN.forEach(s=>{
   const el = document.createElement('a');
-  el.className='sc'; el.href='#advisors';
+  el.className='sc'; el.href='#match';
   el.innerHTML = `<div class="q">${s.q}</div>
     <div class="meta"><span>${s.label}</span>
     <span class="go">Read <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>`;
-  el.addEventListener('click',()=>{ setTimeout(()=>setFilter(s.tag,'',true),0); });
+  el.addEventListener('click',()=>{
+    const d=document.getElementById('md'), x=document.getElementById('mx'), o=document.getElementById('mo');
+    if(d&&!d.value){ d.value=s.q.replace(/[“”]/g,''); }
+    if(x&&!x.value){ x.value=s.label; }
+    setTimeout(()=>{ if(document.getElementById('v-match').classList.contains('active')) d.focus(); },120);
+  });
   scen.appendChild(el);
 });
 
@@ -567,6 +637,153 @@ function openSheet(id){
 }
 document.getElementById('back').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if(sheet.classList.contains('on')){sheet.classList.remove('on');}});
+
+/* ---------- match ---------- */
+const mform = document.getElementById('mform'), mout = document.getElementById('mout'), mgo = document.getElementById('mgo');
+const FNLABEL = { ceo:'C-suite', finance:'Finance', commercial:'Commercial', operations:'Operations', people:'People', technology:'Technology', other:'General management' };
+const FS = { ceo:'CEO', finance:'Fin', commercial:'Comm', operations:'Ops', people:'People', technology:'Tech' };
+let lastMatch = null;
+
+function bubbleMap(charts, sigFns){
+  const cols = ['ceo','finance','commercial','operations','people','technology'];
+  const cities = Object.keys(charts.cities || {}).slice(0, 5);
+  if(!cities.length) return '';
+  const W = 344, padL = 56, padT = 8, rowH = 32, colW = (W - padL - 4) / 6;
+  const H = padT + cities.length * rowH + 30;
+  const on = c => (sigFns || []).indexOf(c) > -1;
+  let g = '';
+  cities.forEach((c, j) => {
+    g += `<line x1="${padL}" y1="${padT + rowH * (j + .5)}" x2="${W - 4}" y2="${padT + rowH * (j + .5)}" stroke="rgba(15,17,21,.08)"/>`;
+    g += `<text x="0" y="${padT + rowH * (j + .5) + 3.5}" font-size="9.5" fill="#8A8880" font-family="-apple-system,Segoe UI,Roboto,sans-serif">${c.length > 15 ? c.replace('Elsewhere in China','Other China') : c}</text>`;
+    cols.forEach((fn, i) => {
+      const n = (charts.cities[c] || {})[fn] || 0;
+      if(!n) return;
+      const r = Math.max(2.2, Math.min(15.5, Math.sqrt(n) * .62));
+      g += `<circle cx="${(padL + colW * (i + .5)).toFixed(1)}" cy="${padT + rowH * (j + .5)}" r="${r.toFixed(1)}" fill="${on(fn) ? '#A32035' : '#D9D3C6'}" fill-opacity="${on(fn) ? .92 : .95}"/>`;
+    });
+  });
+  cols.forEach((fn, i) => {
+    g += `<text x="${(padL + colW * (i + .5)).toFixed(1)}" y="${padT + cities.length * rowH + 16}" font-size="8.5" letter-spacing=".06em" text-anchor="middle" fill="${on(fn) ? '#A32035' : '#8A8880'}" font-family="-apple-system,Segoe UI,Roboto,sans-serif">${FS[fn].toUpperCase()}</text>`;
+  });
+  return `<div class="bub"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Operators on call by city and function">${g}</svg>
+    <p class="bubcap"><i></i>the function you signalled<u></u>the rest of the bench · circle size = number of operators in that city and function</p></div>`;
+}
+
+function sigTags(s){
+  const out = [];
+  (s.functions || []).slice(0, 2).forEach(f => out.push(FNLABEL[f] || f));
+  (s.problems || []).slice(0, 3).forEach(p => out.push(p));
+  (s.geographies || []).slice(0, 1).forEach(g => out.push(g.replace(/^./, c => c.toUpperCase())));
+  if(s.stage) out.push(s.stage.replace(/-/g, ' '));
+  return out.map(t => `<span class="sigtag">${esc(t)}</span>`).join('');
+}
+
+const shorten = s => (s || '').trim();
+
+function councilCard(c){
+  return `<div class="ac mc" data-id="${c.id}">
+    <img class="ph" src="${c.p}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${(c.n || '').split(' ').map(w => w[0]).slice(0, 2).join('')}'}))">
+    <div class="bd">
+      <div class="nm">${esc(c.n)}</div>
+      <div class="sub">${esc(c.s)}</div>
+      <div class="hits">${(c.matched || []).map(m => `<span class="hit">${esc(m)}</span>`).join('')}</div>
+      <div class="why">${esc(c.why)}</div>
+      <div class="ft"><span class="tag">${esc((c.ctx || '').split('·')[0].trim())}</span>
+        <span class="open">Read the record <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div></div>`;
+}
+
+function benchRow(b){
+  return `<div class="ac rc">
+    <div class="ph lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+    <div class="bd">
+      <div class="nm">${esc(b.role)}</div>
+      <div class="sub">${esc(b.city)} · ${b.count} on call</div>
+      <div class="why" style="font-size:14.5px;color:var(--ink2)">${esc(b.why)}</div>
+      <div class="ft"><span class="lo">Names on introduction</span><span class="open">Ask</span></div>
+    </div></div>`;
+}
+
+function renderMatch(d){
+  lastMatch = d;
+  const c = d.council || [], b = d.bench || [];
+  mout.innerHTML = `
+    <div class="msec">
+      ${d.signals.readback ? `<p class="readback">${esc(shorten(d.signals.readback))}</p>` : ''}
+      <div class="sigrow">${sigTags(d.signals)}</div>
+      <div class="cov"><span class="b ${d.coverage.band}">${esc(d.coverage.label)}</span><p>${esc(d.coverage.text)}</p></div>
+    </div>
+    <div class="msec">
+      <span class="mini">Where the bench sits</span>
+      ${bubbleMap(d.charts, d.signals.functions)}
+    </div>
+    <div class="msec">
+      <span class="mini">On record — the Council</span>
+      ${c.length ? c.map(councilCard).join('') : '<p class="cap">No Council record matches this. That is worth knowing before you buy advisory time.</p>'}
+    </div>
+    ${b.length ? `<div class="msec"><span class="mini">On call — the bench</span>${b.map(benchRow).join('')}
+      <p class="note">Roles and cities from the LYC roster. No name is shown until an introduction is agreed, and only to you.</p></div>` : ''}
+    <div class="req">
+      <span class="mini">Next step</span>
+      <p style="font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink2);margin-bottom:12px">Ask for one introduction. We come back within two working days with the advisor's name, their record, and a time. An NDA is signed before any name is released.</p>
+      <div class="f"><label for="re">Where to reach you</label><input id="re" type="email" placeholder="you@company.com"></div>
+      <button class="btn solid" id="rgo" type="button">Ask for an introduction</button>
+      <p class="note" id="rnote">One email, used once, for this answer only.</p>
+    </div>`;
+  mout.querySelectorAll('.mc').forEach(el => el.onclick = () => openSheet(el.dataset.id));
+  const rgo = document.getElementById('rgo');
+  rgo.onclick = async () => {
+    const re = document.getElementById('re'), note = document.getElementById('rnote');
+    const email = (re.value || '').trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ note.textContent = 'A working email is the only thing we need.'; note.style.color = 'var(--accent)'; return; }
+    rgo.disabled = true; rgo.textContent = 'Sending';
+    const top = (lastMatch.council || [])[0];
+    try{
+      const r = await fetch('/api/advisory/request', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ email, company: document.getElementById('mc').value, role: document.getElementById('mt').value,
+          note: document.getElementById('md').value + (top ? '  || match: ' + top.n + ' (' + top.id + ')' : ''), kind: 'intro' }) });
+      const j = await r.json();
+      note.textContent = j.ok ? j.message : (j.error || 'Could not send.'); note.style.color = j.ok ? 'var(--accent)' : 'var(--accent)';
+      if(j.ok){ rgo.textContent = 'Sent'; } else { rgo.disabled = false; rgo.textContent = 'Ask for an introduction'; }
+    }catch(e){ note.textContent = 'Network problem. Try again, or email kevin@lycpartners.com.'; note.style.color = 'var(--accent)'; rgo.disabled = false; rgo.textContent = 'Ask for an introduction'; }
+  };
+  window.scrollTo({ top: Math.max(0, mout.getBoundingClientRect().top + window.scrollY - 128), behavior: 'smooth' });
+}
+
+mform.addEventListener('submit', async e => {
+  e.preventDefault();
+  const decision = document.getElementById('md').value.trim();
+  if(decision.length < 12){ document.getElementById('md').focus(); return; }
+  mgo.textContent = 'Reading it'; mgo.setAttribute('disabled', 'disabled');
+  mout.innerHTML = `<div class="mload"><span class="spin"></span>Reading the situation, then checking 27 records and ${R.length.toLocaleString('en-US')} operators.</div>`;
+  const payload = {
+    company: document.getElementById('mc').value,
+    title: document.getElementById('mt').value,
+    decision,
+    context: document.getElementById('mx').value,
+    outcome: document.getElementById('mo').value
+  };
+  try{
+    const r = await fetch('/api/advisory/match', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const j = await r.json();
+    if(!j.ok){ mout.innerHTML = `<p class="cap">${esc(j.error || 'Something went wrong.')}</p>`; }
+    else { renderMatch(j); }
+  }catch(err){
+    mout.innerHTML = '<p class="cap">We could not reach the matcher. Check your connection and try again.</p>';
+  }
+  mgo.textContent = 'Find who has been through it'; mgo.removeAttribute('disabled');
+});
+
+/* prefill from the scenarios on the home page */
+(function prefill(){
+  const h = decodeURIComponent(location.hash || '');
+  if(h.startsWith('#match?')) {
+    const q = new URLSearchParams(h.split('?')[1]);
+    const d = document.getElementById('md'), x = document.getElementById('mx');
+    if(q.get('d')) d.value = q.get('d');
+    if(q.get('x')) x.value = q.get('x');
+  }
+})();
 
 /* ---------- issue ---------- */
 (function issue(){
@@ -656,7 +873,7 @@ seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
 
 document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=R.length.toLocaleString('en-US'));
 /* ---------- router ---------- */
-const views=['home','advisors','issue','apply'];
+const views=['home','match','advisors','issue','apply'];
 function route(){
   const h=(location.hash||'#home').replace('#','');
   const top=h.split('/')[0];
@@ -672,9 +889,19 @@ window.addEventListener('hashchange',route);
 renderChips(); renderList(); route();
 
 /* ---------- apply ---------- */
-document.getElementById('applyform').addEventListener('submit',e=>{
-  e.preventDefault(); document.getElementById('done').classList.add('on');
-  e.target.querySelector('button').textContent='Sent';
+document.getElementById('applyform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const done=document.getElementById('done'), btn=e.target.querySelector('button');
+  const email=document.getElementById('e').value.trim();
+  btn.textContent='Sending'; btn.disabled=true;
+  try{
+    const r=await fetch('/api/advisory/request',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,name:document.getElementById('n').value,company:document.getElementById('c').value,
+        role:document.getElementById('r').value,note:document.getElementById('d').value,kind:'apply'})});
+    const j=await r.json();
+    done.textContent = j.ok ? j.message : (j.error||'Could not send.');
+  }catch(err){ done.textContent='Network problem. Email kevin@lycpartners.com and it will be read.'; }
+  done.classList.add('on'); btn.textContent='Sent'; btn.disabled=false;
 });
 </script>
 </body>
