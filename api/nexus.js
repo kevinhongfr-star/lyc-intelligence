@@ -815,12 +815,15 @@ function scripted(q){
   return {t:'Short answer: it depends on who owns the decision, and that is the part most people skip.\\n\\nFrom what is in your file, the honest move is to name the decision out loud in the room, then let them tell you who owns it. Everything after that is cheaper.',s:['Your file · session 2']};
 }
 
+var HIST=[];
 function send(){
   var el=document.getElementById('input');
   var q=(el.value||'').trim();
   if(!q) return;
   el.value=''; el.style.height='auto';
   addMsg('me',q);
+  HIST.push({role:'user',content:q});
+  if(HIST.length>16) HIST=HIST.slice(-16);
   var intro=document.getElementById('intro');
   if(intro) intro.style.display='none';
   if(S.provider==='lyc'){ callLYC(q); }
@@ -884,7 +887,7 @@ function callLYC(q){
   typing(); setSpeaking(true);
   var ctrl=new AbortController();
   var to=setTimeout(function(){ctrl.abort();},9000);
-  fetch(endpointURL(),{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[{role:'user',content:q}],mode:MODE,ground:LIBONLY})})
+  fetch(endpointURL(),{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:HIST,mode:MODE,ground:LIBONLY})})
   .then(function(r){ return r.text().then(function(t){ return {ok:r.ok,status:r.status,t:t}; }); })
   .then(function(res){
     clearTimeout(to); clearTyping(); setSpeaking(false);
@@ -895,6 +898,8 @@ function callLYC(q){
     }
     var srcs=(data.sources&&data.sources.length)?data.sources.map(function(x){return x.title;}):['LYC model · '+((data.model)||'')];
     addMsg('nexus',data.reply,srcs);
+    HIST.push({role:'assistant',content:data.reply});
+    if(HIST.length>16) HIST=HIST.slice(-16);
   })
   .catch(function(err){
     clearTimeout(to); clearTyping(); setSpeaking(false);
@@ -1059,8 +1064,9 @@ const MODES = {
   reflect: '\n\nMODE — REFLECT: do not advise. Reflect back what you heard in their words, name the pattern you notice, then ask one clean open question. Maximum 120 words. No lists, no recommendations.'
 };
 
-function buildChatSystem(mode, hits, ground) {
+function buildChatSystem(mode, hits, ground, turns) {
   let sys = CORE + (MODES[mode] || MODES.advise);
+  if (turns > 1) sys += '\n\nThis is mid-conversation, turn ' + turns + '. Never introduce yourself again, never restate what you are, never repeat a question you have already asked, and never ask them to describe a situation they have already described. Pick up from their last message and go further.';
   sys += '\n\nEvery answer names its source in one line: the person\'s file, a session, or a written LYC note. Never invent numbers, names or outcomes.';
   if (!hits.length) return sys;
   sys += '\n\n' + (ground ? 'LIBRARY — the only material you may use:\n' : 'REFERENCE — material from the LYC corpus that bears on this:\n');
@@ -1119,14 +1125,24 @@ async function handleChat(req, res, authed) {
   if (!last.trim()) { res.statusCode = 400; res.end(JSON.stringify({ error: 'empty' })); return; }
 
   const ground = body.ground === true;
-  const hits = retrieve(last, ground ? 6 : 3);
+  const userTurns = messages.filter(function (m) { return m.role === 'user'; }).map(function (m) { return String(m.content || ''); });
+  const turns = userTurns.length;
+  // retrieval reads the last two things they said: one short follow-up ("just now") carries no signal on its own
+  const q = userTurns.slice(-2).join(' \n ');
+  let hits = retrieve(q, ground ? 6 : 3);
+  if (turns > 1) {
+    // opening scripts are for the first turn. Later, they make the advisor sound like a bot rereading a playbook.
+    const isScript = function (h) { return /conversation_scripts/.test(String(h.src || '')); };
+    let k = 0;
+    hits = hits.filter(function (h) { return !isScript(h) || (k++ < 1); });
+  }
   if (ground && !hits.length) {
     res.statusCode = 200;
     res.end(JSON.stringify({ reply: 'The corpus does not cover that. Nothing in the notes, the papers or the sessions answers it, and I will not fill the gap from memory.', sources: [], grounded: true, model: null }));
     return;
   }
 
-  const sys = buildChatSystem(body.mode, hits, ground);
+  const sys = buildChatSystem(body.mode, hits, ground, turns);
   const out = await callModel({ messages: [{ role: 'system', content: sys }].concat(messages), max_tokens: body.max_tokens });
   if (out.error) {
     res.statusCode = out.error === 'not_configured' ? 503 : 502;
@@ -1139,7 +1155,7 @@ async function handleChat(req, res, authed) {
     model: out.model,
     usage: out.usage,
     grounded: ground,
-    sources: hits.map(function (h) { return { title: h.title, src: h.src }; })
+    sources: hits.filter(function (h) { return !/conversation_scripts/.test(String(h.src || '')); }).slice(0, 3).map(function (h) { return { title: h.title, src: h.src }; })
   }));
 }
 
