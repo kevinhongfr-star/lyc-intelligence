@@ -9,14 +9,16 @@ const COOKIE = 'nx_gate';
 const MAX_AGE = 60 * 60 * 24 * 30;
 
 const DOC = `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF8">
 <title>NEXUS 2.0 — Career Advisory · LYC Partners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;450;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <style>
 :root{
   --r:14px;
@@ -225,7 +227,9 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
   .drawer{width:100%;max-width:100%}
   .composer{padding:8px 12px 12px}
   .top{padding:0 12px}
-  .wm i{display:none}
+  .wsub{display:none}
+  .wm{font-size:13.5px}
+  .mark{gap:9px}
 }
 
 .chint{margin:0 auto 14px;max-width:520px;display:flex;align-items:center;gap:9px;justify-content:center;
@@ -270,12 +274,170 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
 .pickup .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .pickup p{margin:6px 0 10px;font-size:13.5px;line-height:1.6}
 
+
+/* =====================================================================
+   NEXUS shell v2 — ECHO professional, zero radius, fluid across phone /
+   foldable / tablet / laptop / desktop. Appended last so it wins.
+   ===================================================================== */
+:root, html[data-theme="light"]{
+  --r:0;
+  --blue:#C108AB; --blue2:#A60790; --blue-soft:rgba(193,8,171,.09);
+  --teal:#0E9F8E; --teal2:#0B8577; --teal-soft:rgba(14,159,142,.10);
+  --mag:#C108AB; --mag2:#A60790; --dec:#C108AB;
+  --bg:#FBFAF8; --bg2:#FFFFFF; --panel:#FFFFFF; --panel2:#F4F3EF; --card:#FFFFFF;
+  --line:#DCDAD2; --line2:#EDEBE5;
+  --ink:#0F1115; --ink2:#39404A; --muted:#6C727B; --faint:#9BA1A9; --dim:#6C727B;
+  --sans:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:ui-serif,"Noto Serif","Songti SC","Source Han Serif",Georgia,serif;
+  --shadow:0 18px 44px rgba(30,22,12,.10); --glow:rgba(193,8,171,.13);
+  --chat:880px; --railw:392px;
+}
+html[data-theme="dark"]{
+  --r:0;
+  --blue:#E04FCB; --blue2:#F070DC; --blue-soft:rgba(224,79,203,.16);
+  --teal:#45C4B2; --teal2:#3FB0A0; --teal-soft:rgba(69,196,178,.14);
+  --mag:#E04FCB; --mag2:#F070DC; --dec:#E04FCB;
+  --bg:#0F1115; --bg2:#14171C; --panel:#161A20; --panel2:#1C2027; --card:#161A20;
+  --line:#2A2F38; --line2:#22272F;
+  --ink:#F5F5F2; --ink2:#C4C8CE; --muted:#8B9199; --faint:#6A7079; --dim:#8B9199;
+  --shadow:0 20px 50px rgba(0,0,0,.55); --glow:rgba(214,51,184,.18);
+  --chat:880px; --railw:392px;
+}
+body{font-family:var(--sans);font-size:14px;min-height:100dvh}
+body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transparent 72%);height:340px}
+.serif,.intro h1,.dh .t,#gate .g h3{font-family:var(--serif)}
+.intro h1{font-weight:600;letter-spacing:-.012em}
+.sq{background:var(--mag)}
+.mark{gap:11px}
+.lg{display:grid;place-items:center;flex:none}
+.wblock{display:flex;flex-direction:column;gap:3px;line-height:1}
+.wm{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.15em;color:var(--ink);
+  display:flex;align-items:flex-start;gap:5px;line-height:1}
+.wm .ver{font-family:var(--sans);font-size:8.5px;font-weight:600;letter-spacing:.17em;color:var(--teal);
+  line-height:1;margin-top:3px}
+.wsub{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.top .tr{gap:9px}
+::selection{background:var(--mag);color:#fff}
+
+/* rounded, deliberately: pills for anything you tap, soft cards for anything you read */
+:root, html[data-theme="light"], html[data-theme="dark"]{--r:16px}
+.box{border-radius:22px}
+.pillbtn,.ghost,.ibtn,.send,.avbtn,.tab,.chip,.srct,.copy,.toast,.mode,.libtoggle,
+.pop,.tile,.opt,.mini,.mark,.bg-pill{border-radius:999px}
+.send{border-radius:50%}
+.ibtn{border-radius:11px}
+.card,#props .pr,#gate .g,.pickup,.modal .sheet{border-radius:16px}
+.mine .body{border-radius:18px 18px 6px 18px}
+.ladder .st .mk{border-radius:5px}
+.skillrow button{border-radius:999px}
+.pillbtn{background:var(--blue);color:#fff;border:1px solid var(--blue);letter-spacing:.12em}
+.pillbtn:hover{background:var(--blue2);border-color:var(--blue2)}
+.send{background:var(--blue);width:36px;height:36px}
+.send:hover{background:var(--blue2)}
+.tab.on{background:var(--ink);color:var(--bg);font-weight:600}
+.chip{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.mode.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box{border-color:var(--line);background:var(--panel)}
+.msg .mini{border-color:var(--line);background:var(--panel2)}
+.mine .body{background:var(--panel2);border-color:var(--line2)}
+.srct{border-color:var(--line2);color:var(--muted)}
+.srct i{background:var(--teal)}
+.ladder .st.done .mk{background:var(--teal);border-color:var(--teal);color:#fff}
+.ladder .st.now .mk{border-color:var(--ink);box-shadow:0 0 0 3px var(--blue-soft)}
+#props .pr i{background:var(--teal)}
+#props .pr b{color:var(--ink)}
+#gate .g{border-color:var(--dec)}          /* magenta only where a decision is being asked for */
+#gate .g .pillbtn,#gate .pillbtn{background:var(--dec);border-color:var(--dec)}
+.ladder .st .dd,.skillrow .sm span,#gate .g p{color:var(--muted)}
+.top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.dh .t{font-weight:600;letter-spacing:-.01em}
+
+/* fluid chat column */
+.stage{max-width:none;width:100%;padding:26px clamp(16px,3vw,44px) 200px;
+  min-height:calc(100dvh - 60px)}
+.stage > *{max-width:var(--chat);margin-left:auto;margin-right:auto}
+.card{box-shadow:var(--shadow)}
+.intro h1{letter-spacing:-.015em}
+.cwrap{max-width:var(--chat)}
+.composer{padding:10px clamp(16px,3vw,44px) calc(12px + env(safe-area-inset-bottom))}
+
+/* ---------- foldable / tablet / desktop: the app opens side by side ---------- */
+@media (min-width:720px){
+  :root, html[data-theme="light"], html[data-theme="dark"]{--railw:300px;--chat:760px}
+  body{display:grid;grid-template-columns:minmax(0,1fr) var(--railw);
+    grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "stage rail";
+    min-height:100dvh;overflow:hidden}
+  .top{grid-area:top}
+  .stage{grid-area:stage;min-height:0;height:100%;overflow-y:auto;
+    padding:clamp(20px,2.6vw,40px) clamp(22px,3vw,52px) 210px}
+  .drawer{grid-area:rail;position:relative;top:auto;height:auto;width:auto;max-width:none;
+    transform:none !important;box-shadow:none;border-left:1px solid var(--line);z-index:5;
+    background:var(--bg2)}
+  .scrim{display:none !important}
+  .dh .x{display:none}
+  .composer{right:var(--railw);padding:10px clamp(22px,3vw,52px) calc(14px + env(safe-area-inset-bottom))}
+  .composer .cwrap{max-width:var(--chat)}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .chips .chip{flex:0 0 auto}
+  .dbody{padding:18px 16px 40px}
+  .tabs{padding:10px 10px;gap:2px;flex-wrap:wrap;overflow:visible}
+  .ch h3{white-space:nowrap;font-size:10px}
+  .ch .sp{font-size:9.5px;text-align:right;max-width:54%}
+  .tab{font-size:11px;padding:6px 7px}
+}
+@media (min-width:900px){
+  :root, html[data-theme="light"], html[data-theme="dark"]{--railw:330px;--chat:800px}
+}
+@media (min-width:1024px){
+  :root, html[data-theme="light"], html[data-theme="dark"]{--railw:372px;--chat:840px}
+}
+@media (min-width:1440px){
+  :root, html[data-theme="light"], html[data-theme="dark"]{--railw:400px;--chat:880px}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:719px){
+  .stage{padding:18px 14px 190px}
+  .intro h1{font-size:clamp(24px,7.4vw,30px)}
+  .drawer{width:100%;max-width:none;height:100dvh}
+  .dbody{padding:14px 14px 30px}
+  .top{padding:0 12px;height:56px}
+  .wsub{display:none}
+  .wm{font-size:13.5px}
+  .mark{gap:9px}
+  .tabs{gap:2px;padding:8px 8px}
+  .tab{font-size:11px;padding:5px 7px}
+  .composer{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+  .chips{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .chips .chip{flex:0 0 auto}
+  #props{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  #props .pr{flex:0 0 auto}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .stage{padding-bottom:150px}
+  .composer{padding-top:6px;padding-bottom:8px}
+}
+
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="mark"><span class="sq"></span><span class="wm">NEXUS <i>2.0 &nbsp;· career advisory</i></span></div>
+  <div class="mark" title="NEXUS 2.0 — LYC Partners">
+    <span class="lg">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="var(--ink)"/>
+        <path d="M10 22.4V9.6l12 12.8V9.6" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="22.4" r="2.5" fill="#0E9F8E"/>
+        <circle cx="22" cy="9.6" r="2.4" fill="#C108AB"/>
+      </svg>
+    </span>
+    <span class="wblock">
+      <span class="wm">NEXUS<span class="ver">2.0</span></span>
+      <span class="wsub">LYC Partners</span>
+    </span>
+  </div>
   <div class="tr">
     <button class="ibtn" id="themeBtn" onclick="toggleTheme()" title="Light / dark" aria-label="Light or dark">
       <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
@@ -538,14 +700,41 @@ function toggleTheme(){
 }
 window.toggleTheme=toggleTheme;
 (function(){
-  var t='dark';
-  try{ t=localStorage.getItem(LS_THEME)||'dark'; }catch(e){}
-  if(!t) t='dark';
+  var t='light';
+  try{ t=localStorage.getItem(LS_THEME)||'light'; }catch(e){}
+  if(!t) t='light';
   applyTheme(t);
 })();
 
 /* ---------- drawer ---------- */
+
+/* ---------- shell v2: device, fold, rail ---------- */
+var __railInit=false, __userSheet=false;
+function detectShell(){
+  var w=window.innerWidth, h=document.documentElement;
+  var coarse=window.matchMedia('(pointer:coarse)').matches;
+  var d = w>=1440?'desktop' : w>=1024?'laptop' : w>=720?(coarse?'fold':'tablet') : 'phone';
+  h.setAttribute('data-dev',d);
+  h.setAttribute('data-orient', window.innerHeight>=w?'portrait':'landscape');
+  var dr=document.getElementById('drawer');
+  if(!dr) return;
+  if(w>=720){
+    dr.className='drawer on'; dr.setAttribute('aria-hidden','false');
+    var sc=document.getElementById('scrim'); if(sc) sc.className='scrim';
+    if(!__railInit){ __railInit=true; openDrawer('progress'); }
+  } else {
+    if(__userSheet){ dr.className='drawer on'; dr.setAttribute('aria-hidden','false'); }
+    else { dr.className='drawer'; dr.setAttribute('aria-hidden','true'); }
+  }
+}
+var __dt=null;
+function onViewportChange(){ clearTimeout(__dt); __dt=setTimeout(detectShell,90); }
+window.addEventListener('resize',onViewportChange);
+window.addEventListener('orientationchange',onViewportChange);
+if(window.visualViewport) window.visualViewport.addEventListener('resize',onViewportChange);
+
 function openDrawer(p){
+  if(window.innerWidth<720) __userSheet=true;
   document.getElementById('drawer').className='drawer on';
   document.getElementById('scrim').className='scrim on';
   document.getElementById('drawer').setAttribute('aria-hidden','false');
@@ -557,6 +746,7 @@ function openDrawer(p){
   if(p==='skills') renderSkills();
 }
 function closeDrawer(){
+  __userSheet=false;
   document.getElementById('drawer').className='drawer';
   document.getElementById('scrim').className='scrim';
   document.getElementById('drawer').setAttribute('aria-hidden','true');
@@ -1168,7 +1358,7 @@ window.ask=ask;
     if(e.key==='Escape'){ closeDrawer(); closeModal('connectModal'); closeModal('portableModal'); }
     if(e.key==='/'&&document.activeElement!==ta){ e.preventDefault(); ta.focus(); }
   });
-  restoreThread(); renderProps(); renderGate(); renderProgress();
+  restoreThread(); renderProps(); renderGate(); renderProgress(); detectShell();
   var g=document.getElementById('greet');
   var hr=new Date().getHours();
   if(g) g.textContent=(hr<12?'Good morning':(hr<18?'Good afternoon':'Good evening'));
