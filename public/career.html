@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBFAF8">
 <title>LYC CAREER: The Next Step — Shanghai, 5–7 January 2027</title>
-<meta name="description" content="A career review for senior leaders in China. Three mornings in Shanghai, twelve people each, and one written page: where you stand, ten companies, five people who would recommend you.">
+<meta name="description" content="Your company stopped planning your career. The Next Step is a career review for senior leaders in China: three mornings in Shanghai, twelve people each, one written page.">
 <style>
 @font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -42,7 +42,7 @@ img{display:block;max-width:100%}
  nav.tabs,.cta{display:none!important}
  .topnav{display:flex;gap:20px;align-items:center}
  .topnav button{background:none;border:0;padding:6px 0;font-family:var(--sans);font-size:13px;color:var(--mut);cursor:pointer;border-bottom:1.5px solid transparent}
- .topnav button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--mag)}
+ .topnav button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--teal)}
  .topbook{display:inline-block}
  .pad{padding:26px clamp(20px,3.6vw,56px) 0;max-width:1240px;margin:0 auto}
  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start;margin-bottom:8px}
@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
 .logo .t{font-size:10px;font-weight:600;letter-spacing:.13em;line-height:1.1}
 .logo .t i{font-style:normal;display:block;font-family:var(--mono);font-size:7px;letter-spacing:.13em;color:var(--mut);margin-top:3px}
 .apphead .sp{flex:1}
-.seat{font-family:var(--mono);font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;color:#0B7C7C;background:var(--mag2);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.seat{font-family:var(--mono);font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
 
 main{padding:0 0 150px}
 .screen{display:none;animation:fade .28s ease}
@@ -95,11 +95,12 @@ main{padding:0 0 150px}
 
 .pad{padding:18px 16px 0}
 h1{font-size:27px;line-height:1.13;letter-spacing:-.025em;font-weight:600}
-h1 em{font-style:normal;color:var(--mag)}
+h1 em{font-style:normal;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:3px;text-underline-offset:5px}
 h2{font-size:18.5px;line-height:1.22;letter-spacing:-.02em;font-weight:600}
 h3{font-size:14.6px;line-height:1.3;font-weight:600}
 p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
-.eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--mag);margin-bottom:9px}
+.eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:9px;padding-left:11px;position:relative}
+.eyebrow:before{content:"";position:absolute;left:0;top:4px;width:6px;height:2px;background:var(--teal)}
 .muted{color:var(--mut)}
 .note{font-family:var(--mono);font-size:8.6px;line-height:1.6;color:var(--mut)}
 
@@ -122,12 +123,12 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .qs{margin-top:12px;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--card)}
 .q{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 15px;cursor:pointer;color:inherit}
 .q:last-child{border-bottom:0}
-.q .n{font-family:var(--mono);font-size:9px;color:var(--teal);padding-top:3px;flex:0 0 18px}
+.q .n{font-family:var(--mono);font-size:9px;color:var(--faint);padding-top:3px;flex:0 0 18px}
 .q .t{flex:1;font-size:14px;line-height:1.4;font-weight:500}
 .q .a{width:15px;height:15px;flex:0 0 15px;stroke:var(--faint);fill:none;stroke-width:2;margin-top:3px}
 .q:active{background:#F7F3EC}
 .q.picked{background:var(--mag2)}
-.q.picked .t{color:var(--mag)}
+.q.picked .t{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* chooser chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -138,10 +139,10 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .readhead{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:16px}
 .readhead .qtext{font-size:16.5px;line-height:1.36;font-weight:600;margin-top:4px}
 .block{margin-top:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:15px;position:relative}
-.block .tag{font-family:var(--mono);font-size:7.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--mag);margin-bottom:8px;display:block}
+.block .tag{font-family:var(--mono);font-size:7.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;display:block}
 .block ul{list-style:none;padding:0;margin:9px 0 0}
 .block li{font-size:13px;line-height:1.5;color:var(--ink2);padding-left:18px;position:relative;margin-bottom:7px}
-.block li:before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:99px;background:var(--mag)}
+.block li:before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:99px;background:var(--teal)}
 .block.res{background:var(--plum);border-color:var(--plum);color:#fff}
 .block.res .tag{color:#E9A6DD}
 .block.res li{color:rgba(255,255,255,.82)}
@@ -154,13 +155,13 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .days{display:grid;gap:10px;margin-top:12px}
 .day{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:15px}
 .day .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.day .d{font-family:var(--mono);font-size:8.4px;letter-spacing:.1em;text-transform:uppercase;color:var(--mag)}
+.day .d{font-family:var(--mono);font-size:8.4px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .day .h{font-family:var(--mono);font-size:8.4px;color:var(--mut)}
 .day h3{margin:8px 0 6px}
 .ag{margin-top:10px;border-top:1px solid #F2EEE7}
 .ag .r{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F4F0EA}
 .ag .r:last-child{border:0}
-.ag .tm{font-family:var(--mono);font-size:8.6px;color:var(--mag);flex:0 0 42px;padding-top:2px}
+.ag .tm{font-family:var(--mono);font-size:8.6px;color:var(--mut);flex:0 0 42px;padding-top:2px}
 .ag .tx{font-size:12.4px;line-height:1.45;color:var(--ink2)}
 .ag .tx b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;font-size:12.6px}
 
@@ -182,12 +183,12 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .src{font-family:var(--mono);font-size:8.2px;letter-spacing:.02em;color:#9AA0A8;line-height:1.5;margin-top:10px}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .out{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:12px}
-.out svg{width:17px;height:17px;stroke:var(--mag);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:7px}
+.out svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:7px}
 .out b{display:block;font-size:12px;line-height:1.35}
 .out span{display:block;font-size:10.6px;color:var(--mut);margin-top:3px;line-height:1.4}
 .tl{display:flex;gap:6px;margin:12px 0 4px}
 .tl div{flex:1;border-top:2px solid var(--line);padding-top:7px;position:relative}
-.tl div:before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--mag)}
+.tl div:before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--teal)}
 .tl div b{display:block;font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;color:var(--ink)}
 .tl div span{display:block;font-size:9.6px;color:var(--mut);margin-top:2px}
 
@@ -206,7 +207,7 @@ nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:55;max-width:470px;margi
 nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;color:var(--faint)}
 nav.tabs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs span{font-size:9px;letter-spacing:.02em}
-nav.tabs button.on{color:var(--mag)}
+nav.tabs button.on{color:var(--ink)}
 nav.tabs button.on span{font-weight:600}
 body.navhidden nav.tabs{display:none}
 body.navhidden .cta{bottom:0}
@@ -232,7 +233,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--mag)}
 textarea{min-height:84px;resize:vertical}
 .done{text-align:center;padding:26px 8px}
 .done .tick{width:52px;height:52px;border-radius:99px;background:var(--mag2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.done .tick svg{width:26px;height:26px;stroke:var(--mag);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.done .tick svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 footer{padding:22px 16px 150px;border-top:1px solid var(--line);margin-top:24px}
 footer p{font-size:11.4px;color:var(--mut);line-height:1.6}
 footer .brand{display:flex;align-items:center;gap:7px;margin-bottom:8px}
@@ -261,7 +262,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
  .days{grid-template-columns:repeat(3,1fr);gap:14px}
  .outs{grid-template-columns:1fr 1fr}
 }
-.chart.teal .bar i{background:var(--teal)}
+.chart.teal .bar i{background:var(--ink)}
 .chart.teal .bar{background:#E6F1F1}
 
 @media(min-width:700px){
@@ -284,6 +285,18 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
 .room.hot{background:var(--teal2)}
 .room.hot span{color:#0B7C7C}
 .pull{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.01em;margin-top:16px;color:var(--ink)}
+
+.stat{border-top:3px solid var(--teal)}
+.statpair .stat:nth-child(2){border-top:3px solid var(--ink)}
+.room.hot{background:#fff;border-left:3px solid var(--teal)}
+
+.manifesto{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.manifesto .big{font-family:var(--serif);font-size:clamp(25px,2.8vw,37px);line-height:1.14;letter-spacing:-.012em;max-width:26ch;color:var(--ink)}
+.manifesto .big em{font-style:italic;color:var(--mut)}
+.manifesto .body{font-size:13.6px;line-height:1.62;color:var(--ink2);margin-top:16px;max-width:64ch}
+.refusals{display:flex;flex-wrap:wrap;gap:26px;margin-top:18px;font-family:var(--mono);font-size:8.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.refusals span{position:relative}
+.refusals span+span:before{content:"";position:absolute;left:-14px;top:50%;width:3px;height:3px;border-radius:99px;background:var(--teal);transform:translateY(-50%)}
 </style>
 </head>
 <body>
@@ -315,7 +328,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <div class="heroL">
             <p class="eyebrow">Shanghai · 5–7 January 2027</p>
             <h1>You know what you have done. What you don't know is <em>what it is worth here.</em></h1>
-            <p style="margin-top:10px">Three mornings in Shanghai. Twelve leaders. One page that tells you what you are worth here — and where to go next.</p>
+            <p style="margin-top:10px">Your company stopped planning your career. Three mornings in Shanghai to start planning it yourself.</p>
         <div class="facts">
           <div><b>3</b><span>mornings, 90 min</span></div>
           <div><b>12</b><span>leaders a morning</span></div>
@@ -329,6 +342,12 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <p>Off the record. Nothing forwarded.</p></div>
         </div>
           </div>
+        </div>
+
+        <div class="manifesto">
+          <p class="big">Nobody inside your company will tell you what you are worth. <em>The answer is not in their interest.</em></p>
+          <p class="body">So we do. The Next Step is a career review for senior leaders in China: three mornings, twelve people a morning, one written page — what you are worth in this market, ten companies worth your time, five people who would recommend you, and the date you look again.</p>
+          <div class="refusals"><span>Not a course</span><span>Not a coach</span><span>Not a recruiter</span></div>
         </div>
 
         <div class="cols">
@@ -361,7 +380,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
         <p class="muted" style="margin-top:6px;font-size:12.6px">More seats at the top of Shanghai. Less money under each one.</p>
 
         <div class="statpair">
-          <div class="stat"><b style="color:var(--teal)">1,107</b><span class="k">regional headquarters</span><span class="d">Shanghai, June 2026. Fifty-six in 2003.</span></div>
+          <div class="stat"><b>1,107</b><span class="k">regional headquarters</span><span class="d">Shanghai, June 2026. Fifty-six in 2003.</span></div>
           <div class="stat"><b>&minus;9.2%</b><span class="k">foreign investment used</span><span class="d">Shanghai, 2025. US$16.1bn.</span></div>
         </div>
 
@@ -609,7 +628,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
       </span>
     </div>
     <p>A career advisory practice of LYC Partners. Hong Kong and Shanghai. Not recruitment: your CV is not forwarded, and no fee is taken for a placement.</p>
-    <p style="margin-top:8px"><a href="mailto:contact@lyc-partners.ai" style="color:var(--mag)">contact@lyc-partners.ai</a></p>
+    <p style="margin-top:8px"><a href="mailto:contact@lyc-partners.ai" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px">contact@lyc-partners.ai</a></p>
   </footer>
 
   <div class="cta" id="cta"></div>
