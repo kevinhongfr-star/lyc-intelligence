@@ -314,6 +314,28 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .ic.bl{background:var(--blue2)} .ic.bl svg{stroke:var(--blue)}
 .q .ic{margin-right:2px}
 .q .n{display:none}
+
+.dates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.dt{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 12px 13px;text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 1px 2px rgba(20,22,26,.04)}
+.dt b{display:block;font-family:var(--serif);font-size:30px;line-height:1;font-weight:400;color:var(--ink)}
+.dt i{display:block;font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.dt span{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.dt.on{background:var(--ink);border-color:var(--ink)}
+.dt.on b{color:#fff} .dt.on i{color:#B9BEC6} .dt.on span{color:#E8EAEE}
+.packs{display:grid;gap:8px;margin-top:10px}
+.pk{display:grid;grid-template-columns:1fr auto;gap:4px 12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;box-shadow:0 1px 2px rgba(20,22,26,.04)}
+.pk b{font-size:13.4px;font-weight:600;color:var(--ink)}
+.pk i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink);text-align:right}
+.pk span{grid-column:1/-1;font-size:11px;line-height:1.45;color:var(--mut)}
+.pk.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset,0 10px 24px rgba(20,22,26,.05)}
+.formcard{padding:6px 18px 14px}
+.formcard input,.formcard textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;font-family:inherit;font-size:14px;color:var(--ink);padding:15px 0 13px;outline:none}
+.formcard textarea{min-height:64px;resize:vertical;line-height:1.5}
+.formcard input::placeholder,.formcard textarea::placeholder{color:var(--faint)}
+.formcard input:focus,.formcard textarea:focus{border-bottom-color:var(--ink)}
+.sendbtn{margin-top:14px;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:inherit;font-size:14.4px;font-weight:600;padding:16px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+.sendbtn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sendbtn[disabled]{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -592,44 +614,36 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
     <section class="screen" id="book">
       <div class="pad">
         <p class="eyebrow">Book</p>
-        <h1>Four lines. A partner replies within two working days.</h1>
-        <p style="margin-top:10px">Each morning closes at twelve. If the room is not right for where you are, we say so, and tell you the one piece of work that would help more.</p>
+        <h1>Twelve a morning. When it is full, it is full.</h1>
+        <p class="pos" style="margin-top:12px">Four lines is all we ask. A partner replies within two working days — including when the answer is that this room is wrong for you.</p>
 
-        <div id="bookForm">
-          <label>Your morning</label>
-          <select id="f_date">
-            <option>Tuesday 5 January · 09:00–10:30</option>
-            <option>Wednesday 6 January · 09:00–10:30</option>
-            <option>Thursday 7 January · 09:00–10:30</option>
-            <option>Not sure — advise me</option>
-          </select>
-
-          <label>Your package</label>
-          <select id="f_pack">
-            <option>The room · HK$2,800</option>
-            <option>The room + the review · HK$3,200</option>
-            <option>The year · HK$3,600</option>
-            <option>Tell me which fits</option>
-          </select>
-
-          <label>Name</label>
-          <input id="f_name" placeholder="Full name">
-          <label>Work email</label>
-          <input id="f_email" type="email" placeholder="you@company.com">
-          <label>Company, and the job you hold</label>
-          <input id="f_co" placeholder="Company — title">
-          <label>What you are deciding</label>
-          <textarea id="f_why" placeholder="Two lines: a new job, a bigger one, a move into China, a plan for the next ten years."></textarea>
-
-          <button class="btn" id="send" style="margin-top:16px;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14.4px;font-weight:600;padding:15px;cursor:pointer">Send it</button>
-          <p class="note" style="margin-top:10px">Opens a pre-addressed email in your own mail app. Nothing is stored on this screen.</p>
+        <div class="dates" id="dates">
+          <button class="dt on" data-d="Tuesday 5 January · 09:00–10:30"><b>05</b><i>January</i><span>Tuesday</span></button>
+          <button class="dt" data-d="Wednesday 6 January · 09:00–10:30"><b>06</b><i>January</i><span>Wednesday</span></button>
+          <button class="dt" data-d="Thursday 7 January · 09:00–10:30"><b>07</b><i>January</i><span>Thursday</span></button>
         </div>
+
+        <div class="packs" id="packs">
+          <button class="pk on" data-p="The room · HK$2,800"><b>The room</b><i>HK$2,800</i><span>One morning, the page in 48 hours, the twelve questions</span></button>
+          <button class="pk" data-p="The room + the review · HK$3,200"><b>The room + the review</b><i>HK$3,200</i><span>Adds the ninety-day review, all five packs, one call</span></button>
+          <button class="pk" data-p="The year · HK$3,600"><b>The year</b><i>HK$3,600</i><span>Adds a year on call, and two more reviews</span></button>
+        </div>
+
+        <div class="card formcard">
+          <input id="f_name" placeholder="Full name">
+          <input id="f_email" type="email" placeholder="Work email">
+          <input id="f_co" placeholder="Company — the job you hold">
+          <textarea id="f_why" placeholder="What you are deciding. Two lines is enough."></textarea>
+        </div>
+
+        <button class="sendbtn" id="send">Send it<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="note" style="margin-top:10px">Two working days. Nothing forwarded, nothing on your company's side.</p>
 
         <div id="bookDone" class="done" style="display:none">
           <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-          <h2>Your email is ready to send.</h2>
-          <p style="margin-top:8px">If your mail app did not open, write to <b>contact@lyc-partners.ai</b> with the same four lines. A partner replies within two working days.</p>
-          <button class="btn ghost" id="again" style="margin-top:16px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:13px 20px;font-size:13.4px;cursor:pointer">Edit and resend</button>
+          <h2>Request is with Kevin.</h2>
+          <p style="margin-top:8px">A partner replies within two working days. If you hear nothing, write to <b>contact@lyc-partners.ai</b> and it will be read.</p>
+          <button class="btn ghost" id="again" style="margin-top:16px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:13px 20px;font-size:13.4px;cursor:pointer">Change something and resend</button>
         </div>
       </div>
     </section>
@@ -768,17 +782,39 @@ ctaFor('home');
   if(h){var p=h.split('/'); if(p[0]) {if(p[1]) state.q=p[1]; go(p[0]);
     setTimeout(function(){window.scrollTo(0,0)},80);}}
 })();
+var BOOK={d:'Tuesday 5 January · 09:00–10:30',p:'The room · HK$2,800'};
+document.querySelectorAll('#dates .dt').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#dates .dt').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); BOOK.d=b.getAttribute('data-d');
+  });
+});
+document.querySelectorAll('#packs .pk').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#packs .pk').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); BOOK.p=b.getAttribute('data-p');
+  });
+});
 document.getElementById('send').addEventListener('click',function(){
   var g=function(id){return (document.getElementById(id).value||'').trim()};
   if(!g('f_name')||!g('f_email')){alert('Name and email, please.');return}
-  var body=['Morning: '+g('f_date'),'Package: '+g('f_pack'),'Name: '+g('f_name'),'Email: '+g('f_email'),'Company: '+g('f_co'),'','Deciding:',g('f_why'),'','Question chosen in app: '+(QS.filter(function(x){return x.id===state.q})[0]||{}).t,'Situation: '+(SIT.filter(function(x){return x.id===state.sit})[0]||{}).t].join('\n');
-  location.href='mailto:contact@lyc-partners.ai?subject='+encodeURIComponent('The Next Step — application')+'&body='+encodeURIComponent(body);
-  document.getElementById('bookForm').style.display='none';
-  document.getElementById('bookDone').style.display='block';
+  var btn=this; btn.disabled=true; btn.textContent='Sending…';
+  fetch('/api/next-step/book',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:g('f_name'),email:g('f_email'),company:g('f_co'),deciding:g('f_why'),
+      morning:BOOK.d,pack:BOOK.p,question:(QS.filter(function(x){return x.id===state.q})[0]||{}).t})})
+  .then(function(r){return r.json().catch(function(){return{ok:false}})})
+  .then(function(j){
+    if(j&&j.ok){document.getElementById('bookDone').style.display='block';document.getElementById('bookDone').scrollIntoView({behavior:'smooth',block:'center'});}
+    else{location.href='mailto:contact@lyc-partners.ai?subject='+encodeURIComponent('The Next Step — place')+'&body='+encodeURIComponent('Morning: '+BOOK.d+'\nPackage: '+BOOK.p+'\nName: '+g('f_name')+'\nEmail: '+g('f_email')+'\nCompany: '+g('f_co')+'\n\nDeciding:\n'+g('f_why'));}
+  })
+  .catch(function(){
+    location.href='mailto:contact@lyc-partners.ai?subject='+encodeURIComponent('The Next Step — place')+'&body='+encodeURIComponent('Morning: '+BOOK.d+'\nPackage: '+BOOK.p+'\nName: '+g('f_name')+'\nEmail: '+g('f_email')+'\nCompany: '+g('f_co')+'\n\nDeciding:\n'+g('f_why'));
+  })
+  .finally(function(){btn.disabled=false;btn.innerHTML='Send it<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';});
 });
 document.getElementById('again').addEventListener('click',function(){
-  document.getElementById('bookForm').style.display='block';
   document.getElementById('bookDone').style.display='none';
+  document.getElementById('f_name').focus();
 });
 // situation chips get inserted above questions on home
 (function(){
