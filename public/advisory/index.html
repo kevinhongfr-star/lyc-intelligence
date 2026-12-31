@@ -15,7 +15,9 @@
   --pad:22px; --nav:64px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;
   padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
 img{display:block;max-width:100%}
@@ -65,6 +67,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:var(--rs);
   font-family:var(--sans);font-size:15px;letter-spacing:.02em}
 .btn.solid{background:var(--ink);color:var(--paper)}
+.btn{transition:opacity .15s ease,transform .15s ease}.btn:active{transform:scale(.985)}.btn.solid:hover{opacity:.9}
 .btn.line{border:1px solid var(--ink)}
 .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
 
@@ -146,12 +149,12 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 
 /* brand lockup */
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.gmark{width:30px;height:30px;border-radius:9px;background:var(--teal);color:var(--paper);
-  font-family:var(--serif);font-size:18px;line-height:30px;text-align:center;flex:0 0 30px;
-  letter-spacing:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.gword{font-family:var(--serif);font-size:19px;letter-spacing:.16em;color:var(--ink);line-height:1}
+.gmark{width:30px;height:30px;flex:0 0 30px;display:block}
+.gmark svg{width:30px;height:30px;display:block}
+@media(min-width:680px){.gmark,.gmark svg{width:33px;height:33px}.gmark{flex:0 0 33px}}
+.gword{font-family:var(--serif);font-size:19px;letter-spacing:.18em;color:var(--ink);line-height:1;margin-left:1px}
 .grule{width:1px;height:18px;background:var(--line);flex:0 0 1px}
-.gsub{font-family:var(--sans);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);line-height:1.2;max-width:118px}
+.gsub{font-family:var(--sans);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);line-height:1.35;white-space:nowrap;flex:0 0 auto}
 @media(max-width:679px){.gsub,.grule{display:none}}
 /* footer */
 .site{border-top:1px solid var(--line);margin-top:46px;padding:30px 0 40px}
@@ -245,6 +248,24 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .tw{padding:18px 0 4px}
 .tw .tn{font-size:44px;line-height:1;letter-spacing:-.03em;margin:8px 0 8px}
 .tw p{font-size:14px;line-height:1.45;color:var(--mut);padding-right:8px}
+/* ---------- record index ---------- */
+.ridx{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:24px}
+.ridx a{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:13px 2px;
+  border-bottom:1px solid var(--line);text-decoration:none}
+.ridx a:hover{background:rgba(15,17,21,.025)}
+.ridx .ix{font-family:var(--sans);font-size:11px;color:var(--mut);letter-spacing:.06em}
+.ridx .tt{display:block;font-size:17px;line-height:1.22;letter-spacing:-.01em}
+.ridx .tt b{font-weight:400}
+.ridx .mt{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ridx a>span:nth-child(2){min-width:0;overflow:hidden}
+.ridx .go{color:var(--accent);display:flex;align-items:center}
+.ridx .go svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9}
+/* quick needs */
+.needs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 8px}
+.needs button{font-family:var(--sans);font-size:12px;padding:8px 12px;border:1px solid var(--line);
+  background:#fff;border-radius:999px;color:var(--ink2);cursor:pointer;transition:border-color .15s,color .15s}
+.needs button:hover{border-color:var(--accent);color:var(--ink)}
+@media(min-width:680px){.ridx{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}}
 /* ---------- positioning + mission board ---------- */
 .spec{display:flex;align-items:center;gap:10px;margin:0 0 6px}
 .spec i{flex:1;height:1px;background:var(--line);position:relative}
@@ -263,7 +284,9 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .mission .ms{font-size:30px;line-height:1.14;letter-spacing:-.026em;margin:14px 0 0}
 .mission .ms b{font-weight:400;border-bottom:2px solid var(--mark)}
 .orbit{display:grid;gap:12px;margin:26px 0 4px}
-.mod{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;position:relative;
+/* hover */
+.mod:hover{border-color:rgba(15,17,21,.24);box-shadow:0 18px 34px -26px rgba(15,17,21,.45)}
+.mod{transition:border-color .18s ease,box-shadow .18s ease;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;position:relative;
   box-shadow:0 1px 0 rgba(15,17,21,.02),0 10px 24px -18px rgba(15,17,21,.3)}
 .mod .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
   padding:4px 10px;background:var(--paper);font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;
@@ -412,7 +435,13 @@ footer b{color:var(--ink);font-weight:600}
 <header class="top">
   <div class="bar">
     <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
-      <span class="gmark" aria-hidden="true">G</span>
+      <span class="gmark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10.5" fill="#0E8C86"/>
+        <path d="M23.4 10.8A9 9 0 1 0 22.4 22.4L22.4 16.6H17.2" fill="none" stroke="#FBFAF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="17" cy="16.6" r="1.6" fill="#C108AB"/>
+        </svg>
+      </span>
       <span class="gword">GEA</span>
       <span class="grule" aria-hidden="true"></span>
       <span class="gsub">Global Executive Advisors</span>
@@ -421,7 +450,7 @@ footer b{color:var(--ink);font-weight:600}
       <a href="#home" data-t="home">Home</a>
       <a href="#match" data-t="match">Match</a>
       <a href="#advisors" data-t="advisors">Advisors</a>
-      <a href="#issue" data-t="issue">Issue 01</a>
+      <a href="#issue" data-t="issue">Records</a>
       <a href="#apply" data-t="apply">Apply</a>
     </nav>
     <span class="toptag">Advisors on demand</span>
@@ -590,17 +619,18 @@ footer b{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="hero" style="padding-bottom:8px">
       <span class="label">Match</span>
-      <h1 style="margin-bottom:10px">Tell us the decision.</h1>
-      <p class="lede">Five fields. What you are deciding, the context it sits in, and what you are measured on. What comes back is a named record or a named gap — not a score.</p>
+      <h1 style="margin-bottom:10px">Tell us the need.</h1>
+      <p class="lede">Five fields: the need, the situation, and what you are measured on. What comes back is a named record or a named gap — never a score.</p>
     </div>
     <form class="form mform" id="mform">
       <div class="f"><label for="mc">Company</label><input id="mc" placeholder="A name, or “a German industrial group”"></div>
       <div class="f"><label for="mt">Your title</label><input id="mt" placeholder="Regional CEO, Asia"></div>
-      <div class="f"><label for="md">The decision in front of you</label>
-        <textarea id="md" required placeholder="One or two sentences. What you are deciding, by when, and what happens if you get it wrong."></textarea></div>
-      <div class="f"><label for="mx">The context</label><input id="mx" placeholder="Post-merger integration, Shanghai, 400 staff, 3 plants"></div>
+      <div class="f"><label for="md">The business need</label>
+        <div class="needs" id="needs"></div>
+        <textarea id="md" required placeholder="One or two sentences. What has to be decided, by when, and what happens if it is got wrong."></textarea></div>
+      <div class="f"><label for="mx">The situation</label><input id="mx" placeholder="Post-merger integration, Shanghai, 400 staff, 3 plants"></div>
       <div class="f"><label for="mo">What you are measured on</label><input id="mo" placeholder="Keeping the OEM customers through the transition"></div>
-      <button class="btn solid" type="submit" id="mgo">Find who has been through it</button>
+      <button class="btn solid" type="submit" id="mgo">Match me to the bench</button>
     </form>
     <div class="how">
       <div><b>Nothing is stored</b><p>Your words go to our server, get read, and are not saved. No profile, no account, no follow-up sequence.</p></div>
@@ -614,14 +644,13 @@ footer b{color:var(--ink);font-weight:600}
 <main class="view" id="v-issue">
   <div class="wrap">
     <div class="cover">
-      <span class="stamp">Issue 01 · December 2026</span>
-      <div class="big">The China<br>Question</div>
-      <p class="sub">Twenty-seven operators. One decision each. What it cost them. What they would ask you to ask before you sign.</p>
-      <div class="toc">
-        <a href="#i1"><span>01 — Seventy per cent</span><span>The number after the signature</span></a>
-        <a href="#i2"><span>02 — Where it happened</span><span>Twelve markets, one pattern</span></a>
-        <a href="#i3"><span>03 — What they were deciding</span><span>Five kinds of decision</span></a>
-        <a href="#i4"><span>04 — In their words</span><span>Six lines from the room</span></a>
+      <span class="stamp">The record</span>
+      <div class="big">What they<br>decided.</div>
+      <p class="sub">Twenty-seven operators. One decision each, written down: what it cost, what moved, and what they would ask you before you sign.</p>
+      <div class="ridx" id="ridx"></div>
+      <p class="cap" style="margin-top:14px">Twenty-seven of them are on the record. <span data-cnt></span> more are on call and are introduced only when you ask.</p>
+    <div class="btns" style="margin-top:22px">
+        <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Match me to the bench</a>
       </div>
     </div>
 
@@ -671,7 +700,7 @@ footer b{color:var(--ink);font-weight:600}
       <div class="f"><label for="c">Company</label><input id="c" required></div>
       <div class="f"><label for="r">Role</label><input id="r" placeholder="e.g. Regional CEO, CHRO, Board director"></div>
       <div class="f"><label for="e">Email</label><input id="e" type="email" required></div>
-      <div class="f"><label for="d">The decision in front of you</label><textarea id="d" placeholder="One or two sentences. What are you deciding, and by when?"></textarea></div>
+      <div class="f"><label for="d">The need you are bringing</label><textarea id="d" placeholder="One or two sentences. What are you deciding, and by when?"></textarea></div>
       <button class="btn solid" type="submit">Send application</button>
       <div class="done" id="done">Received. We will come back within two working days — from a person, not a sequence.</div>
     </form>
@@ -701,7 +730,7 @@ footer b{color:var(--ink);font-weight:600}
     <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Home</a>
     <a href="#match" data-tab="match"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M8.5 11h5"/></svg>Match</a>
     <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c1.2-3.6 3.4-5.2 6-5.2s4.8 1.6 6 5.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 19c.6-2.4 1.8-3.6 3.5-3.6"/></svg>Advisors</a>
-    <a href="#issue" data-tab="issue"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Issue</a>
+    <a href="#issue" data-tab="issue"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Records</a>
     <a href="#apply" data-tab="apply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Apply</a>
   </div>
 </nav>
@@ -765,6 +794,34 @@ if(board){
       <p class="dsc">${m.d}</p>
       <div class="trio">${m.t.map(([k,l])=>`<div>${ic(k)}<span>${l}</span></div>`).join('')}</div>
     </div>`).join('');
+}
+
+
+const ridx = document.getElementById('ridx');
+if(ridx){
+  ridx.innerHTML = A.map((a,i)=>`<a href="#a/${a.id}" data-id="${a.id}">
+      <span class="ix">${String(i+1).padStart(2,'0')}</span>
+      <span><span class="tt">${esc(a.n)}</span><span class="mt">${esc(a.ctx||'')}</span></span>
+      <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>`).join('');
+  ridx.querySelectorAll('a').forEach(el=>el.onclick=e=>{e.preventDefault(); openSheet(el.dataset.id);});
+}
+
+/* ---------- quick needs ---------- */
+const NEEDS=[
+ ['A general manager','We need to replace the GM of our China business and I do not trust the internal candidate.'],
+ ['An acquisition','We have signed to buy a Chinese company and the local management team is already leaving.'],
+ ['A successor','My successor bench for the next three years is thin and the board is asking about it.'],
+ ['A new market','We are entering China and I have never run a market I did not grow up in.'],
+ ['A failing venture','Our joint venture in China is drifting and neither side wants to say it out loud.'],
+ ['A board','I need a non-executive who has actually operated in China, not advised on it.']
+];
+const needs = document.getElementById('needs');
+if(needs){
+  needs.innerHTML = NEEDS.map(([k,t])=>`<button type="button" data-t="${t.replace(/"/g,'&quot;')}">${k}</button>`).join('');
+  needs.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const d=document.getElementById('md'); d.value=b.dataset.t; d.focus();
+  });
 }
 
 /* ---------- scenarios ---------- */
@@ -993,7 +1050,7 @@ mform.addEventListener('submit', async e => {
   }catch(err){
     mout.innerHTML = '<p class="cap">We could not reach the matcher. Check your connection and try again.</p>';
   }
-  mgo.textContent = 'Find who has been through it'; mgo.removeAttribute('disabled');
+  mgo.textContent = 'Match me to the bench'; mgo.removeAttribute('disabled');
 });
 
 /* prefill from the scenarios on the home page */
@@ -1024,7 +1081,6 @@ mform.addEventListener('submit', async e => {
     .map(([m,n])=>`<div class="bar"><span>${m}</span><span class="tr"><i style="width:${n/mmax*100}%"></i></span><span class="v">${n}</span></div>`).join('');
   document.getElementById('cap-market').textContent = `Records by region named in the situation. ${nreg} regions, ${A.length} records, one pattern.`;
   document.querySelector('#i2 h2').textContent = nreg+' regions, one pattern.';
-  document.querySelector('.toc a:nth-child(2) span:last-child').textContent = nreg+' regions, one pattern';
   const tmax=Math.max(...TYPE.map(([k])=>A.filter(a=>has(a,k)).length));
   document.getElementById('bars-type').innerHTML = TYPE.map(([k,l])=>{
     const n=A.filter(a=>has(a,k)).length;

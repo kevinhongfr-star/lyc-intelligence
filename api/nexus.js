@@ -505,9 +505,10 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .mod .chv{margin-left:auto;color:var(--faint);flex:none;display:grid;place-items:center}
 .mod:hover .chv{color:var(--ink)}
 @media (max-width:719px){
-  .intro h1{font-size:clamp(23px,7.4vw,28px);max-width:none}
-  .mods{gap:8px}
-  .mod{padding:12px 13px;border-radius:18px;gap:11px}
+  .intro h1{font-size:clamp(23px,7.4vw,28px);max-width:none;margin:10px 0 6px}
+  .lede{display:none}
+  .mods{gap:7px;margin-bottom:10px}
+  .mod{padding:11px 12px;border-radius:18px;gap:11px}
   .mod .ic{width:34px;height:34px;border-radius:12px}
   .mod .nm{font-size:12.6px}
   .mod .sb{font-size:10.8px}
@@ -524,6 +525,61 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 /* panel headings keep one hairline each, and nothing else */
 .dbody .card .ch h3{letter-spacing:.14em}
 #p-progress .card:first-child .ch h3{position:relative}
+
+
+/* =====================================================================
+   Template pass — sections behave like the mockups: a named header with
+   one line under it, a level card, a staircase, and a bottom tab bar.
+   ===================================================================== */
+.dh{align-items:flex-start;padding:16px 16px 12px;border-bottom:0}
+.dh .t{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.015em}
+.dh .sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.dh .x{margin-top:2px}
+
+.lvlcard{padding:16px}
+.lvlname{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.02em;margin:2px 0 2px}
+.lvlnote{font-size:12px;color:var(--muted);margin-bottom:12px}
+.bar{height:4px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.bar i{height:100%;border-radius:999px;background:var(--ink)}
+
+/* the ladder as a staircase: six steps, each one a level up */
+.ladder .st{padding:10px 0 10px calc(var(--i,0) * 4px)}
+@media (min-width:720px){.ladder .st{padding-left:calc(var(--i,0) * 9px)}}
+.ladder .st .mk{border-radius:50%;width:18px;height:18px;font-size:9.5px}
+.ladder .st.now .mk{border-color:var(--mag);border-width:1.5px}
+.ladder .st.done .mk{background:var(--ink);border-color:var(--ink)}
+.ladder .st.now .tt{font-weight:600}
+
+/* doors: the mockup's row card, with the icon tile on a tinted square */
+.mod{border-radius:22px;padding:14px 16px}
+.mod .ic{background:var(--panel2);border-color:var(--line2)}
+.mod .nm{font-size:13.4px}
+.mod .chv{opacity:.5}
+
+/* suggestions read like the helper line in the mockup */
+.chips{gap:6px}
+.chip{border:0;background:var(--panel2);color:var(--muted);font-size:11px;padding:6px 11px;border-radius:999px}
+.chip:hover{color:var(--ink);background:var(--panel2)}
+
+/* ---- bottom tab bar ---- */
+.tabbar{display:none}
+@media (max-width:719px){
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;
+    background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;
+    color:var(--muted);font-size:9.5px;letter-spacing:.04em;padding:5px 0 3px;cursor:pointer}
+  .tb.on{color:var(--ink);font-weight:600}
+  .tb.on svg{opacity:1}
+  .tb svg{opacity:.75}
+  .composer{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:10px}
+  .stage{padding-bottom:232px}
+  .top .ghost,.top .avbtn{display:none}
+  .drawer{height:calc(100dvh - 58px - env(safe-area-inset-bottom))}
+  .foot{display:none}
+}
+/* one more notch of air on the foldable */
+@media (min-width:720px){ .dbody{padding:14px 16px 48px} }
 
 </style>
 </head>
@@ -629,7 +685,7 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 
 <aside class="drawer" id="drawer" aria-hidden="true">
   <div class="dh">
-    <div class="t">Panels</div>
+    <div class="hd"><div class="t" id="dhT">Progress</div><div class="sub" id="dhS">Where you stand, and what unlocks next</div></div>
     <button class="x" onclick="closeDrawer()" aria-label="Close">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -871,6 +927,11 @@ function openDrawer(p){
   document.getElementById('drawer').className='drawer on';
   document.getElementById('scrim').className='scrim on';
   document.getElementById('drawer').setAttribute('aria-hidden','false');
+  var HEAD={progress:['Progress','Where you stand, and what unlocks next'],plan:['Plan','The ninety days, in three phases'],reports:['Reports','What has been written up'],skills:['Skills','The jobs an engagement keeps returning to'],library:['Library','The papers this practice is built on'],profile:['You','Who you are, and what is held about you'],connect:['Model','Which mind answers, and where it comes from']};
+  var hh=HEAD[p]||HEAD.progress, t1=document.getElementById('dhT'), t2=document.getElementById('dhS');
+  if(t1) t1.textContent=hh[0]; if(t2) t2.textContent=hh[1];
+  var tbs=document.querySelectorAll('.tb');
+  for(var z=0;z<tbs.length;z++) tbs[z].className='tb'+(tbs[z].getAttribute('data-t')===p?' on':'');
   var panes=document.querySelectorAll('.pane');
   for(var i=0;i<panes.length;i++) panes[i].className='pane'+(panes[i].id==='p-'+p?' on':'');
   var tabs=document.querySelectorAll('.tab');
@@ -884,7 +945,13 @@ function closeDrawer(){
   document.getElementById('scrim').className='scrim';
   document.getElementById('drawer').setAttribute('aria-hidden','true');
 }
-window.openDrawer=openDrawer; window.closeDrawer=closeDrawer;
+function goPanel(p){
+  if(p==='chat'){ closeDrawer(); var tbs=document.querySelectorAll('.tb');
+    for(var i=0;i<tbs.length;i++) tbs[i].className='tb'+(tbs[i].getAttribute('data-t')==='chat'?' on':'');
+    return; }
+  openDrawer(p);
+}
+window.openDrawer=openDrawer; window.closeDrawer=closeDrawer; window.goPanel=goPanel;
 
 /* ---------- modals ---------- */
 function openModal(id){ document.getElementById(id).className='modal on'; }
@@ -1006,15 +1073,18 @@ function renderProgress(){
   var pct=Math.round(n/LADDER.length*100);
   var ws=weekSessions();
   var html='';
-  html+='<div class="card mag"><div class="ch"><h3>'+(NXM.program?'On programme':'Where you are')+'</h3><span class="sp">'+(NXM.program?('week '+Math.max(1,Math.ceil((new Date()-new Date(NXM.program.started))/604800000))+' of 13'):(ws+' / '+CAP+' this week'))+'</span></div>';
-  html+='<div class="stat"><div><div class="n">'+pct+'<em>%</em></div><div class="l">through the ladder</div></div></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
-  html+='<div class="note" style="margin-top:9px">'+n+' of '+LADDER.length+' steps. '+(n<LADDER.length?('Next: '+LADDER.filter(function(x){return !done[x.id];})[0].t+'.'):'Ladder complete.')+'</div></div>';
-  html+='<div class="card"><div class="ch"><h3>The ladder</h3><span class="sp">you do not move it by logging in</span></div><div class="ladder">';
+  var nxt=LADDER.filter(function(x){return !done[x.id];})[0];
+  var lvl=Math.min(LADDER.length,n+1);
+  html+='<div class="card lvlcard"><div class="ch"><h3>'+(NXM.program?'On programme':'Current level')+'</h3><span class="sp">'+(NXM.program?('week '+Math.max(1,Math.ceil((new Date()-new Date(NXM.program.started))/604800000))+' of 13'):(ws+' / '+CAP+' this week'))+'</span></div>';
+  html+='<div class="lvlname">Level '+lvl+'</div><div class="lvlnote">'+(nxt?nxt.t:'complete')+'</div>';
+  html+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
+  html+='<div class="note" style="margin-top:10px">'+n+' of '+LADDER.length+' steps'+(nxt?(' · next: '+nxt.t.toLowerCase()):'')+'</div></div>';
+  html+='<div class="card"><div class="ch"><h3>The ladder</h3><span class="sp">moves as you work</span></div><div class="ladder">';
   var firstOpen=true;
   for(var i=0;i<LADDER.length;i++){
     var st=LADDER[i],d=done[st.id],cls='st'+(d?' done':(firstOpen?' now':''));
     if(!d)firstOpen=false;
-    html+='<div class="'+cls+'"><div class="mk">'+(d?'✓':'')+'</div><div><div class="tt">'+st.t+'</div><div class="dd">'+st.d+'</div></div></div>';
+    html+='<div class="'+cls+'" style="--i:'+i+'"><div class="mk">'+(d?'✓':'')+'</div><div><div class="tt">'+st.t+'</div><div class="dd">'+st.d+'</div></div></div>';
   }
   html+='</div></div>';
   var m=memLine();
@@ -1498,6 +1568,18 @@ window.ask=ask;
   loadLLM();
 })();
 </script>
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <button class="tb on" data-t="chat" onclick="goPanel('chat')">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4 4z"/></svg><span>Chat</span></button>
+  <button class="tb" data-t="progress" onclick="goPanel('progress')">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V11m6 9V5m6 15v-6m4 6V9"/></svg><span>Progress</span></button>
+  <button class="tb" data-t="skills" onclick="goPanel('skills')">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Skills</span></button>
+  <button class="tb" data-t="skills" onclick="openDrawer('library')">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg><span>Library</span></button>
+  <button class="tb" data-t="profile" onclick="openDrawer('profile')">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 20c1.6-3.4 4-5 7-5s5.4 1.6 7 5"/></svg><span>You</span></button>
+</nav>
 </body>
 </html>
 `;

@@ -440,6 +440,34 @@ input,select{border-radius:var(--r3)}
 .aleG .l b{font-family:var(--mono);font-size:9px;letter-spacing:.08em}
 .aleG .l{white-space:nowrap}
 
+
+/* ── ui: chrome, status, feature row ── */
+.prog{height:2px;background:transparent;position:relative}
+.prog i{display:block;height:2px;width:0;background:var(--teal);transition:width .1s linear}
+.status{display:grid;gap:10px;margin-top:22px}
+@media(min-width:560px){.status{grid-template-columns:1fr 1fr;gap:12px}}
+.sc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 17px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
+.sc .lbl2{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sc h5{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:-.015em;margin:7px 0 3px}
+.sc .sm{font-size:12px;color:var(--muted);line-height:1.4;max-width:26ch}
+.sc .pill2{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:var(--rp);padding:5px 11px;font-size:11px;font-weight:600;color:var(--ink)}
+.sc .pill2 b{font-weight:400;color:var(--teal)}
+.sc.dark{background:var(--ink);border-color:var(--ink);color:#FBF9FA}
+.sc.dark .lbl2{color:#9B99A0}
+.sc.dark .sm{color:#B9B7BC}
+.sc .pill3{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:#FBF9FA;color:var(--ink);border-radius:var(--rp);padding:7px 13px;font-size:11.5px;font-weight:600}
+.sc .pill3 b{font-weight:400;color:var(--teal)}
+.sc .spark{position:absolute;right:16px;top:14px;width:9px;height:9px;background:var(--mag);border-radius:2px;transform:rotate(45deg)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+@media(min-width:760px){.feat{grid-template-columns:repeat(4,1fr);gap:16px}}
+.feat .f{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.feat svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.feat em{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.35}
+.feat em b{display:block;font-size:11.5px;color:var(--ink);font-weight:600;margin-bottom:1px}
+.btn:not(.ghost):after{content:"→";margin-left:2px;font-weight:400}
+.card,.fee,.note{box-shadow:0 1px 2px rgba(15,17,21,.04)}
+.card{border-radius:20px;padding:18px}
+
 </style>
 </head>
 <body>
@@ -459,7 +487,9 @@ input,select{border-radius:var(--r3)}
     <a href="#/fees" data-r="fees">Fees</a>
   </nav>
   <button class="menubtn" onclick="openSheet()" aria-label="Menu"><span></span>&nbsp;&nbsp;Menu</button>
-</div></div>
+</div>
+<div class="prog"><i id="progbar"></i></div>
+</div>
 
 <main>
 
@@ -491,10 +521,33 @@ input,select{border-radius:var(--r3)}
   </div>
   </div>
 
+  <div class="status">
+    <div class="sc">
+      <p class="lbl2">You are here</p>
+      <h5>The appointment</h5>
+      <p class="sm">Module 1 of 5 · first session 24 February 2027</p>
+      <a class="pill2" href="#/week">Preview the week <b>→</b></a>
+    </div>
+    <div class="sc dark">
+      <span class="spark"></span>
+      <p class="lbl2">Next step</p>
+      <h5>Reserve a seat</h5>
+      <p class="sm">Fifteen companies a session. Three people each.</p>
+      <a class="pill3" href="#/enrol">Request a seat <b>→</b></a>
+    </div>
+  </div>
+
   <div class="grid g3">
     <div class="card"><p class="kick">Who it is for</p><h3 style="margin-top:6px">CHROs and HR directors</h3><p class="sm" style="margin-top:6px">Who own the appointment and answer for it in committee.</p></div>
     <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">Talent and recruitment leads</h3><p class="sm" style="margin-top:6px">Who are handed a C-suite role and a deadline, with no method.</p></div>
     <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">The hiring manager</h3><p class="sm" style="margin-top:6px">Who has to defend the choice long after the search is closed.</p></div>
+  </div>
+
+  <div class="feat">
+    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em><b>Live searches</b>every case is one we ran</em></span>
+    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em><b>Your vacancy</b>not a case study</em></span>
+    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em><b>One page out</b>written before you leave</em></span>
+    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em><b>Committee-ready</b>defensible in the room</em></span>
   </div>
   <div class="arch">
     <div class="orn"><span></span><dot></dot><i>Concept</i><dot></dot><span></span></div>
@@ -1215,6 +1268,9 @@ function reveal(){
   });
 }
 document.addEventListener('click',function(e){var a=e.target.closest('.chapters a');if(a)closeSheet()});
+var pb=document.getElementById('progbar');
+function tick(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=(h.scrollHeight-h.clientHeight)||1;if(pb)pb.style.width=(sc/mx*100).toFixed(2)+'%'}
+window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
 function openSheet(){document.getElementById('sheet').classList.add('on')}
 function closeSheet(){document.getElementById('sheet').classList.remove('on')}
 
