@@ -381,10 +381,11 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
   .chips{flex-wrap:wrap;overflow:visible}
   .chips .chip{flex:0 0 auto}
   .dbody{padding:18px 16px 40px}
-  .tabs{padding:10px 10px;gap:2px;flex-wrap:wrap;overflow:visible}
+  .tabs{padding:0 12px;gap:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
   .ch h3{white-space:nowrap;font-size:10px}
   .ch .sp{font-size:9.5px;text-align:right;max-width:54%}
-  .tab{font-size:11px;padding:6px 7px}
+  .tab{font-size:10px;letter-spacing:.04em;padding:11px 0}
 }
 @media (min-width:900px){
   :root, html[data-theme="light"], html[data-theme="dark"]{--railw:330px;--chat:800px}
@@ -475,6 +476,55 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .ibtn{border-radius:14px}
 .msg .mini,.avbtn{border-radius:50%}
 
+
+/* =====================================================================
+   Minimal pass — NEXUS 2.0 at the top, one question, the doors.
+   No slogan, no ornament. Colour stays a mark: dot, hairline, node.
+   ===================================================================== */
+.intro{text-align:left !important;padding:0 0 6px}
+.intro p,.intro .lede{text-align:left !important}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);font-weight:500}
+.eyebrow::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--mag);flex:none} /* fuchsia dot */
+.eyebrow .c{opacity:.5;letter-spacing:0;margin:0 -2px}
+.intro h1{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.2vw,33px);
+  line-height:1.16;letter-spacing:-.022em;margin:12px 0 8px;max-width:24ch}
+.lede{font-size:13px;line-height:1.68;color:var(--muted);max-width:46ch;margin:0 0 20px !important;
+  text-align:left !important;font-style:normal}
+.mods{display:flex;flex-direction:column;gap:9px;max-width:580px;margin:0 0 14px}
+.mod{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:13px 15px;
+  transition:border-color .16s,box-shadow .16s,transform .16s}
+.mod:hover{border-color:var(--ink);box-shadow:0 10px 28px rgba(15,17,21,.07)}
+.mod:active{transform:translateY(1px)}
+.mod .ic{width:38px;height:38px;border-radius:13px;border:1px solid var(--line2);
+  display:grid;place-items:center;flex:none;color:var(--ink);background:var(--panel2)}
+.mod .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mod .nm{font-size:13.2px;font-weight:600;color:var(--ink);letter-spacing:-.005em}
+.mod .sb{font-size:11.4px;color:var(--muted)}
+.mod .chv{margin-left:auto;color:var(--faint);flex:none;display:grid;place-items:center}
+.mod:hover .chv{color:var(--ink)}
+@media (max-width:719px){
+  .intro h1{font-size:clamp(23px,7.4vw,28px);max-width:none}
+  .mods{gap:8px}
+  .mod{padding:12px 13px;border-radius:18px;gap:11px}
+  .mod .ic{width:34px;height:34px;border-radius:12px}
+  .mod .nm{font-size:12.6px}
+  .mod .sb{font-size:10.8px}
+  .lede{max-width:38ch;margin-bottom:16px}
+}
+.more{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:4px 0;margin:2px 0 10px;
+  font-size:11.5px;color:var(--muted);cursor:pointer;letter-spacing:.01em}
+.more:hover{color:var(--ink)}
+/* tabs read as section labels, not buttons */
+.tabs{border-bottom:1px solid var(--line2);padding:0 14px;gap:18px;background:transparent}
+.tab{border-radius:0 !important;padding:11px 0;font-size:11.5px;letter-spacing:.06em;color:var(--muted);background:none}
+.tab.on{background:none;color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.tab:hover{color:var(--ink)}
+/* panel headings keep one hairline each, and nothing else */
+.dbody .card .ch h3{letter-spacing:.14em}
+#p-progress .card:first-child .ch h3{position:relative}
+
 </style>
 </head>
 <body>
@@ -491,7 +541,6 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
     </span>
     <span class="wblock">
       <span class="wm">NEXUS<span class="ver">2.0</span></span>
-      <span class="wsub">LYC Partners</span>
     </span>
   </div>
   <div class="tr">
@@ -508,12 +557,38 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 
 <main class="stage" id="stage">
   <div class="intro" id="intro">
-    <span class="orb" id="orbMain"></span>
-    <div class="eyebrow"><span id="greet">Good afternoon</span>, Kevin<span class="sep"></span>LYC Partners</div>
-    <h1>Nobody hands you <br>the top job.</h1>
-    <div class="slogan"><span class="rule"></span>For people who decide, not drift</div>
-    <p>NEXUS is a thinking partner for the decisions that arrive without an obvious answer — the role, the board seat, the market you are not sure you are ready for. It remembers what you tell it, it names where its thinking comes from, and it will push back the moment you start to coast.</p>
+    <div class="eyebrow"><span id="greet">Good afternoon</span><span class="c">·</span>Kevin</div>
+    <h1>What are you working on?</h1>
+    <p class="lede">A thinking partner from LYC Partners. It keeps the thread, and it says where its thinking comes from.</p>
+    <div class="mods" id="mods">
+      <button class="mod" onclick="runSkill('library')">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg></span>
+        <span class="tx"><span class="nm">Tap the library</span><span class="sb">the papers and notes that bear on this</span></span>
+        <span class="chv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="mod" onclick="runSkill('plan')">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18h4v-4h5V9h6"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="9" r="1.6"/></svg></span>
+        <span class="tx"><span class="nm">Build a 90-day plan</span><span class="sb">three phases, owners, dates</span></span>
+        <span class="chv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="mod" onclick="runSkill('prep')">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4h5v5"/><path d="M19 4l-7 7"/><path d="M5 8h4M5 12h7M5 16h5"/><path d="M4 20h16"/></svg></span>
+        <span class="tx"><span class="nm">Prep a room</span><span class="sb">board, interview, first ninety days</span></span>
+        <span class="chv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="mod" onclick="runSkill('influence')">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4m0 0L6.5 16.5M12 11l5.5 5.5"/></svg></span>
+        <span class="tx"><span class="nm">Grow influence at headquarters</span><span class="sb">where the centre actually decides</span></span>
+        <span class="chv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="mod" onclick="runSkill('assess')">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10m6 10V5m6 15v-7m4 7V8"/></svg></span>
+        <span class="tx"><span class="nm">Take an assessment</span><span class="sb">which instrument, and why now</span></span>
+        <span class="chv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+    </div>
     <div class="chint" id="chint" onclick="openConnect()"><span class="pin"></span>Connect your model to start — one key, forty seconds. Until then the answers are samples.</div>
+  </div>
   </div>
 
   <div class="thread" id="thread"></div>
