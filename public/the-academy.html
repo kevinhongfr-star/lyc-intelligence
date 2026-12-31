@@ -16,7 +16,7 @@
 :root{
   --bg:#FBFAF8; --card:#FFFFFF; --card2:#F6F2F0; --line:#E6E1DE; --line2:#D2CBC7;
   --ink:#0F1115; --ink2:#3A3D44; --muted:#6A6D75; --faint:#9598A0;
-  --mag:#C108AB; --mag2:#A50C8E; --teal:#0E7C7B; --teal2:#116665;
+  --mag:#C108AB; --mag2:#A50C8E; --teal:#0E9E97; --teal2:#116665;
   --sans:'DM Sans',ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --serif:Georgia,'Times New Roman',serif;
@@ -93,6 +93,8 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .sechead{margin-bottom:6px}
 
 /* hero */
+.hero-head{margin-bottom:22px}
+.hero-head h1{max-width:25ch;font-size:clamp(34px,7.4vw,58px)}
 .hero-media{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
 .hero-media img{width:100%;height:clamp(210px,52vw,340px);object-fit:cover}
 .hero-media .cap{padding:12px 14px;background:#fff;border-top:1px solid var(--line)}
@@ -160,6 +162,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
   h2{font-size:36px;max-width:26ch}
   .slogan p{font-size:34px;max-width:34ch}
   .hero-top{display:grid;grid-template-columns:1.03fr .97fr;gap:44px;align-items:start}
+  .hero-head h1{font-size:56px;max-width:26ch}
   .hero-top .hero-media{margin-top:6px}
   .hero-media img{height:376px}
   .proof{margin-top:20px}
@@ -194,7 +197,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 /* instruments — HR figures */
 .fig{margin-top:24px;border:1px solid var(--line);background:#fff;border-radius:var(--rl);overflow:hidden}
 .fig .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
-.fig .hd b{display:flex;align-items:center;gap:8px}
+.fig .hd b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:400;font-size:16.5px;letter-spacing:-.01em}
 .fig .hd b:before{content:"";flex:none;width:3px;height:13px;background:var(--teal);border-radius:2px}
 .fig .hd b{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink2)}
 .fig .bd{padding:16px 14px 18px}
@@ -255,10 +258,10 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .tab tr.tot td{border-top:1px solid var(--line2);border-bottom:0;font-weight:600}
 .tab tr.tot td.n{font-weight:600}
 .v1{background:#F6F2F0;color:#ABA49F}
-.v2{background:#D9E7E5;color:#3F5E5C}
-.v3{background:#A5CDCA;color:#123C3A}
-.v4{background:#4A9C98;color:#fff}
-.v5{background:#0E7C7B;color:#fff}
+.v2{background:#D3E8E6;color:#3F5E5C}
+.v3{background:#9ED2CD;color:#123C3A}
+.v4{background:#4FB5AE;color:#fff}
+.v5{background:#0E9E97;color:#fff}
 .tab td.raci{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);width:9%}
 .tab td.raci.a{color:var(--ink);font-weight:600;background:#F2ECEA}
 .tab td.raci.d{color:var(--ink);font-weight:500}
@@ -385,6 +388,58 @@ input,select{border-radius:var(--r3)}
 .slogan p em{font-style:italic;color:var(--ink)}
 .slogan .thin{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
 
+
+/* ── mission ── */
+.mission{margin-top:26px;border-top:1.5px solid var(--ink);padding-top:16px}
+.mission .lbl{font-size:9.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
+.mission .q{font-family:var(--serif);font-size:clamp(20px,3.2vw,27px);line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.mission .pos{font-size:12.5px;color:var(--ink2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mission .pos b{color:var(--ink)}
+
+/* ── concept board ── */
+.arch{margin-top:26px;border:1px solid var(--line);background:var(--card2);border-radius:var(--rl);padding:26px 18px 22px}
+.arch .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:4px}
+.arch .orn span{flex:1;max-width:88px;height:1px;background:var(--line2)}
+.arch .orn i{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-style:normal;white-space:nowrap}
+.arch .orn dot{width:5px;height:5px;background:var(--mag);border-radius:50%}
+.arch h3{font-family:var(--serif);font-size:clamp(20px,3vw,27px);line-height:1.1;letter-spacing:-.02em;text-align:center;margin:8px 0 2px;font-weight:400}
+.arch .sub{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:22px}
+.agrid{display:grid;gap:14px}
+.core{order:-1}
+.acol{gap:14px}
+@media(min-width:760px){
+  .agrid{grid-template-columns:1fr 1.12fr 1fr;gap:12px 46px;align-items:center}
+  .core{order:0}
+  .acol{gap:12px}
+  .acol.left .mod:after,.acol.right .mod:after{display:block;content:"";position:absolute;top:38px;height:0;border-top:1.5px dashed var(--line2)}
+  .acol.left .mod:after{right:-62px;width:62px}
+  .acol.right .mod:after{left:-62px;width:62px}
+}
+.acol{display:flex;flex-direction:column;gap:12px}
+.mod{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px 12px}
+.mod .mtab{position:absolute;left:13px;top:-9px;background:var(--ink);color:#FBF9FA;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;border-radius:var(--rp)}
+.mod h4{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:-.01em;margin:6px 0 2px;padding-bottom:7px;border-bottom:1.5px solid var(--teal);display:inline-block}
+.mod .mtab{display:inline-block}
+.mod .lv{position:absolute;right:11px;top:11px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line2);border-radius:var(--rp);padding:2px 6px}
+.mod .ix{display:flex;gap:14px;margin-top:9px}
+.mod .ix .i{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.mod .ix svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mod .ix em{font-style:normal;font-size:8.5px;letter-spacing:.02em;color:var(--muted);text-align:center;line-height:1.25}
+.mod:after{display:none}
+.core{position:relative;z-index:3;background:var(--ink);color:#FBF9FA;border-radius:26px;padding:26px 20px 20px;text-align:center;position:relative}
+.core .tab2{position:absolute;left:50%;transform:translateX(-50%);top:-10px;background:#1A1D22;border:1px solid #4A4D54;color:#FBF9FA;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:var(--rp)}
+.core h4{font-family:var(--serif);font-size:clamp(24px,4vw,36px);font-weight:400;letter-spacing:-.02em;margin:4px 0 0}
+.core .bar{width:34px;height:2px;background:var(--mag);margin:8px auto 12px}
+.core .three{display:flex;justify-content:center;gap:16px;margin-top:6px}
+.core .three .t{display:flex;flex-direction:column;align-items:center;gap:4px}
+.core .three svg{width:16px;height:16px;stroke:#C9C7CC;fill:none;stroke-width:1.5}
+.core .three em{font-style:normal;font-size:8.5px;color:#B9B7BC;text-align:center;line-height:1.25}
+.aleG{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line2)}
+.aleG .l{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink2)}
+.aleG .l i{width:7px;height:7px;border-radius:50%;flex:none}
+.aleG .l b{font-family:var(--mono);font-size:9px;letter-spacing:.08em}
+.aleG .l{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -410,16 +465,24 @@ input,select{border-radius:var(--r3)}
 
 <!-- ── START ───────────────────────────────────────────── -->
 <section class="screen" id="s-start">
+  <div class="hero-head">
+  <p class="kick">For the people who hire China's leaders</p>
+  <h1>The most expensive thing in China is a person.<br>Almost nobody is trained to appoint one.</h1>
+  </div>
   <div class="hero-top">
   <div class="hero-copy">
-  <p class="kick">For HR leaders and recruiters in China</p>
-  <h1>You were trained to fill a seat.<br>You are now asked to pick a leader.</h1>
-  <p class="lede">You are already being asked to own appointments you were trained to administer. LYC Academy is twenty-five live sessions on how a C-suite hire in China is actually decided — and every one of them is taught on the vacancy sitting on your desk.</p>
+  <p class="lede">LYC Academy is the method behind that appointment. Twenty-five live sessions, taught by the people who run the searches, on the vacancy sitting on your desk this week.</p>
   <div class="cta">
     <a class="btn full" href="#/week">Start with your week</a>
     <a class="btn ghost full" href="#/dates">See the twelve dates</a>
   </div>
   <div class="proof"><span>25 live sessions</span><span>90 minutes</span><span>15 companies</span><span>HKD 18,000</span></div>
+
+  <div class="mission">
+    <p class="mono lbl">Mission</p>
+    <p class="q">Make every senior appointment in China defensible — to the board that approves it, to the candidate who accepts it, and to the person who has to live with it.</p>
+    <p class="pos"><b>Position.</b> Not a training provider. The method inside the search.</p>
+  </div>
   </div>
 
   <div class="hero-media">
@@ -432,6 +495,31 @@ input,select{border-radius:var(--r3)}
     <div class="card"><p class="kick">Who it is for</p><h3 style="margin-top:6px">CHROs and HR directors</h3><p class="sm" style="margin-top:6px">Who own the appointment and answer for it in committee.</p></div>
     <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">Talent and recruitment leads</h3><p class="sm" style="margin-top:6px">Who are handed a C-suite role and a deadline, with no method.</p></div>
     <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">The hiring manager</h3><p class="sm" style="margin-top:6px">Who has to defend the choice long after the search is closed.</p></div>
+  </div>
+  <div class="arch">
+    <div class="orn"><span></span><dot></dot><i>Concept</i><dot></dot><span></span></div>
+    <h3>One appointment, six doors</h3>
+    <p class="sub">Academy is not something you attend. It is the centre of a working system, and every door is a level of command.</p>
+    <div class="agrid">
+      <div class="acol left"><div class="mod"><span class="mtab">Door 01</span><span class="lv">L0</span><h4>Pulse</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em>read the market</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="3.5" cy="4" r="2"/><circle cx="13.5" cy="4" r="2"/><circle cx="8.5" cy="14" r="2"/><line x1="5.5" y1="4.6" x2="6.9" y2="12.2"/><line x1="11.6" y1="4.8" x2="10.1" y2="12.2"/></svg><em>who is moving</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="3" y1="15" x2="3" y2="10"/><line x1="8" y1="15" x2="8" y2="4"/><line x1="13" y1="15" x2="13" y2="7"/></svg><em>where the demand is</em></span></div></div><div class="mod"><span class="mtab">Door 02</span><span class="lv">L2</span><h4>Studio</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em>the documents</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>the practice room</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>the evidence file</em></span></div></div><div class="mod"><span class="mtab">Door 03</span><span class="lv">L1</span><h4>Search</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="12,5.8 10.2,10.2 5.8,12 7.6,7.6 12,5.8"/></svg><em>map the bench</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>read the career</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>name the twelve</em></span></div></div></div>
+      <div class="core">
+        <span class="tab2">The centre</span>
+        <h4>The appointment</h4>
+        <div class="bar"></div>
+        <div class="three">
+          <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.6"/><path d="M4.2 15c0-2.7 2.1-4.6 4.8-4.6s4.8 1.9 4.8 4.6"/></svg><em>who<br>decides</em></span>
+          <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="2.5,4.5 9,2 15.5,4.5 15.5,13.5 9,16 2.5,13.5 2.5,4.5"/><polyline points="2.5,4.5 9,7 15.5,4.5"/><line x1="9" y1="7" x2="9" y2="16"/></svg><em>what it<br>costs</em></span>
+          <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="5.8,9.2 8.2,11.6 12.4,6.8"/></svg><em>who<br>says yes</em></span>
+        </div>
+      </div>
+      <div class="acol right"><div class="mod"><span class="mtab">Door 04</span><span class="lv">L1</span><h4>Academy</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5h4.2A2.3 2.3 0 0 1 9 5.8v9.7A2.3 2.3 0 0 0 6.7 13.2H2.5z"/><path d="M15.5 3.5h-4.2A2.3 2.3 0 0 0 9 5.8v9.7a2.3 2.3 0 0 1 2.3-2.3h4.2z"/></svg><em>the method</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>five modules</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.4"/><path d="M4.5 15c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4"/><circle cx="3.6" cy="8.4" r="1.7"/><circle cx="14.4" cy="8.4" r="1.7"/></svg><em>the room</em></span></div></div><div class="mod"><span class="mtab">Door 05</span><span class="lv">L2</span><h4>Council</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>peers, not trainers</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 2.1v4.7c0 3.7-2.6 5.9-6 7.2-3.4-1.3-6-3.5-6-7.2V4.1z"/><polyline points="6.4,8.8 8.4,10.8 11.8,7.2"/></svg><em>what gets challenged</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>the minute that binds</em></span></div></div><div class="mod"><span class="mtab">Door 06</span><span class="lv">L3</span><h4>Next Step</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="2.5,15 6.5,15 6.5,10 10.5,10 10.5,5 15.5,5"/></svg><em>the ladder</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="2.5" y1="9" x2="14.5" y2="9"/><polyline points="11,5 15,9 11,13"/></svg><em>the move</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>the appointment</em></span></div></div></div>
+    </div>
+    <div class="aleG">
+      <span class="l"><i style="background:#0E9E97"></i><b>L0</b> Foundational · you can read it</span>
+      <span class="l"><i style="background:#0F1115"></i><b>L1</b> Advanced · you can run it</span>
+      <span class="l"><i style="background:#6A6D75"></i><b>L2</b> Collaborative · you can hold the room</span>
+      <span class="l"><i style="background:#C108AB"></i><b>L3</b> Strategic · you can set the line</span>
+    </div>
   </div>
 
   <div class="fig">
@@ -601,7 +689,7 @@ input,select{border-radius:var(--r3)}
         <tr class="tot"><td class="d">Total</td><td class="n">12</td><td class="n">15</td><td class="n">17</td><td class="n">23</td></tr>
       </table>
       </div>
-      <div class="legend"><span><i style="background:#0E7C7B"></i>5 · this is what it is for</span><span><i style="background:#4A9C98"></i>4 · strong</span><span><i style="background:#A5CDCA"></i>3 · adequate</span><span><i style="background:#D9E7E5"></i>2 · weak</span><span><i style="background:#F6F2F0;border:1px solid #E6E1DE"></i>1 · not the job</span></div>
+      <div class="legend"><span><i style="background:#0E9E97"></i>5 · this is what it is for</span><span><i style="background:#4FB5AE"></i>4 · strong</span><span><i style="background:#9ED2CD"></i>3 · adequate</span><span><i style="background:#D3E8E6"></i>2 · weak</span><span><i style="background:#F6F2F0;border:1px solid #E6E1DE"></i>1 · not the job</span></div>
       <p class="fignote">Read it down the columns, not across the rows. Volume work scores five on scale and one on partnership, and no amount of software changes that — AI raises the speed and the reach of a recruitment desk, it does not turn it into a search. What it does do, in the last column, is give an executive search its speed back without giving up the map.</p>
     </div>
   </div>
@@ -834,7 +922,7 @@ input,select{border-radius:var(--r3)}
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 260" role="img" aria-label="Donut chart of the fourteen weeks of a search">
         <g transform="translate(150,130)">
           <circle r="72" fill="none" stroke="#F1EBE7" stroke-width="26"/>
-          <circle r="72" fill="none" stroke="#0E7C7B" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="0" transform="rotate(-90)"/>
+          <circle r="72" fill="none" stroke="#0E9E97" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="0" transform="rotate(-90)"/>
           <circle r="72" fill="none" stroke="#5C5459" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="-97" transform="rotate(-90)"/>
           <circle r="72" fill="none" stroke="#9A8F94" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="-194" transform="rotate(-90)"/>
           <circle r="72" fill="none" stroke="#C6BAB5" stroke-width="26" stroke-dasharray="32 452" stroke-dashoffset="-291" transform="rotate(-90)"/>
@@ -878,6 +966,7 @@ input,select{border-radius:var(--r3)}
   <p class="kick">Modality</p>
   <h2>Ninety minutes. Camera on. Your own vacancy on the table.</h2>
   <p class="lede">Live on Zoom, in English. Nobody presents at you for an hour. You write, and your page is read by a second company in the room.</p>
+
 
   <div class="grid" id="steps"></div>
 
