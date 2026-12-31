@@ -271,6 +271,24 @@ function fitFor(c, b) {
   return out.slice(0, 6);
 }
 
+// One sentence a client can read before the bullets: who this is and what the record says.
+function fitIntro(c, b) {
+  if (!c || c.thin) return "";
+  const bits = [];
+  const head = String(c.headline || "");
+  const comp = String(c.company || "");
+  const now = comp && head.toLowerCase().replace(/[^a-z]/g, "").indexOf(comp.toLowerCase().replace(/[^a-z]/g, "").slice(0, 6)) > -1
+    ? head
+    : [head, comp].filter(Boolean).join(" at ");
+  if (now) bits.push("Currently " + now + ".");
+  const ten = c.tenure || {};
+  if (ten.roles && ten.avg && Number(ten.avg) >= 3) bits.push("Held " + ten.roles + " roles at " + ten.avg + " years each — a builder, not a mover.");
+  const matched = (b && b.kw ? b.kw : []).filter((w) => ((c.headline || "") + " " + (c.company || "") + " " + (c.summary || "")).toLowerCase().indexOf(w) > -1).slice(0, 2);
+  if (matched.length) bits.push("The thread with this brief is " + matched.join(" and ") + ".");
+  if (c.confirmed === false) bits.push("The career history is still being confirmed.");
+  return bits.join(" ").slice(0, 320);
+}
+
 async function build(scope, detailed, staff) {
   const owner = new Map();
   const ids = [];
@@ -461,7 +479,11 @@ async function build(scope, detailed, staff) {
   });
 
   const briefBy = new Map(mandates.map((m) => [m.id, m.brief]));
-  candidates.forEach((c) => { c.fit = fitFor(c, briefBy.get(c.mandate_id)); });
+  candidates.forEach((c) => {
+    const b = briefBy.get(c.mandate_id);
+    c.fit = fitFor(c, b);
+    c.fit_intro = fitIntro(c, b);
+  });
 
   candidates.sort((a, b) => (b.score || 0) - (a.score || 0));
 
