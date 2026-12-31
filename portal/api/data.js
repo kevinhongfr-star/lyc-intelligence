@@ -175,6 +175,17 @@ async function withTimeout(p, ms, fallback) {
 // The brief the search is running against. Everything a client is allowed to see: what the
 // role is, what the must-haves are, and what would rule someone out. Never the fee, never
 // the client's internal scoring.
+// A profile line for the card: stop at a sentence, never mid-word.
+function cleanSummary(t) {
+  const x = String(t || "").replace(/\s+/g, " ").trim();
+  if (!x) return "";
+  if (x.length <= 210) return x;
+  const head = x.slice(0, 210);
+  const stop = Math.max(head.lastIndexOf(". "), head.lastIndexOf("; "), head.lastIndexOf(" — "));
+  if (stop > 90) return head.slice(0, stop + 1);
+  return head.replace(/[\s,;:]+\S*$/, "") + "…";
+}
+
 function briefOf(m) {
   const req = m.requirements && typeof m.requirements === "object" ? m.requirements : {};
   const ideal = m.ideal_profile && typeof m.ideal_profile === "object" ? m.ideal_profile : {};
@@ -402,7 +413,7 @@ async function build(scope, detailed, staff) {
       stage: STAGE_LABEL[p.stage] || p.stage || "",
       thin: !!thin,
       summary_auto: !(c.summary && String(c.summary).trim()),
-      summary: (c.summary || "").replace(/\s+/g, " ").slice(0, 200) || recapOf({ headline: c.headline || c.current_title, company, location: [c.city, c.country].filter(Boolean).join(", ") || c.location, years: yrs }),
+      summary: cleanSummary(c.summary) || recapOf({ headline: c.headline || c.current_title, company, location: [c.city, c.country].filter(Boolean).join(", ") || c.location, years: yrs }),
       dims,
       strengths,
       career_list,
