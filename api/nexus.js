@@ -367,13 +367,13 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
   :root, html[data-theme="light"], html[data-theme="dark"]{--railw:300px;--chat:760px}
   body{display:grid;grid-template-columns:minmax(0,1fr) var(--railw);
     grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "stage rail";
-    min-height:100dvh;overflow:hidden}
+    height:100dvh;min-height:100dvh;overflow:hidden}
   .top{grid-area:top}
   .stage{grid-area:stage;min-height:0;height:100%;overflow-y:auto;
     padding:clamp(20px,2.6vw,40px) clamp(22px,3vw,52px) 210px}
-  .drawer{grid-area:rail;position:relative;top:auto;height:auto;width:auto;max-width:none;
-    transform:none !important;box-shadow:none;border-left:1px solid var(--line);z-index:5;
-    background:var(--bg2)}
+  .drawer{grid-area:rail;position:relative;top:auto;height:calc(100dvh - 60px);overflow:hidden;
+    width:auto;max-width:none;transform:none !important;box-shadow:none;
+    border-left:1px solid var(--line);z-index:5;background:var(--bg2)}
   .scrim{display:none !important}
   .dh .x{display:none}
   .composer{right:var(--railw);padding:10px clamp(22px,3vw,52px) calc(14px + env(safe-area-inset-bottom))}
@@ -581,6 +581,35 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 /* one more notch of air on the foldable */
 @media (min-width:720px){ .dbody{padding:14px 16px 48px} }
 
+
+/* ---------- the carnet path ---------- */
+.carneth{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.carneth .cn{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1;flex:none}
+.carneth .cn span{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:500;margin-left:4px}
+.carneth .cs{display:flex;flex-direction:column;gap:2px}
+.carneth .cs b{font-size:12px;font-weight:600}
+.carneth .cs span{font-size:11px;color:var(--muted)}
+.card.apply{border-color:var(--line2)}
+.unit .uh{display:flex;align-items:baseline;gap:9px;margin:0 0 8px}
+.unit .uh .n{font-family:var(--serif);font-size:12px;color:var(--muted);flex:none}
+.unit .uh .t{font-size:13px;font-weight:600}
+.unit .uh .x{margin-left:auto;font-size:10.5px;color:var(--muted);flex:none}
+.vn{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;
+  font:inherit;padding:9px 0;position:relative;cursor:pointer}
+.vn::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:1px;background:var(--line2)}
+.vn:last-of-type::before{display:none}
+.vn .mk{width:35px;height:35px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;flex:none;position:relative;z-index:1;font-size:11.5px;color:var(--muted)}
+.vn.done .mk{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.vn.now .mk{border-color:var(--mag);border-width:1.5px;color:var(--ink);font-weight:600}
+.vn .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.vn .tx b{font-size:12.6px;font-weight:600;color:var(--ink)}
+.vn .tx span{font-size:11.2px;color:var(--muted);line-height:1.45}
+.vn .mm{margin-left:auto;font-size:10px;color:var(--faint);flex:none;padding-top:2px}
+.vn.lock{opacity:.45;cursor:default}
+.vn.now:hover .mk{border-color:var(--ink)}
+.vn.now:hover .tx b{text-decoration:underline;text-underline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -694,6 +723,7 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
     <button class="tab on" data-p="progress" onclick="openDrawer('progress')">Progress</button>
     <button class="tab" data-p="plan" onclick="openDrawer('plan')">Plan</button>
     <button class="tab" data-p="reports" onclick="openDrawer('reports')">Reports</button>
+    <button class="tab" data-p="programme" onclick="openDrawer('programme')">Carnet</button>
     <button class="tab" data-p="skills" onclick="openDrawer('skills')">Skills</button>
     <button class="tab" data-p="library" onclick="openDrawer('library')">Library</button>
     <button class="tab" data-p="profile" onclick="openDrawer('profile')">Profile</button>
@@ -705,6 +735,7 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
     <div class="pane on" id="p-progress"></div>
 
     <!-- skills -->
+    <div class="pane" id="p-programme"></div>
     <div class="pane" id="p-skills"></div>
 
     <!-- plan -->
@@ -927,17 +958,19 @@ function openDrawer(p){
   document.getElementById('drawer').className='drawer on';
   document.getElementById('scrim').className='scrim on';
   document.getElementById('drawer').setAttribute('aria-hidden','false');
-  var HEAD={progress:['Progress','Where you stand, and what unlocks next'],plan:['Plan','The ninety days, in three phases'],reports:['Reports','What has been written up'],skills:['Skills','The jobs an engagement keeps returning to'],library:['Library','The papers this practice is built on'],profile:['You','Who you are, and what is held about you'],connect:['Model','Which mind answers, and where it comes from']};
+  var HEAD={progress:['Progress','Where you stand, and what unlocks next'],programme:['Carnet de vol','Field notes, one lesson at a time'],plan:['Plan','The ninety days, in three phases'],reports:['Reports','What has been written up'],skills:['Skills','The jobs an engagement keeps returning to'],library:['Library','The papers this practice is built on'],profile:['You','Who you are, and what is held about you'],connect:['Model','Which mind answers, and where it comes from']};
   var hh=HEAD[p]||HEAD.progress, t1=document.getElementById('dhT'), t2=document.getElementById('dhS');
   if(t1) t1.textContent=hh[0]; if(t2) t2.textContent=hh[1];
+  var tbKey=(p==='programme'?'progress':p);
   var tbs=document.querySelectorAll('.tb');
-  for(var z=0;z<tbs.length;z++) tbs[z].className='tb'+(tbs[z].getAttribute('data-t')===p?' on':'');
+  for(var z=0;z<tbs.length;z++) tbs[z].className='tb'+(tbs[z].getAttribute('data-t')===tbKey?' on':'');
   var panes=document.querySelectorAll('.pane');
   for(var i=0;i<panes.length;i++) panes[i].className='pane'+(panes[i].id==='p-'+p?' on':'');
   var tabs=document.querySelectorAll('.tab');
   for(var j=0;j<tabs.length;j++) tabs[j].className='tab'+(tabs[j].getAttribute('data-p')===p?' on':'');
   if(p==='progress') renderProgress();
   if(p==='skills') renderSkills();
+  if(p==='programme') renderProgramme();
 }
 function closeDrawer(){
   __userSheet=false;
@@ -983,7 +1016,7 @@ var LADDER=[
  {id:'room',t:'One room prepped',d:'board, interview, first ninety days'},
  {id:'review',t:'90-day review',d:'where you said you would be'}
 ];
-var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null};
+var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null,vol:[]};
 function nxLoad(){try{var r=localStorage.getItem('nx_mem');if(r){var o=JSON.parse(r);if(o&&o.c){NXM=o;}}}catch(e){}}
 function nxSave(){try{localStorage.setItem('nx_mem',JSON.stringify(NXM));}catch(e){}}
 function dayKey(){var d=new Date();return d.toISOString().slice(0,10);}
@@ -1079,6 +1112,7 @@ function renderProgress(){
   html+='<div class="lvlname">Level '+lvl+'</div><div class="lvlnote">'+(nxt?nxt.t:'complete')+'</div>';
   html+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
   html+='<div class="note" style="margin-top:10px">'+n+' of '+LADDER.length+' steps'+(nxt?(' · next: '+nxt.t.toLowerCase()):'')+'</div></div>';
+  html+='<div class="card"><div class="ch"><h3>Carnet de vol</h3><span class="sp">'+volDone()+' of '+volTotal()+' milestones</span></div><div class="note">Field notes, one lesson at a time.</div><button class="pillbtn" style="margin-top:10px" onclick="openDrawer(\\'programme\\')">Open the carnet</button></div>';
   html+='<div class="card"><div class="ch"><h3>The ladder</h3><span class="sp">moves as you work</span></div><div class="ladder">';
   var firstOpen=true;
   for(var i=0;i<LADDER.length;i++){
@@ -1091,6 +1125,96 @@ function renderProgress(){
   html+='<div class="card"><div class="ch"><h3>What I remember</h3><span class="sp">kept on this device</span></div><div class="note">'+(m?m:'Nothing yet. It starts the moment you say something.')+'</div></div>';
   box.innerHTML=html;
 }
+
+/* ---------- Carnet de vol: field notes as a path with milestones ---------- */
+var VOL=[
+ {id:'speed',t:'Speed and decision rights',d:'The China Clock',ms:[
+  {t:'Read the note',d:'What the book says about how fast the centre decides',n:6,p:'In five lines: what does the China Clock book claim about decision speed, and what does a European tempo cost a foreign group operating in China?'},
+  {t:'Find it in your own week',d:'Name one decision that moved slower than it should have',n:8,p:'Find it in my own week: which decision in my organisation is slowed by a circuit I could actually name, and who sits inside that circuit?'},
+  {t:'Write your field note',d:'150 words, in your own words, from what you saw',n:10,p:'Help me write a field note of 150 words on what I saw this week about decision rights — my observation, not a summary of the book.'},
+  {t:'Move one decision',d:'One decision faster in the next thirty days, and how',n:6,p:'Name the one decision I will move faster in the next thirty days, who has to agree, and the first move this week.'}
+ ]},
+ {id:'gap',t:'The leadership gap',d:'Succession, and what it hides',ms:[
+  {t:'Read the claim',d:'What the succession paper actually argues',n:6,p:'What does the succession gap paper actually claim, what evidence does it rest on, and what would falsify it?'},
+  {t:'Place yourself on it',d:'Where your organisation sits, honestly',n:8,p:'Where does my organisation actually sit against that gap — and what is the evidence I would accept, not the evidence I would like?'},
+  {t:'Three lines for the board',d:'The version that survives a board conversation',n:10,p:'Write the three lines I would say to my board about this, in language that survives a challenge from a CFO.'},
+  {t:'One move this quarter',d:'The smallest thing that changes the trajectory',n:6,p:'What is the one move this quarter that changes the trajectory, and what would I have to stop doing to make room for it?'}
+ ]},
+ {id:'hq',t:'Influence at headquarters',d:'Where the centre actually decides',ms:[
+  {t:'Map the centre',d:'Who decides what, where you are not in the room',n:8,p:'Map it: for the decisions that affect my P&L, who actually decides, who influences, and where am I not in the room?'},
+  {t:'Name the missing sponsor',d:'The one relationship that would change the read',n:6,p:'Who is the sponsor I do not yet have at the centre, what do they need from me before they would back me, and how would they find out?'},
+  {t:'Draft the two paragraphs',d:'The case you would send them, short',n:10,p:'Draft the two paragraphs I would send that sponsor — specific, no adjectives, one ask.'},
+  {t:'Make the ask',d:'What you ask for, of whom, by when',n:5,p:'What exactly do I ask for, of whom, by when — and what do I offer in return?'}
+ ]}
+];
+function volDone(){ NXM.vol=NXM.vol||[]; return NXM.vol.length; }
+function volTotal(){ var n=0; for(var i=0;i<VOL.length;i++)n+=VOL[i].ms.length; return n; }
+function volKey(u,i){ return VOL[u].id+':'+i; }
+function volHas(k){ NXM.vol=NXM.vol||[]; return NXM.vol.indexOf(k)>=0; }
+function volOpen(u,i){ for(var j=0;j<i;j++){ if(!volHas(volKey(u,j))) return false; } return true; }
+function volStreak(){
+  var n=0,d=new Date();
+  for(var i=0;i<400;i++){
+    var k=d.toISOString().slice(0,10);
+    if(NXM.days&&NXM.days[k]){ n++; d.setDate(d.getDate()-1); } else break;
+  }
+  return n;
+}
+var __volPending=null;
+function startVol(u,i){
+  var m=VOL[u].ms[i], k=volKey(u,i);
+  __volPending=k;
+  closeDrawer();
+  ask(m.p);
+}
+window.startVol=startVol;
+function volComplete(){
+  if(!__volPending) return;
+  var k=__volPending; __volPending=null;
+  NXM.vol=NXM.vol||[];
+  if(NXM.vol.indexOf(k)<0){ NXM.vol.push(k); nxSave(); toast('Milestone kept · '+volDone()+' of '+volTotal()); }
+  renderProgramme(); renderProgress();
+}
+function renderProgramme(){
+  var box=document.getElementById('p-programme'); if(!box)return;
+  var done=volDone(), tot=volTotal(), st=volStreak();
+  var html='';
+  html+='<div class="carneth"><div class="cn">'+done+'<span>of '+tot+'</span></div><div class="cs"><b>'+(st>1?st+'-day streak':'Started')+'</b><span>'+(done?('next: '+nextVolTitle()):'the first milestone is six minutes')+'</span></div></div>';
+  if(NXM.tier!=='program'){
+    html+='<div class="card apply"><div class="ch"><h3>Apply for the programme</h3><span class="sp">90 days</span></div>';
+    html+='<div class="note">Twelve milestones across three units, one review at the end. The carnet is where the reading turns into something you did.</div>';
+    html+='<button class="pillbtn" style="margin-top:12px" onclick="applyProgramme()">Apply for the ninety days</button></div>';
+  } else {
+    var wk=Math.max(1,Math.ceil((new Date()-new Date(NXM.program.started))/604800000));
+    html+='<div class="card apply"><div class="ch"><h3>On the programme</h3><span class="sp">week '+wk+' of 13</span></div><div class="note">'+(NXM.program.name||'Advisory')+' · started '+NXM.program.started+'</div></div>';
+  }
+  for(var u=0;u<VOL.length;u++){
+    var unit=VOL[u], dn=0;
+    for(var q=0;q<unit.ms.length;q++) if(volHas(volKey(u,q))) dn++;
+    html+='<div class="card unit"><div class="uh"><span class="n">'+(u+1)+'</span><span class="t">'+unit.t+'</span><span class="x">'+dn+' / '+unit.ms.length+'</span></div>';
+    for(var i=0;i<unit.ms.length;i++){
+      var m=unit.ms[i], k=volKey(u,i);
+      var state=volHas(k)?'done':(volOpen(u,i)?'now':'lock');
+      if(state==='lock'){
+        html+='<div class="vn lock"><div class="mk">'+(i+1)+'</div><div class="tx"><b>'+m.t+'</b><span>'+m.d+'</span></div><div class="mm">'+m.n+' min</div></div>';
+      } else {
+        html+='<button class="vn '+state+'" onclick="startVol('+u+','+i+')"><div class="mk">'+(state==='done'?'✓':(i+1))+'</div><div class="tx"><b>'+m.t+'</b><span>'+m.d+'</span></div><div class="mm">'+(state==='done'?'again':m.n+' min')+'</div></button>';
+      }
+    }
+    html+='</div>';
+  }
+  box.innerHTML=html;
+}
+function nextVolTitle(){
+  for(var u=0;u<VOL.length;u++) for(var i=0;i<VOL[u].ms.length;i++){
+    if(volOpen(u,i)&&!volHas(volKey(u,i))) return VOL[u].ms[i].t.toLowerCase();
+  }
+  return 'the review';
+}
+function applyProgramme(){ unlockProgramme(); renderProgramme(); }
+window.applyProgramme=applyProgramme;
+window.renderProgramme=renderProgramme;
+
 function renderSkills(){
   var box=document.getElementById('p-skills'); if(!box)return;
   var html='<div class="card"><div class="ch"><h3>What I can pick up</h3><span class="sp">one at a time, by design</span></div>';
@@ -1350,6 +1474,7 @@ function setSpeaking(on){
 }
 
 function addMsg(who,text,srcs){
+  if(who==='nexus'){ try{ volComplete(); }catch(e){} }
   var thread=document.getElementById('thread');
   var wrap=document.createElement('div');
   wrap.className='msg'+(who==='me'?' mine':'');
