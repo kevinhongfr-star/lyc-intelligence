@@ -121,11 +121,11 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 
 /* question rows */
 .qs{margin-top:12px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
-.q{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 15px;cursor:pointer;color:inherit}
+.q{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer;color:inherit}
 .q:last-child{border-bottom:0}
 .q .n{font-family:var(--mono);font-size:9px;color:var(--faint);padding-top:3px;flex:0 0 18px}
 .q .t{flex:1;font-size:14px;line-height:1.4;font-weight:500}
-.q .a{width:15px;height:15px;flex:0 0 15px;stroke:var(--faint);fill:none;stroke-width:2;margin-top:3px}
+.q .a{width:15px;height:15px;flex:0 0 15px;stroke:var(--faint);fill:none;stroke-width:2}
 .q:active{background:#F7F3EC}
 .q.picked{background:var(--mag2)}
 .q.picked .t{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -336,6 +336,24 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .sendbtn{margin-top:14px;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:inherit;font-size:14.4px;font-weight:600;padding:16px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
 .sendbtn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sendbtn[disabled]{opacity:.6;cursor:default}
+
+.readWho{font-family:var(--mono);font-size:8.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+#readQ{color:var(--ink);margin:0}
+.lead{margin-top:14px;font-size:14.6px;line-height:1.6;color:var(--ink2)}
+.spine{margin-top:22px}
+.step{position:relative;padding:0 0 20px 34px}
+.step:last-child{padding-bottom:0}
+.step:before{content:attr(data-n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:99px;background:var(--blue2);color:var(--blue);font-family:var(--mono);font-size:9px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em}
+.step:after{content:"";position:absolute;left:10.5px;top:26px;bottom:2px;border-left:1px dashed #DCD6CA}
+.step:last-child:after{display:none}
+.step p{margin:1px 0 0;font-size:13.6px;line-height:1.58;color:var(--ink2)}
+.leave{margin-top:22px;border-radius:18px}
+.leave ul{list-style:none;padding:0;margin:10px 0 0}
+.leave li{position:relative;padding:7px 0 7px 18px;font-size:13.2px;line-height:1.4;color:var(--ink);border-bottom:1px solid #F4F0EA}
+.leave li:last-child{border:0}
+.leave li:before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:99px;background:var(--teal)}
+.meta{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:18px;line-height:1.9}
+#read h1,#read .lead,#read .spine,#read .leave,#read .meta,#read .readWho,#read .qs,#read h2{max-width:760px}
 </style>
 </head>
 <body>
@@ -504,31 +522,18 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
     <section class="screen" id="read">
       <div class="pad">
         <p class="eyebrow">Your read</p>
-        <div class="readhead">
-          <p class="note" id="readWho">For a senior leader in China</p>
-          <p class="qtext" id="readQ">Pick the question that is yours.</p>
-        </div>
+        <p class="readWho" id="readWho">For the executive who runs the China business</p>
+        <h1 id="readQ">Pick the question that is yours.</h1>
+        <p class="lead" id="askText" style="max-width:60ch"></p>
 
-        <div class="block" id="blockAsk">
-          <span class="tag">What you are really asking</span>
-          <p id="askText"></p>
-        </div>
+        <div class="spine" id="doList"></div>
 
-        <div class="block" id="blockDo">
-          <span class="tag">What we do about it</span>
-          <ul id="doList"></ul>
-        </div>
-
-        <div class="block res" id="blockRes">
+        <div class="leave card">
           <span class="tag">What you leave with</span>
           <ul id="resList"></ul>
         </div>
 
-        <div class="card">
-          <h3>How it happens</h3>
-          <p>Three mornings in Shanghai, twelve people each, ninety minutes. One partner leads, one works the desk. At the end you fill in the page yourself, in your own hand, and we write it up within forty-eight hours.</p>
-          <p class="note" style="margin-top:9px">Next: 5–7 January 2027 · 09:00–10:30 · in person · English</p>
-        </div>
+        <p class="meta">Three mornings · Shanghai · twelve a morning · ninety minutes · English</p>
 
         <h2 style="margin-top:20px">Another question?</h2>
         <div class="qs" id="questions2"></div>
@@ -591,9 +596,8 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <h2 style="margin-top:22px">Prices</h2>
         <div class="card">
           <div class="price"><div><b>The room</b><span>One morning, the page in 48 hours, the twelve questions</span></div><i>HK$2,800</i></div>
-          <div class="price"><div><b>The room + the review</b><span>Adds the ninety-day review, all five packs, one call</span></div><i>HK$3,200</i></div>
-          <div class="price"><div><b>The year</b><span>Adds a year on call, and two reviews</span></div><i>HK$3,600</i></div>
-          <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 / 4,000 / 4,400.</p>
+          <div class="price"><div><b>The year</b><span>One morning, the page, all five packs, a year on call, two more reviews</span></div><i>HK$3,600</i></div>
+          <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 and HK$4,400. Every add-on below stays available on either.</p>
         </div>
         </div>
         </div>
@@ -625,8 +629,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 
         <div class="packs" id="packs">
           <button class="pk on" data-p="The room · HK$2,800"><b>The room</b><i>HK$2,800</i><span>One morning, the page in 48 hours, the twelve questions</span></button>
-          <button class="pk" data-p="The room + the review · HK$3,200"><b>The room + the review</b><i>HK$3,200</i><span>Adds the ninety-day review, all five packs, one call</span></button>
-          <button class="pk" data-p="The year · HK$3,600"><b>The year</b><i>HK$3,600</i><span>Adds a year on call, and two more reviews</span></button>
+          <button class="pk" data-p="The year · HK$3,600"><b>The year</b><i>HK$3,600</i><span>One morning, the page, all five packs, and a year on call with two more reviews</span></button>
         </div>
 
         <div class="card formcard">
@@ -729,23 +732,27 @@ function renderQuestions(el){
 }
 function fillRead(){
   var q=QS.filter(function(x){return x.id===state.q})[0];
-  var blocks=['blockAsk','blockDo','blockRes'].map(function(x){return document.getElementById(x)});
+  var s=SIT.filter(function(x){return x.id===state.sit})[0];
+  var who=document.getElementById('readWho'), ask=document.getElementById('askText'),
+      spine=document.getElementById('doList'), leave=document.querySelector('#read .leave'),
+      meta=document.querySelector('#read .meta');
+  who.textContent=s?('For: '+s.t.toLowerCase()):'For the executive who runs the China business';
   if(!q){
     document.getElementById('readQ').textContent='Pick the question that is yours.';
-    document.getElementById('readWho').textContent='For a senior leader in China';
-    blocks.forEach(function(b){b.style.display='none'});
-    var how=document.querySelector('#read .card'); if(how) how.style.display='none';
+    ask.textContent=''; ask.style.display='none';
+    spine.innerHTML=''; spine.style.display='none';
+    leave.style.display='none'; meta.style.display='none';
     return;
   }
-  blocks.forEach(function(b){b.style.display=''});
-  var how=document.querySelector('#read .card'); if(how) how.style.display='';
+  ask.style.display=''; spine.style.display=''; leave.style.display=''; meta.style.display='';
   document.getElementById('readQ').textContent=q.t;
-  var s=SIT.filter(function(x){return x.id===state.sit})[0];
-  document.getElementById('readWho').textContent=s?('For: '+s.t.toLowerCase()):'For a senior leader in China';
-  document.getElementById('askText').textContent=q.ask;
-  document.getElementById('doList').innerHTML=q.do.map(function(x){return '<li>'+x+'</li>'}).join('');
+  ask.textContent=q.ask;
+  spine.innerHTML=q.do.map(function(x,i){
+    return '<div class="step" data-n="0'+(i+1)+'"><p>'+x+'</p></div>';
+  }).join('');
   document.getElementById('resList').innerHTML=q.res.map(function(x){return '<li>'+x+'</li>'}).join('');
 }
+
 function ctaFor(screen){
   var c=document.getElementById('cta');
   if(screen==='home'){
