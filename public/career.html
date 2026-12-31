@@ -17,7 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
 --ink:#0F1115;--ink2:#3C404A;--mut:#7D838D;--faint:#ADB2BA;--line:#E7E3DC;--paper:#FBFAF8;--card:#fff;
---mag:#C108AB;--mag2:#FBEBF8;--rose:#C108AB;--teal:#0FA3A3;--teal2:#E7F6F5;--plum:#16161C;--r:14px;--r2:22px;
+--mag:#0FA3A3;--mag2:#E7F6F5;--rose:#C108AB;--teal:#0FA3A3;--teal2:#E7F6F5;--plum:#16161C;--r:14px;--r2:22px;
 --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',monospace;--serif:'Crimson Pro',Georgia,serif;
 }
 html,body{margin:0;background:#EFEDE8;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -30,7 +30,7 @@ img{display:block;max-width:100%}
 .shell{max-width:470px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;overflow:hidden}
 /* header nav, hidden on the phone */
 .topnav{display:none}
-.topbook{display:none;font-size:13px;font-weight:600;color:#fff;background:var(--mag);border-radius:999px;padding:11px 20px;text-decoration:none;white-space:nowrap}
+.topbook{display:none;font-size:13px;font-weight:600;color:#fff;background:var(--ink);border-radius:999px;padding:11px 20px;text-decoration:none;white-space:nowrap}
 .cols>.col{min-width:0}
 .hero{display:block}
 
@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
 .logo .t{font-size:10px;font-weight:600;letter-spacing:.13em;line-height:1.1}
 .logo .t i{font-style:normal;display:block;font-family:var(--mono);font-size:7px;letter-spacing:.13em;color:var(--mut);margin-top:3px}
 .apphead .sp{flex:1}
-.seat{font-family:var(--mono);font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--mag);background:var(--mag2);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.seat{font-family:var(--mono);font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;color:#0B7C7C;background:var(--mag2);border-radius:999px;padding:6px 11px;white-space:nowrap}
 
 main{padding:0 0 150px}
 .screen{display:none;animation:fade .28s ease}
@@ -176,7 +176,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .chart .row{display:grid;grid-template-columns:36px 1fr 30px;align-items:center;gap:9px;margin-bottom:10px}
 .chart .yl{font-family:var(--mono);font-size:9.6px;color:var(--mut)}
 .chart .bar{height:10px;background:#F0ECE5;border-radius:999px;overflow:hidden}
-.chart .bar i{display:block;height:100%;background:var(--mag);border-radius:999px}
+.chart .bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
 .chart .bar.dim i{background:#C9C3BA}
 .chart .vl{font-family:var(--mono);font-size:10.4px;color:var(--ink);text-align:right}
 .src{font-family:var(--mono);font-size:8.4px;letter-spacing:.03em;color:var(--faint);line-height:1.5;margin-top:10px}
@@ -194,7 +194,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 /* cta */
 .cta{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:50;max-width:470px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 @media(min-width:900px){.cta{bottom:80px;border-radius:0;max-width:440px}}
-.cta button{width:100%;border:0;border-radius:999px;background:var(--mag);color:#fff;font-size:14.4px;font-weight:600;padding:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.cta button{width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14.4px;font-weight:600;padding:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .cta button svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cta button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .cta button.ghost svg{stroke:var(--ink)}
@@ -270,6 +270,20 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
 @media(min-width:1080px){
  .apphead{padding:16px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px))}
 }
+
+.statpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 14px 13px}
+.stat b{display:block;font-family:var(--serif);font-size:36px;line-height:1.05;letter-spacing:-.01em}
+.stat .k{display:block;font-family:var(--mono);font-size:7.6px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:11px}
+.stat .d{display:block;font-size:11.6px;line-height:1.4;color:var(--ink2);margin-top:6px}
+.rooms{display:grid;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.room{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}
+.room:last-child{border:0}
+.room b{font-size:13px;font-weight:600}
+.room span{font-size:11.6px;line-height:1.35;color:var(--mut);text-align:right}
+.room.hot{background:var(--teal2)}
+.room.hot span{color:#0B7C7C}
+.pull{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.01em;margin-top:16px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -301,7 +315,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <div class="heroL">
             <p class="eyebrow">Shanghai · 5–7 January 2027</p>
             <h1>You know what you have done. What you don't know is <em>what it is worth here.</em></h1>
-            <p style="margin-top:10px">Three mornings in Shanghai, twelve senior leaders, ninety minutes each. We read your record against this market, not against a generic one — and you leave with a single written page: where you stand, ten companies worth your time, five people who would recommend you, and the date you look again.</p>
+            <p style="margin-top:10px">Three mornings in Shanghai. Twelve leaders. One page that tells you what you are worth here — and where to go next.</p>
         <div class="facts">
           <div><b>3</b><span>mornings, 90 min</span></div>
           <div><b>12</b><span>leaders a morning</span></div>
@@ -312,7 +326,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
         <div class="hero-card">
           <img src="/img/briefing-room-light.jpg" alt="Two senior executives reading a record together">
           <div class="t"><h2>Not a course. Not a coach. A read of your record, by people who hire for a living.</h2>
-          <p>In person, in Shanghai. Nothing recorded, nothing forwarded.</p></div>
+          <p>Off the record. Nothing forwarded.</p></div>
         </div>
           </div>
         </div>
@@ -320,14 +334,14 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
         <div class="cols">
         <div class="col">
         <h2 style="margin-top:22px">Start with the question you actually have.</h2>
-        <p class="muted" style="margin-top:6px;font-size:12.6px">Six questions come up in almost every conversation. Pick yours and you'll see what we do about it, and what you walk away with.</p>
+        <p class="muted" style="margin-top:6px;font-size:12.6px">Six questions. Every one of them is asked quietly. Pick yours.</p>
 
         <div class="qs" id="questions"></div>
         </div>
 
         <div class="col">
-        <h2 style="margin-top:24px">Why this exists now</h2>
-        <p class="muted" style="margin-top:6px;font-size:12.6px">The ladder you were promised has been shortened, and the shortening is measurable.</p>
+        <h2 style="margin-top:24px">The ladder got shorter</h2>
+        <p class="muted" style="margin-top:6px;font-size:12.6px">Same job, less time to do it. This is the arithmetic.</p>
 
         <div class="card" style="margin-top:12px">
           <p class="note" style="margin:0 0 10px">Median tenure of a sitting S&amp;P 500 chief executive</p>
@@ -343,34 +357,44 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <p class="src">Equilar, via Harvard Law School Forum on Corporate Governance. Departing chiefs: 11.2 years in 2021, 8.3 in 2024 — Spencer Stuart, CEO Transitions 2024.</p>
         </div>
 
-        <h2 style="margin-top:26px">The China variable</h2>
-        <p class="muted" style="margin-top:6px;font-size:12.6px">Every other career page tells you the world is changing. This one tells you where you are standing when it does.</p>
+        <h2 style="margin-top:26px">The squeeze</h2>
+        <p class="muted" style="margin-top:6px;font-size:12.6px">More seats at the top of Shanghai. Less money under each one.</p>
+
+        <div class="statpair">
+          <div class="stat"><b style="color:var(--teal)">1,107</b><span class="k">regional headquarters</span><span class="d">Shanghai, June 2026. Fifty-six in 2003.</span></div>
+          <div class="stat"><b>&minus;9.2%</b><span class="k">foreign investment used</span><span class="d">Shanghai, 2025. US$16.1bn.</span></div>
+        </div>
 
         <div class="card" style="margin-top:12px">
-          <p class="note" style="margin:0 0 10px">Multinational regional headquarters in Shanghai</p>
+          <p class="note" style="margin:0 0 9px">Regional headquarters in Shanghai</p>
           <div class="chart">
             <div class="row"><span class="yl">2003</span><div class="bar dim"><i style="width:5%"></i></div><span class="vl">56</span></div>
-            <div class="row"><span class="yl">2024</span><div class="bar"><i style="width:92%"></i></div><span class="vl">1,016</span></div>
             <div class="row"><span class="yl">2026</span><div class="bar"><i style="width:100%"></i></div><span class="vl">1,107</span></div>
           </div>
-          <p class="note" style="margin:14px 0 8px">Actual foreign investment used in Shanghai</p>
+          <p class="note" style="margin:16px 0 9px">Foreign investment used in Shanghai</p>
           <div class="chart teal">
             <div class="row"><span class="yl">2024</span><div class="bar dim"><i style="width:100%"></i></div><span class="vl">$17.7b</span></div>
             <div class="row"><span class="yl">2025</span><div class="bar"><i style="width:91%"></i></div><span class="vl">$16.1b</span></div>
           </div>
-          <p class="src">Invest Shanghai / Shanghai Commission of Commerce: 1,107 recognised regional headquarters as of June 2026, from 56 in 2003. Shanghai Statistical Bulletin 2025: US$16.06bn in 2025, down 9.2% year on year.</p>
+          <p class="src">Invest Shanghai / Shanghai Commission of Commerce; Shanghai Statistical Bulletin 2025.</p>
         </div>
 
-        <p style="margin-top:14px">More headquarters, less money underneath them. <b>That is the squeeze you are standing in.</b> The seats multiply at the top of the house while the budget under each one shrinks — and every seat is now measured against a local candidate who costs less and knows the market better than the expatriate he replaced.</p>
+        <p class="pull">Every seat is now measured against a local candidate who costs less and knows the market better than the expatriate he replaced.</p>
 
-        <p style="margin-top:10px">The other half of the market is no longer junior either. <b>130 Chinese companies</b> now sit in the Fortune Global 500; four did in 1996. They hire people who can run a P&amp;L in Chinese and report to a board in English. Global-only record, and you are the junior in their room; China-only record, and you are the junior in the other one. The premium goes to the people who can hold both, and nobody trains you for that.</p>
+        <h2 style="margin-top:26px">Two rooms</h2>
+        <div class="rooms">
+          <div class="room"><b>Global record only</b><span>junior in the Chinese room</span></div>
+          <div class="room"><b>China record only</b><span>junior in the global room</span></div>
+          <div class="room hot"><b>Both</b><span>the one they pay</span></div>
+        </div>
+        <p class="src" style="margin-top:10px">130 Chinese companies in the Fortune Global 500, 2025 — four in 1996. They hire people who run a P&amp;L in Chinese and report to a board in English.</p>
 
         <h2 style="margin-top:26px">What nobody says in the room</h2>
         <div class="card">
-          <p><b>Your mandate is regional.</b> Your authority is not — and the difference gets settled in a meeting you are not in.</p>
-          <p><b>Headquarters has already modelled your replacement.</b> Thirty-four, local, a third of your cost.</p>
-          <p><b>You have not applied for a job in fifteen years.</b> That is not loyalty. That is rust.</p>
-          <p><b>The ladder did not break.</b> It was rebuilt with fewer rungs, and the rungs got narrower.</p>
+          <p><b>Your mandate is regional.</b> Your authority is not.</p>
+          <p><b>Headquarters already modelled your replacement.</b> Thirty-four. Local. A third of you.</p>
+          <p><b>Fifteen years without applying.</b> That is not loyalty. That is rust.</p>
+          <p><b>The ladder did not break.</b> It was rebuilt with fewer rungs.</p>
         </div>
 
         <h2 style="margin-top:24px">What the three mornings leave you with</h2>
@@ -399,9 +423,9 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
         <div class="col">
         <h2 style="margin-top:22px">Who sits in the room</h2>
         <div class="card">
-          <p><b>Half the room</b> — the country or business-unit leader who has run a P&amp;L of a hundred million or more in China and has not applied for a job in fifteen years.</p>
-          <p><b>Two or three</b> — the senior leader moving into China, with a record that travels in pieces and a network that does not exist yet.</p>
-          <p><b>Two or three</b> — the well-placed executive whose next rung has disappeared, planning a move inside the company or out of it.</p>
+          <p><b>Six</b> — ran a P&amp;L of a hundred million in China. Have not applied for a job in fifteen years.</p>
+          <p><b>Three</b> — moving into China. The record travels in pieces; the network does not exist yet.</p>
+          <p><b>Three</b> — the next rung has disappeared. Deciding whether to leave.</p>
         </div>
 
         </div>
@@ -561,7 +585,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <label>What you are deciding</label>
           <textarea id="f_why" placeholder="Two lines: a new job, a bigger one, a move into China, a plan for the next ten years."></textarea>
 
-          <button class="btn" id="send" style="margin-top:16px;width:100%;border:0;border-radius:999px;background:var(--mag);color:#fff;font-size:14.4px;font-weight:600;padding:15px;cursor:pointer">Send it</button>
+          <button class="btn" id="send" style="margin-top:16px;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14.4px;font-weight:600;padding:15px;cursor:pointer">Send it</button>
           <p class="note" style="margin-top:10px">Opens a pre-addressed email in your own mail app. Nothing is stored on this screen.</p>
         </div>
 
