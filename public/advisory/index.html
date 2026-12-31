@@ -760,7 +760,7 @@ mform.addEventListener('submit', async e => {
   const decision = document.getElementById('md').value.trim();
   if(decision.length < 12){ document.getElementById('md').focus(); return; }
   mgo.textContent = 'Reading it'; mgo.setAttribute('disabled', 'disabled');
-  mout.innerHTML = '<div class="mload"><span class="spin"></span>Reading the situation, then checking the records and the bench.</div>';
+  mout.innerHTML = `<div class="mload"><span class="spin"></span>Reading the situation, then checking 27 records and ${R.length.toLocaleString('en-US')} operators.</div>`;
   const payload = {
     company: document.getElementById('mc').value,
     title: document.getElementById('mt').value,

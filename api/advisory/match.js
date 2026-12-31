@@ -62,16 +62,12 @@ async function sb(path, headers = {}) {
 async function loadBench() {
   if (BENCH.rows.length && Date.now() - BENCH.at < BENCH_TTL) return BENCH.rows;
   const senior = '&or=(headline.ilike.*director*,headline.ilike.*chief*,headline.ilike.*head%20of*,headline.ilike.*vp*,headline.ilike.*vice%20president*,headline.ilike.*partner*,headline.ilike.*president*,headline.ilike.*general%20manager*)';
-  const out = [];
-  for (let page = 0; page < 4; page++) {
-    const rows = await sb('lyc_candidate_full?select=name,headline,city,location&location=ilike.*china*&limit=1000&offset=' + (page * 1000) + senior);
-    out.push(...rows);
-    if (rows.length < 1000) break;
-  }
+  const page = i => sb('lyc_candidate_full?select=headline,city,location&location=ilike.*china*&limit=1000&offset=' + (i * 1000) + senior);
+  const pages = await Promise.all([page(0), page(1), page(2)]).catch(() => []);
+  const out = pages.flat();
   const clean = out.filter(r => {
     const h = r.headline || '';
     if (!h || h.includes('?')) return false;
-    if ((r.name || '').includes('?')) return false;
     if (/(self[- ]employed|freelance|student|intern\b)/i.test(h)) return false;
     return true;
   });
@@ -100,7 +96,7 @@ Return ONE JSON object, no prose, no markdown:
 
 Rules: use only what the client wrote. Never invent a sector or a problem that is not implied. If the client is vague, return fewer signals, not guesses.`;
 
-const WHY_SYS = `You write match reasons for an executive search firm. Each reason must be one sentence, max 22 words, and must cite something specific that is given to you: a number, a market, a function, a decision. No adjectives about the advisor. No claims that are not in the provided fields. No score, no percent, no "strong fit". Start with the substance, not with "This advisor". Never use the word "function" — say "chief executive", "finance", "commercial", "operations", "people" or "technology" leads. Never use a code like ceo or people in lower case.
+const WHY_SYS = `You write match reasons for an executive search firm. Each reason must be one sentence, max 16 words, and must cite something specific that is given to you: a number, a market, a function, a decision. No adjectives about the advisor. No claims that are not in the provided fields. No score, no percent, no "strong fit". Start with the substance, not with "This advisor". Never use the word "function" — say "chief executive", "finance", "commercial", "operations", "people" or "technology" leads. Never use a code like ceo or people in lower case.
 
 Return ONE JSON object: {"reasons": {"<key>": "<sentence>"}}`;
 
@@ -224,6 +220,7 @@ export default async function handler(req, res) {
 
   const raw = [company, title, decision, context, outcome].filter(Boolean).join('\n');
   const t0 = Date.now();
+  const benchPromise = loadBench().catch(() => null);
   let ai = true;
   let sig;
   try {
@@ -244,7 +241,10 @@ export default async function handler(req, res) {
   // ── bench ─────────────────────────────────────────────────────────────────
   let rows = [];
   let benchError = null;
-  try { rows = await loadBench(); } catch (e) { benchError = 'bench unavailable'; }
+  try {
+    const loaded = await benchPromise;
+    if (loaded) rows = loaded; else benchError = 'bench unavailable';
+  } catch (e) { benchError = 'bench unavailable'; }
   const clusters = scoreClusters(rows, sig, raw).slice(0, 5);
   const benchTotal = rows.length;
   const matchedCount = clusters.reduce((n, c) => n + c.count, 0);
@@ -265,7 +265,7 @@ export default async function handler(req, res) {
   let reasons = {};
   if (ai) {
     try {
-      const out = await dsJson(WHY_SYS, JSON.stringify(reasonInput), { maxTokens: 700, temperature: 0.3 });
+      const out = await dsJson(WHY_SYS, JSON.stringify(reasonInput), { maxTokens: 460, temperature: 0.3 });
       reasons = out.reasons || {};
     } catch (e) { reasons = {}; }
   }
