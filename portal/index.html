@@ -502,6 +502,35 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .sc-msg{font-size:12px;margin-top:8px;min-height:14px}
 .sc-msg.ok{color:#1f7a4d}.sc-msg.err{color:#b3261e}
 @media(max-width:560px){.dim{grid-template-columns:88px minmax(0,1fr) 30px}.sc .sc-row{grid-template-columns:1fr 108px}}
+/* ── the candidate file as a document, in the house CV order ────────────────
+   Masthead, identity, four verified facts, then Profile / Experience / Education.
+   Teal and fuchsia are marks only: the top rule on a fact and the confidential line. */
+.cv-mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:11px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cv-mast-l{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cv-mast .markimg{height:18px}
+.cv-mast-r{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.cv-mast-r i{font-style:normal;color:#C108AB;font-weight:700;letter-spacing:.14em}
+.cv-tag{font-size:12.5px;color:var(--muted);margin:3px 0 4px}
+.cv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 4px}
+.cv-stats>div{background:var(--surface-2);border:1px solid var(--line);border-top:2px solid #0E9E97;border-radius:18px;padding:11px 14px;min-width:0}
+.cv-stats span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.cv-stats b{display:block;font-size:14.5px;line-height:1.25;color:#0E9E97;word-break:break-word}
+.cv-part{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.cv-part h3{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:0;letter-spacing:.01em}
+.cv-part .pt{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.cv-p{font-size:13px;line-height:1.66;color:var(--ink-2);margin:0 0 11px;max-width:78ch}
+.cv-p.quiet{color:var(--faint)}
+.cv-gap{margin:2px 0 10px;padding:10px 14px;background:var(--surface-2);border-radius:18px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.cv-read{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--faint);margin:9px 0 0}
+.cv-p3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.cv-p3>div{padding:12px 15px;background:var(--surface-2);border-radius:18px;min-width:0}
+.cv-p3 span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cv-p3 b{display:block;font-size:12.5px;font-weight:600;line-height:1.45;word-break:break-word}
+.cv-p3 em{display:block;font-style:normal;font-size:11.5px;color:var(--faint);margin-top:2px;line-height:1.4}
+.cv-source{font-size:10.5px;color:var(--faint);line-height:1.55;margin:20px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+.cv-sec.internal{margin-top:22px;padding-top:15px;border-top:1px dashed var(--line)}
+.tl li.brk .tl-role{color:var(--muted)}
+@media(max-width:720px){.cv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-p3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -648,7 +677,10 @@ async function login() {
 }
 
 // Bump when the shape of the payload changes, so a browser never renders last week's structure.
-const CACHE_VER = "2026-12-31-intro";
+const CACHE_VER = "2026-12-31-cv";
+// Which candidate file is on screen. A cached payload paints first, the live one lands a moment
+// later — the open file has to follow the better copy, not stay on the thin one.
+let OPEN_ID = null;
 function cacheKey(id) { return "lyc_portal_" + CACHE_VER + "_" + (id || "self"); }
 
 function readCache(id) {
@@ -667,6 +699,7 @@ function writeCache(id, d) {
 
 function applyData(d) {
   S.data = d;
+  if (OPEN_ID && document.querySelector("#drawer.open")) setTimeout(() => { if (allCands().some((x) => x.id === OPEN_ID)) openDossier(OPEN_ID); }, 0);
   S.clients = d.clients || S.clients;
   const ms = d.mandates || [];
   if (isAdmin() && !S.clientId) S.mandateId = null;
@@ -1291,9 +1324,82 @@ function wireScore(c) {
   };
 }
 
+// The candidate file, built as the document a client is used to receiving from LYC: masthead,
+// identity, four verified facts, then Part 1 Profile in two paragraphs, Part 2 Professional
+// Experience in reverse order, Part 3 Education, Languages and Systems, and the source note.
+// Nothing here is copied from the candidate's own profile copy; gaps are marked, never filled.
+function cvDocument(c) {
+  const cv = c.cv || {};
+  const list = Array.isArray(c.experience) ? c.experience : [];
+  const dims = c.dims && typeof c.dims === "object" ? Object.entries(c.dims) : [];
+  const edu = Array.isArray(c.education) ? c.education : [];
+  const langs = (Array.isArray(c.languages) ? c.languages : []).filter(Boolean);
+  const certs = (Array.isArray(c.certs) ? c.certs : []).filter(Boolean);
+  const skills = (Array.isArray(c.skills) ? c.skills : []).filter(Boolean);
+  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Hong_Kong" });
+  const surname = String(c.name || "").trim().split(/\s+/).pop() || "";
+  const hasBullets = list.some((r) => r.bullets && r.bullets.length);
+  const stats = (Array.isArray(cv.stats) ? cv.stats : []).map((s) =>
+    `<div><span>${esc(s.label)}</span><b>${esc(s.value)}</b></div>`).join("");
+
+  return `<div class="cv">
+    <div class="cv-mast">
+      <div class="cv-mast-l"><img src="assets/lyc-mark.png" class="markimg" alt="" decoding="async"><span>Candidate profile</span></div>
+      <div class="cv-mast-r"><i>Confidential</i><span>${esc(today)}</span><span>${esc(surname.toUpperCase())}</span></div>
+    </div>
+
+    <h2>${esc(c.name || "Profile")}</h2>
+    <div class="cv-sub">${esc(c.headline || "Profile in preparation")}</div>
+    ${cv.tagline ? `<div class="cv-tag">${esc(cv.tagline)}</div>` : ""}
+
+    ${c.confirmed === false ? `<div class="cv-nc"><b>Draft profile — not yet confirmed with the candidate</b>
+      ${c.missing && c.missing.length ? "We hold " + esc(c.missing.join(" and ")) + " only. " : ""}The record as it stands; the full history is completed and confirmed with the candidate before any interview.</div>` : ""}
+
+    ${stats ? `<div class="cv-stats">${stats}</div>` : ""}
+
+    ${(cv.profile && cv.profile.length) ? `<div class="cv-part"><h3>Profile</h3><span class="pt">Part 1</span></div>
+      ${cv.profile.map((p) => `<p class="cv-p">${esc(p)}</p>`).join("")}` : ""}
+
+    <div class="cv-part"><h3>Professional experience</h3><span class="pt">Part 2</span></div>
+    ${list.length ? `<ol class="tl">${list.map((r) => `<li class="${r.now ? "now" : ""}${/^(sabbatical|career break|parental leave|gap year)$/i.test(String(r.role || "").trim()) ? " brk" : ""}">
+        <div class="tl-when">${esc(r.span || "")}${r.years ? ` · ${esc(r.years)} yr${r.years == 1 ? "" : "s"}` : ""}</div>
+        <div class="tl-role">${esc(/^(sabbatical|career break|parental leave|gap year)$/i.test(String(r.role || "").trim()) ? "Career break" : (r.role || "—"))}</div>
+        <div class="tl-org">${esc(/^(sabbatical|career break|parental leave|gap year)$/i.test(String(r.role || "").trim()) ? "" : (r.org || ""))}</div>
+        ${r.bullets && r.bullets.length ? `<ul>${r.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+      </li>`).join("")}</ol>` : `<p class="cv-p quiet">No employment history is on this record yet.</p>`}
+    ${list.length && !hasBullets ? `<p class="cv-gap">Evidence to confirm — the source record carries employer, title and dates only. No role-level achievements are stated, so none are written.</p>` : ""}
+    ${c.tenure && c.tenure.read ? `<p class="cv-read">Tenure read: ${esc(String(c.tenure.read).toLowerCase())}${c.tenure.avg ? " — " + esc(c.tenure.avg) + " yrs average across " + esc(c.tenure.roles) + " roles" : ""}.</p>` : ""}
+
+    <div class="cv-part"><h3>Education, languages and systems</h3><span class="pt">Part 3</span></div>
+    <div class="cv-p3">
+      <div><span>Education</span>${edu.length ? edu.map((e) => `<b>${esc(e.school || "")}</b><em>${esc([e.degree, e.span].filter(Boolean).join(" · "))}</em>`).join("") : `<em>Not stated on the record.</em>`}</div>
+      <div><span>Languages</span>${langs.length ? `<b>${esc(langs.join(" · "))}</b>` : `<em>Not stated on the record.</em>`}</div>
+      <div><span>Certifications</span>${certs.length ? `<b>${esc(certs.slice(0, 6).join(" · "))}</b>` : `<em>Not stated on the record.</em>`}</div>
+      <div><span>Systems and skills</span>${skills.length ? `<b>${esc(skills.slice(0, 10).join(" · "))}</b>` : `<em>Not stated on the record.</em>`}</div>
+    </div>
+
+    <p class="cv-source">${esc(cv.source || "Prepared by LYC Partners from the candidate's own record. Figures are self-reported and have not been independently audited. Contact details and compensation are withheld until introduction.")}</p>
+
+    ${isStaffOnly() ? `<div class="cv-sec internal">
+      <div class="cv-h">Internal read <span class="byline">not on the client copy</span></div>
+      <div class="cv-facts">
+        <div><span>Tenure</span><b>${c.tenure && c.tenure.avg ? esc(c.tenure.avg) + " yrs avg across " + esc(c.tenure.roles) + " roles" : "—"}</b></div>
+        <div><span>Read</span><b>${esc((c.tenure && c.tenure.read) || "—")}</b></div>
+        <div><span>Current comp</span><b>${esc((c.comp && c.comp.current) || "not stated")}</b></div>
+        <div><span>Expected</span><b>${esc((c.comp && c.comp.expected) || "not stated")}</b></div>
+        <div><span>Record confidence</span><b>${c.confidence == null ? "—" : esc(c.confidence) + "%"}</b></div>
+      </div>
+      ${dims.length ? `<div class="dims" style="margin-top:12px">${dims.map(([k, v]) => `<div class="dim"><span>${esc(k)}</span><span class="bar"><i data-w="${Math.max(0, Math.min(100, Number(v) || 0))}"></i></span><span class="v">${esc(Math.round(v))}</span></div>`).join("")}</div>` : ""}
+      ${fitBlock(c)}
+    </div>` : ""}
+  </div>`;
+}
+
 function openDossier(id) {
   const c = allCands().find((x) => x.id === id);
   if (!c) return;
+  OPEN_ID = id;
+  const keepScroll = (document.querySelector("#d-body") || {}).scrollTop || 0;
   $("#d-title").textContent = c.name || "Profile";
   const dims = c.dims && typeof c.dims === "object" ? Object.entries(c.dims) : [];
   const blocks = [c.headline, c.summary, c.years, c.location, c.career, c.cv_url].filter(Boolean).length;
@@ -1312,81 +1418,13 @@ function openDossier(id) {
       </div>
     </div>
 
-    <div class="cv">
-      <h2>${esc(c.name || "Profile")}</h2>
-      <div class="cv-sub">${esc(c.headline || "Profile in preparation")}</div>
-      <div class="cv-meta">
-        ${c.company ? `<span class="pill gray">${esc(c.company)}</span>` : ""}
-        ${c.location ? `<span class="pill gray">${esc(c.location)}</span>` : ""}
-        ${c.years ? `<span class="pill gray">${esc(c.years)} yrs</span>` : ""}
-        ${c.linkedin_url ? `<a class="pill gray" href="${esc(c.linkedin_url)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
-      </div>
-
-      <div class="cv-glance">
-        <div><span>In market</span><b>${c.years ? esc(c.years) + " yrs" : "—"}</b></div>
-        <div><span>Roles on record</span><b>${(c.experience && c.experience.length) || "—"}</b></div>
-        <div><span>Average tenure</span><b>${c.tenure && c.tenure.avg ? esc(c.tenure.avg) + " yrs" : "—"}</b></div>
-        <div><span>Now</span><b>${esc(c.company || "—")}</b></div>
-      </div>
-
-      ${fitBlock(c)}
-
-      ${c.confirmed === false ? `<div class="cv-nc"><b style="display:block;font-weight:600;margin-bottom:2px">Draft profile — not yet confirmed with the candidate</b>
-        ${c.missing && c.missing.length ? "We hold " + esc(c.missing.join(" and ")) + " only — this is the record as it stands. " : ""}The full history is completed and confirmed with the candidate before any interview.</div>` : ""}
-
-      ${introSection(c)}
-
-      ${(c.experience && c.experience.length) ? `<div class="cv-sec">
-        <div class="cv-h">Career path${c.tenure && c.tenure.read ? " · " + esc(c.tenure.read) : ""}</div>
-        <ol class="tl">
-          ${c.experience.map((r) => `<li class="${r.now ? "now" : ""}">
-            <div class="tl-when">${esc(r.span || "")}${r.years ? ` · ${esc(r.years)} yr${r.years == 1 ? "" : "s"}` : ""}</div>
-            <div class="tl-role">${esc(r.role || "—")}</div>
-            <div class="tl-org">${esc(r.org || "")}</div>
-            ${r.bullets && r.bullets.length ? `<ul>${r.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
-          </li>`).join("")}
-        </ol>
-        ${c.tenure && c.tenure.avg && c.tenure.avg < 1.8 ? `<div class="tl-note">Shortest average tenure on record — worth asking why he moves.</div>` : ""}
-      </div>` : `<div class="cv-sec"><div class="cv-h">Career path</div>
-        <div class="cv-body" style="color:var(--faint)">Role history is not on this record yet. We hold the profile and will add the full path before it goes further.</div>
-      </div>`}
-
-      ${(c.education && c.education.length) ? `<div class="cv-sec"><div class="cv-h">Education</div>
-        <div class="tl" style="padding-left:0">
-        ${c.education.map((e) => `<div class="cv-role"><div class="r1">${esc(e.school || "")}</div><div class="r2">${esc([e.degree, e.span].filter(Boolean).join(" · "))}</div></div>`).join("")}
-        </div>
-      </div>` : ""}
-
-      ${(c.certs && c.certs.length) ? `<div class="cv-sec"><div class="cv-h">Certifications</div><div class="cv-body">${esc(c.certs.join(" · "))}</div></div>` : ""}
-
-      ${(c.languages && c.languages.length) ? `<div class="cv-sec"><div class="cv-h">Languages</div><div class="cv-body">${esc(c.languages.join(" · "))}</div></div>` : ""}
-
-      ${(c.skills && c.skills.length) ? `<div class="cv-sec"><div class="cv-h">Skills</div><div class="cv-chips">${c.skills.slice(0, 10).map((k) => `<span class="chip">${esc(k)}</span>`).join("")}</div></div>` : ""}
-
-      ${dims.length ? (isStaffOnly()
-        ? `<div class="cv-sec"><div class="cv-h">Assessment · how the search read them</div>
-            <div class="dims">${dims.map(([k, v]) => `<div class="dim"><span>${esc(k)}</span><span class="bar"><i data-w="${Math.max(0, Math.min(100, Number(v) || 0))}"></i></span><span class="v">${esc(Math.round(v))}</span></div>`).join("")}</div>
-          </div>`
-        : `<div class="cv-sec"><div class="cv-h">Strengths</div>
-            <div class="cv-shapes">${dims.slice(0, 4).map(([, v]) => `<i style="height:${Math.max(4, Math.round((Number(v) || 0) / 100 * 22))}px"></i>`).join("")}</div>
-          </div>`) : ""}
-
-      ${isStaffOnly() ? `<div class="cv-sec"><div class="cv-h">Internal read</div>
-        <div class="cv-facts">
-          <div><span>Tenure</span><b>${c.tenure && c.tenure.avg ? esc(c.tenure.avg) + " yrs avg across " + esc(c.tenure.roles) + " roles" : "—"}</b></div>
-          <div><span>Read</span><b>${esc((c.tenure && c.tenure.read) || "—")}</b></div>
-          <div><span>Current comp</span><b>${esc((c.comp && c.comp.current) || "not stated")}</b></div>
-          <div><span>Expected</span><b>${esc((c.comp && c.comp.expected) || "not stated")}</b></div>
-          <div><span>Record confidence</span><b>${c.confidence == null ? "—" : esc(c.confidence) + "%"}</b></div>
-        </div>
-      </div>` : ""}
+    ${cvDocument(c)}
 
       <div class="cv-actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
         <button class="btn primary" id="cv-print">${svg(ICON.doc)}Print / save as PDF</button>
         ${c.cv_url ? `<a class="btn" href="${esc(c.cv_url)}" target="_blank" rel="noopener">${svg(ICON.doc)}Original CV</a>` : `<span class="btn">${svg(ICON.doc)}Full CV on request</span>`}
         ${c.linkedin_url ? `<a class="btn" href="${esc(c.linkedin_url)}" target="_blank" rel="noopener">${svg(ICON.ext)}LinkedIn</a>` : ""}
       </div>
-      <div class="cv-fine">Prepared by LYC Partners from ${esc(c.name || "the candidate")}'s own record${c.updated ? " · last movement " + esc(fmtDate(c.updated)) : ""}. Compensation and contact details are held back until introduction.</div>
     </div>
 
     <div class="dblock" id="fb-block">
@@ -1430,6 +1468,8 @@ function openDossier(id) {
   }
   const pbtn = $("#cv-print");
   if (pbtn) pbtn.onclick = () => { window.print(); };
+  const body = $("#d-body");
+  if (body && keepScroll) body.scrollTop = keepScroll;
   animate();
 }
 function wireFeedback(c) {
@@ -1489,7 +1529,7 @@ function wireFeedback(c) {
   });
 }
 
-function closeDossier() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
+function closeDossier() { OPEN_ID = null; $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
 
 /* ---------------- boot ---------------- */
 function show(id) { ["s-login", "s-app"].forEach((s) => $("#" + s).classList.toggle("hidden", s !== id)); }

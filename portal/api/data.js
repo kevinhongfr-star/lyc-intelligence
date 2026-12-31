@@ -1,9 +1,15 @@
 const { clients, isStaff, sb, sbAll, sbPage, readSession, json } = require("../lib/portal");
-const { writeIntro } = require("../lib/copy");
+const { writeIntro, writeProfile } = require("../lib/copy");
 // The warm snapshot is optional: it is a fallback for when Supabase is slow, and it is
 // deliberately kept out of the repo, so the function must run without it.
 let SEED = {};
 try { SEED = require("./seed.json"); } catch (e) { SEED = {}; }
+// A build-time snapshot is only usable if the current code wrote it. The 29 December snapshot
+// predates the candidate document, so serving it is exactly what made the first paint look thin:
+// no career history, no written profile. Drop any snapshot that fails the shape test.
+const seedUsable = (d) => !!d && Array.isArray(d.candidates) && d.candidates.length > 0 &&
+  d.candidates.every((c) => c && c.cv && Array.isArray(c.experience));
+Object.keys(SEED).forEach((k) => { if (!seedUsable(SEED[k])) delete SEED[k]; });
 
 const STAGE_LABEL = { Identified: "Probe", MAPPED: "Grid", SWING: "Sweep", DEEP: "Deep", WAVE: "Wave", CLIENT: "Lens", HOLD: "On hold", REJECTED: "Rejected" };
 const STAGE_RANK = { Identified: 0, MAPPED: 1, SWING: 2, DEEP: 3, WAVE: 4, CLIENT: 5 };
@@ -505,6 +511,9 @@ async function build(scope, detailed, staff) {
     // One introduction per person per search: the record supplies the facts, the brief supplies
     // the angle, lib/copy.js supplies the voice.
     c.intro = writeIntro(c, b, { mandate: titleBy.get(c.mandate_id) || "this search" });
+    // The profile the client opens is a document in the house CV shape: two paragraphs of
+    // profile, then experience, education, languages and systems, then the source note.
+    c.cv = writeProfile(c, b, { mandate: titleBy.get(c.mandate_id) || "this search" });
     c.fit_intro = "";
     if (!staff) delete c.raw_summary;
   });
