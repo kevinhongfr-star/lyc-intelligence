@@ -664,7 +664,7 @@ function canRun(){
 function renderGate(){
   var g=document.getElementById('gate'); if(!g)return;
   if(NXM.tier==='program'||weekSessions()<CAP){g.innerHTML='';return;}
-  g.innerHTML='<div class="g"><h3>Three sessions this week, and they are used.</h3><p>Thre is the point of the free tier: enough to know whether this is worth your time, not enough to run a transition on. <b>Unlock the programme</b> and the week stops counting — one programme, ninety days, until you have what you came for.</p><button class="pillbtn" onclick="unlockProgramme()">Unlock this programme · 90 days</button></div>';
+  g.innerHTML='<div class="g"><h3>Three sessions this week, and they are used.</h3><p>That is the point of the free tier: enough to know whether this is worth your time, not enough to run a transition on. <b>Unlock the programme</b> and the week stops counting — one programme, ninety days, until you have what you came for.</p><button class="pillbtn" onclick="unlockProgramme()">Unlock this programme · 90 days</button></div>';
 }
 function unlockProgramme(){
   NXM.tier='program';
