@@ -272,8 +272,10 @@ export default async function handler(req, res) {
 
   const councilOut = (council.length ? council : weakCouncil.slice(0, 3)).map(({ o, hits }) => ({
     id: String(o.id), n: o.n, s: o.s, ctx: o.ctx, p: o.p,
-    matched: hits.filter(h => h.startsWith('problem') || h.startsWith('market') || h.startsWith('sector') || h.startsWith('stage')).slice(0, 3).map(pretty)
-      .concat(hits.filter(h => h.startsWith('function')).slice(0, 2).map(pretty)),
+    matched: hits.filter(h => h.startsWith('problem')).slice(0, 2).map(pretty)
+      .concat(hits.filter(h => h.startsWith('market')).slice(0, 1).map(pretty))
+      .concat(hits.filter(h => h.startsWith('sector')).slice(0, 1).map(pretty))
+      .concat(hits.filter(h => h.startsWith('function')).slice(0, 1).map(pretty)),
     why: reasons['c' + o.id] || (hits.length
       ? `${o.ctx.replace(/^./, c => c.toUpperCase())} — ${hits.slice(0, 3).map(pretty).join(', ')}.`
       : 'No signal matched this record; shown because the bench is thin here.')

@@ -682,7 +682,8 @@ const shorten = (s, n) => {
   s = (s || '').trim();
   if(s.length <= n) return s;
   const cut = s.slice(0, n);
-  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  return stop > 60 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 };
 
 function councilCard(c){
