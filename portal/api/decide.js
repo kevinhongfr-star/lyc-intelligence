@@ -51,6 +51,45 @@ module.exports = async (req, res) => {
   if (!/^[0-9a-f-]{36}$/i.test(mandate) || !/^[0-9a-f-]{36}$/i.test(contact)) {
     return json(res, 400, { error: "which profile, on which search?" });
   }
+  // Scoring is a staff act: it writes the number the pipeline is measured on, and keeps the
+  // per-requirement marks as a scorecard row the next consultant can read.
+  if (action === "score") {
+    const n = Number(body.score);
+    if (!(n >= 0 && n <= 100)) return json(res, 400, { error: "score must be 0-100" });
+    const round = Math.max(0, Math.min(100, Math.round(n)));
+    const band = round >= 75 ? "gold" : round >= 60 ? "silver" : "below";
+    const crit = body.criteria && typeof body.criteria === "object" ? body.criteria : {};
+    const clean = {};
+    Object.keys(crit).slice(0, 8).forEach((k) => {
+      const v = Number(crit[k]);
+      if (v >= 1 && v <= 5) clean[String(k).slice(0, 24)] = Math.round(v);
+    });
+    try {
+      const rows = await send(
+        `candidate_pipeline?mandate_id=eq.${mandate}&contact_id=eq.${contact}`,
+        "PATCH",
+        { score: round, score_band: band, score_version: "portal-scorecard", scored_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+      );
+      try {
+        await send("feedback_records", "POST", [{
+          source_type: "client",
+          source_id: contact,
+          mandate_id: mandate,
+          contact_id: contact,
+          feedback_type: "scorecard",
+          rating: round,
+          summary: note.slice(0, 200),
+          detailed_feedback: { criteria: clean, score: round },
+          received_at: new Date().toISOString(),
+          recorded_by: String(s.role || "lyc")
+        }]);
+      } catch (e) { /* the score is on the pipeline already; the scorecard row is a bonus */ }
+      return json(res, 200, { ok: true, action: "score", score: round, band, moved: Array.isArray(rows) ? rows.length : 0 });
+    } catch (e) {
+      return json(res, 502, { error: String(e.message || e).slice(0, 200) });
+    }
+  }
+
   const stage = STAGE_FOR[action];
   if (!stage) return json(res, 400, { error: "action must be present, hold, reject or interview" });
 

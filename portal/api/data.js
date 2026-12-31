@@ -1,8 +1,5 @@
 const { clients, isStaff, sb, sbAll, sbPage, readSession, json } = require("../lib/portal");
-// The warm snapshot is optional: it is a fallback for when Supabase is slow, and it is
-// deliberately kept out of the repo, so the function must run without it.
-let SEED = {};
-try { SEED = require("./seed.json"); } catch (e) { SEED = {}; }
+const SEED = require("./seed.json");
 
 const STAGE_LABEL = { Identified: "Probe", MAPPED: "Grid", SWING: "Sweep", DEEP: "Deep", WAVE: "Wave", CLIENT: "Lens", HOLD: "On hold", REJECTED: "Rejected" };
 const STAGE_RANK = { Identified: 0, MAPPED: 1, SWING: 2, DEEP: 3, WAVE: 4, CLIENT: 5 };
@@ -11,6 +8,9 @@ const inList = (a) => "(" + a.map((x) => '"' + String(x).replace(/"/g, "") + '"'
 const clean = (t) => String(t || "").replace(/^SWEEP:\s*/i, "").replace(/\s+—.*$/, "").trim();
 
 const CACHE = new Map();
+// Counting pipeline rows is a full table read per mandate. Keep the answer for ten minutes so a
+// second page load does not pay for it again.
+let COUNT_CACHE = { at: 0, map: new Map() };
 const TTL = 30 * 60 * 1000;
 const BOOT = {};
 
@@ -169,6 +169,105 @@ async function withTimeout(p, ms, fallback) {
   try { return await Promise.race([p, guard]); } finally { clearTimeout(t); }
 }
 
+// The brief the search is running against. Everything a client is allowed to see: what the
+// role is, what the must-haves are, and what would rule someone out. Never the fee, never
+// the client's internal scoring.
+function briefOf(m) {
+  const req = m.requirements && typeof m.requirements === "object" ? m.requirements : {};
+  const ideal = m.ideal_profile && typeof m.ideal_profile === "object" ? m.ideal_profile : {};
+  const list = (v) => (Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean) : (typeof v === "string" && v.trim() ? [v.trim()] : []));
+  const jd = String(m.jd_text || m.jd_description || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
+
+  // Most mandates arrived here as a PDF turned into text, with no structured fields. Read the
+  // bullets and the Location line out of the document so the brief is never an empty card.
+  const lines = jd.split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const bullets = lines
+    .filter((x) => /^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/.test(x))
+    .map((x) => x.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, "").trim())
+    .filter((x) => x.length >= 18 && x.length <= 220);
+  const locLine = lines.find((x) => /^location\b/i.test(x)) || "";
+  const where = String(req.location || m.location || (locLine ? locLine.replace(/^location[:\s]*/i, "") : "")).slice(0, 200);
+  let must = list(req.must_have || req.must_haves || req.requirements).slice(0, 10);
+  if (!must.length) must = bullets.slice(0, 8);
+  const cut = (t, n) => {
+    const x = String(t || "").replace(/\s+/g, " ").trim();
+    if (x.length <= n) return x;
+    const piece = x.slice(0, n);
+    const stop = Math.max(piece.lastIndexOf(". "), piece.lastIndexOf("; "));
+    return stop > 60 ? piece.slice(0, stop + 1) : piece.replace(/\s+\S*$/, "") + "…";
+  };
+  const note = cut(m.client_summary, 300) || cut(lines.find((x) => x.length > 90 && !/page \d/i.test(x)), 220);
+  const idealText = String(ideal.ideal || ideal.summary || ideal.profile || "").slice(0, 700);
+
+  // The words this search is actually about. Used to explain why a profile is on the list.
+  const stop = {
+    about: 1, which: 1, their: 1, there: 1, would: 1, these: 1, those: 1, other: 1, under: 1, while: 1,
+    should: 1, within: 1, could: 1, years: 1, year: 1, team: 1, teams: 1, working: 1, work: 1, role: 1,
+    roles: 1, strong: 1, ability: 1, experience: 1, experienced: 1, knowledge: 1, business: 0, company: 1,
+    companies: 1, candidate: 1, successful: 1, requirements: 1, responsibilities: 1, position: 1, please: 1,
+    apply: 1, email: 1, need: 1, must: 1, have: 1, will: 1, with: 1, from: 1, this: 1, that: 1, your: 1,
+    asia: 1, china: 1, market: 1, markets: 1, development: 1, management: 1, manager: 1, director: 1
+  };
+  const freq = new Map();
+  const count = (text, weight) => {
+    String(text || "").toLowerCase().split(/[^a-z&+]{1,}/).forEach((w) => {
+      if (w.length < 5 || stop[w]) return;
+      if (Object.prototype.hasOwnProperty.call(stop, w)) return;
+      freq.set(w, (freq.get(w) || 0) + weight);
+    });
+  };
+  count((must || []).join(" "), 3);
+  count(idealText, 2);
+  count(jd.slice(0, 12000), 1);
+  const kw = Array.from(freq.entries()).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([w]) => w).slice(0, 16);
+
+  return {
+    jd: jd.slice(0, 9000),
+    must: must.slice(0, 10),
+    nice: list(req.nice_to_have || req.nice).slice(0, 6),
+    reject: typeof ideal.reject === "string" ? ideal.reject.slice(0, 600) : list(ideal.reject).join("; ").slice(0, 600),
+    ideal: idealText,
+    where,
+    when: String(req.timeline || "").slice(0, 200),
+    comp: String(m.compensation_range || "").slice(0, 200),
+    targets: list(m.target_companies).slice(0, 10),
+    note,
+    kw
+  };
+}
+
+// Why this person is on the list — written from the record we hold, in plain words, so a client
+// can read the reasoning instead of a number. Two kinds: a reason to look closer, and a flag.
+function fitFor(c, b) {
+  const out = [];
+  if (!b) return out;
+  const roles = (c.roles || []).map((r) => (r.title || "") + " " + (r.company || "") + " " + (r.description || "")).join(" ");
+  const hay = ((c.headline || "") + " " + (c.company || "") + " " + (c.summary || "") + " " + roles + " " + (c.education || [])).toLowerCase();
+
+  const targets = (b.targets || []).filter(Boolean);
+  const hit = targets.find((t) => hay.indexOf(String(t).toLowerCase().split(/[,(]/)[0].trim()) > -1);
+  if (hit) out.push({ k: "plus", t: "Has already worked inside a named target — " + hit });
+
+  // Domain match: which of the words the brief keeps repeating show up in their history.
+  const matched = (b.kw || []).filter((w) => hay.indexOf(w) > -1).slice(0, 3);
+  if (matched.length >= 2) out.push({ k: "plus", t: "Career reads in the same trade as the brief — " + matched.join(", ") });
+  else if (matched.length === 1) out.push({ k: "plus", t: "One clear thread with the brief — " + matched[0] });
+
+  if (c.tenure && c.tenure.avg) {
+    if (c.tenure.avg >= 3) out.push({ k: "plus", t: "Stays put — " + c.tenure.avg + " yrs average across " + c.tenure.roles + " roles" });
+    else if (c.tenure.avg < 1.8) out.push({ k: "watch", t: "Moves often — " + c.tenure.avg + " yrs average across " + c.tenure.roles + " roles. Worth asking why before an interview" });
+  }
+  if (c.years && c.years >= 12) out.push({ k: "plus", t: c.years + " years in the market" });
+
+  const place = String(c.location || "").toLowerCase();
+  const geo = ["malaysia", "singapore", "indonesia", "vietnam", "thailand", "india", "china", "hong kong", "taiwan", "japan", "korea", "philippines"].find((g) => place.indexOf(g) > -1 && String(b.where || "").toLowerCase().indexOf(g) > -1);
+  if (geo) out.push({ k: "plus", t: "Based in " + c.location + " — already inside the patch" });
+  if (c.comp_note) out.push({ k: "plus", t: c.comp_note });
+
+  if (c.confirmed === false) out.push({ k: "watch", t: "Record is still thin — history to be completed and confirmed before an interview" });
+  return out.slice(0, 6);
+}
+
 async function build(scope, detailed, staff) {
   const owner = new Map();
   const ids = [];
@@ -177,19 +276,26 @@ async function build(scope, detailed, staff) {
   const T0 = Date.now();
 
   // Stage 1: mandates + every profile already released to the client (stage CLIENT).
-  const [mrows, clientRows] = await Promise.all([
-    sb(`mandates?select=id,title,location,status,total_candidates,shortlisted_count&id=in.${inList(ids)}`),
+  // One parallel round trip for everything stage 1 needs. The pipeline count used to run after
+  // this block, which added a full Supabase hop to every page load.
+  const countFresh = COUNT_CACHE.at && Date.now() - COUNT_CACHE.at < 10 * 60 * 1000 && ids.every((id) => COUNT_CACHE.map.has(id));
+  const [mrows, clientRows, pcRows] = await Promise.all([
+    sb(`mandates?select=id,title,location,status,total_candidates,shortlisted_count,jd_text,jd_description,requirements,ideal_profile,compensation_range,target_companies,client_summary&id=in.${inList(ids)}`),
     detailed
       ? sb(`candidate_pipeline?select=id,mandate_id,contact_id,stage,score,score_band,updated_at&mandate_id=in.${inList(ids)}&stage=eq.CLIENT&limit=400`).catch(() => [])
-      : Promise.resolve([])
+      : Promise.resolve([]),
+    countFresh ? Promise.resolve(null) : sbAll(`candidate_pipeline?select=mandate_id&mandate_id=in.${inList(ids)}&order=id`, 8).catch(() => null)
   ]);
   // The mandates.total_candidates column is stale for some searches (Pandrol Sales Director reads 0
   // against 379 real pipeline rows). Count the rows we actually hold instead.
-  let pipeCount = new Map();
-  try {
-    const pc = await sbAll(`candidate_pipeline?select=mandate_id&mandate_id=in.${inList(ids)}&order=id`, 8);
-    (Array.isArray(pc) ? pc : []).forEach((r) => pipeCount.set(r.mandate_id, (pipeCount.get(r.mandate_id) || 0) + 1));
-  } catch (e) { pipeCount = null; }
+  let pipeCount = null;
+  if (Array.isArray(pcRows)) {
+    pipeCount = new Map();
+    pcRows.forEach((r) => pipeCount.set(r.mandate_id, (pipeCount.get(r.mandate_id) || 0) + 1));
+    COUNT_CACHE = { at: Date.now(), map: pipeCount };
+  } else if (countFresh) {
+    pipeCount = COUNT_CACHE.map;
+  }
   const t1 = Date.now() - T0;
 
   const rows = Array.isArray(clientRows) ? clientRows : [];
@@ -321,7 +427,8 @@ async function build(scope, detailed, staff) {
         top_score: topScore
       },
       summary: "",
-      target_close: null
+      target_close: null,
+      brief: briefOf(m)
     };
   }).sort((a, b) => b.progress - a.progress);
 
@@ -349,6 +456,9 @@ async function build(scope, detailed, staff) {
     ].filter(Boolean);
     if (!staff) c.comp = null;
   });
+
+  const briefBy = new Map(mandates.map((m) => [m.id, m.brief]));
+  candidates.forEach((c) => { c.fit = fitFor(c, briefBy.get(c.mandate_id)); });
 
   candidates.sort((a, b) => (b.score || 0) - (a.score || 0));
 
@@ -414,11 +524,12 @@ module.exports = async (req, res) => {
   try {
     // A refresh must never outlive the page: if the database is stalled, give the caller what we
     // already hold (cache or build-time snapshot) rather than a request that sits open for a minute.
-    const data = await withTimeout(build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes), 24000, null);
+    const data = await withTimeout(build(scope, key.endsWith(":full") || isStaff(s.role), isStaff(s.role) && !throughClientEyes), 60000, null);
     if (!data) throw new Error("database not responding");
     CACHE.set(key, { at: Date.now(), data });
     return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date().toISOString(), timing: data.timing }, out(data)));
   } catch (e) {
+    if (process.env.PORTAL_DEBUG) console.error("[data] " + String((e && e.stack) || e).slice(0, 600));
     if (hit) return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date(hit.at).toISOString(), cached: true, stale: true }, out(hit.data)));
     if (SEED[key]) return json(res, 200, Object.assign({ clients: clientList, updated_at: new Date().toISOString(), cached: true, stale: true, seed: true }, out(SEED[key])));
     return json(res, 200, { clients: clientList, mandates: [], candidates: [], warmed: false, degraded: String(e.message || e) });
