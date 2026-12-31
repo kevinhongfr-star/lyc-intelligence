@@ -427,8 +427,8 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
   <div class="mark" title="NEXUS 2.0 — LYC Partners">
     <span class="lg">
       <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="#0F1115"/>
-        <path d="M10 22.4V9.6l12 12.8V9.6" stroke="#FBFAF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="var(--ink)"/>
+        <path d="M10 22.4V9.6l12 12.8V9.6" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="10" cy="22.4" r="2.5" fill="#0E9F8E"/>
         <circle cx="22" cy="9.6" r="2.4" fill="#C108AB"/>
       </svg>
