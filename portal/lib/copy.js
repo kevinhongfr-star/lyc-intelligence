@@ -282,4 +282,99 @@ function writeIntro(c, b, ctx) {
   };
 }
 
-module.exports = { writeIntro, settings: S };
+// ── the profile, in the shape the house CV uses ───────────────────────────
+// An LYC profile is a document, not five labels. Part 1 is two paragraphs: what the person
+// runs now and what the record actually shows; then the exposure, languages and location that
+// matter for this search. The parts come from the same facts as the introduction, written as
+// paragraphs rather than notes, so the same record reads as a CV a client can act on.
+function writeProfile(c, b, ctx) {
+  const F = S.frames;
+  const list = (c.experience || []).filter((r) => r && (r.role || r.org));
+  const tenure = c.tenure || {};
+  const years = c.years || null;
+  const place = String(c.location || "").replace(/\s+/g, " ");
+  const mandate = (ctx && ctx.mandate) || "this search";
+  const nowRole = list.find((r) => r.now) || list[0] || null;
+  const org = cleanOrg((nowRole && nowRole.org) || c.company || "");
+  const avg = tenure.avg && list.length > 1 ? tenure.avg : null;
+  const since = nowRole && nowRole.from ? String(Math.floor(nowRole.from)) : "";
+
+  // The numbers the record carries, newest seat first. Nothing is invented to fill a gap.
+  const ach = [];
+  list.forEach((r) => {
+    const sig = signalsFrom([r.role, r.org, (r.bullets || []).join(" ")].join(" "));
+    if (!sig.length) return;
+    ach.push({ org: cleanOrg(r.org) || "the current seat", title: r.role || "a senior seat", phrase: sig.map((s) => s.phrase).join(" and "), n: r.years || 0, now: !!r.now });
+  });
+  ach.sort((a, b2) => (b2.now ? 1 : 0) - (a.now ? 1 : 0) || b2.n - a.n);
+
+  // PARAGRAPH 1 — the seat they hold, the length of the record, and the figures that exist.
+  const p1 = [];
+  if (nowRole && nowRole.role && org) p1.push(sentence(fill(F.nowCurrent, { title: nowRole.role, org }).replace(/^currently /i, "") + (since ? " since " + since : "")));
+  else if (org) p1.push(sentence("In the current seat at " + org));
+  const span = years
+    ? years + " years in the market" + (list.length > 1 ? " across " + roles(list.length) : "")
+    : list.length > 1 ? roles(list.length) + " on the record" : "";
+  if (span) p1.push(sentence(span + (avg ? ", " + avg + " years in each seat on average" : "")));
+  ach.slice(0, 2).forEach((a) => p1.push(sentence(fill(F.achievement, { org: a.org, title: a.title, what: a.phrase }))));
+  if (p1.length === 1 && c.raw_summary) {
+    const sig = signalsFrom(c.raw_summary);
+    if (sig.length) p1.push(sentence(fill(F.achievementFromSummary, { what: sig.map((s) => s.phrase).join(" and ") })));
+  }
+
+  // PARAGRAPH 2 — the search's own subject, then languages, location and where the record stops.
+  const caps = capabilitiesOf(b);
+  const hay = [c.headline, c.company, list.map((r) => r.role + " " + r.org).join(" "), (c.education || []).map((e) => e.school + " " + e.degree).join(" ")].join(" ").toLowerCase();
+  const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const hayN = norm(hay);
+  const matched = caps.filter((cap) => {
+    const entry = S.capabilities.find((x) => x.en === cap);
+    return ((entry && entry.alts) || [cap]).some((alt) => {
+      const a = norm(alt);
+      return a.length >= 4 && hayN.indexOf(a) > -1;
+    });
+  });
+  const targets = (b && b.targets ? b.targets : []).filter(Boolean);
+  const targetHit = targets.find((t) => hay.indexOf(String(t).toLowerCase().split(/[,(]/)[0].trim()) > -1);
+  const subject = caps.length ? caps.slice(0, 2).join(" and ") : "senior leadership";
+
+  const p2 = [];
+  p2.push(fill(F.fit, {
+    mandate,
+    need: subject,
+    answer: matched.length
+      ? fill(F.fitAnswer, { kw: matched.slice(0, 2).join(" and "), n: roles(list.length) })
+      : "The record does not carry that thread yet, so this is a name to test rather than a name to trust."
+  }));
+  if (targetHit) p2.push(fill(F.fitTarget, { first: first(c.name), target: String(targetHit).split(/[,(]/)[0].trim() }));
+  const langs = (c.languages || []).filter(Boolean).slice(0, 4);
+  if (langs.length) p2.push("Speaks " + langs.join(", ") + ".");
+  if (place) p2.push(fill(F.fitGeo, { loc: place }));
+  if (c.confirmed === false) p2.push("Draft: the career history is still being completed and confirmed with the candidate, so this profile is not yet ready for a client introduction.");
+  else if (avg && Number(avg) < 1.8) p2.push("Seats have been held for " + avg + " years on average; the reason for moving is worth testing before an interview.");
+
+  const profile = [sentence(p1.join(" ")), sentence(p2.join(" "))].filter((x) => x && x.length > 30);
+
+  const tagline = [nowRole && nowRole.role, org, place, langs.slice(0, 2).join(" / ")]
+    .filter(Boolean).join(" · ");
+
+  return {
+    version: S.version,
+    tagline,
+    subject,
+    profile,
+    stats: [
+      { label: "In market", value: years ? years + " yrs" : "Not stated" },
+      { label: "Roles on record", value: list.length ? String(list.length) : "Not stated" },
+      { label: "Average tenure", value: avg ? avg + " yrs" : "Not stated" },
+      { label: "Currently", value: org || "Not stated" }
+    ],
+    matched,
+    hasEvidence: ach.length > 0 || (c.raw_summary ? signalsFrom(c.raw_summary).length > 0 : false),
+    source: "Prepared by LYC Partners from " + (c.name || "the candidate") + "'s own record" +
+      (c.confirmed === false ? ", pending interview notes" : " and interview notes where held") +
+      ". Figures are self-reported and have not been independently audited. Contact details and compensation are withheld until introduction."
+  };
+}
+
+module.exports = { writeIntro, writeProfile, settings: S };

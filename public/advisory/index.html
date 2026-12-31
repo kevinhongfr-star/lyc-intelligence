@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>LYC Advisory — Global Executive Advisors on Demand</title>
+<title>GEA — Global Executive Advisors on Demand</title>
 <style>
 :root{
   --paper:#FBFAF8; --ink:#0F1115; --ink2:#4A4842; --mut:#8A8880;
   --line:rgba(15,17,21,.13); --accent:#0E8C86; --teal:#0E8C86; --fuchsia:#C108AB;
-  --magenta:#C108AB; --card:#FFFFFF; --r:12px; --rs:10px; --rp:999px;
+  --magenta:#C108AB; --mark:#C108AB; --card:#FFFFFF; --r:18px; --rs:999px; --rp:999px;
   --serif:'Bitstream Charter',Charter,Georgia,'Times New Roman',serif;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --pad:22px; --nav:64px;
@@ -46,8 +46,8 @@ a{color:inherit;text-decoration:none}
 .nav a.on{color:var(--accent)}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-h1{font-size:34px;line-height:1.14;letter-spacing:-.015em;font-weight:400}
-h2{font-size:26px;line-height:1.2;letter-spacing:-.012em;font-weight:400}
+h1{font-size:38px;line-height:1.02;letter-spacing:-.028em;font-weight:400}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:400}
 h3{font-size:19px;line-height:1.32;font-weight:700;font-family:var(--sans);letter-spacing:-.005em}
 p{color:var(--ink2)}
 .lede{font-size:19px;line-height:1.55;color:var(--ink2)}
@@ -57,8 +57,10 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 
 /* hero */
 .hero{padding:34px 0 40px}
-.hero h1{margin:14px 0 18px}
-.hero .lede{max-width:640px}
+.hero h1{margin:16px 0 14px;font-size:46px;line-height:.98;letter-spacing:-.032em}
+.slogan{font-size:23px;line-height:1.16;letter-spacing:-.02em;font-style:italic;margin:0 0 14px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:999px;background:var(--mark);margin-right:9px;vertical-align:2px;flex:0 0 auto}
+.hero .lede{max-width:600px;font-size:17.5px}
 .btns{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:var(--rs);
   font-family:var(--sans);font-size:15px;letter-spacing:.02em}
@@ -136,7 +138,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .rc .ph.lock svg{width:18px;height:18px;stroke:#9A968C;fill:none;stroke-width:1.6}
 .rc .nm{font-size:19px;line-height:1.3}
 .rc .lo{font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.02em}
-.rc .ft .open{font-size:11.5px;color:var(--fuchsia);white-space:nowrap}
+.rc .ft .open{font-size:11.5px;color:var(--accent);white-space:nowrap;display:flex;align-items:center}
 .tag{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
   border:1px solid rgba(14,140,134,.30);padding:5px 10px;border-radius:var(--rp);white-space:nowrap}
 .open{font-family:var(--sans);font-size:12px;color:var(--ink);display:flex;align-items:center;gap:5px}
@@ -192,7 +194,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .mc .ft .tag{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc .ft .open{flex:0 0 auto;white-space:nowrap}
 .req{background:#fff;border:1px solid var(--line);padding:16px;margin-top:18px}
-.req .btn{margin-top:12px;width:100%;background:var(--fuchsia);border-color:var(--fuchsia);color:#fff}
+.req .btn{margin-top:12px;width:100%;background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .mini{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;display:block}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .how div{background:#fff;border:1px solid var(--line);padding:12px}
@@ -243,7 +245,9 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .tw{padding:18px 0 4px}
 .tw .tn{font-size:44px;line-height:1;letter-spacing:-.03em;margin:8px 0 8px}
 .tw p{font-size:14px;line-height:1.45;color:var(--mut);padding-right:8px}
-@media(min-width:1000px){.tw{padding:24px 0 8px}.tw .tn{font-size:56px}}.statline{display:flex;align-items:flex-end;gap:14px;margin:20px 0 8px}
+@media(min-width:680px){.hero h1{font-size:58px}}
+@media(min-width:1000px){.tw{padding:24px 0 8px}.tw .tn{font-size:56px}.hero h1{font-size:64px}h2{font-size:34px}}
+@media(min-width:1360px){.hero h1{font-size:72px}.slogan{font-size:27px}}.statline{display:flex;align-items:flex-end;gap:14px;margin:20px 0 8px}
 .statline .n{font-size:92px;line-height:.85;letter-spacing:-.04em;color:var(--accent)}
 .statline .t{font-size:15px;line-height:1.35;color:var(--ink2);padding-bottom:8px}
 .prop{height:10px;background:#E9E4DA;position:relative;margin:16px 0 8px;border-radius:var(--rp);overflow:hidden}
@@ -265,7 +269,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .f label{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .f input,.f textarea,.f select{font-family:var(--sans);font-size:16px;padding:13px 14px;border:1px solid var(--line);
   border-radius:var(--rs);background:#fff;color:var(--ink);outline:0;width:100%}
-.f textarea{min-height:96px;resize:vertical;line-height:1.5}
+.f textarea{min-height:96px;resize:vertical;line-height:1.5;border-radius:22px;padding-top:14px;padding-bottom:14px}
 .form .btn{margin-top:6px;margin-bottom:18px}
 .done{margin-top:14px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--accent);display:none}
 .done.on{display:block}
@@ -363,11 +367,12 @@ footer b{color:var(--ink);font-weight:600}
 <main class="view active" id="v-home">
   <div class="wrap">
     <div class="hero">
-      <span class="label">Global executive advisory</span>
-      <h1>Global executive advisors, on demand.</h1>
-      <p class="lede">You have a decision in China or Asia. Twenty-seven Council members have already made it and written down how. <span data-cnt></span> senior operators are on call when you need a person, not a page.</p>
+      <span class="label"><i class="dot"></i>Global executive advisors on demand</span>
+      <h1>Don’t guess.<br>Ask the one who did it.</h1>
+      <p class="slogan">Advisory is a person, not a page.</p>
+      <p class="lede">You have one decision in China or Asia. Twenty-seven operators have already taken it and put their record on the table. <span data-cnt></span> more are on call when you need their number.</p>
       <div class="btns">
-        <a href="#match" class="btn solid">Start with your decision
+        <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Start with your decision
           <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
         <a href="#advisors" class="btn line">Meet the Council</a>
       </div>
@@ -398,7 +403,7 @@ footer b{color:var(--ink);font-weight:600}
     <section>
       <div class="sec-head">
         <span class="label">What comes back</span>
-        <h2>Forty-eight hours later you have three things.</h2>
+        <h2>Forty-eight hours. Three things.</h2>
       </div>
       <div class="res">
         <div class="r"><div class="n">01</div><div>
@@ -417,7 +422,7 @@ footer b{color:var(--ink);font-weight:600}
     <section>
       <div class="sec-head">
         <span class="label">How it happens</span>
-        <h2>From your sentence to their record.</h2>
+        <h2>One sentence in. One record out.</h2>
       </div>
       <div class="tl">
         <div class="t"><div class="h">Hour 0</div><div><h3>You describe the decision</h3><p>Six fields, five minutes. What you are deciding, who is involved, what happens if you get it wrong.</p></div></div>

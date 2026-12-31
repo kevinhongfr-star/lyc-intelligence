@@ -419,6 +419,62 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
   .composer{padding-top:6px;padding-bottom:8px}
 }
 
+
+
+/* =====================================================================
+   Hero — headline, slogan, description. Colour is accent only:
+   dots, hairlines, the rule under the slogan. Never a fill, never text.
+   ===================================================================== */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);font-weight:500}
+.eyebrow .sep{width:4px;height:4px;border-radius:50%;background:var(--mag)}   /* fuchsia dot */
+.intro h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5.8vw,62px);
+  line-height:1.03;letter-spacing:-.032em;margin:16px auto 0;max-width:none}
+.slogan{display:inline-flex;align-items:center;gap:12px;margin:18px 0 16px;
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.slogan .rule{width:30px;height:1px;background:var(--mag);flex:none}         /* fuchsia rule */
+.intro p{max-width:48ch;font-size:13.4px;line-height:1.72;color:var(--muted);margin:0 auto}
+.intro p b{color:var(--ink);font-weight:500}
+@media (max-width:719px){
+  .intro h1{font-size:clamp(32px,9.8vw,42px);max-width:14ch}
+  .intro h1 br{display:none}
+  .slogan{font-size:9.5px;letter-spacing:.16em;gap:9px}
+  .intro p{max-width:40ch}
+}
+
+/* accent purge — ink carries the action, colour only marks */
+.pillbtn,.send,.tab.on,.ladder .st.done .mk,.bar i,.opt.on .mk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.send{background:var(--ink);color:var(--bg)}
+.send:hover{background:var(--ink2);border-color:var(--ink2)}
+.pillbtn:hover{background:var(--ink2);border-color:var(--ink2)}
+.tab.on{background:var(--ink);color:var(--bg)}
+.card.mag{background:var(--panel);border-color:var(--line)}
+.stat .n em{color:var(--ink)}
+.pill.mag{background:transparent;color:var(--ink);border-color:var(--line)}
+.opt.on{background:var(--panel);border-color:var(--ink)}
+.ladder .st.now .mk{border-color:var(--mag);box-shadow:none;border-width:1.5px}  /* one fuchsia hairline */
+#props .pr i,.sq,.dot,.chint .pin,.band .sh i.f{background:var(--ink)}
+.bar i{background:var(--ink)}
+#gate .g{border:1px solid var(--mag)}                                          /* decision marker */
+#gate .g .pillbtn,#gate .pillbtn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.srct i{background:var(--teal)}                                                /* teal dot */
+.wm .ver{color:var(--muted)}
+#props .pr:hover,.chip:hover,.ibtn:hover,.ghost:hover,.copy:hover,.box:focus-within,
+input:focus,select:focus,.opt.on{border-color:var(--ink)}
+.chint{background:transparent;border-color:var(--line);color:var(--ink2)}
+.chint:hover{background:transparent;border-color:var(--ink)}
+.chint .pin{box-shadow:none}
+.libtoggle input{accent-color:var(--ink)}
+
+/* rounder — this is a tool people tap, not a form they fill */
+:root, html[data-theme="light"], html[data-theme="dark"]{--r:20px}
+.box{border-radius:26px}
+.card,#props .pr,#gate .g,.pickup,.modal .sheet{border-radius:20px}
+.mine .body{border-radius:20px 20px 6px 20px}
+.ladder .st .mk{border-radius:50%}
+.ibtn{border-radius:14px}
+.msg .mini,.avbtn{border-radius:50%}
+
 </style>
 </head>
 <body>
@@ -453,8 +509,10 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
 <main class="stage" id="stage">
   <div class="intro" id="intro">
     <span class="orb" id="orbMain"></span>
-    <h1><span id="greet">Good afternoon</span>, Kevin.</h1>
-    <p><b>A senior-level thinking partner, from LYC Partners. Career architecture, board readiness, cross-border roles, interview preparation — and the patterns underneath them. Every answer names where it came from, and the model is included: nothing to install, no key to paste. The panels hold your plan, your reports and your record.</p>
+    <div class="eyebrow"><span id="greet">Good afternoon</span>, Kevin<span class="sep"></span>LYC Partners</div>
+    <h1>Nobody hands you <br>the top job.</h1>
+    <div class="slogan"><span class="rule"></span>For people who decide, not drift</div>
+    <p>NEXUS is a thinking partner for the decisions that arrive without an obvious answer — the role, the board seat, the market you are not sure you are ready for. It remembers what you tell it, it names where its thinking comes from, and it will push back the moment you start to coast.</p>
     <div class="chint" id="chint" onclick="openConnect()"><span class="pin"></span>Connect your model to start — one key, forty seconds. Until then the answers are samples.</div>
   </div>
 

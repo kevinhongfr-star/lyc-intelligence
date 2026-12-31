@@ -106,7 +106,7 @@ module.exports = {
     achievement: "At {org}, as {title}: {what}.",
     achievementFromSummary: "His own profile cites {what}, with no seat attached to the number.",
     achievementNoNumbers: "No numbers are captured for the longest seat — {org}, {n} years as {title}.",
-    fit: "{mandate} needs {need}. {answer}",
+    fit: "What matters for {mandate} is {need}. {answer}",
     fitAnswer: "The record answers with {kw} across {n}.",
     fitTarget: "{first} has already worked inside {target}.",
     fitGeo: "Based in {loc}.",
