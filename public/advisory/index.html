@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LYC Advisory — Global Executive Advisors on Demand</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#0F1115; --ink2:#4A4842; --mut:#8A8880;
+  --line:rgba(15,17,21,.13); --accent:#A32035; --card:#FFFFFF;
+  --serif:'Bitstream Charter',Charter,Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --pad:22px; --nav:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;
+  padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.sans{font-family:var(--sans)}
+.label{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.accent{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+.view{display:none}
+.view.active{display:block}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(251,250,247,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.top .bar{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+  height:58px;padding:0 var(--pad)}
+.top img{height:18px}
+.topnav{display:none}
+.toptag{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(251,250,247,.97);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+.nav .in{display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav);max-width:760px;margin:0 auto}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-family:var(--sans);font-size:10px;letter-spacing:.06em;color:var(--mut)}
+.nav a.on{color:var(--accent)}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+h1{font-size:34px;line-height:1.14;letter-spacing:-.015em;font-weight:400}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.012em;font-weight:400}
+h3{font-size:19px;line-height:1.32;font-weight:700;font-family:var(--sans);letter-spacing:-.005em}
+p{color:var(--ink2)}
+.lede{font-size:19px;line-height:1.55;color:var(--ink2)}
+section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+.sec-head{margin-bottom:22px}
+.sec-head .label{margin-bottom:10px;display:block}
+
+/* hero */
+.hero{padding:34px 0 40px}
+.hero h1{margin:14px 0 18px}
+.hero .lede{max-width:640px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:2px;
+  font-family:var(--sans);font-size:15px;letter-spacing:.02em}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.line{border:1px solid var(--ink)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* scenario cards */
+.scen{display:flex;flex-direction:column;gap:10px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 16px 14px;
+  display:flex;flex-direction:column;gap:12px;transition:transform .18s ease,box-shadow .18s ease}
+.sc:active{transform:scale(.99)}
+.sc .q{font-size:19px;line-height:1.32}
+.sc .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--sans);
+  font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.sc .meta>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.sc .meta .go{color:var(--accent);display:flex;align-items:center;gap:6px}
+.sc .meta .go svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+/* result blocks */
+.res{display:flex;flex-direction:column;gap:0}
+.r{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:14px}
+.r:last-child{border-bottom:0}
+.r .n{font-family:var(--sans);font-size:11px;color:var(--accent);letter-spacing:.1em;padding-top:5px}
+.r h3{margin-bottom:6px}
+.r p{font-size:16.5px;line-height:1.55}
+.note{margin-top:16px;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--mut)}
+
+/* timeline */
+.tl{position:relative;margin-top:8px}
+.tl .t{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .t:last-child{border-bottom:0}
+.tl .h{font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--accent);padding-top:3px}
+.tl h3{margin-bottom:5px}
+.tl p{font-size:16px;line-height:1.5}
+
+/* safety */
+.three{display:flex;flex-direction:column;gap:14px}
+.three div{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:16.5px;line-height:1.5}
+.three b{font-family:var(--sans);font-size:15px;display:block;margin-bottom:2px}
+
+/* advisors */
+.seg{display:flex;gap:8px;margin:18px 0 4px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:3px;
+  font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button b{font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg button.on b{color:rgba(251,250,247,.62)}
+.toolbar{position:sticky;top:58px;z-index:30;background:var(--paper);padding:14px 0 10px}
+.search{display:flex;align-items:center;gap:10px;height:46px;border:1px solid var(--line);border-radius:3px;
+  padding:0 14px;background:#fff}
+.search svg{width:17px;height:17px;stroke:var(--mut);fill:none;stroke-width:1.8}
+.search input{flex:1;border:0;outline:0;font-family:var(--sans);font-size:15px;background:transparent;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 2px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--sans);font-size:12.5px;letter-spacing:.03em;padding:8px 13px;border-radius:2px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .c{color:var(--mut);margin-left:6px}
+.chip.on .c{color:rgba(251,250,247,.6)}
+.count{font-family:var(--sans);font-size:11.5px;color:var(--mut);letter-spacing:.06em;padding:10px 0 4px}
+
+.list{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.ac .ph{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px;background:#EAE6DE;
+  display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:15px;color:#8A8880}
+.ac .bd{flex:1;min-width:0}
+.ac .nm{font-size:19px;line-height:1.25;margin-bottom:3px}
+.ac .sub{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--mut);margin-bottom:8px}
+.ac .sit{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--ink2);margin-bottom:10px}
+.ac .ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rc .ph{background:#F2EEE6;color:#9A968C;font-size:14px}
+.rc .ph.lock svg{width:18px;height:18px;stroke:#9A968C;fill:none;stroke-width:1.6}
+.rc .nm{font-size:19px;line-height:1.3}
+.rc .lo{font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.02em}
+.rc .ft .open{font-size:11.5px;color:var(--accent);white-space:nowrap}
+.tag{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+  border:1px solid rgba(163,32,53,.28);padding:4px 8px;border-radius:2px;white-space:nowrap}
+.open{font-family:var(--sans);font-size:12px;color:var(--ink);display:flex;align-items:center;gap:5px}
+.open svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+/* detail sheet */
+.sheet{position:fixed;inset:0;z-index:80;background:var(--paper);display:none;overflow-y:auto;
+  -webkit-overflow-scrolling:touch}
+.sheet.on{display:block}
+.sheet .sd{max-width:760px;margin:0 auto;padding:0 var(--pad) 60px}
+.sheet .sh{position:sticky;top:0;background:rgba(251,250,247,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;height:56px;margin-bottom:22px}
+.sheet .sh button{background:0;border:0;display:flex;align-items:center;gap:8px;font-family:var(--sans);
+  font-size:14px;color:var(--ink)}
+.sheet .sh svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.who img,.who .mg{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 64px;background:#EAE6DE;
+  display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:18px;color:#8A8880}
+.who .t{font-size:22px;line-height:1.2}
+.who .s{font-family:var(--sans);font-size:13px;color:var(--mut);margin-top:3px}
+.blk{margin-top:22px}
+.blk .label{display:block;margin-bottom:8px}
+.blk p{font-size:17px;line-height:1.62}
+.blk.did p{color:var(--ink)}
+.quote{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin:26px 0}
+.quote q{font-size:23px;line-height:1.42;font-style:italic;color:var(--ink);display:block}
+.quote .at{display:block;margin-top:12px;font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mut)}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+
+/* issue */
+.cover{padding:36px 0 32px}
+.cover .big{font-size:58px;line-height:.98;letter-spacing:-.03em;margin:16px 0 18px}
+.cover .sub{font-size:19px;color:var(--ink2);max-width:520px}
+.cover .stamp{display:inline-flex;gap:10px;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);border:1px solid rgba(163,32,53,.3);padding:6px 10px;border-radius:2px}
+.toc{margin-top:26px;border-top:2px solid var(--ink)}
+.toc a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;
+  border-bottom:1px solid var(--line);font-size:16px}
+.toc a span:last-child{font-family:var(--sans);font-size:11px;color:var(--mut);max-width:48%;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feature{padding:36px 0;scroll-margin-top:70px}
+.feature .kicker{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.feature h2{margin-bottom:14px}
+.feature p{font-size:17.5px;line-height:1.62;margin-bottom:14px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line)}
+.tw{padding:18px 0 4px}
+.tw .tn{font-size:44px;line-height:1;letter-spacing:-.03em;margin:8px 0 8px}
+.tw p{font-size:14px;line-height:1.45;color:var(--mut);padding-right:8px}
+@media(min-width:900px){.tw{padding:24px 0 8px}.tw .tn{font-size:56px}}
+.statline{display:flex;align-items:flex-end;gap:14px;margin:20px 0 8px}
+.statline .n{font-size:92px;line-height:.85;letter-spacing:-.04em;color:var(--accent)}
+.statline .t{font-size:15px;line-height:1.35;color:var(--ink2);padding-bottom:8px}
+.prop{height:12px;background:#E9E4DA;position:relative;margin:16px 0 8px}
+.prop i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:70%}
+.cap{font-family:var(--sans);font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:16px}
+.bars{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:104px 1fr 30px;gap:10px;align-items:center;font-family:var(--sans);font-size:12.5px}
+.bar .tr{height:14px;background:#EFEBE2;position:relative}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.bar .v{text-align:right;color:var(--mut)}
+.quotes{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.qb{border-top:1px solid var(--line);padding-top:16px}
+.qb q{font-size:20px;line-height:1.45;font-style:italic;display:block}
+.qb .at{font-family:var(--sans);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-top:9px}
+
+/* apply */
+.form{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.f input,.f textarea,.f select{font-family:var(--sans);font-size:16px;padding:13px 14px;border:1px solid var(--line);
+  border-radius:3px;background:#fff;color:var(--ink);outline:0;width:100%}
+.f textarea{min-height:96px;resize:vertical;line-height:1.5}
+.form .btn{margin-top:6px;margin-bottom:18px}
+.done{margin-top:14px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--accent);display:none}
+.done.on{display:block}
+footer{padding:34px 0 20px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12px;line-height:1.7;color:var(--mut)}
+footer b{color:var(--ink);font-weight:600}
+
+@media(min-width:900px){
+  body{padding-bottom:0}
+  .toptag{display:none}
+  .topnav{display:flex;gap:28px;font-family:var(--sans);font-size:13px;letter-spacing:.03em;color:var(--ink2)}
+  .topnav a.on{color:var(--accent)}
+  .wrap{max-width:880px}
+  h2{font-size:30px}
+  .nav{display:none}
+  .top .bar{height:66px}
+  .top img{height:20px}
+  h1{font-size:46px}
+  .hero{padding:56px 0 52px}
+  .btns{flex-direction:row}
+  .btns .btn{padding:0 26px}
+  .scen{grid-template-columns:1fr 1fr;display:grid}
+  .ac:hover{border-color:rgba(15,17,21,.28)}
+  section{padding:56px 0}
+  .cover .big{font-size:76px}
+  .ac{padding:20px}
+  .ac .nm{font-size:20px}
+  .ac .ph{width:60px;height:60px;flex:0 0 60px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a href="#home"><img src="img/logo.png" alt="LYC Partners"></a>
+    <nav class="topnav">
+      <a href="#home" data-t="home">Home</a>
+      <a href="#advisors" data-t="advisors">Advisors</a>
+      <a href="#issue" data-t="issue">Issue 01</a>
+      <a href="#apply" data-t="apply">Apply</a>
+    </nav>
+    <span class="toptag">Advisors on demand</span>
+  </div>
+</header>
+
+<!-- HOME -->
+<main class="view active" id="v-home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="label">LYC Advisory</span>
+      <h1>Global executive advisors, on demand.</h1>
+      <p class="lede">You have a decision in China or Asia. Twenty-seven Council members have already made it and written down how. <span data-cnt></span> senior operators are on call when you need a person, not a page.</p>
+      <div class="btns">
+        <a href="#start" class="btn solid">Start with your decision
+          <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+        <a href="#advisors" class="btn line">Meet the Council</a>
+      </div>
+    </div>
+
+    <section class="paths">
+      <div class="tw">
+        <span class="label">On record</span>
+        <div class="tn">27</div>
+        <p>Council members. One decision each, written down, with the number it moved.</p>
+      </div>
+      <div class="tw">
+        <span class="label">On call</span>
+        <div class="tn" data-cnt></div>
+        <p>Senior operators in Greater China. Matched to you when a record is not enough.</p>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="sec-head">
+        <span class="label">Start here</span>
+        <h2>Which of these is your week?</h2>
+        <p class="lede" style="margin-top:10px">Pick the sentence that sounds like the thing you are being asked. We will show you who has been through it.</p>
+      </div>
+      <div class="scen" id="scen"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="label">What comes back</span>
+        <h2>Forty-eight hours later you have three things.</h2>
+      </div>
+      <div class="res">
+        <div class="r"><div class="n">01</div><div>
+          <h3>A written record, six to nine hundred words</h3>
+          <p>The situation as the advisor lived it, the decision they took, the number it moved, and what it cost them personally. We write it with them; they sign it off.</p></div></div>
+        <div class="r"><div class="n">02</div><div>
+          <h3>The question to ask before you commit</h3>
+          <p>One line, specific to your situation, that changes the next meeting. It is the thing they wish someone had asked them.</p></div></div>
+        <div class="r"><div class="n">03</div><div>
+          <h3>A person in the room, if you want one</h3>
+          <p>Advisory, interim or fractional leadership, a board assessment, or a search we run for you. The answer is the start of the work, not the end of it.</p></div></div>
+      </div>
+      <p class="note">Your name is not shown to an advisor until you choose to meet. Nothing you write is quoted to anyone else.</p>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="label">How it happens</span>
+        <h2>From your sentence to their record.</h2>
+      </div>
+      <div class="tl">
+        <div class="t"><div class="h">Hour 0</div><div><h3>You describe the decision</h3><p>Six fields, five minutes. What you are deciding, who is involved, what happens if you get it wrong.</p></div></div>
+        <div class="t"><div class="h">Hour 24</div><div><h3>We match you</h3><p>To a person who ran that decision, verified on a recorded interview — not a sector generalist with a slide deck.</p></div></div>
+        <div class="t"><div class="h">Hour 48</div><div><h3>You read, then we talk</h3><p>The written record, plus forty-five minutes with the advisor if you want it. You choose whether that is the end or the beginning.</p></div></div>
+        <div class="t"><div class="h">After</div><div><h3>Bodies, not just answers</h3><p>Interim leadership, fractional advisory, board assessment, or a confidential search into China and out of it.</p></div></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a href="#apply" class="btn solid">Ask to join</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="label">Why it is safe to use</span>
+        <h2>Three rules we do not bend.</h2>
+      </div>
+      <div class="three">
+        <div><div class="label" style="padding-top:3px">01</div><div><b>No names on the page</b>Advisors appear as records, not profiles. You meet a name only when you ask for one.</div></div>
+        <div><div class="label" style="padding-top:3px">02</div><div><b>No scores</b>We do not grade advisors and we do not grade you. A fit band is a word, not a number, and nobody else sees it.</div></div>
+        <div><div class="label" style="padding-top:3px">03</div><div><b>Records, not opinions</b>Every card is a decision someone actually took, with the number it moved. If we cannot source it, we do not publish it.</div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ADVISORS -->
+<main class="view" id="v-advisors">
+  <div class="wrap">
+    <div class="hero" style="padding-bottom:6px">
+      <span class="label">The bench</span>
+      <h1 style="margin-bottom:10px">Who you can reach.</h1>
+      <p class="lede">Twenty-seven Council members on record. <span data-cnt></span> senior operators on call.</p>
+      <div class="seg" id="seg">
+        <button data-s="council" class="on">Council <b>27</b></button>
+        <button data-s="roster">On call <b data-cnt></b></button>
+      </div>
+    </div>
+    <div class="pane" id="pane-council">
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="A market, a sector, a problem…" autocomplete="off">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+    </div>
+
+    <div class="pane" id="pane-roster" style="display:none">
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+          <input id="rq" type="search" placeholder="A role, a company, a city…" autocomplete="off">
+        </div>
+        <div class="chips scroll" id="rchips"></div>
+      </div>
+      <div class="count" id="rcount"></div>
+      <div class="list" id="rlist"></div>
+      <div class="btns" style="margin:14px 0 10px"><button class="btn line" id="rmore">Load more</button></div>
+      <p class="note">Roles and cities come from the LYC roster. No name is shown until an introduction is agreed, and only to you.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ISSUE -->
+<main class="view" id="v-issue">
+  <div class="wrap">
+    <div class="cover">
+      <span class="stamp">Issue 01 · December 2026</span>
+      <div class="big">The China<br>Question</div>
+      <p class="sub">Twenty-seven operators. One decision each. What it cost them. What they would ask you to ask before you sign.</p>
+      <div class="toc">
+        <a href="#i1"><span>01 — Seventy per cent</span><span>The number after the signature</span></a>
+        <a href="#i2"><span>02 — Where it happened</span><span>Twelve markets, one pattern</span></a>
+        <a href="#i3"><span>03 — What they were deciding</span><span>Five kinds of decision</span></a>
+        <a href="#i4"><span>04 — In their words</span><span>Six lines from the room</span></a>
+      </div>
+    </div>
+
+    <section id="i1" class="feature">
+      <div class="kicker">01 — The number after the signature</div>
+      <h2>Seventy per cent of acquisitions fail after the deal is signed.</h2>
+      <div class="statline"><div class="n">70%</div><div class="t">of acquisitions fail<br>after the deal is signed</div></div>
+      <div class="prop"><i></i></div>
+      <p class="cap">Source: one operator’s record — M&amp;A integration, finance and commercial, China.</p>
+      <p style="margin-top:18px">Not for financial reasons. The spreadsheets close on paper and the two companies keep operating side by side. The people who held the customers leave, and they take the customers with them.</p>
+    </section>
+
+    <section id="i2" class="feature">
+      <div class="kicker">02 — Where it happened</div>
+      <h2>Twelve markets, one pattern.</h2>
+      <p>These are not China stories. They are decisions taken by people running China, leaving China, or competing with it from somewhere else.</p>
+      <div class="bars" id="bars-market"></div>
+      <p class="cap" id="cap-market"></p>
+    </section>
+
+    <section id="i3" class="feature">
+      <div class="kicker">03 — What they were deciding</div>
+      <h2>Five kinds of decision, twenty-seven records.</h2>
+      <p>Every record is tagged by the decision, not by the industry. That is how we match you.</p>
+      <div class="bars" id="bars-type"></div>
+      <p class="cap">One record can carry more than one type of decision.</p>
+    </section>
+
+    <section id="i4" class="feature">
+      <div class="kicker">04 — In their words</div>
+      <h2>Six lines we could not stop thinking about.</h2>
+      <div class="quotes" id="quotes"></div>
+    </section>
+  </div>
+</main>
+
+<!-- APPLY -->
+<main class="view" id="v-apply">
+  <div class="wrap">
+    <div class="hero" style="padding-bottom:10px">
+      <span class="label">Membership</span>
+      <h1 style="margin-bottom:12px">Ask to join.</h1>
+      <p class="lede">Membership opens in groups of twenty. We read every application by hand and reply within two working days.</p>
+    </div>
+    <form class="form" id="applyform" autocomplete="on">
+      <div class="f"><label for="n">Name</label><input id="n" required></div>
+      <div class="f"><label for="c">Company</label><input id="c" required></div>
+      <div class="f"><label for="r">Role</label><input id="r" placeholder="e.g. Regional CEO, CHRO, Board director"></div>
+      <div class="f"><label for="e">Email</label><input id="e" type="email" required></div>
+      <div class="f"><label for="d">The decision in front of you</label><textarea id="d" placeholder="One or two sentences. What are you deciding, and by when?"></textarea></div>
+      <button class="btn solid" type="submit">Send application</button>
+      <div class="done" id="done">Received. We will come back within two working days — from a person, not a sequence.</div>
+    </form>
+    <footer>
+      <b>LYC Advisory</b> — global executive advisors on demand. Twenty-seven operators, twelve markets, one decision each.<br>
+      Hong Kong · lyc-intelligence.app
+    </footer>
+  </div>
+</main>
+
+<!-- DETAIL SHEET -->
+<div class="sheet" id="sheet">
+  <div class="sd">
+    <div class="sh"><button id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Back</button></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="in">
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Home</a>
+    <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c1.2-3.6 3.4-5.2 6-5.2s4.8 1.6 6 5.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 19c.6-2.4 1.8-3.6 3.5-3.6"/></svg>Advisors</a>
+    <a href="#issue" data-tab="issue"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Issue</a>
+    <a href="#apply" data-tab="apply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Apply</a>
+  </div>
+</nav>
+
+<script src="data.js"></script>
+<script src="roster.js"></script>
+<script>
+const A = window.LYC.advisors;
+const TYPE = [['leadership','Leadership'],['governance','Governance'],['team','Team'],['career','Career'],['technical','Technical']];
+const MARKETS = [['China',/china/i],['Hong Kong',/hong kong/i],['Southeast Asia',/southeast asia|singapore|malaysia|indonesia|vietnam|thailand/i],
+ ['Europe',/europe|germany|france|uk|britain|spain|italy|netherlands|portugal|sweden/i],['Japan',/japan/i],['India',/india/i],
+ ['Taiwan',/taiwan/i],['North America',/north america|united states|us\b|canada/i]];
+
+const mk = a => MARKETS.filter(([n,r])=>r.test(a.ctx||'')).map(([n])=>n);
+const has = (a,t)=> (a.tags||[]).includes(t);
+const esc = s => (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const initial = n => n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const avatar = a => a.p && a.p!=='photos/' ? `<img class="ph" src="${a.p}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${initial(a.n)}'}))">`
+                                            : `<div class="ph">${initial(a.n)}</div>`;
+
+/* ---------- scenarios ---------- */
+const SCEN = [
+ {q:'“The management team we bought in China is leaving.”', tag:'governance', label:'M&A integration · China'},
+ {q:'“I am running a market I did not grow up in.”', tag:'career', label:'First two years · cross-border'},
+ {q:'“The regional CEO we hired is not working out.”', tag:'leadership', label:'Hiring and exit · Asia'},
+ {q:'“My board wants a China plan and I have never run one.”', tag:'governance', label:'Board and strategy'},
+ {q:'“My successor bench for 2027 is thin.”', tag:'team', label:'Succession and talent'},
+ {q:'“We are competing with a Chinese company in our own market.”', tag:'technical', label:'Competition and capability'}
+];
+const scen = document.getElementById('scen');
+SCEN.forEach(s=>{
+  const el = document.createElement('a');
+  el.className='sc'; el.href='#advisors';
+  el.innerHTML = `<div class="q">${s.q}</div>
+    <div class="meta"><span>${s.label}</span>
+    <span class="go">Read <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>`;
+  el.addEventListener('click',()=>{ setTimeout(()=>setFilter(s.tag,'',true),0); });
+  scen.appendChild(el);
+});
+
+/* ---------- advisors ---------- */
+let filt='all', query='';
+const chips=document.getElementById('chips'), list=document.getElementById('list'), count=document.getElementById('count');
+function renderChips(){
+  const all=[['all','All',A.length]].concat(TYPE.map(([k,l])=>[k,l,A.filter(a=>has(a,k)).length]));
+  chips.innerHTML = all.map(([k,l,n])=>`<button class="chip ${filt===k?'on':''}" data-k="${k}">${l}<span class="c">${n}</span></button>`).join('');
+  chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setFilter(b.dataset.k,query));
+}
+function setFilter(k,q,scroll){
+  filt=k; if(q!==undefined) query=q;
+  document.getElementById('q').value = query;
+  renderChips(); renderList();
+  if(scroll){ location.hash='#advisors'; document.getElementById('v-advisors').scrollIntoView({block:'start'}); }
+}
+const TCOUNT={}; A.forEach(a=>(a.tags||[]).forEach(t=>TCOUNT[t]=(TCOUNT[t]||0)+1));
+const TAGNAME={team:'Team management',career:'Career',governance:'Governance',leadership:'Leadership',technical:'Technical'};
+const rarest = a => TAGNAME[(a.tags||[]).slice().sort((x,y)=>(TCOUNT[x]||99)-(TCOUNT[y]||99))[0]]||'';
+function matches(a){
+  const t=(a.n+' '+a.s+' '+a.ctx+' '+a.prob).toLowerCase();
+  return (filt==='all'||has(a,filt)) && (!query || t.includes(query.toLowerCase()));
+}
+function renderList(){
+  const rows=A.filter(matches);
+  count.textContent = rows.length+' of '+A.length+' records';
+  list.innerHTML = rows.map(a=>`
+    <a class="ac" href="#a/${a.id}" data-id="${a.id}">
+      ${avatar(a)}
+      <div class="bd">
+        <div class="nm">${esc(a.n)}</div>
+        <div class="sub">${esc(a.s)}</div>
+        <div class="sit">${esc(a.ctx)}</div>
+        <div class="ft"><span class="tag">${rarest(a)}</span>
+          <span class="open">Read the record <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </div></a>`).join('') || `<p class="cap">No record matches that. Try a broader word — China, integration, board.</p>`;
+  list.querySelectorAll('.ac').forEach(el=>el.onclick=e=>{e.preventDefault(); openSheet(el.dataset.id);});
+}
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value; renderList();});
+
+/* ---------- detail ---------- */
+const sheet=document.getElementById('sheet'), body=document.getElementById('sheet-body');
+function openSheet(id){
+  const a=A.find(x=>String(x.id)===String(id)); if(!a) return;
+  body.innerHTML=`
+    <div class="who">
+      ${a.p&&a.p!=='photos/'?`<img src="${a.p}" alt="">`:`<div class="mg">${initial(a.n)}</div>`}
+      <div><div class="t">${esc(a.n)}</div><div class="s">${esc(a.s)}</div></div>
+    </div>
+    <span class="label">The situation</span>
+    <p style="margin-top:6px">${esc(a.ctx)}</p>
+    <div class="blk"><span class="label">The problem</span><p>${esc(a.prob)}</p></div>
+    <div class="blk did"><span class="label">What they did</span><p>${esc(a.did)}</p></div>
+    <div class="quote"><q>${esc(a.qt||'')}</q><span class="at">${esc(a.n)} · Leaders in Motion, ep. ${a.ep}</span></div>
+    <div class="blk"><span class="label">Ask them</span><p>${esc(a.ask)}</p></div>
+    <div class="actions">
+      <a class="btn solid" href="#apply" onclick="document.getElementById('sheet').classList.remove('on')">Ask about a decision like this</a>
+      <a class="btn line" href="${a.link||'#'}" target="_blank" rel="noopener">Listen to the interview</a>
+    </div>
+    <p class="note" style="margin-top:18px">Record drawn from a recorded interview. Published with the advisor’s approval; the name appears here because you opened the record.</p>`;
+  sheet.classList.add('on'); sheet.scrollTop=0; history.pushState({sheet:1},'','#a/'+a.id);
+}
+document.getElementById('back').onclick=()=>history.back();
+window.addEventListener('popstate',()=>{if(sheet.classList.contains('on')){sheet.classList.remove('on');}});
+
+/* ---------- issue ---------- */
+(function issue(){
+  const REGIONS=[['Greater China',/china|shanghai|qingdao|hong kong|taiwan|greater china/i],
+    ['Europe',/europe|germany|france|denmark|italy|switzerland|portugal|spain|netherlands|london|paris|belgium|uk\b|britain|sweden|poland/i],
+    ['Japan & Korea',/japan|korea|tokyo|seoul/i],
+    ['India',/india|mumbai|delhi/i],
+    ['Southeast Asia',/singapore|malaysia|indonesia|vietnam|thailand|philippines|southeast asia|apac/i],
+    ['North America',/canada|toronto|united states|\bus\b|new york/i],
+    ['Middle East',/dubai|uae|saudi|qatar/i],
+    ['Latin America',/brazil|latin america|mexico/i]];
+  const mcount={}; A.forEach(a=>REGIONS.forEach(([n,r])=>{ if(r.test(a.ctx||'')) mcount[n]=(mcount[n]||0)+1; }));
+  const mmax=Math.max(...Object.values(mcount));
+  const nreg=Object.keys(mcount).length;
+  document.getElementById('bars-market').innerHTML = Object.entries(mcount).sort((a,b)=>b[1]-a[1])
+    .map(([m,n])=>`<div class="bar"><span>${m}</span><span class="tr"><i style="width:${n/mmax*100}%"></i></span><span class="v">${n}</span></div>`).join('');
+  document.getElementById('cap-market').textContent = `Records by region named in the situation. ${nreg} regions, ${A.length} records, one pattern.`;
+  document.querySelector('#i2 h2').textContent = nreg+' regions, one pattern.';
+  document.querySelector('.toc a:nth-child(2) span:last-child').textContent = nreg+' regions, one pattern';
+  const tmax=Math.max(...TYPE.map(([k])=>A.filter(a=>has(a,k)).length));
+  document.getElementById('bars-type').innerHTML = TYPE.map(([k,l])=>{
+    const n=A.filter(a=>has(a,k)).length;
+    return `<div class="bar"><span>${l}</span><span class="tr"><i style="width:${n/tmax*100}%;background:${k==='leadership'?'#A32035':'#0F1115'}"></i></span><span class="v">${n}</span></div>`;
+  }).join('');
+
+  const pick=['38','22','23','18','35','31'];
+  document.getElementById('quotes').innerHTML = pick.map(id=>{
+    const a=A.find(x=>String(x.id)===id); if(!a) return '';
+    return `<div class="qb"><q>${esc(a.qt)}</q><div class="at">${esc(a.ctx)} — record ${a.id}</div></div>`;
+  }).join('');
+})();
+
+/* ---------- on call roster (clustered, names withheld) ---------- */
+const R = window.LYC_ROSTER || [];
+const CITIES=['All','Shanghai','Beijing','Shenzhen','Suzhou','Guangzhou','Hangzhou','Hong Kong','Elsewhere in China'];
+let rcity='All', rq='', shown=24;
+const rchips=document.getElementById('rchips'), rlist=document.getElementById('rlist');
+const rcount=document.getElementById('rcount');
+
+const CL = (()=>{
+  const m=new Map();
+  R.forEach(x=>{const k=x.r+'|'+x.c; const e=m.get(k)||{r:x.r,c:x.c,n:0}; e.n++; m.set(k,e);});
+  return [...m.values()].sort((a,b)=> b.n-a.n || a.r.localeCompare(b.r));
+})();
+function renderRChips(){
+  rchips.innerHTML = CITIES.map(c=>{
+    const n = c==='All'?R.length:R.filter(x=>x.c===c).length;
+    if(!n) return '';
+    return `<button class="chip ${rcity===c?'on':''}" data-c="${c}">${c==='All'?'All China':c}<span class="c">${n}</span></button>`;
+  }).join('');
+  rchips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{rcity=b.dataset.c; shown=24; renderRoster();});
+}
+function clusterRows(){
+  const q=rq.toLowerCase();
+  return CL.filter(x=>(rcity==='All'||x.c===rcity) && (!q || (x.r+' '+x.c).toLowerCase().includes(q)));
+}
+function renderRoster(){
+  const rows=clusterRows();
+  const total=rows.reduce((n,x)=>n+x.n,0);
+  rcount.textContent = Math.min(shown,rows.length)+' of '+rows.length+' role clusters · '+total.toLocaleString('en-US')+' operators';
+  rlist.innerHTML = rows.slice(0,shown).map(x=>`
+    <div class="ac rc">
+      <div class="ph lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+      <div class="bd">
+        <div class="nm">${x.r}</div>
+        <div class="sub">${x.c} · ${x.n} on call</div>
+        <div class="ft"><span class="lo">Names on introduction</span>
+          <a class="open" href="#apply">Ask</a></div>
+      </div>
+    </div>`).join('') || '<p class="cap">Nothing matches that. Try a broader word.</p>';
+  document.getElementById('rmore').style.display = rows.length>shown?'flex':'none';
+  renderRChips();
+}
+document.getElementById('rq').addEventListener('input',e=>{rq=e.target.value; shown=24; renderRoster();});
+document.getElementById('rmore').onclick=()=>{shown+=24; renderRoster();};
+renderRChips(); renderRoster();
+
+/* ---------- segmented bench ---------- */
+const seg=document.getElementById('seg');
+seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  const roster = b.dataset.s==='roster';
+  document.getElementById('pane-council').style.display = roster?'none':'block';
+  document.getElementById('pane-roster').style.display = roster?'block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=R.length.toLocaleString('en-US'));
+/* ---------- router ---------- */
+const views=['home','advisors','issue','apply'];
+function route(){
+  const h=(location.hash||'#home').replace('#','');
+  const top=h.split('/')[0];
+  const target = views.includes(top)?top:'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+target));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===target));
+  document.querySelectorAll('.topnav a').forEach(a=>a.classList.toggle('on',a.dataset.t===target));
+  if(top==='a'){ const id=h.split('/')[1]; if(id) openSheet(id); }
+  else if(sheet.classList.contains('on')) sheet.classList.remove('on');
+  if(!h.startsWith('#')) window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderChips(); renderList(); route();
+
+/* ---------- apply ---------- */
+document.getElementById('applyform').addEventListener('submit',e=>{
+  e.preventDefault(); document.getElementById('done').classList.add('on');
+  e.target.querySelector('button').textContent='Sent';
+});
+</script>
+</body>
+</html>
