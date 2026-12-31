@@ -16,7 +16,7 @@
 :root{
   --bg:#FBFAF8; --card:#FFFFFF; --card2:#F6F2F0; --line:#E6E1DE; --line2:#D2CBC7;
   --ink:#0F1115; --ink2:#3A3D44; --muted:#6A6D75; --faint:#9598A0;
-  --mag:#C108AB; --mag2:#A50C8E;
+  --mag:#C108AB; --mag2:#A50C8E; --blue:#3370FF; --blue2:#2A5FD9; --teal:#0E7C7B;
   --sans:'DM Sans',ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --serif:Georgia,'Times New Roman',serif;
@@ -27,35 +27,35 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-::selection{background:#F5CFF0}
+::selection{background:#D9E2FF}
 
 /* shell */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(251,250,248,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar .in{max-width:1180px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:14px}
+.topbar .in{max-width:1240px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;flex:1;min-width:0}
 .wordmark{display:flex;align-items:baseline;white-space:nowrap;position:relative;padding-top:9px}
 .wordmark .sup{position:absolute;left:1px;top:0;font-family:var(--serif);font-style:italic;font-size:10.5px;letter-spacing:.16em;color:var(--ink2);line-height:1;transform:translateY(0)}
 .wordmark .ac{font-size:23px;font-weight:700;letter-spacing:-.035em;line-height:1}
 .wordmark .dot{width:5px;height:5px;border-radius:50%;background:var(--mag);display:inline-block;margin:0 9px 4px}
 .wordmark .by{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink2);line-height:1;letter-spacing:.005em}
-@media(min-width:900px){
+@media(min-width:760px){
   .wordmark{padding-top:12px}
   .wordmark .sup{font-size:13px;letter-spacing:.18em}
   .wordmark .ac{font-size:31px}
   .wordmark .dot{width:6px;height:6px;margin:0 12px 5px}
   .wordmark .by{font-size:18px}
 }
-.desknav{display:none;gap:20px;font-size:13.5px;color:var(--ink2)}
+.desknav{display:none;gap:18px;font-size:13.5px;color:var(--ink2);flex:none}
 .desknav a{padding:6px 0;border-bottom:1px solid transparent}
-.desknav a.on{border-color:var(--ink);color:var(--ink)}
+.desknav a.on{border-color:var(--blue);color:var(--ink)}
 .menubtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;padding:8px 12px;font-size:12.5px;font-weight:600}
 .menubtn span{display:block;width:13px;height:1px;background:var(--ink);box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)}
-@media(min-width:900px){.menubtn{display:none}}
+@media(min-width:760px){.menubtn{display:none}}
 
 .fab{position:fixed;right:16px;bottom:18px;z-index:75;width:52px;height:52px;background:var(--ink);border:1px solid var(--ink);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,17,21,.22)}
 .fab span{display:block;width:17px;height:1.5px;background:#FBF9FB}
-@media(min-width:900px){.fab{display:none}}
-main{max-width:1180px;margin:0 auto;padding:0 0 90px}
+@media(min-width:760px){.fab{display:none}}
+main{max-width:1240px;margin:0 auto;padding:0 0 90px}
 .screen{display:block;padding:22px 16px 8px;scroll-margin-top:78px}
 .screen+.screen{border-top:1px solid var(--line);padding-top:34px;margin-top:26px}
 .screen.on{display:block}
@@ -64,7 +64,7 @@ main{max-width:1180px;margin:0 auto;padding:0 0 90px}
 .st .bar i{transition:width .7s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(min-width:900px){.screen{padding:38px 24px 40px}}
+@media(min-width:760px){.screen{padding:38px 24px 40px}}
 
 /* type */
 .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -111,7 +111,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .ba .b{font-size:13.5px;color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
 .ba .a{font-size:14.5px;color:var(--ink)}
 .ba .arw{display:none}
-.ba .a:before{content:"→ ";font-family:var(--mono);font-size:12px;color:var(--mag2)}
+.ba .a:before{content:"→ ";font-family:var(--mono);font-size:12px;color:var(--blue)}
 
 /* steps */
 .step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -151,7 +151,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font-size:10.5px;letter-spacing:.01em;color:var(--faint)}
 .tab.on{color:var(--ink)}
 .tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-@media(min-width:900px){
+@media(min-width:760px){
   .tabbar{display:none}
   .desknav{display:flex}
   .btn.full{width:auto;min-width:210px}
@@ -186,7 +186,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .faq summary:before{content:"+";font-family:var(--mono);color:var(--muted)}
 .faq[open] summary:before{content:"–"}
 .faq p{margin-top:9px;font-size:14px;color:var(--ink2);padding-left:24px}
-.tagline{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink2);margin-top:18px;padding-left:14px;border-left:2px solid var(--mag)}
+.tagline{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink2);margin-top:18px;padding-left:14px;border-left:2px solid var(--teal)}
 
 /* instruments — HR figures */
 .fig{margin-top:24px;border:1px solid var(--line);background:#fff}
@@ -222,7 +222,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .notes{display:grid;gap:10px;margin-top:16px}
 @media(min-width:760px){.notes{grid-template-columns:repeat(3,1fr)}}
 .note{border:1px solid var(--line);background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px}
-.note .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mag2)}
+.note .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
 .note h4{font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
 .note p{font-size:12.5px;color:var(--muted);line-height:1.5}
 .note .go{margin-top:auto;font-size:11.5px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:9px}
@@ -233,7 +233,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .stat .v{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1}
 .stat .l{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 
-.foot{border-top:1px solid var(--line);margin-top:34px;padding:26px 16px 34px;max-width:1180px;margin-left:auto;margin-right:auto}
+.foot{border-top:1px solid var(--line);margin-top:34px;padding:26px 16px 34px;max-width:1240px;margin-left:auto;margin-right:auto}
 .foot img{height:22px;width:auto;opacity:.9}
 @media(max-width:899px){.foot{padding-bottom:104px}}
 .foot .row{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:space-between;align-items:flex-start}
@@ -286,7 +286,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .nine .b1{background:#F9F7F5}.nine .b2{background:#F0EAE5}.nine .b3{background:#DCD2CB}
 .nine .b4{background:#B3A79F}.nine .b4 .l,.nine .b4 .n{color:#fff}
 .nine .b5{background:#1A1418}.nine .b5 .l,.nine .b5 .n{color:#fff}
-.nine .edge{outline:2px solid var(--mag);outline-offset:-2px}
+.nine .edge{outline:2px solid var(--blue);outline-offset:-2px}
 .axl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
 .bar2{display:flex;height:32px;border:1px solid var(--line);background:#fff;min-width:0}
 .bar2 i{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9.5px;color:#fff;font-style:normal;white-space:nowrap;overflow:hidden}
@@ -324,15 +324,31 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   .scroll:after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none}
 }
 
+
+/* ── china ── */
+.manif{margin-top:22px;border-top:1px solid var(--ink);padding-top:20px}
+.manif .m1{font-family:var(--serif);font-size:clamp(21px,3.4vw,30px);line-height:1.22;letter-spacing:-.01em;color:var(--ink);max-width:36ch}
+.manif .row2{display:grid;gap:14px;margin-top:20px}
+@media(min-width:760px){.manif .row2{grid-template-columns:1fr 1fr;gap:34px}}
+.manif .m2{font-family:var(--serif);font-style:italic;font-size:17.5px;line-height:1.4;color:var(--ink2);padding-left:13px;border-left:2px solid var(--teal)}
+.ladder{display:grid;gap:0;border-left:1px solid var(--line2)}
+.rung{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:14px 0 14px 0;border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:0}
+.rung .n{font-family:var(--mono);font-size:11px;color:var(--faint);padding-left:10px;position:relative}
+.rung .n:before{content:"";position:absolute;left:-4px;top:2px;width:6px;height:6px;background:var(--ink)}
+.rung b{font-size:14.5px;font-weight:600;display:block}
+.rung p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+
 </style>
 </head>
 <body>
 
 <div class="topbar"><div class="in">
   <a class="logo" href="#s-start" aria-label="LYC Academy, by LYC Partners">
-    <span class="wordmark"><span class="sup">LYC</span><span class="ac">Academy</span><span class="dot"></span><span class="by">by LYC Partners</span></span>
+    <span class="wordmark"><span class="sup">LYC</span><span class="ac">Academy</span><span class="dot"></span></span>
   </a>
   <nav class="desknav">
+    <a href="#/china" data-r="china">China</a>
     <a href="#/week" data-r="week">Your week</a>
     <a href="#/change" data-r="change">What changes</a>
     <a href="#/evidence" data-r="evidence">Evidence</a>
@@ -419,6 +435,67 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 </section>
 
+
+<!-- ── CHINA ───────────────────────────────────────────── -->
+<section class="screen" id="s-china">
+  <p class="kick">The China reality</p>
+  <h2>A senior hire in China is two jobs, in two languages, decided by six people in three cities</h2>
+
+  <div class="manif">
+    <p class="m1">A title in China is a translation. 总经理 can mean the whole company or one plant. The CV will not tell you which one you are looking at.</p>
+    <div class="row2">
+      <p class="m2">The market is not short of executives. It is short of executives who can be introduced.</p>
+      <p class="m2">AI made the CV cheap. It did not make judgement cheap.</p>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="hd"><b>Two markets, one job title</b><span class="sm mono">figure 2</span></div>
+    <div class="bd">
+      <div class="scroll">
+      <table class="tab">
+        <tr><th><span class="lf">What is different</span><span class="sf">Test</span></th><th><span class="lf">Mass hiring in China</span><span class="sf">Mass hiring</span></th><th><span class="lf">Executive search in China</span><span class="sf">Executive search</span></th></tr>
+        <tr><td class="d"><span class="lf">The unit of work</span><span class="sf">Unit</span></td><td>The role, and the queue of people who applied</td><td>The market, and the twelve people who did not apply</td></tr>
+        <tr><td class="d"><span class="lf">What is being bought</span><span class="sf">Bought</span></td><td>Throughput at a defensible cost per hire</td><td>A decision a board will still defend in two years</td></tr>
+        <tr><td class="d"><span class="lf">Who signs</span><span class="sf">Signs</span></td><td>The hiring manager, inside one budget</td><td>The committee, over four budgets and two legal entities</td></tr>
+        <tr><td class="d"><span class="lf">The sensitive part</span><span class="sf">Sensitivity</span></td><td>Volume, speed, cost, employer brand</td><td>Face, sponsor, non-compete, state ownership, permits, the internal candidate who is told no</td></tr>
+        <tr><td class="d"><span class="lf">What AI changes</span><span class="sf">AI</span></td><td>Sourcing, screening, scheduling, almost all of it</td><td>Sourcing and preparation, and nothing about trust</td></tr>
+        <tr><td class="d"><span class="lf">How it fails</span><span class="sf">Fails</span></td><td>Slow queue, no-shows, offer turned down on pay</td><td>A shortlist that is not a map, and a committee that says no in month four</td></tr>
+      </table>
+      </div>
+      <p class="swipe">Swipe the table →</p>
+      <p class="fignote">These two jobs get paid differently, staffed differently, and fail differently — and in most HR careers in China the first one is where all the training went. The programme is about the second, in this market, in this decade.</p>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="hd"><b>Local, regional, global — the three rungs</b><span class="sm mono">figure 3</span></div>
+    <div class="bd">
+      <div class="ladder">
+        <div class="rung"><span class="n">1</span><div><b>Runs a function, in one city</b><p>Mandate: deliver a service. Decides: within a budget. Stakeholders: your own boss. Fails on: the next city.</p></div></div>
+        <div class="rung"><span class="n">2</span><div><b>Runs a P&amp;L, across China</b><p>Mandate: a number, not a service. Decides: hiring, pricing, and which provinces to abandon. The first time you carry a result you cannot blame on the market.</p></div></div>
+        <div class="rung"><span class="n">3</span><div><b>Runs China for a global group</b><p>Two reporting lines, two languages, one headcount. The work is translation: explaining China upward, and the group downward, without losing either.</p></div></div>
+        <div class="rung"><span class="n">4</span><div><b>Runs a global line from China</b><p>The rung almost nobody plans for. Your peers are in Munich and Atlanta, your team is in Shenzhen, and the assumption of where the centre is has flipped.</p></div></div>
+      </div>
+      <p class="fignote">A career in China used to stop at rung two. The people now being placed at rung three and four are the reason a search in this market cannot be run on Western assumptions — and the reason the room in module 4 argues about sponsors, not job descriptions.</p>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="hd"><b>Where a China search actually dies</b><span class="sm mono">figure 4</span></div>
+    <div class="bd">
+      <div class="mrow"><div class="lab">Role written for a title, not a scope</div><div class="tk"><i style="width:100%"></i></div><div class="val">30%</div></div>
+      <div class="mrow"><div class="lab">Market mapped to the wrong segment</div><div class="tk"><i style="width:73%"></i></div><div class="val">22%</div></div>
+      <div class="mrow"><div class="lab">No sponsor above the hiring manager</div><div class="tk"><i style="width:60%"></i></div><div class="val">18%</div></div>
+      <div class="mrow"><div class="lab">Band set before the market was read</div><div class="tk"><i class="warn" style="width:53%"></i></div><div class="val">16%</div></div>
+      <div class="mrow"><div class="lab">Candidate never engaged before the offer</div><div class="tk"><i class="warn" style="width:47%"></i></div><div class="val">14%</div></div>
+      <p class="fignote">Our own reading of the searches we have lost or rescued, not an industry survey. The top line is the one you can fix on a Monday: write the scope, not the title.</p>
+    </div>
+  </div>
+
+  <div class="cta"><a class="btn full" href="#s-week">Where you recognise yourself</a><a class="btn ghost full" href="#s-evidence">The evidence</a></div>
+</section>
+
 <!-- ── YOUR WEEK ───────────────────────────────────────── -->
 <section class="screen" id="s-week">
   <p class="kick">Start here</p>
@@ -454,7 +531,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
 
   <div class="fig">
-    <div class="hd"><b>Four approaches, five tests</b><span class="sm mono">figure 2</span></div>
+    <div class="hd"><b>Four approaches, five tests</b><span class="sm mono">figure 5</span></div>
     <div class="bd">
       <p class="swipe">Swipe the table →</p>
       <div class="scroll">
@@ -474,7 +551,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Who decides, at which stage</b><span class="sm mono">figure 3</span></div>
+    <div class="hd"><b>Who decides, at which stage</b><span class="sm mono">figure 6</span></div>
     <div class="bd">
       <p class="swipe">Swipe the table →</p>
       <div class="scroll">
@@ -494,7 +571,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Fourteen weeks, six approvals</b><span class="sm mono">figure 4</span></div>
+    <div class="hd"><b>Fourteen weeks, six approvals</b><span class="sm mono">figure 7</span></div>
     <div class="bd">
       <div class="strip">
         <div class="stg"><span class="w">W1–2</span><div><b>Shape</b><p>Scope, mandate, the three things the person must have done. Signed by the hiring manager and the CHRO.</p></div></div>
@@ -509,7 +586,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>The market, once it has been mapped</b><span class="sm mono">figure 5</span></div>
+    <div class="hd"><b>The market, once it has been mapped</b><span class="sm mono">figure 8</span></div>
     <div class="bd">
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Bubble map of the China executive market">
         <line x1="58" y1="18" x2="58" y2="318" stroke="#E6E1DE"/>
@@ -535,7 +612,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Title against scope</b><span class="sm mono">figure 6</span></div>
+    <div class="hd"><b>Title against scope</b><span class="sm mono">figure 9</span></div>
     <div class="bd">
       <div class="legend" style="margin:0 0 4px"><span><i style="background:#9598A0"></i>what the title says</span><span><i style="background:#1A1418"></i>what they have actually run</span></div>
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart comparing title progression with actual scope held">
@@ -554,7 +631,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>The six questions, and what each is worth</b><span class="sm mono">figure 7</span></div>
+    <div class="hd"><b>The six questions, and what each is worth</b><span class="sm mono">figure 10</span></div>
     <div class="bd">
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 240" role="img" aria-label="Bar chart of assessment weights">
         <g class="ax" font-size="9.5">
@@ -587,7 +664,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>The function you are actually selling into</b><span class="sm mono">figure 8</span></div>
+    <div class="hd"><b>The function you are actually selling into</b><span class="sm mono">figure 11</span></div>
     <div class="bd">
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Organisation chart of a China HR function">
         <g font-size="10.5" font-family="'DM Sans',sans-serif" fill="#0F1115" text-anchor="middle">
@@ -622,7 +699,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 
 
   <div class="fig">
-    <div class="hd"><b>The nine boxes, with people in them</b><span class="sm mono">figure 9</span></div>
+    <div class="hd"><b>The nine boxes, with people in them</b><span class="sm mono">figure 12</span></div>
     <div class="bd">
       <div class="axl"><span>Performance, up the page</span><span>Potential, across →</span></div>
       <div class="scroll"><div class="nine">
@@ -641,7 +718,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Where the week actually goes</b><span class="sm mono">figure 10</span></div>
+    <div class="hd"><b>Where the week actually goes</b><span class="sm mono">figure 13</span></div>
     <div class="bd">
       <p class="sm" style="margin-bottom:6px">Recruitment desk</p>
       <div class="bar2"><i class="h" style="width:10%"></i><i class="d" style="width:45%">screening CVs 45</i><i class="f" style="width:15%"></i><i class="e" style="width:5%"></i><i class="g" style="width:25%">admin 25</i></div>
@@ -654,7 +731,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>The arithmetic of getting it wrong</b><span class="sm mono">figure 11</span></div>
+    <div class="hd"><b>The arithmetic of getting it wrong</b><span class="sm mono">figure 14</span></div>
     <div class="bd">
       <div class="mrow"><div class="lab">Search fee, senior appointment</div><div class="tk"><i style="width:17%"></i></div><div class="val">0.3×</div></div>
       <div class="mrow"><div class="lab">Six months of a vacant seat</div><div class="tk"><i class="warn" style="width:28%"></i></div><div class="val">0.5×</div></div>
@@ -664,7 +741,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Support is front-loaded</b><span class="sm mono">figure 12</span></div>
+    <div class="hd"><b>Support is front-loaded</b><span class="sm mono">figure 15</span></div>
     <div class="bd">
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 260" role="img" aria-label="Curve of teaching hours across a career">
         <line x1="46" y1="16" x2="46" y2="212" stroke="#E6E1DE"/>
@@ -681,7 +758,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>The gap, drawn honestly</b><span class="sm mono">figure 13</span></div>
+    <div class="hd"><b>The gap, drawn honestly</b><span class="sm mono">figure 16</span></div>
     <div class="bd">
       <div class="gap">
         <div class="g"><span>Holding a business argument with a CEO</span><div class="pair"><i class="now" style="width:40%"></i><i style="width:82%"></i></div></div>
@@ -696,7 +773,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Where fourteen weeks go</b><span class="sm mono">figure 14</span></div>
+    <div class="hd"><b>Where fourteen weeks go</b><span class="sm mono">figure 17</span></div>
     <div class="bd">
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 260" role="img" aria-label="Donut chart of the fourteen weeks of a search">
         <g transform="translate(150,130)">
@@ -892,15 +969,16 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
     <p class="sm" style="margin-bottom:14px">Ten chapters. Read in order, or jump to the one you need.</p>
     <nav class="chapters">
       <a href="#s-start"><i>01</i><span><b>The proposition</b><em>From recruiter to strategic partner</em></span></a>
-      <a href="#s-week"><i>02</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
-      <a href="#s-change"><i>03</i><span><b>What changes</b><em>Six things you can do on Monday</em></span></a>
-      <a href="#s-evidence"><i>04</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
-      <a href="#s-how"><i>05</i><span><b>How it is taught</b><em>Ninety minutes, cameras on</em></span></a>
-      <a href="#s-programme"><i>06</i><span><b>The programme</b><em>Five modules, six AI packs</em></span></a>
-      <a href="#s-dates"><i>07</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
-      <a href="#s-fees"><i>08</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
-      <a href="#s-enrol"><i>09</i><span><b>Enrol</b><em>Register for a date</em></span></a>
-      <a href="#s-faq"><i>10</i><span><b>Questions</b><em>And how to reach us</em></span></a>
+      <a href="#s-china"><i>02</i><span><b>The China reality</b><em>Two markets, three rungs, where it dies</em></span></a>
+      <a href="#s-week"><i>03</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
+      <a href="#s-change"><i>04</i><span><b>What changes</b><em>Six things you can do on Monday</em></span></a>
+      <a href="#s-evidence"><i>05</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
+      <a href="#s-how"><i>06</i><span><b>How it is taught</b><em>Ninety minutes, cameras on</em></span></a>
+      <a href="#s-programme"><i>07</i><span><b>The programme</b><em>Five modules, six AI packs</em></span></a>
+      <a href="#s-dates"><i>08</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
+      <a href="#s-fees"><i>09</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
+      <a href="#s-enrol"><i>10</i><span><b>Enrol</b><em>Register for a date</em></span></a>
+      <a href="#s-faq"><i>11</i><span><b>Questions</b><em>And how to reach us</em></span></a>
     </nav>
     <a class="btn full" href="#s-enrol" style="margin-top:16px">Reserve a seat</a>
     <p class="sm" style="margin-top:14px">contact@lyc-partners.ai</p>
@@ -964,7 +1042,7 @@ const PACKS=[
 ];
 
 /* ── routing ── */
-const SCREENS=['start','week','change','evidence','how','programme','dates','fees','enrol','faq'];
+const SCREENS=['start','china','week','change','evidence','how','programme','dates','fees','enrol','faq'];
 function route(){
   const id=(location.hash.replace('#/','')||'start').split('?')[0];
   const target=SCREENS.includes(id)?id:'start';

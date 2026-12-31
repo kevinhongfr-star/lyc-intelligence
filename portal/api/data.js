@@ -1,4 +1,5 @@
 const { clients, isStaff, sb, sbAll, sbPage, readSession, json } = require("../lib/portal");
+const { writeIntro } = require("../lib/copy");
 // The warm snapshot is optional: it is a fallback for when Supabase is slow, and it is
 // deliberately kept out of the repo, so the function must run without it.
 let SEED = {};
@@ -246,6 +247,7 @@ function briefOf(m) {
     comp: String(m.compensation_range || "").slice(0, 200),
     targets: list(m.target_companies).slice(0, 10),
     note,
+    mustText: must.join(" "),
     kw
   };
 }
@@ -263,7 +265,10 @@ function fitFor(c, b) {
   if (hit) out.push({ k: "plus", t: "Has already worked inside a named target — " + hit });
 
   // Domain match: which of the words the brief keeps repeating show up in their history.
-  const matched = (b.kw || []).filter((w) => hay.indexOf(w) > -1).slice(0, 3);
+  // Words that name a place or an org shape, not a capability: they must never be offered to a
+  // client as "the trade this career reads in".
+  const flat = { group: 1, southeast: 1, south: 1, east: 1, west: 1, north: 1, asia: 1, asian: 1, international: 1, global: 1, regional: 1, senior: 1, level: 1, based: 1, large: 1, small: 1, holding: 1, technologies: 1, solutions: 1, services: 1, industries: 1 };
+  const matched = (b.kw || []).filter((w) => !flat[w] && hay.indexOf(w) > -1).slice(0, 3);
   if (matched.length >= 2) out.push({ k: "plus", t: "Career reads in the same trade as the brief — " + matched.join(", ") });
   else if (matched.length === 1) out.push({ k: "plus", t: "One clear thread with the brief — " + matched[0] });
 
@@ -404,7 +409,7 @@ async function build(scope, detailed, staff) {
       contact_id: p.contact_id || null,
       mandate_id: p.mandate_id,
       name: c.name || "Profile",
-      headline: c.headline || c.current_title || "",
+      headline: String(c.headline || c.current_title || "").split(/\s*[|·•]\s*/)[0].trim(),
       company,
       location: [c.city, c.country].filter(Boolean).join(", ") || c.location || "",
       years: yrs,
@@ -413,7 +418,10 @@ async function build(scope, detailed, staff) {
       stage: STAGE_LABEL[p.stage] || p.stage || "",
       thin: !!thin,
       summary_auto: !(c.summary && String(c.summary).trim()),
-      summary: cleanSummary(c.summary) || recapOf({ headline: c.headline || c.current_title, company, location: [c.city, c.country].filter(Boolean).join(", ") || c.location, years: yrs }),
+      // The client never reads the candidate's own profile text. The introduction is written
+      // below, from the record, once the career and tenure are known.
+      summary: "",
+      raw_summary: cleanSummary(c.summary) || "", 
       dims,
       strengths,
       career_list,
@@ -484,16 +492,21 @@ async function build(scope, detailed, staff) {
     c.missing = [
       nRoles ? null : "career history",
       nEdu ? null : "education",
-      c.summary ? null : "profile note"
+      (c.raw_summary || c.summary) ? null : "profile note"
     ].filter(Boolean);
     if (!staff) c.comp = null;
   });
 
   const briefBy = new Map(mandates.map((m) => [m.id, m.brief]));
+  const titleBy = new Map(mandates.map((m) => [m.id, m.title]));
   candidates.forEach((c) => {
     const b = briefBy.get(c.mandate_id);
     c.fit = fitFor(c, b);
-    c.fit_intro = fitIntro(c, b);
+    // One introduction per person per search: the record supplies the facts, the brief supplies
+    // the angle, lib/copy.js supplies the voice.
+    c.intro = writeIntro(c, b, { mandate: titleBy.get(c.mandate_id) || "this search" });
+    c.fit_intro = "";
+    if (!staff) delete c.raw_summary;
   });
 
   candidates.sort((a, b) => (b.score || 0) - (a.score || 0));
