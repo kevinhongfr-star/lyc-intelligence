@@ -16,7 +16,7 @@
 :root{
   --bg:#FBFAF8; --card:#FFFFFF; --card2:#F6F2F0; --line:#E6E1DE; --line2:#D2CBC7;
   --ink:#0F1115; --ink2:#3A3D44; --muted:#6A6D75; --faint:#9598A0;
-  --mag:#C108AB; --mag2:#A50C8E; --blue:#3370FF; --blue2:#2A5FD9; --teal:#0E7C7B;
+  --mag:#C108AB; --mag2:#A50C8E; --teal:#0E7C7B; --teal2:#116665;
   --sans:'DM Sans',ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --serif:Georgia,'Times New Roman',serif;
@@ -27,10 +27,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-::selection{background:#D9E2FF}
+::selection{background:#E6E1DE}
 
 /* shell */
-.topbar{position:sticky;top:0;z-index:60;background:rgba(251,250,248,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{border-bottom:1px solid var(--line);box-shadow:inset 0 3px 0 var(--teal))}
 .topbar .in{max-width:1240px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;flex:1;min-width:0}
 .wordmark{display:flex;align-items:baseline;white-space:nowrap;position:relative;padding-top:9px}
@@ -47,12 +47,12 @@ button{font-family:inherit;cursor:pointer}
 }
 .desknav{display:none;gap:18px;font-size:13.5px;color:var(--ink2);flex:none}
 .desknav a{padding:6px 0;border-bottom:1px solid transparent}
-.desknav a.on{border-color:var(--blue);color:var(--ink)}
-.menubtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;padding:8px 12px;font-size:12.5px;font-weight:600}
+.desknav a.on{border-color:var(--ink);color:var(--ink)}
+.menubtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;padding:8px 13px;font-size:12.5px;font-weight:600;border-radius:var(--rp)}
 .menubtn span{display:block;width:13px;height:1px;background:var(--ink);box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)}
 @media(min-width:760px){.menubtn{display:none}}
 
-.fab{position:fixed;right:16px;bottom:18px;z-index:75;width:52px;height:52px;background:var(--ink);border:1px solid var(--ink);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,17,21,.22)}
+.fab{position:fixed;right:16px;bottom:18px;z-index:75;width:52px;height:52px;background:var(--ink);border:1px solid var(--ink);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 6px 18px rgba(15,17,21,.22)}
 .fab span{display:block;width:17px;height:1.5px;background:#FBF9FB}
 @media(min-width:760px){.fab{display:none}}
 main{max-width:1240px;margin:0 auto;padding:0 0 90px}
@@ -67,9 +67,10 @@ main{max-width:1240px;margin:0 auto;padding:0 0 90px}
 @media(min-width:760px){.screen{padding:38px 24px 40px}}
 
 /* type */
-.kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(31px,7.6vw,54px);line-height:1.03;letter-spacing:-.035em;font-weight:600;margin:12px 0 0}
-h2{font-size:clamp(23px,4.8vw,34px);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:10px 0 0}
+.kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+.kick:before{content:"";flex:none;width:18px;height:2px;background:var(--teal);border-radius:2px}
+h1{font-size:clamp(36px,8vw,62px);line-height:1.0;letter-spacing:-.04em;font-weight:600;margin:14px 0 0}
+h2{font-size:clamp(27px,5vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:10px 0 0;max-width:22ch}
 h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .lede{font-size:16px;line-height:1.55;color:var(--ink2);margin-top:14px;max-width:62ch}
 .mut{color:var(--muted)}
@@ -77,22 +78,22 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .mono{font-family:var(--mono)}
 
 /* blocks */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--ink);color:#FBF9FB;border:1px solid var(--ink);padding:14px 20px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--ink);color:#FBF9FB;border:1px solid var(--ink);padding:14px 22px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;min-height:48px;border-radius:var(--rp)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.full{width:100%}
 .btn:active{transform:translateY(1px)}
 .cta{display:grid;gap:10px;margin-top:22px}
 @media(min-width:640px){.cta{display:flex;flex-wrap:wrap}}
-.card{background:var(--card);border:1px solid var(--line);padding:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:var(--r)}
 .rule{height:1px;background:var(--line);border:0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.chip{border:1px solid var(--line2);background:#fff;padding:6px 10px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono);color:var(--ink2)}
+.chip{border:1px solid var(--line2);background:#fff;padding:6px 11px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono);color:var(--ink2);border-radius:var(--rp)}
 .grid{display:grid;gap:10px;margin-top:20px}
 @media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
 .sechead{margin-bottom:6px}
 
 /* hero */
-.hero-media{position:relative;margin-top:22px;border:1px solid var(--line)}
+.hero-media{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
 .hero-media img{width:100%;height:clamp(210px,52vw,340px);object-fit:cover}
 .hero-media .cap{padding:12px 14px;background:#fff;border-top:1px solid var(--line)}
 .proof{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
@@ -103,7 +104,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .tick.on{border-color:var(--ink);background:#fff}
 .tick.on .box{background:var(--ink);border-color:var(--ink)}
 .tick.on .box:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
-.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;padding:13px 15px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;padding:13px 16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:var(--rp)}
 
 /* before/after rows */
 .ba{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -111,7 +112,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .ba .b{font-size:13.5px;color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
 .ba .a{font-size:14.5px;color:var(--ink)}
 .ba .arw{display:none}
-.ba .a:before{content:"→ ";font-family:var(--mono);font-size:12px;color:var(--blue)}
+.ba .a:before{content:"→ ";font-family:var(--mono);font-size:12px;color:var(--muted)}
 
 /* steps */
 .step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -140,7 +141,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .date .go{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 12px;font-size:12.5px;font-weight:600;min-width:84px}
 
 /* fees */
-.fee{padding:16px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px}
+.fee{padding:16px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px;border-radius:var(--rl)}
 .fee.hi{border-color:#E5C9DE;background:linear-gradient(180deg,#FBF2F8,#fff)}
 .fee .p{font-size:27px;font-weight:600;letter-spacing:-.02em}
 .fee ul{list-style:none;display:grid;gap:7px;font-size:13.5px;color:var(--ink2);margin:4px 0 6px}
@@ -155,7 +156,9 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
   .tabbar{display:none}
   .desknav{display:flex}
   .btn.full{width:auto;min-width:210px}
-  h1{font-size:58px}
+  h1{font-size:50px;line-height:1.02}
+  h2{font-size:36px;max-width:26ch}
+  .slogan p{font-size:34px;max-width:34ch}
   .hero-top{display:grid;grid-template-columns:1.03fr .97fr;gap:44px;align-items:start}
   .hero-top .hero-media{margin-top:6px}
   .hero-media img{height:376px}
@@ -165,11 +168,11 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:80;background:rgba(15,17,21,.4);opacity:0;pointer-events:none;transition:opacity .22s}
 .sheet.on{opacity:1;pointer-events:auto}
-.sheet .panel{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:var(--bg);padding:16px;overflow:auto;transform:translateX(14px);transition:transform .22s}
+.sheet .panel{position:absolute;right:0;top:0;bottom:0;width:min(350px,88vw);background:var(--bg);padding:18px;overflow:auto;transform:translateX(14px);transition:transform .22s;border-radius:22px 0 0 22px;box-shadow:-8px 0 30px rgba(15,17,21,.12)}
 .sheet.on .panel{transform:none}
 .sheet a{display:block;color:inherit}
 .sheet a.btn{color:#FBF9FB;text-align:center}
-.chapters{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.chapters{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .chapters a{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;background:var(--bg);padding:11px 10px}
 .chapters i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--faint);letter-spacing:.08em}
 .chapters b{display:block;font-size:14.5px;font-weight:600}
@@ -189,8 +192,10 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .tagline{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink2);margin-top:18px;padding-left:14px;border-left:2px solid var(--teal)}
 
 /* instruments — HR figures */
-.fig{margin-top:24px;border:1px solid var(--line);background:#fff}
+.fig{margin-top:24px;border:1px solid var(--line);background:#fff;border-radius:var(--rl);overflow:hidden}
 .fig .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.fig .hd b{display:flex;align-items:center;gap:8px}
+.fig .hd b:before{content:"";flex:none;width:3px;height:13px;background:var(--teal);border-radius:2px}
 .fig .hd b{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink2)}
 .fig .bd{padding:16px 14px 18px}
 .funnel{display:grid;gap:8px}
@@ -214,20 +219,20 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 
 .room{display:grid;gap:8px;margin-top:14px}
 @media(min-width:700px){.room{grid-template-columns:1fr 1fr}}
-.person{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);background:#fff}
+.person{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:var(--r)}
 .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
 .person b{display:block;font-size:13.5px;font-weight:600}
 .person p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
 
 .notes{display:grid;gap:10px;margin-top:16px}
 @media(min-width:760px){.notes{grid-template-columns:repeat(3,1fr)}}
-.note{border:1px solid var(--line);background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px}
-.note .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
+.note{border:1px solid var(--line);background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px;border-radius:var(--r)}
+.note .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .note h4{font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
 .note p{font-size:12.5px;color:var(--muted);line-height:1.5}
 .note .go{margin-top:auto;font-size:11.5px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:9px}
 
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px;border-radius:var(--r);overflow:hidden}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:#fff;padding:14px}
 .stat .v{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1}
@@ -249,24 +254,24 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .tab td.n{text-align:center;font-family:var(--mono);font-size:12.5px;width:11%}
 .tab tr.tot td{border-top:1px solid var(--line2);border-bottom:0;font-weight:600}
 .tab tr.tot td.n{font-weight:600}
-.v1{background:#F9F7F5;color:#9A9DA4}
-.v2{background:#EFE9E4;color:#5F6269}
-.v3{background:#D8CEC7;color:#2E3036}
-.v4{background:#B3A79F;color:#fff}
-.v5{background:#1A1418;color:#fff}
+.v1{background:#F6F2F0;color:#ABA49F}
+.v2{background:#D9E7E5;color:#3F5E5C}
+.v3{background:#A5CDCA;color:#123C3A}
+.v4{background:#4A9C98;color:#fff}
+.v5{background:#0E7C7B;color:#fff}
 .tab td.raci{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);width:9%}
 .tab td.raci.a{color:var(--ink);font-weight:600;background:#F2ECEA}
 .tab td.raci.d{color:var(--ink);font-weight:500}
 .chart{width:100%;height:auto;display:block;min-width:440px}
 .ax{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;fill:#9598A0;text-transform:uppercase}
-.bub{fill:#F1EBE7;stroke:#CFC6C0}
+.bub{fill:#F7F3F1;stroke:var(--teal);stroke-width:1.5}
 .bubt{font-size:10.5px;fill:#3A3D44}
 .bubs{font-size:9.5px;fill:#6A6D75}
 .strip{display:grid;gap:0;margin-top:6px;border-left:1px solid var(--line2)}
 .stg{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0 11px 0;border-bottom:1px solid var(--line)}
 .stg:last-child{border-bottom:0}
 .stg .w{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--faint);padding-left:12px;position:relative}
-.stg .w:before{content:"";position:absolute;left:-4px;top:4px;width:5px;height:5px;background:var(--ink)}
+.stg .w:before{content:"";position:absolute;left:-5px;top:4px;width:6px;height:6px;background:var(--teal);border-radius:50%}
 .stg b{font-size:13.5px;font-weight:600}
 .stg p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
 .six{display:grid;gap:10px;margin-top:14px}
@@ -279,22 +284,22 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 
 
 /* ── more instruments ── */
-.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);min-width:520px}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);min-width:520px;border-radius:var(--r);overflow:hidden}
 .nine div{background:#fff;padding:11px 12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
 .nine .n{font-size:23px;font-weight:600;letter-spacing:-.03em;line-height:1}
 .nine .l{font-size:11px;color:var(--muted);line-height:1.35}
 .nine .b1{background:#F9F7F5}.nine .b2{background:#F0EAE5}.nine .b3{background:#DCD2CB}
 .nine .b4{background:#B3A79F}.nine .b4 .l,.nine .b4 .n{color:#fff}
 .nine .b5{background:#1A1418}.nine .b5 .l,.nine .b5 .n{color:#fff}
-.nine .edge{outline:2px solid var(--blue);outline-offset:-2px}
+.nine .edge{outline:2px solid var(--teal);outline-offset:-2px}
 .axl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
-.bar2{display:flex;height:32px;border:1px solid var(--line);background:#fff;min-width:0}
+.bar2{display:flex;height:32px;border:1px solid var(--line);background:#fff;min-width:0;border-radius:8px;overflow:hidden}
 .bar2 i{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9.5px;color:#fff;font-style:normal;white-space:nowrap;overflow:hidden}
 .bar2 i.d{background:#1A1418}.bar2 i.e{background:#5C5459}.bar2 i.f{background:#9A8F94}
 .bar2 i.g{background:#C6BAB5;color:#2A2226}.bar2 i.h{background:#E6DCD7;color:#5C5459}
 .mrow{display:grid;grid-template-columns:190px 1fr 54px;gap:10px;align-items:center;margin-top:9px}
 .mrow .lab{font-size:12px;color:var(--ink2);line-height:1.3}
-.mrow .tk{height:16px;background:#F8F5F3;border:1px solid #E6E1DE;position:relative}
+.mrow .tk{height:14px;background:#F8F5F3;border:1px solid #E6E1DE;position:relative;border-radius:7px;overflow:hidden}
 .mrow .tk i{position:absolute;left:0;top:0;bottom:0;background:#1A1418}
 .mrow .tk i.warn{background:#B3A79F}
 .mrow .val{font-family:var(--mono);font-size:11px;color:var(--ink2);text-align:right}
@@ -302,7 +307,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .gap .g{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
 .gap .g span{font-size:11.5px;color:var(--ink2);line-height:1.3}
 .gap .g .pair{display:grid;gap:3px}
-.gap .g .pair i{display:block;height:9px;background:#1A1418}
+.gap .g .pair i{display:block;height:9px;background:#1A1418;border-radius:5px}
 .gap .g .pair i.now{background:#C6BAB5}
 
 
@@ -335,9 +340,50 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .rung{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:14px 0 14px 0;border-bottom:1px solid var(--line)}
 .rung:last-child{border-bottom:0}
 .rung .n{font-family:var(--mono);font-size:11px;color:var(--faint);padding-left:10px;position:relative}
-.rung .n:before{content:"";position:absolute;left:-4px;top:2px;width:6px;height:6px;background:var(--ink)}
+.rung .n:before{content:"";position:absolute;left:-5px;top:2px;width:8px;height:8px;background:var(--teal);border-radius:50%}
 .rung b{font-size:14.5px;font-weight:600;display:block}
 .rung p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+
+
+/* ── geometry: rounded, not square ── */
+:root{--r:14px;--r2:10px;--r3:6px;--rpill:999px}
+.card,.fig,.note,.person,.fee,.chapters,.hero-media,.manif,.ladder .rung,.sheet .panel{  
+  border-radius:var(--r);
+}
+.card,.fig,.note,.person,.fee,.hero-media{overflow:hidden}
+.btn,.menubtn,.chip,.fab,.fee .p,.seat{border-radius:var(--rpill)}
+.btn{border-radius:var(--rpill)}
+.menubtn{border-radius:var(--rpill)}
+.fab{border-radius:50%}
+.chip{border-radius:var(--rpill)}
+.nine{border-radius:var(--r2);overflow:hidden}
+.bar2,.mrow .tk,.st .bar,.gap .g .pair i,.tab{overflow:hidden}
+.bar2{border-radius:var(--r3)}
+.mrow .tk{border-radius:var(--r3)}
+.st .bar{border-radius:var(--r3)}
+.st .bar i{border-radius:var(--r3) 0 0 var(--r3)}
+.gap .g .pair i{border-radius:var(--rpill)}
+.hero-media img{border-radius:var(--r) var(--r) 0 0}
+.fig .hd{border-radius:var(--r) var(--r) 0 0}
+.sheet .panel{border-radius:var(--r) 0 0 var(--r)}
+.chapters{border-radius:var(--r2);overflow:hidden}
+.chapters a:first-child{border-radius:var(--r2) var(--r2) 0 0}
+.chapters a:last-child{border-radius:0 0 var(--r2) var(--r2)}
+.faq{border-radius:0}
+.date{
+  border-radius:var(--r2)}
+.mod{border-radius:var(--r2)}
+.six .it{border-left:2px solid var(--line2);border-radius:0 var(--r3) var(--r3) 0}
+.tagline{border-radius:0 var(--r3) var(--r3) 0}
+.manif .m2{border-radius:0 var(--r3) var(--r3) 0}
+input,select{border-radius:var(--r3)}
+
+
+/* ── slogan bands ── */
+.slogan{margin:26px 0 6px;padding:22px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.slogan p{font-family:var(--serif);font-size:clamp(24px,4.6vw,40px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);max-width:26ch}
+.slogan p em{font-style:italic;color:var(--ink)}
+.slogan .thin{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
 
 </style>
 </head>
@@ -367,7 +413,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   <div class="hero-top">
   <div class="hero-copy">
   <p class="kick">For HR leaders and recruiters in China</p>
-  <h1>From recruiter to strategic partner.</h1>
+  <h1>You were trained to fill a seat.<br>You are now asked to pick a leader.</h1>
   <p class="lede">You are already being asked to own appointments you were trained to administer. LYC Academy is twenty-five live sessions on how a C-suite hire in China is actually decided — and every one of them is taught on the vacancy sitting on your desk.</p>
   <div class="cta">
     <a class="btn full" href="#/week">Start with your week</a>
@@ -409,7 +455,10 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
     <div class="stat"><div class="v">47</div><div class="l">Markets LYC Partners has searched in since 2009</div></div>
   </div>
 
-  <p class="tagline">Nobody is short of candidates. What is short is a way to prove which of them can do the job.</p>
+  <div class="slogan">
+    <p class="thin">The whole argument, in one line</p>
+    <p>Nobody is short of candidates.<br>Everybody is short of a <em>reason</em>.</p>
+  </div>
 
   <div class="sechead" style="margin-top:30px">
     <p class="kick">Who is in the room</p>
@@ -439,13 +488,16 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── CHINA ───────────────────────────────────────────── -->
 <section class="screen" id="s-china">
   <p class="kick">The China reality</p>
-  <h2>A senior hire in China is two jobs, in two languages, decided by six people in three cities</h2>
+  <h2>In China, a title is a translation.</h2>
 
   <div class="manif">
-    <p class="m1">A title in China is a translation. 总经理 can mean the whole company or one plant. The CV will not tell you which one you are looking at.</p>
+    <p class="m1">The same title covers the whole company in Shanghai and one plant in Suzhou. The CV arrives identical. The job is not.</p>
     <div class="row2">
       <p class="m2">The market is not short of executives. It is short of executives who can be introduced.</p>
       <p class="m2">AI made the CV cheap. It did not make judgement cheap.</p>
+    </div>
+    <div class="slogan" style="margin-top:24px">
+      <p>Two jobs share one job title. Only one of them is taught.</p>
     </div>
   </div>
 
@@ -469,7 +521,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
   </div>
 
   <div class="fig">
-    <div class="hd"><b>Local, regional, global — the three rungs</b><span class="sm mono">figure 3</span></div>
+    <div class="hd"><b>Local, regional, global — the four rungs</b><span class="sm mono">figure 3</span></div>
     <div class="bd">
       <div class="ladder">
         <div class="rung"><span class="n">1</span><div><b>Runs a function, in one city</b><p>Mandate: deliver a service. Decides: within a budget. Stakeholders: your own boss. Fails on: the next city.</p></div></div>
@@ -499,7 +551,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── YOUR WEEK ───────────────────────────────────────── -->
 <section class="screen" id="s-week">
   <p class="kick">Start here</p>
-  <h2>These land on you, and none of them has a recruiting answer</h2>
+  <h2>Eight questions land on your desk. Not one has a recruiting answer.</h2>
   <p class="lede">Tick the ones you have been asked in the last month. This is not a test — the year is built for the eight.</p>
   <div class="grid" id="ticks"></div>
   <div class="tickcount" id="tickbar"><span id="ticktxt">Nothing ticked yet</span><a href="#/change" style="color:#fff;font-weight:600;white-space:nowrap">What changes →</a></div>
@@ -509,7 +561,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── WHAT CHANGES ────────────────────────────────────── -->
 <section class="screen" id="s-change">
   <p class="kick">What you leave with</p>
-  <h2>Six things you can do on Monday that you cannot do now</h2>
+  <h2>Six things you can do on Monday morning.</h2>
   <p class="lede">Not skills on a certificate. Six artefacts, each written in the room, on your own role.</p>
 
   <div class="grid" id="changeList"></div>
@@ -527,8 +579,12 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── EVIDENCE ────────────────────────────────────────── -->
 <section class="screen" id="s-evidence">
   <p class="kick">Evidence</p>
-  <h2>What the four ways of filling a seat actually buy you</h2>
+  <h2>Four ways to fill a seat. One survives the board.</h2>
   <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
+  <div class="slogan" style="margin-top:20px">
+    <p class="thin">Why anyone should care about a matrix</p>
+    <p>A fee is a rounding error next to a hire that fails in eighteen months.</p>
+  </div>
 
   <div class="fig">
     <div class="hd"><b>Four approaches, five tests</b><span class="sm mono">figure 5</span></div>
@@ -545,7 +601,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
         <tr class="tot"><td class="d">Total</td><td class="n">12</td><td class="n">15</td><td class="n">17</td><td class="n">23</td></tr>
       </table>
       </div>
-      <div class="legend"><span><i style="background:#1A1418"></i>5 · this is what it is for</span><span><i style="background:#B3A79F"></i>4 · strong</span><span><i style="background:#D8CEC7"></i>3 · adequate</span><span><i style="background:#EFE9E4"></i>2 · weak</span><span><i style="background:#F9F7F5;border:1px solid #E6E1DE"></i>1 · not the job</span></div>
+      <div class="legend"><span><i style="background:#0E7C7B"></i>5 · this is what it is for</span><span><i style="background:#4A9C98"></i>4 · strong</span><span><i style="background:#A5CDCA"></i>3 · adequate</span><span><i style="background:#D9E7E5"></i>2 · weak</span><span><i style="background:#F6F2F0;border:1px solid #E6E1DE"></i>1 · not the job</span></div>
       <p class="fignote">Read it down the columns, not across the rows. Volume work scores five on scale and one on partnership, and no amount of software changes that — AI raises the speed and the reach of a recruitment desk, it does not turn it into a search. What it does do, in the last column, is give an executive search its speed back without giving up the map.</p>
     </div>
   </div>
@@ -778,7 +834,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
       <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 260" role="img" aria-label="Donut chart of the fourteen weeks of a search">
         <g transform="translate(150,130)">
           <circle r="72" fill="none" stroke="#F1EBE7" stroke-width="26"/>
-          <circle r="72" fill="none" stroke="#1A1418" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="0" transform="rotate(-90)"/>
+          <circle r="72" fill="none" stroke="#0E7C7B" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="0" transform="rotate(-90)"/>
           <circle r="72" fill="none" stroke="#5C5459" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="-97" transform="rotate(-90)"/>
           <circle r="72" fill="none" stroke="#9A8F94" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="-194" transform="rotate(-90)"/>
           <circle r="72" fill="none" stroke="#C6BAB5" stroke-width="26" stroke-dasharray="32 452" stroke-dashoffset="-291" transform="rotate(-90)"/>
@@ -820,7 +876,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── HOW ─────────────────────────────────────────────── -->
 <section class="screen" id="s-how">
   <p class="kick">Modality</p>
-  <h2>Ninety minutes, cameras on, fifteen companies, one page written before you leave</h2>
+  <h2>Ninety minutes. Camera on. Your own vacancy on the table.</h2>
   <p class="lede">Live on Zoom, in English. Nobody presents at you for an hour. You write, and your page is read by a second company in the room.</p>
 
   <div class="grid" id="steps"></div>
@@ -844,7 +900,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── PROGRAMME ───────────────────────────────────────── -->
 <section class="screen" id="s-programme">
   <p class="kick">The year</p>
-  <h2>Five modules, twenty-five sessions, in the order a search actually happens</h2>
+  <h2>Five modules, in the order a search actually happens.</h2>
   <p class="lede">The sequence runs Feb 2027 to Jan 2028 and then begins again, so a company joining late still meets every module.</p>
   <div id="mods"></div>
 
@@ -859,7 +915,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── DATES ───────────────────────────────────────────── -->
 <section class="screen" id="s-dates">
   <p class="kick">Calendar</p>
-  <h2>Twelve dates in 2027, the last Wednesday of each month, 09:00–10:30 Hong Kong</h2>
+  <h2>Twelve dates. The last Wednesday of every month.</h2>
   <p class="lede">One module per date, in sequence. Fifteen companies a date; a date closes when it fills.</p>
   <div id="cal"></div>
   <div class="cta"><a class="btn full" href="#/enrol">Request a place</a></div>
@@ -868,7 +924,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 <!-- ── FEES ────────────────────────────────────────────── -->
 <section class="screen" id="s-fees">
   <p class="kick">Fees</p>
-  <h2>What it costs, and what the fee buys</h2>
+  <h2>What it costs, and what the fee buys.</h2>
   <p class="lede">Charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. No placement fee, no commission, no per-seat charge.</p>
   <div class="grid g3">
     <div class="fee">
@@ -894,6 +950,10 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
     </div>
   </div>
   <p class="sm" style="margin-top:14px">Invoices are issued in HKD against the company, with a reference you can quote on the transfer. If a date is full, the next available date is offered before payment.</p>
+  <div class="slogan" style="margin-top:30px">
+    <p class="thin">What the fee is actually buying</p>
+    <p>Not teaching. The right to sit in committee without guessing.</p>
+  </div>
 </section>
 
 <!-- ── ENROL ───────────────────────────────────────────── -->
@@ -969,7 +1029,7 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
     <p class="sm" style="margin-bottom:14px">Ten chapters. Read in order, or jump to the one you need.</p>
     <nav class="chapters">
       <a href="#s-start"><i>01</i><span><b>The proposition</b><em>From recruiter to strategic partner</em></span></a>
-      <a href="#s-china"><i>02</i><span><b>The China reality</b><em>Two markets, three rungs, where it dies</em></span></a>
+      <a href="#s-china"><i>02</i><span><b>The China reality</b><em>Two markets, four rungs, where it dies</em></span></a>
       <a href="#s-week"><i>03</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
       <a href="#s-change"><i>04</i><span><b>What changes</b><em>Six things you can do on Monday</em></span></a>
       <a href="#s-evidence"><i>05</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
