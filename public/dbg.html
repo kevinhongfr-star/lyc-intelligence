@@ -37,8 +37,8 @@ img{display:block;max-width:100%}
 /* tablet */
 @media(min-width:760px){
  body{background:var(--paper)}
- .shell{max-width:860px;margin:0 auto;background:var(--paper);box-shadow:none;border:0}
- .apphead{padding:14px 32px;gap:22px}
+ .shell{max-width:100%;margin:0 auto;background:var(--paper);box-shadow:none;border:0}
+ .apphead{padding:14px clamp(22px,3.4vw,48px);gap:26px}
  .logo img.lk{height:23px}
  .logo .the{font-size:9.4px}
  .logo .ns{font-size:12px}
@@ -48,15 +48,15 @@ img{display:block;max-width:100%}
  .topnav button{background:none;border:0;padding:6px 0;font-family:var(--sans);font-size:13px;color:var(--mut);cursor:pointer;border-bottom:1.5px solid transparent}
  .topnav button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--mag)}
  .topbook{display:inline-block}
- .pad{padding:26px 32px 0;max-width:860px;margin:0 auto}
+ .pad{padding:26px clamp(22px,3.4vw,48px) 0;max-width:880px;margin:0 auto}
  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start;margin-bottom:8px}
- h1{font-size:34px;line-height:1.08}
+ h1{font-size:clamp(32px,4.2vw,44px);line-height:1.08}
  h2{font-size:19px}
  .hero-card{margin-top:0!important}
  .facts{margin-top:14px}
  .days{grid-template-columns:1fr 1fr}
  #book .pad,#read .pad{max-width:720px}
- footer{padding:26px 32px 40px;max-width:860px;margin:24px auto 0}
+ footer{padding:26px clamp(22px,3.4vw,48px) 40px;max-width:880px;margin:24px auto 0}
 }
 
 /* laptop */
@@ -66,9 +66,9 @@ img{display:block;max-width:100%}
  .apphead{padding:16px 56px;position:sticky;top:0}
  .topnav{gap:26px;margin-left:32px}
  .topnav button{font-size:13.5px}
- .pad{padding:36px 56px 0;max-width:1180px}
+ .pad{padding:36px clamp(28px,3.6vw,56px) 0;max-width:1180px}
  .hero{grid-template-columns:1.05fr .95fr;gap:48px}
- h1{font-size:42px;line-height:1.06}
+ h1{font-size:clamp(38px,3.3vw,46px);line-height:1.06}
  h2{font-size:22px;letter-spacing:-.01em}
  p{font-size:15px;line-height:1.66}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:22px}
@@ -80,7 +80,7 @@ img{display:block;max-width:100%}
  .hero-card .t h2{font-size:19px}
  #read .pad{max-width:980px}
  #book .pad{max-width:600px}
- footer{padding:30px 56px 56px;max-width:1180px}
+ footer{padding:30px clamp(28px,3.6vw,56px) 56px;max-width:1180px}
  footer p{font-size:12px}
  .topbook{padding:11px 22px;font-size:13.5px}
 }
@@ -217,13 +217,12 @@ body.navhidden .cta{bottom:0}
 
 
 /* lockup */
-.logo{align-items:center;gap:14px;text-decoration:none;color:var(--ink);margin-right:10px}
-.logo img.lk{height:20px;width:auto;display:block}
-.logo .stack{display:flex;flex-direction:column;justify-content:center;gap:1px}
-.logo .the{font-family:var(--serif);font-style:italic;font-size:8.6px;line-height:1;color:var(--mut);letter-spacing:.01em;margin-top:2px}
-.logo .ns{font-family:var(--sans);font-weight:700;text-transform:uppercase;font-size:10.6px;line-height:1;letter-spacing:.17em;display:flex;align-items:center;gap:4px}
-.logo .dot{width:4px;height:4px;border-radius:99px;background:var(--mag);display:inline-block;margin-bottom:.5px}
-.logo .by{display:none}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--ink);margin-right:10px}
+.logo .stack{display:flex;flex-direction:column;justify-content:center;gap:0}
+.logo .the{font-family:var(--serif);font-style:italic;font-size:11px;line-height:.9;color:var(--mut);letter-spacing:.01em;margin:0 0 1px 2px}
+.logo .ns{font-family:var(--sans);font-weight:700;text-transform:uppercase;font-size:14px;line-height:1;letter-spacing:.16em;display:flex;align-items:center;gap:5px}
+.logo .dot{width:5px;height:5px;border-radius:99px;background:var(--mag);display:inline-block;margin-bottom:.5px}
+.logo .by{display:inline-block;font-family:var(--mono);font-weight:500;font-size:6.6px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--ink);padding:2.5px 5px;align-self:flex-start;margin-top:3px}
 footer .brand{align-items:center;gap:11px;margin-bottom:10px}
 footer .brand img.lk{height:24px;width:auto;display:block}
 footer .brand .the{font-size:9.6px}
@@ -246,25 +245,31 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
 
 @media(min-width:760px){
  .logo img.lk{height:23px}
- .logo .the{font-size:9.6px}
+ .logo .the{font-size:9.6px;margin-left:3px}
  .logo .ns{font-size:12.4px}
  .logo .by{display:inline-block;font-family:var(--mono);font-weight:500;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--ink);padding:2px 5px;align-self:flex-start;margin-top:2px}
 }
 @media(min-width:1080px){
  .logo img.lk{height:26px}
- .logo .the{font-size:10.4px}
+ .logo .the{font-size:10.4px;margin-left:3px}
  .logo .ns{font-size:13px}
  .logo .by{font-size:7.4px;padding:2.5px 6px}
 }
 
 @media(max-width:759px){
- .apphead{gap:8px}
- .logo{gap:9px;margin-right:4px}
- .logo img.lk{height:16px}
- .logo .the{display:none}
- .logo .ns{font-size:9.4px;letter-spacing:.14em;gap:3px}
- .logo .dot{width:3.4px;height:3.4px}
+ .apphead{gap:8px;padding:11px 16px}
+ .logo .the{font-size:10px}
+ .logo .ns{font-size:13px;letter-spacing:.14em;gap:4px}
+ .logo .dot{width:4.4px;height:4.4px}
+ .logo .by{font-size:6.2px;padding:2px 4.5px}
  .seat{display:none}
+}
+
+@media(min-width:1000px){
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:22px}
+ .cols .col>h2:first-child{margin-top:0!important}
+ .days{grid-template-columns:repeat(3,1fr);gap:14px}
+ .outs{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -272,7 +277,6 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
 <div class="shell">
   <div class="apphead">
     <a class="logo" href="#" data-go="home" aria-label="The Next Step, by LYC Partners">
-      <img class="lk" src="/brand/lyc-lockup.png" alt="LYC Partners">
       <span class="stack">
         <i class="the">the</i>
         <span class="ns">Next Step<b class="dot"></b></span>
@@ -298,7 +302,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <div class="heroL">
             <p class="eyebrow">Shanghai · 5–7 January 2027</p>
             <h1>You know what you have done. What you don't know is <em>what it is worth here.</em></h1>
-            <p style="margin-top:10px">Three mornings, twelve senior leaders, ninety minutes each. You leave with one written page: where you stand, ten companies worth your time, five people who would recommend you, and the date you look again.</p>
+            <p style="margin-top:10px">Three mornings in Shanghai, twelve senior leaders, ninety minutes each. We read your record against this market, not against a generic one — and you leave with a single written page: where you stand, ten companies worth your time, five people who would recommend you, and the date you look again.</p>
         <div class="facts">
           <div><b>3</b><span>mornings, 90 min</span></div>
           <div><b>12</b><span>leaders a morning</span></div>
@@ -338,6 +342,36 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
             <div class="row"><span class="yl">20+ yrs</span><div class="bar dim"><i style="width:8%"></i></div><span class="vl">8%</span></div>
           </div>
           <p class="src">Equilar, via Harvard Law School Forum on Corporate Governance. Departing chiefs: 11.2 years in 2021, 8.3 in 2024 — Spencer Stuart, CEO Transitions 2024.</p>
+        </div>
+
+        <h2 style="margin-top:26px">The China variable</h2>
+        <p class="muted" style="margin-top:6px;font-size:12.6px">Every other career page tells you the world is changing. This one tells you where you are standing when it does.</p>
+
+        <div class="card" style="margin-top:12px">
+          <p class="note" style="margin:0 0 10px">Multinational regional headquarters in Shanghai</p>
+          <div class="chart">
+            <div class="row"><span class="yl">2003</span><div class="bar dim"><i style="width:5%"></i></div><span class="vl">56</span></div>
+            <div class="row"><span class="yl">2024</span><div class="bar"><i style="width:92%"></i></div><span class="vl">1,016</span></div>
+            <div class="row"><span class="yl">2026</span><div class="bar"><i style="width:100%"></i></div><span class="vl">1,107</span></div>
+          </div>
+          <p class="note" style="margin:0 0 8px">Actual foreign investment used in Shanghai</p>
+          <div class="chart">
+            <div class="row"><span class="yl">2024</span><div class="bar dim"><i style="width:100%"></i></div><span class="vl">$17.7b</span></div>
+            <div class="row"><span class="yl">2025</span><div class="bar"><i style="width:91%"></i></div><span class="vl">$16.1b</span></div>
+          </div>
+          <p class="src">Invest Shanghai / Shanghai Commission of Commerce: 1,107 recognised regional headquarters as of June 2026, from 56 in 2003. Shanghai Statistical Bulletin 2025: US$16.06bn in 2025, down 9.2% year on year.</p>
+        </div>
+
+        <p style="margin-top:14px">More headquarters, less money underneath them. <b>That is the squeeze you are standing in.</b> The seats multiply at the top of the house while the budget under each one shrinks — and every seat is now measured against a local candidate who costs less and knows the market better than the expatriate he replaced.</p>
+
+        <p style="margin-top:10px">The other half of the market is no longer junior either. <b>130 Chinese companies</b> now sit in the Fortune Global 500; four did in 1996. They hire people who can run a P&amp;L in Chinese and report to a board in English. Global-only record, and you are the junior in their room; China-only record, and you are the junior in the other one. The premium goes to the people who can hold both, and nobody trains you for that.</p>
+
+        <h2 style="margin-top:26px">What nobody says in the room</h2>
+        <div class="card">
+          <p><b>Your mandate is regional.</b> Your authority is not — and the difference gets settled in a meeting you are not in.</p>
+          <p><b>Headquarters has already modelled your replacement.</b> Thirty-four, local, a third of your cost.</p>
+          <p><b>You have not applied for a job in fifteen years.</b> That is not loyalty. That is rust.</p>
+          <p><b>The ladder did not break.</b> It was rebuilt with fewer rungs, and the rungs got narrower.</p>
         </div>
 
         <h2 style="margin-top:24px">What the three mornings leave you with</h2>
@@ -696,4 +730,4 @@ document.getElementById('again').addEventListener('click',function(){
 </script>
 </body>
 </html>
-<script>window.addEventListener('load',()=>{const s=document.querySelector('.shell'),m=document.querySelector('main'),p=document.querySelector('.pad');document.title='iw='+innerWidth+' shell='+s.offsetWidth+' main='+m.offsetWidth+' pad='+p.offsetWidth+' sw='+document.documentElement.scrollWidth+' h1='+document.querySelector('h1').offsetWidth;});</script>
+<script>window.addEventListener('load',()=>{const q=s=>document.querySelector(s);const r=q('.hero').getBoundingClientRect(),c=q('.hero-card').getBoundingClientRect(),p=q('.pad').getBoundingClientRect();document.title='iw='+innerWidth+' pad='+[p.left|0,p.width|0]+' hero='+[r.left|0,r.width|0]+' card='+[c.left|0,c.width|0]+' sw='+document.documentElement.scrollWidth;});</script>
