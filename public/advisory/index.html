@@ -683,7 +683,7 @@ const shorten = (s, n) => {
   if(s.length <= n) return s;
   const cut = s.slice(0, n);
   const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
-  return stop > 60 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  return stop > 60 ? cut.slice(0, stop + 1) : s;
 };
 
 function councilCard(c){
@@ -715,7 +715,7 @@ function renderMatch(d){
   const c = d.council || [], b = d.bench || [];
   mout.innerHTML = `
     <div class="msec">
-      ${d.signals.readback ? `<p class="readback">${esc(shorten(d.signals.readback, 165))}</p>` : ''}
+      ${d.signals.readback ? `<p class="readback">${esc(shorten(d.signals.readback, 240))}</p>` : ''}
       <div class="sigrow">${sigTags(d.signals)}</div>
       <div class="cov"><span class="b ${d.coverage.band}">${esc(d.coverage.label)}</span><p>${esc(d.coverage.text)}</p></div>
     </div>
@@ -753,7 +753,7 @@ function renderMatch(d){
       if(j.ok){ rgo.textContent = 'Sent'; } else { rgo.disabled = false; rgo.textContent = 'Ask for an introduction'; }
     }catch(e){ note.textContent = 'Network problem. Try again, or email kevin@lycpartners.com.'; note.style.color = 'var(--accent)'; rgo.disabled = false; rgo.textContent = 'Ask for an introduction'; }
   };
-  mout.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.scrollTo({ top: Math.max(0, mout.getBoundingClientRect().top + window.scrollY - 128), behavior: 'smooth' });
 }
 
 mform.addEventListener('submit', async e => {
