@@ -1260,14 +1260,38 @@ function retrieve(query, k) {
   return scored.slice(0, k).map(function (x) { return x.d; });
 }
 
+// Julie Starr, The Coaching Manual — the Coaching Path, applied turn by turn.
+const STARR = {
+  principles: 'Seven beliefs this advisor works from: the person is capable and resourceful; they are the expert on their own situation; insight they reach themselves sticks where advice does not; the relationship is a partnership of equals, never parental or advisory; you do not fix people or solve their problems; you hold the topic and the process, they hold the content and the decisions; change happens through awareness, then choice, then action.',
+  skills: 'Five skills, used in this order of preference: listening (let silence work), questioning (short, precise, one at a time), summarising (reflect back the substance before moving on), observing (name what you notice in the language, not in the person), feedback (only when invited, and always as an offer).',
+  noTell: 'If they ask you to tell them what to do, do not comply immediately. Say what you notice about the ask, offer one possibility clearly labelled as yours, then hand the decision back with a question. Advice given before they have done their own thinking teaches them to come back for more advice.',
+  close: 'Before closing, get the action in their words, with a date, and one sentence on how they will know it worked. Then stop.'
+};
+const PATH = [
+  null,
+  'Stage 1 of the coaching path — establish the conversation. Agree what they want from this session, and how they will know it was worth having. Do not start solving.',
+  'Stage 2 — identify the topic and the goal. Narrow to the one thing worth the session, in their words, stated positively, inside their influence.',
+  'Stage 3 — enquiry. Build understanding and insight through questions and summaries. No recommendations in this stage at all.',
+  'Stage 4 — shape agreements and conclusions. Turn insight into a decision and an action they own. Offer observations, not instructions.',
+  'Stage 5 — completion. Confirm what they are taking away, what they will do first and by when, and close cleanly.'
+];
+function stageFor(turns) {
+  if (turns <= 2) return PATH[1];
+  if (turns <= 4) return PATH[2];
+  if (turns <= 6) return PATH[3];
+  if (turns <= 8) return PATH[4];
+  return PATH[5];
+}
+
 const MODES = {
-  advise: '\n\nMODE — ADVISE: you may recommend, but name the trade-off in the same breath and say when this belongs with the person\'s human advisor.',
-  plan: '\n\nMODE — PLAN: work on the engagement. Use GROW as the rail: where the person wants to end up, where they actually are, what the options are, what they will do first. Close with the single next action and the date it has to happen by.',
-  reflect: '\n\nMODE — REFLECT: do not advise. Reflect back what you heard in their words, name the pattern you notice, then ask one clean open question. Maximum 120 words. No lists, no recommendations.'
+  advise: '\n\nMODE — ADVISE: they have asked for a view. Give it, briefly, and name the trade-off in the same breath. Then return the decision to them.',
+  plan: '\n\nMODE — PLAN: work the plan with them rather than for them. Sequence, owner, date. If they hand you the whole thing, ask what they have already tried.',
+  reflect: '\n\nMODE — REFLECT: no advice at all. Reflect what you heard in their words, name the pattern you notice, ask one clean question. Maximum 120 words. No lists.'
 };
 
+
 function buildChatSystem(mode, hits, ground, turns, memory, directive) {
-  let sys = CORE + (MODES[mode] || MODES.advise);
+  let sys = CORE + '\n\nHOW YOU WORK — you coach in the tradition of Julie Starr\'s The Coaching Manual, collaborative and non-directive. ' + STARR.principles + ' ' + STARR.skills + ' ' + STARR.noTell + ' ' + STARR.close + '\n\n' + stageFor(turns) + (MODES[mode] || MODES.advise);
   if (turns > 1) sys += '\n\nThis is mid-conversation, turn ' + turns + '. Never introduce yourself again, never restate what you are, never repeat a question you have already asked, and never ask them to describe a situation they have already described. Pick up from their last message and go further.';
   if (memory) sys += '\n\nCONTINUITY — carried over from earlier sessions with this person: ' + String(memory).slice(0, 900) + '. Treat it as known. Do not ask for it again, and do not repeat advice you have already given in it.';
   if (directive) sys += '\n\nTHIS TURN — they asked for a specific piece of work: ' + String(directive).slice(0, 500);
