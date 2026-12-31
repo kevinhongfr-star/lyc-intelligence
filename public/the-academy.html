@@ -32,9 +32,9 @@ button{font-family:inherit;cursor:pointer}
 /* shell */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(251,250,248,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:1180px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:14px}
-.logo{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-.logo img{height:26px;width:auto}
-.logo .sub{font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.logo{display:flex;align-items:center;flex:1;min-width:0}
+.logo img{height:34px;width:auto}
+@media(min-width:900px){.logo img{height:44px}}
 .desknav{display:none;gap:20px;font-size:13.5px;color:var(--ink2)}
 .desknav a{padding:6px 0;border-bottom:1px solid transparent}
 .desknav a.on{border-color:var(--ink);color:var(--ink)}
@@ -43,8 +43,12 @@ button{font-family:inherit;cursor:pointer}
 @media(min-width:900px){.menubtn{display:none}}
 
 main{max-width:1180px;margin:0 auto;padding:0 0 90px}
-.screen{display:none;padding:22px 16px 108px;animation:fade .28s ease}
+.screen{display:none;padding:22px 16px 18px;animation:fade .28s ease}
 .screen.on{display:block}
+.rv{opacity:0;transform:translateY(10px)}
+.rv.in{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+.st .bar i{transition:width .7s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(min-width:900px){.screen{padding:38px 24px 40px}}
 
@@ -162,12 +166,64 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
 .faq[open] summary:before{content:"–"}
 .faq p{margin-top:9px;font-size:14px;color:var(--ink2);padding-left:24px}
 .tagline{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink2);margin-top:18px;padding-left:14px;border-left:2px solid var(--mag)}
+
+/* instruments — HR figures */
+.fig{margin-top:24px;border:1px solid var(--line);background:#fff}
+.fig .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.fig .hd b{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink2)}
+.fig .bd{padding:16px 14px 18px}
+.funnel{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px}
+.st .i{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em}
+.st .bar{height:26px;background:#F8F5F3;position:relative;overflow:hidden}
+.st .bar i{position:absolute;left:0;top:0;bottom:0;background:#E7DFDA;border-right:1px solid #D8CEC8}
+.st .bar span{position:relative;display:flex;align-items:center;height:100%;padding:0 9px;font-size:12.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.st .n{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.st.last .bar i{background:#1A1418}
+.st.last .bar span{color:#fff;font-weight:600}
+.st.last .n{color:var(--ink);font-weight:600}
+@media(max-width:640px){
+  .st{grid-template-columns:1fr;gap:4px}
+  .st .i{display:none}
+  .st .bar{height:auto;min-height:36px}
+  .st .bar span{padding:8px 9px;white-space:normal;line-height:1.25;font-size:12.5px}
+  .st .n{padding-left:1px}
+}
+.fignote{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+.room{display:grid;gap:8px;margin-top:14px}
+@media(min-width:700px){.room{grid-template-columns:1fr 1fr}}
+.person{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);background:#fff}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+.person b{display:block;font-size:13.5px;font-weight:600}
+.person p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+.notes{display:grid;gap:10px;margin-top:16px}
+@media(min-width:760px){.notes{grid-template-columns:repeat(3,1fr)}}
+.note{border:1px solid var(--line);background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px}
+.note .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mag2)}
+.note h4{font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
+.note p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.note .go{margin-top:auto;font-size:11.5px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:9px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;padding:14px}
+.stat .v{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+.foot{border-top:1px solid var(--line);margin-top:34px;padding:26px 16px 34px;max-width:1180px;margin-left:auto;margin-right:auto}
+.foot img{height:22px;width:auto;opacity:.9}
+@media(max-width:899px){.foot{padding-bottom:104px}}
+.foot .row{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:space-between;align-items:flex-start}
+.foot p{font-size:11.5px;color:var(--faint);line-height:1.6;max-width:44ch}
+.foot .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
 </style>
 </head>
 <body>
 
 <div class="topbar"><div class="in">
-  <a class="logo" href="#/start"><img src="/brand/lyc-lockup.png" alt="LYC Partners"><span class="sub">LYC Academy</span></a>
+  <a class="logo" href="#/start"><img src="/brand/lyc-academy.png" alt="LYC Academy"></a>
   <nav class="desknav">
     <a href="#/week" data-r="week">Your week</a>
     <a href="#/change" data-r="change">What changes</a>
@@ -207,7 +263,51 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
     <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">The hiring manager</h3><p class="sm" style="margin-top:6px">Who has to defend the choice long after the search is closed.</p></div>
   </div>
 
+  <div class="fig">
+    <div class="hd"><b>The search, counted</b><span class="sm mono">figure 1</span></div>
+    <div class="bd">
+      <div class="funnel">
+        <div class="st"><span class="i">01</span><span class="bar"><i style="width:100%"></i><span>The market is mapped before a single approach</span></span><span class="n">count: companies</span></div>
+        <div class="st"><span class="i">02</span><span class="bar"><i style="width:88%"></i><span>Every name is assessed against the same six questions</span></span><span class="n">count: candidates</span></div>
+        <div class="st"><span class="i">03</span><span class="bar"><i style="width:74%"></i><span>Three are put forward, with the reasoning attached</span></span><span class="n">count: evidence</span></div>
+        <div class="st"><span class="i">04</span><span class="bar"><i style="width:58%"></i><span>The committee decides, and can stop it</span></span><span class="n">count: objections</span></div>
+        <div class="st last"><span class="i">05</span><span class="bar"><i style="width:100%;background:#1A1418"></i><span>The person is still there eighteen months later</span></span><span class="n">92%</span></div>
+      </div>
+      <p class="fignote">Most searches are argued about at step three and lost at step four. The only number that settles the argument is the last one — and it is counted after the fee is paid, not before. This is the figure the five modules are built around.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">25</div><div class="l">Live sessions, 90 minutes each</div></div>
+    <div class="stat"><div class="v">15</div><div class="l">Companies per session, no more</div></div>
+    <div class="stat"><div class="v">92<span style="font-size:16px">%</span></div><div class="l">Placed executives still in post at 18 months</div></div>
+    <div class="stat"><div class="v">47</div><div class="l">Markets LYC Partners has searched in since 2009</div></div>
+  </div>
+
   <p class="tagline">Nobody is short of candidates. What is short is a way to prove which of them can do the job.</p>
+
+  <div class="sechead" style="margin-top:30px">
+    <p class="kick">Who is in the room</p>
+    <h3 style="margin-top:6px">The six people who decide a senior appointment — and the ones you have to move</h3>
+  </div>
+  <div class="room">
+    <div class="person"><span class="av">CH</span><div><b>The CHRO</b><p>Owns the appointment and answers for it in committee. Wants a defensible reason, not a shortlist.</p></div></div>
+    <div class="person"><span class="av">HR</span><div><b>HR director, China</b><p>Holds the local reality: package, permits, notice periods, the internal candidate who is not ready.</p></div></div>
+    <div class="person"><span class="av">TA</span><div><b>Talent acquisition lead</b><p>Handed the role and the deadline. Measures activity; is measured on the outcome.</p></div></div>
+    <div class="person"><span class="av">HM</span><div><b>The hiring manager</b><p>Has to work with the person every day after the search is closed. Vetoes quietly.</p></div></div>
+    <div class="person"><span class="av">RW</span><div><b>Reward and comp</b><p>Decides whether the number you agreed is the number that gets approved.</p></div></div>
+    <div class="person"><span class="av">BD</span><div><b>The board or the regional president</b><p>Signs. Rarely in the interviews. Often the reason a search restarts.</p></div></div>
+  </div>
+
+  <div class="sechead" style="margin-top:30px">
+    <p class="kick">Field notes</p>
+    <h3 style="margin-top:6px">What we are arguing with, in writing</h3>
+  </div>
+  <div class="notes">
+    <a class="note" href="#/programme"><span class="cat">Compensation</span><h4>Why the band and the budget disagree</h4><p>The number in the policy and the number a candidate will accept are two different documents.</p><span class="go">Module 3 · what it costs to fill</span></a>
+    <a class="note" href="#/programme"><span class="cat">Assessment</span><h4>Reading a career for scope, not for title</h4><p>Two people, same title, twelve years apart in what they have actually been responsible for.</p><span class="go">Module 2 · who in China can do the work</span></a>
+    <a class="note" href="#/programme"><span class="cat">Governance</span><h4>The committee that says no in month four</h4><p>Most appointments do not fail at offer. They fail in a room you were not invited to.</p><span class="go">Module 4 · who decides, and who can stop it</span></a>
+  </div>
 </section>
 
 <!-- ── YOUR WEEK ───────────────────────────────────────── -->
@@ -360,10 +460,24 @@ form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line
     <p class="kick">Still deciding</p>
     <p class="sm" style="margin-top:8px">Write to <a href="mailto:contact@lyc-partners.ai" style="border-bottom:1px solid var(--line2)">contact@lyc-partners.ai</a> and answer one question: the role you cannot fill. We will tell you which date it belongs on.</p>
   </div>
-  <p class="sm" style="margin-top:22px">© 2026 LYC Partners · Headquarters Shanghai · practice points London and Singapore · <a href="https://lyc-partners.ai" style="border-bottom:1px solid var(--line2)">lyc-partners.ai</a></p>
 </section>
 
 </main>
+
+<footer class="foot">
+  <div class="row">
+    <div>
+      <p class="k">LYC Academy is the training institution of</p>
+      <img src="/brand/lyc-lockup.png" alt="LYC Partners">
+      <p style="margin-top:10px">Executive search since 2009 · headquarters Shanghai · practice points London and Singapore · 47 markets</p>
+    </div>
+    <div>
+      <p class="k">Enquiries</p>
+      <p><a href="mailto:contact@lyc-partners.ai" style="color:var(--ink2);border-bottom:1px solid var(--line2)">contact@lyc-partners.ai</a><br><a href="https://lyc-partners.ai" style="color:var(--ink2);border-bottom:1px solid var(--line2)">lyc-partners.ai</a></p>
+      <p style="margin-top:12px">© 2026 LYC Partners. LYC Academy is a programme of the firm, not a separate school.</p>
+    </div>
+  </div>
+</footer>
 
 <nav class="tabbar">
   <a class="tab" href="#/start" data-r="start"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5v-6H9v6H4z"/></svg>Home</a>
@@ -453,8 +567,24 @@ function route(){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+target));
   document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===target));
   window.scrollTo(0,0); closeSheet();
+  reveal();
 }
 window.addEventListener('hashchange',route);
+
+/* ── motion: reveal + funnel ── */
+function reveal(){
+  const sc=document.querySelector('.screen.on'); if(!sc)return;
+  const els=[...sc.querySelectorAll('.card,.note,.person,.stats,.fig,.tagline')];
+  els.forEach((el,i)=>{
+    el.classList.add('rv'); el.classList.remove('in');
+    setTimeout(()=>el.classList.add('in'),Math.min(40+i*40,260));
+  });
+  sc.querySelectorAll('.st .bar i').forEach(el=>{
+    if(!el.dataset.w)el.dataset.w=el.style.width||'100%';
+    el.style.width='0%';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=el.dataset.w}));
+  });
+}
 
 function openSheet(){document.getElementById('sheet').classList.add('on')}
 function closeSheet(){document.getElementById('sheet').classList.remove('on')}
