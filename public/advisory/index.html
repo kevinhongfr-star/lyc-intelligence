@@ -245,6 +245,71 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .tw{padding:18px 0 4px}
 .tw .tn{font-size:44px;line-height:1;letter-spacing:-.03em;margin:8px 0 8px}
 .tw p{font-size:14px;line-height:1.45;color:var(--mut);padding-right:8px}
+/* ---------- positioning + mission board ---------- */
+.spec{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.spec i{flex:1;height:1px;background:var(--line);position:relative}
+.spec i::after{content:'';position:absolute;top:-2.5px;width:6px;height:6px;border-radius:999px;background:var(--accent)}
+.spec i:first-child::after{right:0}
+.spec i:last-child::after{left:0}
+.spec span{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.pos{padding:40px 0 6px}
+.pos .posline{font-size:27px;line-height:1.14;letter-spacing:-.022em;margin:16px 0 0;max-width:720px}
+.pos .posline em{font-style:italic}
+.pos3{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.pos3>div{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.pos3 .k{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:7px}
+.pos3 p{font-size:16.5px;line-height:1.44;color:var(--ink)}
+.mission{margin:46px 0 10px;text-align:center}
+.mission .ms{font-size:30px;line-height:1.14;letter-spacing:-.026em;margin:14px 0 0}
+.mission .ms b{font-weight:400;border-bottom:2px solid var(--mark)}
+.orbit{display:grid;gap:12px;margin:26px 0 4px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;position:relative;
+  box-shadow:0 1px 0 rgba(15,17,21,.02),0 10px 24px -18px rgba(15,17,21,.3)}
+.mod .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;background:var(--paper);font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink2)}
+.mod .chip b{font-weight:400;color:var(--ink);letter-spacing:.14em}
+.mod .nm{font-size:27px;line-height:1.06;letter-spacing:-.02em;margin:10px 0 2px}
+.mod .rl{width:46px;height:3px;background:var(--accent);border-radius:999px;margin:9px 0 12px}
+.mod .dsc{font-size:14px;line-height:1.42;color:var(--ink2);margin-bottom:14px}
+.trio{display:flex;gap:6px;justify-content:space-between}
+.trio>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.trio svg{width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trio span{font-family:var(--sans);font-size:9.5px;line-height:1.25;letter-spacing:.02em;color:var(--mut)}
+.core{background:var(--ink);color:var(--paper);border-radius:26px;padding:26px 20px 22px;display:flex;flex-direction:column;
+  justify-content:center;gap:4px;box-shadow:0 24px 48px -30px rgba(15,17,21,.55)}
+.core .lbl{font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,250,248,.5)}
+.core .nm{font-size:44px;line-height:1;letter-spacing:-.03em;margin:8px 0 10px}
+.core .rl{width:54px;height:3px;background:var(--mark);border-radius:999px;margin-bottom:16px}
+.core .row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid rgba(251,250,248,.14)}
+.core .row svg{width:16px;height:16px;stroke:var(--paper);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.core .row span{font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;color:rgba(251,250,248,.86)}
+.legend{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.legend>div{display:flex;gap:9px;align-items:flex-start}
+.legend b{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--ink);display:block}
+.legend p{font-family:var(--sans);font-size:11px;color:var(--mut);line-height:1.35;margin-top:2px}
+.legend .ld{width:8px;height:8px;border-radius:999px;margin-top:4px;flex:0 0 auto}
+@media(min-width:680px){
+  .pos3{grid-template-columns:repeat(3,1fr);gap:26px;border-top:1px solid var(--line)}
+  .pos3>div{border-bottom:0;padding:16px 0 0}
+  .pos .posline{font-size:33px}
+  .mission .ms{font-size:38px}
+  .orbit{grid-template-columns:1fr 1fr;gap:14px}
+  .orbit .core{grid-column:1/-1;order:-1;padding:30px 26px}
+  .orbit .mod{min-height:0}
+  .legend{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1000px){
+  .pos .posline{font-size:38px}
+  .mission .ms{font-size:46px}
+  .orbit{grid-template-columns:1fr 1.12fr 1fr;grid-auto-rows:auto;gap:16px}
+  .orbit .core{grid-column:2;grid-row:2;order:0}
+  .m1{grid-area:1/1}.m2{grid-area:1/3}.m3{grid-area:2/1}.m4{grid-area:2/3}.m5{grid-area:3/1}.m6{grid-area:3/3}
+  .m1::after,.m3::after,.m5::after{content:'';position:absolute;right:-16px;top:50%;width:16px;border-top:1px dashed var(--line)}
+  .m2::after,.m4::after,.m6::after{content:'';position:absolute;left:-16px;top:50%;width:16px;border-top:1px dashed var(--line)}
+  .m1::before,.m3::before,.m5::before{content:'';position:absolute;right:-19px;top:calc(50% - 3px);width:6px;height:6px;border-radius:999px;background:var(--accent);z-index:1}
+  .m2::before,.m4::before,.m6::before{content:'';position:absolute;left:-19px;top:calc(50% - 3px);width:6px;height:6px;border-radius:999px;background:var(--accent);z-index:1}
+}
 @media(min-width:680px){.hero h1{font-size:58px}}
 @media(min-width:1000px){.tw{padding:24px 0 8px}.tw .tn{font-size:56px}.hero h1{font-size:64px}h2{font-size:34px}}
 @media(min-width:1360px){.hero h1{font-size:72px}.slogan{font-size:27px}}.statline{display:flex;align-items:flex-end;gap:14px;margin:20px 0 8px}
@@ -370,7 +435,7 @@ footer b{color:var(--ink);font-weight:600}
       <span class="label"><i class="dot"></i>Global executive advisors on demand</span>
       <h1>Don’t guess.<br>Ask the one who did it.</h1>
       <p class="slogan">Advisory is a person, not a page.</p>
-      <p class="lede">You have one decision in China or Asia. Twenty-seven operators have already taken it and put their record on the table. <span data-cnt></span> more are on call when you need their number.</p>
+      <p class="lede">One decision in China or Asia. Twenty-seven operators have already taken it and written down how. <span data-cnt></span> more answer the phone.</p>
       <div class="btns">
         <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Start with your decision
           <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
@@ -388,6 +453,37 @@ footer b{color:var(--ink);font-weight:600}
         <span class="label">On call</span>
         <div class="tn" data-cnt></div>
         <p>Senior operators in Greater China. Matched to you when a record is not enough.</p>
+      </div>
+    </section>
+
+
+    <section class="pos">
+      <div class="spec"><i></i><span>Positioning</span><i></i></div>
+      <h2 class="posline">For the executive who has to decide in China — and has <em>nobody to ask</em> who has already decided.</h2>
+      <div class="pos3">
+        <div><span class="k">Who it is for</span><p>The person who has to sign. Not a team, not a deck — the one name on the line.</p></div>
+        <div><span class="k">What it is</span><p>A bench of operators who already signed, and their record of what happened next.</p></div>
+        <div><span class="k">Why now</span><p>The generation that built modern China is handing over. The one taking it has nobody to call.</p></div>
+      </div>
+    </section>
+
+    <section class="mission">
+      <div class="spec"><i></i><span>Mission</span><i></i></div>
+      <p class="ms">No one should have to guess<br>a decision <b>somebody else already paid for.</b></p>
+    </section>
+
+    <section id="what">
+      <div class="sec-head" style="text-align:center">
+        <div class="spec"><i></i><span>The whole product</span><i></i></div>
+        <h2 style="margin-top:14px">Six moves. One bench.</h2>
+        <p class="lede" style="margin:10px auto 0;max-width:520px">Everything in GEA is one of these six. There is nothing else in it.</p>
+      </div>
+      <div class="orbit" id="board"></div>
+      <div class="legend">
+        <div><span class="ld" style="background:#0E8C86"></span><div><b>L0 — START</b><p>What you can read tonight.</p></div></div>
+        <div><span class="ld" style="background:#0E8C86"></span><div><b>L1 — ON RECORD</b><p>Who has written it down.</p></div></div>
+        <div><span class="ld" style="background:#0E8C86"></span><div><b>L2 — ON CALL</b><p>Who answers when you ask.</p></div></div>
+        <div><span class="ld" style="background:#C108AB"></span><div><b>L3 — IN THE ROOM</b><p>Who you actually meet.</p></div></div>
       </div>
     </section>
 
@@ -625,6 +721,51 @@ const esc = s => (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const initial = n => n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const avatar = a => a.p && a.p!=='photos/' ? `<img class="ph" src="${a.p}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${initial(a.n)}'}))">`
                                             : `<div class="ph">${initial(a.n)}</div>`;
+
+/* ---------- product board ---------- */
+const IC = {
+ who:'<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c1.5-3.2 4-4.6 6.5-4.6s5 1.4 6.5 4.6"/>',
+ book:'<path d="M4 6.5c3-1 5.5-1 8 .5 2.5-1.5 5-1.5 8-.5v11c-3-1-5.5-1-8 .5-2.5-1.5-5-1.5-8-.5z"/><path d="M12 7v11"/>',
+ bars:'<path d="M4 20h16M6.5 20v-6M12 20V9M17.5 20v-4"/>',
+ pin:'<path d="M12 21s6-6.2 6-11a6 6 0 1 0-12 0c0 4.8 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+ layers:'<path d="M12 4l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>',
+ hash:'<path d="M9 4l-1.5 16M16.5 4L15 20M4.5 9h15M4 15h15"/>',
+ shield:'<path d="M12 3.5l7 2.5v6c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5V6z"/><path d="M9 12l2 2 4-4"/>',
+ clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8.5V12l3 2"/>',
+ steps:'<path d="M4 19h5v-5h5V9h5"/>',
+ arrow:'<path d="M4 12h14M13 7l5 5-5 5"/>',
+ target:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+ wave:'<path d="M3 12h3l2.5-5 3 10 3-7 2 2h5.5"/>',
+ quote:'<path d="M9.6 9.6c-2 0-3.2 1.4-3.2 3.2v3.7h4.2V12H8.8c.1-1.3.8-2 1.7-2.4z"/><path d="M17.8 9.6c-2 0-3.2 1.4-3.2 3.2v3.7h4.2V12H17c.1-1.3.8-2 1.7-2.4z"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4.5 4.5"/>',
+ chain:'<path d="M9 15l6-6"/><path d="M13 7.5l2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M11 16.5l-2 2a3.5 3.5 0 0 1-5-5l2-2"/>'
+};
+const BOARD=[
+ {n:'Match', c:'L0', tag:'01 — Read', d:'Say the decision in one sentence. Get back the people who have taken it.', t:[['quote','Your sentence'],['wave','Signals'],['grid','Coverage']]},
+ {n:'Record', c:'L1', tag:'02 — On record', d:'The written account: the call, the move, the number it moved.', t:[['book','The record'],['target','The call'],['bars','The result']]},
+ {n:'Council', c:'L1', tag:'03 — The 27', d:'Twenty-seven operators who signed their name to it, in their own words.', t:[['who','Named'],['quote','Quoted'],['pin','Where']]},
+ {n:'Bench', c:'L2', tag:'04 — On call', d:'2,093 senior operators across Greater China, listed by city and function.', t:[['pin','City'],['layers','Function'],['hash','Count']]},
+ {n:'Introduction', c:'L3', tag:'05 — The intro', d:'One name, one hour, after an NDA. Never before.', t:[['shield','NDA'],['who','The name'],['clock','A time']]},
+ {n:'Next step', c:'L3', tag:'06 — The work', d:'Advisory, interim leadership, a board review, or a search we run for you.', t:[['steps','The plan'],['arrow','The move'],['target','The hire']]}
+];
+const board = document.getElementById('board');
+if(board){
+  const ic = k => `<svg viewBox="0 0 24 24">${IC[k]||''}</svg>`;
+  board.innerHTML = `<div class="core">
+      <div class="lbl">GEA — the structure</div>
+      <div class="nm">One bench.</div>
+      <div class="rl"></div>
+      <div class="row">${ic('who')}<span>Your decision, in your words</span></div>
+      <div class="row">${ic('book')}<span>Their record, in theirs</span></div>
+      <div class="row">${ic('who')}<span>Their name, when you ask</span></div>
+    </div>` + BOARD.map((m,i)=>`<div class="mod m${i+1}">
+      <span class="chip"><i class="dot" style="margin:0;background:${m.c==='L3'?'var(--mark)':'var(--accent)'}"></i><b>${m.c}</b> ${m.tag}</span>
+      <div class="nm">${m.n}</div><div class="rl"></div>
+      <p class="dsc">${m.d}</p>
+      <div class="trio">${m.t.map(([k,l])=>`<div>${ic(k)}<span>${l}</span></div>`).join('')}</div>
+    </div>`).join('');
+}
 
 /* ---------- scenarios ---------- */
 const SCEN = [
