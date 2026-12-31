@@ -678,13 +678,7 @@ function sigTags(s){
   return out.map(t => `<span class="sigtag">${esc(t)}</span>`).join('');
 }
 
-const shorten = (s, n) => {
-  s = (s || '').trim();
-  if(s.length <= n) return s;
-  const cut = s.slice(0, n);
-  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
-  return stop > 60 ? cut.slice(0, stop + 1) : s;
-};
+const shorten = s => (s || '').trim();
 
 function councilCard(c){
   return `<div class="ac mc" data-id="${c.id}">
@@ -715,7 +709,7 @@ function renderMatch(d){
   const c = d.council || [], b = d.bench || [];
   mout.innerHTML = `
     <div class="msec">
-      ${d.signals.readback ? `<p class="readback">${esc(shorten(d.signals.readback, 240))}</p>` : ''}
+      ${d.signals.readback ? `<p class="readback">${esc(shorten(d.signals.readback))}</p>` : ''}
       <div class="sigrow">${sigTags(d.signals)}</div>
       <div class="cov"><span class="b ${d.coverage.band}">${esc(d.coverage.label)}</span><p>${esc(d.coverage.text)}</p></div>
     </div>
