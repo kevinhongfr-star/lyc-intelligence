@@ -8,8 +8,8 @@
 <style>
 :root{
   --paper:#FBFAF8; --ink:#0F1115; --ink2:#4A4842; --mut:#8A8880;
-  --line:rgba(15,17,21,.13); --accent:#3370FF; --blue:#3370FF; --teal:#0B8F8A;
-  --magenta:#C108AB; --card:#FFFFFF;
+  --line:rgba(15,17,21,.13); --accent:#0E8C86; --teal:#0E8C86; --fuchsia:#C108AB;
+  --magenta:#C108AB; --card:#FFFFFF; --r:12px; --rs:10px; --rp:999px;
   --serif:'Bitstream Charter',Charter,Georgia,'Times New Roman',serif;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --pad:22px; --nav:64px;
@@ -60,7 +60,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .hero h1{margin:14px 0 18px}
 .hero .lede{max-width:640px}
 .btns{display:flex;flex-direction:column;gap:10px;margin-top:26px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:0;
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:var(--rs);
   font-family:var(--sans);font-size:15px;letter-spacing:.02em}
 .btn.solid{background:var(--ink);color:var(--paper)}
 .btn.line{border:1px solid var(--ink)}
@@ -68,7 +68,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 
 /* scenario cards */
 .scen{display:flex;flex-direction:column;gap:10px}
-.sc{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px 16px 14px;
+.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;
   display:flex;flex-direction:column;gap:12px;transition:transform .18s ease,box-shadow .18s ease}
 .sc:active{transform:scale(.99)}
 .sc .q{font-size:19px;line-height:1.32}
@@ -102,13 +102,13 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 
 /* advisors */
 .seg{display:flex;gap:8px;margin:18px 0 4px}
-.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:0;
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:var(--rs);
   font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px}
 .seg button b{font-weight:600;color:var(--mut)}
 .seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .seg button.on b{color:rgba(251,250,247,.62)}
 .toolbar{position:sticky;top:58px;z-index:30;background:var(--paper);padding:14px 0 10px}
-.search{display:flex;align-items:center;gap:10px;height:46px;border:1px solid var(--line);border-radius:0;
+.search{display:flex;align-items:center;gap:10px;height:46px;border:1px solid var(--line);border-radius:var(--rs);
   padding:0 14px;background:#fff}
 .search svg{width:17px;height:17px;stroke:var(--mut);fill:none;stroke-width:1.8}
 .search input{flex:1;border:0;outline:0;font-family:var(--sans);font-size:15px;background:transparent;color:var(--ink)}
@@ -116,7 +116,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips.scroll::-webkit-scrollbar{display:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;font-family:var(--sans);font-size:12.5px;letter-spacing:.03em;padding:8px 13px;border-radius:0;
+.chip{flex:0 0 auto;font-family:var(--sans);font-size:12.5px;letter-spacing:.03em;padding:8px 13px;border-radius:var(--rp);
   border:1px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip .c{color:var(--mut);margin-left:6px}
@@ -124,7 +124,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .count{font-family:var(--sans);font-size:11.5px;color:var(--mut);letter-spacing:.06em;padding:10px 0 4px}
 
 .list{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
-.ac{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:flex-start}
 .ac .ph{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px;background:#EAE6DE;
   display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:15px;color:#8A8880}
 .ac .bd{flex:1;min-width:0}
@@ -136,11 +136,30 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .rc .ph.lock svg{width:18px;height:18px;stroke:#9A968C;fill:none;stroke-width:1.6}
 .rc .nm{font-size:19px;line-height:1.3}
 .rc .lo{font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.02em}
-.rc .ft .open{font-size:11.5px;color:var(--magenta);white-space:nowrap}
+.rc .ft .open{font-size:11.5px;color:var(--fuchsia);white-space:nowrap}
 .tag{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
-  border:1px solid rgba(51,112,255,.30);padding:4px 8px;border-radius:0;white-space:nowrap}
+  border:1px solid rgba(14,140,134,.30);padding:5px 10px;border-radius:var(--rp);white-space:nowrap}
 .open{font-family:var(--sans);font-size:12px;color:var(--ink);display:flex;align-items:center;gap:5px}
 .open svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+/* brand lockup */
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.gmark{width:30px;height:30px;border-radius:9px;background:var(--teal);color:var(--paper);
+  font-family:var(--serif);font-size:18px;line-height:30px;text-align:center;flex:0 0 30px;
+  letter-spacing:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.gword{font-family:var(--serif);font-size:19px;letter-spacing:.16em;color:var(--ink);line-height:1}
+.grule{width:1px;height:18px;background:var(--line);flex:0 0 1px}
+.gsub{font-family:var(--sans);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);line-height:1.2;max-width:118px}
+@media(max-width:679px){.gsub,.grule{display:none}}
+/* footer */
+.site{border-top:1px solid var(--line);margin-top:46px;padding:30px 0 40px}
+.site .fwrap{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+.site img{height:22px;opacity:.9;margin-bottom:14px}
+.site p{font-family:var(--sans);font-size:12px;line-height:1.7;color:var(--mut);max-width:520px}
+.site p b{color:var(--ink);font-weight:600}
+.site .fl{display:flex;gap:16px;margin-top:12px;font-family:var(--sans);font-size:12px;color:var(--accent)}
+@media(min-width:680px){.site .fwrap{max-width:900px;padding:0 32px}}
+@media(min-width:1000px){.site .fwrap{max-width:1120px;padding:0 40px}}
 
 /* match */
 .mform{margin-top:6px}
@@ -167,13 +186,13 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .bubcap u{text-decoration:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:#D9D3C6;margin:0 4px 0 10px;vertical-align:-1px}
 .why{font-size:16px;line-height:1.5;color:var(--ink);margin:2px 0 10px}
 .hits{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.hit{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--accent);border:1px solid rgba(51,112,255,.26);padding:3px 7px;white-space:nowrap}
+.hit{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--accent);border:1px solid rgba(14,140,134,.26);padding:3px 7px;white-space:nowrap}
 .hit.n{color:var(--ink2);border-color:var(--line)}
 .mc .ft{flex-wrap:nowrap;gap:10px}
 .mc .ft .tag{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc .ft .open{flex:0 0 auto;white-space:nowrap}
 .req{background:#fff;border:1px solid var(--line);padding:16px;margin-top:18px}
-.req .btn{margin-top:12px;width:100%;background:var(--magenta);border-color:var(--magenta);color:#fff}
+.req .btn{margin-top:12px;width:100%;background:var(--fuchsia);border-color:var(--fuchsia);color:#fff}
 .mini{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;display:block}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .how div{background:#fff;border:1px solid var(--line);padding:12px}
@@ -210,7 +229,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .cover .big{font-size:58px;line-height:.98;letter-spacing:-.03em;margin:16px 0 18px}
 .cover .sub{font-size:19px;color:var(--ink2);max-width:520px}
 .cover .stamp{display:inline-flex;gap:10px;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent);border:1px solid rgba(51,112,255,.30);padding:6px 10px;border-radius:0}
+  text-transform:uppercase;color:var(--accent);border:1px solid rgba(14,140,134,.30);padding:7px 12px;border-radius:var(--rp)}
 .toc{margin-top:26px;border-top:2px solid var(--ink)}
 .toc a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;
   border-bottom:1px solid var(--line);font-size:16px}
@@ -227,13 +246,13 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 @media(min-width:1000px){.tw{padding:24px 0 8px}.tw .tn{font-size:56px}}.statline{display:flex;align-items:flex-end;gap:14px;margin:20px 0 8px}
 .statline .n{font-size:92px;line-height:.85;letter-spacing:-.04em;color:var(--accent)}
 .statline .t{font-size:15px;line-height:1.35;color:var(--ink2);padding-bottom:8px}
-.prop{height:12px;background:#E9E4DA;position:relative;margin:16px 0 8px}
-.prop i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:70%}
+.prop{height:10px;background:#E9E4DA;position:relative;margin:16px 0 8px;border-radius:var(--rp);overflow:hidden}
+.prop i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:70%;border-radius:var(--rp)}
 .cap{font-family:var(--sans);font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:16px}
 .bars{margin-top:18px;display:flex;flex-direction:column;gap:9px}
 .bar{display:grid;grid-template-columns:104px 1fr 30px;gap:10px;align-items:center;font-family:var(--sans);font-size:12.5px}
-.bar .tr{height:14px;background:#EFEBE2;position:relative}
-.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.bar .tr{height:12px;background:#EFEBE2;position:relative;border-radius:var(--rp);overflow:hidden}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:var(--rp)}
 .bar .v{text-align:right;color:var(--mut)}
 .quotes{display:flex;flex-direction:column;gap:22px;margin-top:8px}
 .qb{border-top:1px solid var(--line);padding-top:16px}
@@ -245,7 +264,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f label{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .f input,.f textarea,.f select{font-family:var(--sans);font-size:16px;padding:13px 14px;border:1px solid var(--line);
-  border-radius:0;background:#fff;color:var(--ink);outline:0;width:100%}
+  border-radius:var(--rs);background:#fff;color:var(--ink);outline:0;width:100%}
 .f textarea{min-height:96px;resize:vertical;line-height:1.5}
 .form .btn{margin-top:6px;margin-bottom:18px}
 .done{margin-top:14px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--accent);display:none}
@@ -323,7 +342,12 @@ footer b{color:var(--ink);font-weight:600}
 
 <header class="top">
   <div class="bar">
-    <a href="#home"><img src="/advisory/img/logo.png" alt="LYC Partners"></a>
+    <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
+      <span class="gmark" aria-hidden="true">G</span>
+      <span class="gword">GEA</span>
+      <span class="grule" aria-hidden="true"></span>
+      <span class="gsub">Global Executive Advisors</span>
+    </a>
     <nav class="topnav">
       <a href="#home" data-t="home">Home</a>
       <a href="#match" data-t="match">Match</a>
@@ -339,7 +363,7 @@ footer b{color:var(--ink);font-weight:600}
 <main class="view active" id="v-home">
   <div class="wrap">
     <div class="hero">
-      <span class="label">LYC Advisory</span>
+      <span class="label">Global executive advisory</span>
       <h1>Global executive advisors, on demand.</h1>
       <p class="lede">You have a decision in China or Asia. Twenty-seven Council members have already made it and written down how. <span data-cnt></span> senior operators are on call when you need a person, not a page.</p>
       <div class="btns">
@@ -550,10 +574,7 @@ footer b{color:var(--ink);font-weight:600}
       <button class="btn solid" type="submit">Send application</button>
       <div class="done" id="done">Received. We will come back within two working days — from a person, not a sequence.</div>
     </form>
-    <footer>
-      <b>LYC Advisory</b> — global executive advisors on demand. Twenty-seven operators, twelve markets, one decision each.<br>
-      Hong Kong · lyc-intelligence.app
-    </footer>
+
   </div>
 </main>
 
@@ -564,6 +585,15 @@ footer b{color:var(--ink);font-weight:600}
     <div id="sheet-body"></div>
   </div>
 </div>
+
+<footer class="site">
+  <div class="fwrap">
+    <img src="/advisory/img/logo.png" alt="LYC Partners">
+    <p><b>LYC Partners</b> — global executive search and leadership advisory. Hong Kong.</p>
+    <p>GEA is the advisory practice of LYC Partners. Twenty-seven Council members on record, 2,093 senior operators on call across Greater China.</p>
+    <div class="fl"><a href="#match">Start with a decision</a><a href="#apply">Ask to join</a></div>
+  </div>
+</footer>
 
 <nav class="nav">
   <div class="in">
