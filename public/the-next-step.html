@@ -17,7 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
 --ink:#0F1115;--ink2:#3C404A;--mut:#7D838D;--faint:#ADB2BA;--line:#E7E3DC;--paper:#FBFAF8;--card:#fff;
---mag:#C108AB;--mag2:#FBEBF8;--plum:#1A0F1E;--r:16px;--r2:22px;
+--mag:#3370FF;--mag2:#EEF4FF;--rose:#C108AB;--teal:#0FA3A3;--teal2:#E8F6F6;--plum:#12141A;--r:0px;--r2:0px;
 --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',monospace;--serif:'Crimson Pro',Georgia,serif;
 }
 html,body{margin:0;background:#EFEDE8;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -30,7 +30,7 @@ img{display:block;max-width:100%}
 .shell{max-width:470px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;overflow:hidden}
 /* header nav, hidden on the phone */
 .topnav{display:none}
-.topbook{display:none;font-size:13px;font-weight:600;color:#fff;background:var(--ink);border-radius:99px;padding:10px 18px;text-decoration:none;white-space:nowrap}
+.topbook{display:none;font-size:13px;font-weight:600;color:#fff;background:var(--ink);border-radius:0;padding:10px 18px;text-decoration:none;white-space:nowrap}
 .cols>.col{min-width:0}
 .hero{display:block}
 
@@ -38,13 +38,13 @@ img{display:block;max-width:100%}
 @media(min-width:700px){
  body{background:var(--paper)}
  .shell{max-width:100%;margin:0 auto;background:var(--paper);box-shadow:none;border:0}
- .apphead{padding:14px clamp(22px,3.4vw,48px);gap:26px}
+ .apphead{padding:14px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px));gap:26px}
  nav.tabs,.cta{display:none!important}
  .topnav{display:flex;gap:20px;align-items:center}
  .topnav button{background:none;border:0;padding:6px 0;font-family:var(--sans);font-size:13px;color:var(--mut);cursor:pointer;border-bottom:1.5px solid transparent}
  .topnav button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--mag)}
  .topbook{display:inline-block}
- .pad{padding:26px clamp(22px,3.4vw,48px) 0;max-width:880px;margin:0 auto}
+ .pad{padding:26px clamp(20px,3.6vw,56px) 0;max-width:1240px;margin:0 auto}
  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start;margin-bottom:8px}
  h1{font-size:clamp(32px,4.2vw,44px);line-height:1.08}
  h2{font-size:19px}
@@ -52,17 +52,17 @@ img{display:block;max-width:100%}
  .facts{margin-top:14px}
  .days{grid-template-columns:1fr 1fr}
  #book .pad,#read .pad{max-width:720px}
- footer{padding:26px clamp(22px,3.4vw,48px) 40px;max-width:880px;margin:24px auto 0}
+ footer{padding:26px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px)) 40px;max-width:100%;margin:24px auto 0}
 }
 
 /* laptop */
 @media(min-width:1080px){
- body{background:#F2EFEA}
- .shell{max-width:1180px;box-shadow:0 30px 90px rgba(15,17,21,.10);min-height:100vh}
- .apphead{padding:16px 56px;position:sticky;top:0}
+ body{background:var(--paper)}
+ .shell{max-width:100%;box-shadow:none;min-height:100vh}
+ .apphead{padding:16px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px));position:sticky;top:0}
  .topnav{gap:26px;margin-left:32px}
  .topnav button{font-size:13.5px}
- .pad{padding:36px clamp(28px,3.6vw,56px) 0;max-width:1180px}
+ .pad{padding:36px clamp(20px,3.6vw,56px) 0;max-width:1240px}
  .hero{grid-template-columns:1.05fr .95fr;gap:48px}
  h1{font-size:clamp(38px,3.3vw,46px);line-height:1.06}
  h2{font-size:22px;letter-spacing:-.01em}
@@ -72,11 +72,11 @@ img{display:block;max-width:100%}
  .days{grid-template-columns:repeat(3,1fr);gap:14px}
  .outs{grid-template-columns:1fr 1fr}
  .facts{margin-top:16px}
- .facts b{font-size:24px}
+ .facts b{font-size:28px}
  .hero-card .t h2{font-size:19px}
- #read .pad{max-width:980px}
+ #read .pad{max-width:980px;margin:0 auto}
  #book .pad{max-width:600px}
- footer{padding:30px clamp(28px,3.6vw,56px) 56px;max-width:1180px}
+ footer{padding:30px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px)) 56px;max-width:100%}
  footer p{font-size:12px}
  .topbook{padding:11px 22px;font-size:13.5px}
 }
@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
 .logo .t{font-size:10px;font-weight:600;letter-spacing:.13em;line-height:1.1}
 .logo .t i{font-style:normal;display:block;font-family:var(--mono);font-size:7px;letter-spacing:.13em;color:var(--mut);margin-top:3px}
 .apphead .sp{flex:1}
-.seat{font-family:var(--mono);font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--mag);background:var(--mag2);border-radius:99px;padding:6px 9px;white-space:nowrap}
+.seat{font-family:var(--mono);font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--mag);background:var(--mag2);border-radius:0;padding:6px 9px;white-space:nowrap}
 
 main{padding:0 0 150px}
 .screen{display:none;animation:fade .28s ease}
@@ -111,7 +111,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-top:12px}
 .facts div{padding:11px 10px;text-align:left;border-right:1px solid var(--line)}
 .facts div:last-child{border:0}
-.facts b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:-.01em;line-height:1.05}
 .facts span{display:block;font-size:9.6px;line-height:1.35;color:var(--mut);margin-top:3px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:16px;margin-top:12px}
@@ -131,7 +131,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 
 /* chooser chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 13px;font-size:12.4px;color:var(--ink2);cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:0;padding:9px 13px;font-size:12.4px;color:var(--ink2);cursor:pointer}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* read screen */
@@ -141,7 +141,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .block .tag{font-family:var(--mono);font-size:7.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--mag);margin-bottom:8px;display:block}
 .block ul{list-style:none;padding:0;margin:9px 0 0}
 .block li{font-size:13px;line-height:1.5;color:var(--ink2);padding-left:18px;position:relative;margin-bottom:7px}
-.block li:before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:2px;background:var(--mag)}
+.block li:before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:0;background:var(--mag)}
 .block.res{background:var(--plum);border-color:var(--plum);color:#fff}
 .block.res .tag{color:#E9A6DD}
 .block.res li{color:rgba(255,255,255,.82)}
@@ -175,8 +175,8 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .chart{margin-top:6px}
 .chart .row{display:grid;grid-template-columns:36px 1fr 30px;align-items:center;gap:9px;margin-bottom:10px}
 .chart .yl{font-family:var(--mono);font-size:9.6px;color:var(--mut)}
-.chart .bar{height:9px;background:#F0ECE5;border-radius:99px;overflow:hidden}
-.chart .bar i{display:block;height:100%;background:var(--mag);border-radius:99px}
+.chart .bar{height:9px;background:#F0ECE5;border-radius:0;overflow:hidden}
+.chart .bar i{display:block;height:100%;background:var(--mag);border-radius:0}
 .chart .bar.dim i{background:#C9C3BA}
 .chart .vl{font-family:var(--mono);font-size:10.4px;color:var(--ink);text-align:right}
 .src{font-family:var(--mono);font-size:8.4px;letter-spacing:.03em;color:var(--faint);line-height:1.5;margin-top:10px}
@@ -194,7 +194,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 /* cta */
 .cta{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:50;max-width:470px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 @media(min-width:900px){.cta{bottom:80px;border-radius:0;max-width:440px}}
-.cta button{width:100%;border:0;border-radius:13px;background:var(--ink);color:#fff;font-size:14.4px;font-weight:600;padding:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.cta button{width:100%;border:0;border-radius:0;background:var(--rose);color:#fff;font-size:14.4px;font-weight:600;padding:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .cta button svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cta button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .cta button.ghost svg{stroke:var(--ink)}
@@ -202,7 +202,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 
 /* nav */
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:55;max-width:470px;margin:0 auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
-@media(min-width:900px){nav.tabs{bottom:22px;border-radius:0 0 32px 32px}}
+@media(min-width:900px){nav.tabs{bottom:22px;border-radius:0}}
 nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;color:var(--faint)}
 nav.tabs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs span{font-size:9px;letter-spacing:.02em}
@@ -217,7 +217,7 @@ body.navhidden .cta{bottom:0}
 .logo .stack{display:flex;flex-direction:column;justify-content:center;gap:0}
 .logo .the{font-family:var(--serif);font-style:italic;font-size:11px;line-height:.9;color:var(--mut);letter-spacing:.01em;margin:0 0 1px 2px}
 .logo .ns{font-family:var(--sans);font-weight:700;text-transform:uppercase;font-size:14px;line-height:1;letter-spacing:.16em;display:flex;align-items:center;gap:5px}
-.logo .dot{width:5px;height:5px;border-radius:99px;background:var(--mag);display:inline-block;margin-bottom:.5px}
+.logo .dot{width:5px;height:5px;border-radius:99px;background:var(--rose);display:inline-block;margin-bottom:.5px}
 .logo .by{display:inline-block;font-family:var(--mono);font-weight:500;font-size:6.6px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--ink);padding:2.5px 5px;align-self:flex-start;margin-top:3px}
 footer .brand{align-items:center;gap:11px;margin-bottom:10px}
 footer .brand img.lk{height:24px;width:auto;display:block}
@@ -227,7 +227,7 @@ footer .brand .by{font-size:7px;padding:2px 5px}
 
 /* form */
 label{display:block;font-family:var(--mono);font-size:7.8px;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
-input,textarea,select{width:100%;font-family:var(--sans);font-size:14px;padding:12px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input,textarea,select{width:100%;font-family:var(--sans);font-size:14px;padding:12px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--mag)}
 textarea{min-height:84px;resize:vertical}
 .done{text-align:center;padding:26px 8px}
@@ -260,6 +260,15 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
  .cols .col>h2:first-child{margin-top:0!important}
  .days{grid-template-columns:repeat(3,1fr);gap:14px}
  .outs{grid-template-columns:1fr 1fr}
+}
+.chart.teal .bar i{background:var(--teal)}
+.chart.teal .bar{background:#E6F1F1}
+
+@media(min-width:700px){
+ .apphead{padding:14px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px));gap:26px}
+}
+@media(min-width:1080px){
+ .apphead{padding:16px calc(max(0px,(100% - 1240px)/2) + clamp(20px,3.6vw,56px))}
 }
 </style>
 </head>
@@ -345,7 +354,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
             <div class="row"><span class="yl">2026</span><div class="bar"><i style="width:100%"></i></div><span class="vl">1,107</span></div>
           </div>
           <p class="note" style="margin:14px 0 8px">Actual foreign investment used in Shanghai</p>
-          <div class="chart">
+          <div class="chart teal">
             <div class="row"><span class="yl">2024</span><div class="bar dim"><i style="width:100%"></i></div><span class="vl">$17.7b</span></div>
             <div class="row"><span class="yl">2025</span><div class="bar"><i style="width:91%"></i></div><span class="vl">$16.1b</span></div>
           </div>
@@ -552,7 +561,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <label>What you are deciding</label>
           <textarea id="f_why" placeholder="Two lines: a new job, a bigger one, a move into China, a plan for the next ten years."></textarea>
 
-          <button class="btn" id="send" style="margin-top:16px;width:100%;border:0;border-radius:13px;background:var(--ink);color:#fff;font-size:14.4px;font-weight:600;padding:15px;cursor:pointer">Send it</button>
+          <button class="btn" id="send" style="margin-top:16px;width:100%;border:0;border-radius:0;background:var(--ink);color:#fff;font-size:14.4px;font-weight:600;padding:15px;cursor:pointer">Send it</button>
           <p class="note" style="margin-top:10px">Opens a pre-addressed email in your own mail app. Nothing is stored on this screen.</p>
         </div>
 
@@ -560,7 +569,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
           <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
           <h2>Your email is ready to send.</h2>
           <p style="margin-top:8px">If your mail app did not open, write to <b>contact@lyc-partners.ai</b> with the same four lines. A partner replies within two working days.</p>
-          <button class="btn ghost" id="again" style="margin-top:16px;border:1px solid var(--line);background:transparent;border-radius:13px;padding:13px 18px;font-size:13.4px;cursor:pointer">Edit and resend</button>
+          <button class="btn ghost" id="again" style="margin-top:16px;border:1px solid var(--line);background:transparent;border-radius:0;padding:13px 18px;font-size:13.4px;cursor:pointer">Edit and resend</button>
         </div>
       </div>
     </section>
