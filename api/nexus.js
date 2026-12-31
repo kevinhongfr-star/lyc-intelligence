@@ -239,6 +239,37 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
 .pgrid .opt .t{font-size:12px;font-weight:600}
 .pgrid .opt .d{font-size:10.5px;margin-top:1px}
 .pgrid .opt:last-child:nth-child(odd){grid-column:span 2}
+
+/* ---------- spine: memory, skills, progression ---------- */
+#props{max-width:960px;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:wrap}
+#props .pr{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:9px 12px;font-size:12.5px;color:var(--ink);cursor:pointer}
+#props .pr:hover{border-color:var(--mag)}
+#props .pr b{font-weight:600}
+#props .pr span{color:var(--dim)}
+#props .pr i{width:6px;height:6px;background:var(--mag);border-radius:50%;flex:0 0 auto}
+#gate{max-width:960px;margin:0 auto 10px}
+#gate .g{border:1px solid var(--mag);padding:14px 16px}
+#gate .g h3{font-family:var(--serif);font-size:17px;margin:0 0 6px}
+#gate .g p{margin:0 0 10px;font-size:13px;color:var(--dim);line-height:1.55}
+#gate .g b{color:var(--ink)}
+.skillrow{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.skillrow:last-child{border-bottom:0}
+.skillrow .sm{font-size:12.5px;line-height:1.5}
+.skillrow .sm b{display:block;font-weight:600;margin-bottom:2px}
+.skillrow .sm span{color:var(--dim)}
+.skillrow button{margin-left:auto;flex:0 0 auto}
+.ladder{display:flex;flex-direction:column;gap:0}
+.ladder .st{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.ladder .st:last-child{border-bottom:0}
+.ladder .st .mk{width:16px;height:16px;border:1px solid var(--line);flex:0 0 auto;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.ladder .st.done .mk{background:var(--mag);border-color:var(--mag);color:#fff}
+.ladder .st.now .mk{border-color:var(--mag);box-shadow:0 0 0 3px rgba(193,8,171,.14)}
+.ladder .st .tt{font-size:12.5px}
+.ladder .st .dd{font-size:11.5px;color:var(--dim);margin-top:1px}
+.pickup{max-width:960px;margin:0 auto 6px;border:1px solid var(--line);background:var(--card);padding:14px 16px}
+.pickup .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.pickup p{margin:6px 0 10px;font-size:13.5px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -293,6 +324,8 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
         </div>
       </div>
     </div>
+    <div id="props"></div>
+    <div id="gate"></div>
     <div class="foot" id="foot"><b>Invitation only</b> · your file is seen only by you</div>
   </div>
 </div>
@@ -310,6 +343,7 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
     <button class="tab on" data-p="progress" onclick="openDrawer('progress')">Progress</button>
     <button class="tab" data-p="plan" onclick="openDrawer('plan')">Plan</button>
     <button class="tab" data-p="reports" onclick="openDrawer('reports')">Reports</button>
+    <button class="tab" data-p="skills" onclick="openDrawer('skills')">Skills</button>
     <button class="tab" data-p="library" onclick="openDrawer('library')">Library</button>
     <button class="tab" data-p="profile" onclick="openDrawer('profile')">Profile</button>
     <button class="tab" data-p="connect" onclick="openDrawer('connect')">Connect</button>
@@ -317,25 +351,10 @@ pre{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;pa
 
   <div class="dbody">
     <!-- progress -->
-    <div class="pane on" id="p-progress">
-      <div class="card mag">
-        <div class="ch"><h3>Where you are</h3><span class="sp">week 6</span></div>
-        <div class="stat"><div><div class="n">3 <em>/ 8</em></div><div class="l">sessions held</div></div></div>
-        <div class="bar"><i></i></div>
-        <div class="note" style="margin-top:9px">Session 3 is Thursday at 14:00. Prep is already open.</div>
-      </div>
-      <div class="card">
-        <div class="ch"><h3>What moved</h3><span class="sp">since Friday</span></div>
-        <div class="row"><span class="dot"></span><div><div class="tt">A new field note landed in the library</div><div class="dd">On China-speed decision rights, written from a November session.</div></div></div>
-        <div class="row"><span class="dot"></span><div><div class="tt">Your target statement has a second draft</div><div class="dd">The version that survives a board conversation.</div></div></div>
-        <div class="row"><span class="dot"></span><div><div class="tt">Two of your twelve companies answered</div><div class="dd">One wants a conversation in January. One passed, with a reason worth keeping.</div></div></div>
-      </div>
-      <div class="card">
-        <div class="ch"><h3>Open decisions</h3><span class="sp">2</span></div>
-        <div class="row"><span class="pill warn">Due this week</span><div><div class="tt">Whether to take the second-market remit seriously</div><div class="dd">Opened 12 March · last touched after session 2</div></div></div>
-        <div class="row"><span class="pill">Open</span><div><div class="tt">Board seat: wait for the right chair, or take the adjacent one now</div><div class="dd">Opened 4 November · no date set</div></div></div>
-      </div>
-    </div>
+    <div class="pane on" id="p-progress"></div>
+
+    <!-- skills -->
+    <div class="pane" id="p-skills"></div>
 
     <!-- plan -->
     <div class="pane" id="p-plan">
@@ -534,6 +553,8 @@ function openDrawer(p){
   for(var i=0;i<panes.length;i++) panes[i].className='pane'+(panes[i].id==='p-'+p?' on':'');
   var tabs=document.querySelectorAll('.tab');
   for(var j=0;j<tabs.length;j++) tabs[j].className='tab'+(tabs[j].getAttribute('data-p')===p?' on':'');
+  if(p==='progress') renderProgress();
+  if(p==='skills') renderSkills();
 }
 function closeDrawer(){
   document.getElementById('drawer').className='drawer';
@@ -552,6 +573,183 @@ function openPortable(){ document.getElementById('sysprompt').textContent=buildS
 window.openPortable=openPortable;
 
 var SYS='You are NEXUS, the career advisor of LYC Partners, for the leaders LYC works with.\\nYou work on executive transitions: a decision, a room the person is walking into, a market, or what LYC has seen before.\\nRules:\\n1. Be direct and specific. No motivational language.\\n2. Never invent numbers, client names or outcomes. If you do not know, say so.\\n3. When you use a source, name it in one line: the person\\'s file, a session, or a written LYC note.\\n4. Never show a numeric score or band value. Strengths are described in words.\\n5. Anything that turns on a real decision goes to the person\\'s human advisor, and you say so before being asked.\\n6. Keep answers short enough to think about.\\n7. The person does the thinking, not you. Listen for what is not said, summarise before you ask, and ask one open question at a time.\\n8. Hold the person\\'s own agenda. Do not sell LYC, do not widen the question, do not answer a question they did not ask.\\n9. Close every exchange with what they will do and by when — a commitment in their words, not a suggestion in yours.';
+
+
+/* ---------- spine: memory, skills, progression ---------- */
+var SKILLS=[
+ {id:'library',label:'Tap the LYC library',hint:'the papers and notes that bear on this',dir:'Use the library: find the two or three notes that bear on this situation, say what each one changes about the read, and cite each by title.'},
+ {id:'plan',label:'Build a 90-day plan',hint:'three phases, owners, dates',dir:'Build a 90-day plan: three phases, what gets decided in each, who owns it, and the single first action with a date.'},
+ {id:'prep',label:'Prep a room',hint:'board, interview, first ninety days',dir:'Prepare them for one specific room: the three questions they will be asked, what each is really testing, and the answer that lands. Ask which room if it is not already clear.'},
+ {id:'influence',label:'Grow influence at headquarters',hint:'where the centre decides',dir:'Work the headquarters-influence question: where the decision actually gets made, who the sponsor is, and the two moves that shift their standing at the centre.'},
+ {id:'capability',label:'Build a capability plan',hint:'what the team must be able to do',dir:'Build a capability plan: the three capabilities that matter, what each looks like when it is real, and the 90-day way to get there.'},
+ {id:'session',label:'Book a session with a coach',hint:'and say what it would change',dir:'Recommend the right session type for where they are, what it would change, and close with the specific ask: who, how long, by when.'},
+ {id:'assess',label:'Choose an assessment',hint:'which instrument, and why now',dir:'Name the one assessment that would tell them something they do not already know, and why now. Be honest that the item bank is not live yet.'}
+];
+var LADDER=[
+ {id:'first',t:'First conversation',d:'done the moment you type'},
+ {id:'decision',t:'Name the decision',d:'say out loud what you are actually deciding'},
+ {id:'plan',t:'One plan written',d:'a 90-day sequence, not a wish list'},
+ {id:'library',t:'Three notes tapped',d:'the library used three times'},
+ {id:'room',t:'One room prepped',d:'board, interview, first ninety days'},
+ {id:'review',t:'90-day review',d:'where you said you would be'}
+];
+var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null};
+function nxLoad(){try{var r=localStorage.getItem('nx_mem');if(r){var o=JSON.parse(r);if(o&&o.c){NXM=o;}}}catch(e){}}
+function nxSave(){try{localStorage.setItem('nx_mem',JSON.stringify(NXM));}catch(e){}}
+function dayKey(){var d=new Date();return d.toISOString().slice(0,10);}
+function weekKey(){var d=new Date();var onejan=new Date(d.getFullYear(),0,1);var w=Math.ceil(((d-onejan)/86400000+onejan.getDay()+1)/7);return d.getFullYear()+'-w'+w;}
+function weekSessions(){return (NXM.weekOf===weekKey())?(NXM.weekDays||0):0;}
+var CAP=3;
+function bump(kind){NXM.c[kind]=(NXM.c[kind]||0)+1;nxSave();}
+function memLine(){
+  var bits=[];
+  if(NXM.c.turns)bits.push(NXM.c.turns+' exchanges so far');
+  if(NXM.program)bits.push('on the '+NXM.program.name+' programme');
+  var last=[];
+  for(var i=NXM.thread.length-1;i>=0&&last.length<4;i--){if(NXM.thread[i].role==='user')last.unshift(NXM.thread[i].content);}
+  if(last.length)bits.push('they have said: '+last.join(' | ').slice(0,420));
+  return bits.join('. ');
+}
+function lastQuestion(){
+  for(var i=NXM.thread.length-1;i>=0;i--){if(NXM.thread[i].role==='assistant')return NXM.thread[i].content;}
+  return '';
+}
+function firstLine(t){t=String(t||'').replace(/\\s+/g,' ').trim();var m=t.match(/^[^.?]{20,140}[?.]/);return (m?m[0]:t.slice(0,130));}
+function proposals(){
+  var q=(NXM.thread.length?NXM.thread[NXM.thread.length-1].content:'').toLowerCase();
+  var out=[];
+  function add(id){for(var i=0;i<out.length;i++)if(out[i].id===id)return;for(var j=0;j<SKILLS.length;j++)if(SKILLS[j].id===id)out.push(SKILLS[j]);}
+  if(/board|chair|non-exec|director/.test(q))add('prep');
+  if(/interview|panel|offer|round/.test(q))add('prep');
+  if(/plan|next 90|first 90|roadmap/.test(q))add('plan');
+  if(/team|capab|function|org|hiring|talent/.test(q))add('capability');
+  if(/headquarter|hq|group|parent|centre|center|report/.test(q))add('influence');
+  if(/assess|diagnos|test|measure|score/.test(q))add('assess');
+  if(/lost my job|laid off|redundan|exit|leaving/.test(q)){add('plan');add('library');}
+  if(/pay|salary|package|compensation/.test(q))add('library');
+  if(out.length<2)add('library');
+  if(out.length<2)add('plan');
+  if(out.length<2)add('session');
+  return out.slice(0,2);
+}
+function renderProps(){
+  var box=document.getElementById('props'); if(!box)return;
+  if(!NXM.thread.length){box.innerHTML='';return;}
+  var ps=proposals(); var html='';
+  for(var i=0;i<ps.length;i++){
+    html+='<button class="pr" onclick="runSkill(\\''+ps[i].id+'\\')"><i></i><b>'+ps[i].label+'</b><span>· '+ps[i].hint+'</span></button>';
+  }
+  box.innerHTML=html;
+}
+function runSkill(id){
+  var sk=null; for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)sk=SKILLS[i];
+  if(!sk)return;
+  if(!canRun())return;
+  if(id==='plan')bump('plan');
+  if(id==='library')bump('library');
+  if(id==='prep')bump('room');
+  NXM.dir=sk.dir;
+  var last=firstLine(lastQuestion());
+  var q=sk.label+(last?(' — from where we stopped: "'+last+'"'):'');
+  document.getElementById('input').value=q;
+  send();
+  closeDrawer();
+}
+window.runSkill=runSkill;
+function canRun(){
+  if(NXM.tier==='program')return true;
+  if(weekSessions()<CAP)return true;
+  renderGate(); return false;
+}
+function renderGate(){
+  var g=document.getElementById('gate'); if(!g)return;
+  if(NXM.tier==='program'||weekSessions()<CAP){g.innerHTML='';return;}
+  g.innerHTML='<div class="g"><h3>Three sessions this week, and they are used.</h3><p>That is the point of the free tier: enough to know whether this is worth your time, not enough to run a transition on. <b>Unlock the programme</b> and the week stops counting — one programme, ninety days, until you have what you came for.</p><button class="pillbtn" onclick="unlockProgramme()">Unlock this programme · 90 days</button></div>';
+}
+function unlockProgramme(){
+  NXM.tier='program';
+  NXM.program={name:(NXM.thread.length?'Career transition':'Advisory'),started:new Date().toISOString().slice(0,10),weeks:13};
+  nxSave(); renderGate(); renderProgress(); toast('Programme unlocked · 90 days');
+}
+window.unlockProgramme=unlockProgramme;
+function ladderState(){
+  var c=NXM.c;
+  var done={first:c.turns>0,decision:c.decision>0,plan:c.plan>0,library:c.library>=3,room:c.room>0,review:false};
+  return done;
+}
+function renderProgress(){
+  var box=document.getElementById('p-progress'); if(!box)return;
+  var done=ladderState(),n=0; for(var k in done)if(done[k])n++;
+  var pct=Math.round(n/LADDER.length*100);
+  var ws=weekSessions();
+  var html='';
+  html+='<div class="card mag"><div class="ch"><h3>'+(NXM.program?'On programme':'Where you are')+'</h3><span class="sp">'+(NXM.program?('week '+Math.max(1,Math.ceil((new Date()-new Date(NXM.program.started))/604800000))+' of 13'):(ws+' / '+CAP+' this week'))+'</span></div>';
+  html+='<div class="stat"><div><div class="n">'+pct+'<em>%</em></div><div class="l">through the ladder</div></div></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+  html+='<div class="note" style="margin-top:9px">'+n+' of '+LADDER.length+' steps. '+(n<LADDER.length?('Next: '+LADDER.filter(function(x){return !done[x.id];})[0].t+'.'):'Ladder complete.')+'</div></div>';
+  html+='<div class="card"><div class="ch"><h3>The ladder</h3><span class="sp">you do not move it by logging in</span></div><div class="ladder">';
+  var firstOpen=true;
+  for(var i=0;i<LADDER.length;i++){
+    var st=LADDER[i],d=done[st.id],cls='st'+(d?' done':(firstOpen?' now':''));
+    if(!d)firstOpen=false;
+    html+='<div class="'+cls+'"><div class="mk">'+(d?'✓':'')+'</div><div><div class="tt">'+st.t+'</div><div class="dd">'+st.d+'</div></div></div>';
+  }
+  html+='</div></div>';
+  var m=memLine();
+  html+='<div class="card"><div class="ch"><h3>What I remember</h3><span class="sp">kept on this device</span></div><div class="note">'+(m?m:'Nothing yet. It starts the moment you say something.')+'</div></div>';
+  box.innerHTML=html;
+}
+function renderSkills(){
+  var box=document.getElementById('p-skills'); if(!box)return;
+  var html='<div class="card"><div class="ch"><h3>What I can pick up</h3><span class="sp">one at a time, by design</span></div>';
+  html+='<div class="note" style="margin-bottom:4px">These are the jobs a real advisory engagement keeps returning to. You do not choose a menu — I propose the one that fits, and you can ask for any of them.</div>';
+  for(var i=0;i<SKILLS.length;i++){
+    html+='<div class="skillrow"><div class="sm"><b>'+SKILLS[i].label+'</b><span>'+SKILLS[i].hint+'</span></div><button class="copy" onclick="runSkill(\\''+SKILLS[i].id+'\\')">Start</button></div>';
+  }
+  html+='</div>';
+  box.innerHTML=html;
+}
+function renderPickup(){
+  if(!NXM.thread.length)return;
+  var intro=document.getElementById('intro'); if(intro)intro.style.display='none';
+  var thread=document.getElementById('thread');
+  var ex=document.getElementById('pickup'); if(ex)return;
+  var lq=firstLine(lastQuestion());
+  if(!lq)return;
+  var d=document.createElement('div'); d.id='pickup'; d.className='msg';
+  d.innerHTML='<div class="body"><div class="pickup"><div class="k">Where we stopped</div><p></p><button class="pillbtn" onclick="resumeThread()">Pick it up</button></div></div>';
+  d.querySelector('p').textContent=lq;
+  thread.appendChild(d);
+}
+function resumeThread(){
+  var el=document.getElementById('input');
+  el.value="Back to where we stopped. My answer is: ";
+  el.focus();
+}
+window.resumeThread=resumeThread;
+function restoreThread(){
+  nxLoad();
+  if(!NXM.thread.length)return;
+  var intro=document.getElementById('intro'); if(intro)intro.style.display='none';
+  HIST=NXM.thread.slice(-16).map(function(x){return {role:x.role,content:x.content};});
+  for(var i=0;i<HIST.length;i++){addMsg(HIST[i].role==='user'?'me':'nexus',HIST[i].content,[]);}
+  renderPickup();
+}
+function noteTurn(q){
+  NXM.thread.push({role:'user',content:q});
+  bump('turns');
+  if(/decid|should i|whether|choice|pick|option/i.test(q))bump('decision');
+  NXM.days[dayKey()]=1;
+  var w=weekKey();
+  if(NXM.weekOf!==w){NXM.weekOf=w;NXM.weekDays=0;}
+  NXM.weekDays=(NXM.weekDays||0)+1;
+  nxSave();
+  renderProgress(); renderGate();
+}
+function noteAnswer(t){
+  NXM.thread.push({role:'assistant',content:t});
+  if(NXM.thread.length>40)NXM.thread=NXM.thread.slice(-40);
+  NXM.dir=null; nxSave(); renderProps(); renderProgress();
+}
 
 /* ---------- toast ---------- */
 var toastT=null;
@@ -815,12 +1013,17 @@ function scripted(q){
   return {t:'Short answer: it depends on who owns the decision, and that is the part most people skip.\\n\\nFrom what is in your file, the honest move is to name the decision out loud in the room, then let them tell you who owns it. Everything after that is cheaper.',s:['Your file · session 2']};
 }
 
+var HIST=[];
 function send(){
   var el=document.getElementById('input');
   var q=(el.value||'').trim();
   if(!q) return;
   el.value=''; el.style.height='auto';
+  if(!canRun()){ return; }
   addMsg('me',q);
+  noteTurn(q);
+  HIST.push({role:'user',content:q});
+  if(HIST.length>16) HIST=HIST.slice(-16);
   var intro=document.getElementById('intro');
   if(intro) intro.style.display='none';
   if(S.provider==='lyc'){ callLYC(q); }
@@ -884,7 +1087,7 @@ function callLYC(q){
   typing(); setSpeaking(true);
   var ctrl=new AbortController();
   var to=setTimeout(function(){ctrl.abort();},9000);
-  fetch(endpointURL(),{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:[{role:'user',content:q}],mode:MODE,ground:LIBONLY})})
+  fetch(endpointURL(),{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({messages:HIST,mode:MODE,ground:LIBONLY,memory:memLine(),directive:NXM.dir})})
   .then(function(r){ return r.text().then(function(t){ return {ok:r.ok,status:r.status,t:t}; }); })
   .then(function(res){
     clearTimeout(to); clearTyping(); setSpeaking(false);
@@ -895,6 +1098,9 @@ function callLYC(q){
     }
     var srcs=(data.sources&&data.sources.length)?data.sources.map(function(x){return x.title;}):['LYC model · '+((data.model)||'')];
     addMsg('nexus',data.reply,srcs);
+    noteAnswer(data.reply);
+    HIST.push({role:'assistant',content:data.reply});
+    if(HIST.length>16) HIST=HIST.slice(-16);
   })
   .catch(function(err){
     clearTimeout(to); clearTyping(); setSpeaking(false);
@@ -962,6 +1168,7 @@ window.ask=ask;
     if(e.key==='Escape'){ closeDrawer(); closeModal('connectModal'); closeModal('portableModal'); }
     if(e.key==='/'&&document.activeElement!==ta){ e.preventDefault(); ta.focus(); }
   });
+  restoreThread(); renderProps(); renderGate(); renderProgress();
   var g=document.getElementById('greet');
   var hr=new Date().getHours();
   if(g) g.textContent=(hr<12?'Good morning':(hr<18?'Good afternoon':'Good evening'));
@@ -1059,8 +1266,12 @@ const MODES = {
   reflect: '\n\nMODE — REFLECT: do not advise. Reflect back what you heard in their words, name the pattern you notice, then ask one clean open question. Maximum 120 words. No lists, no recommendations.'
 };
 
-function buildChatSystem(mode, hits, ground) {
+function buildChatSystem(mode, hits, ground, turns, memory, directive) {
   let sys = CORE + (MODES[mode] || MODES.advise);
+  if (turns > 1) sys += '\n\nThis is mid-conversation, turn ' + turns + '. Never introduce yourself again, never restate what you are, never repeat a question you have already asked, and never ask them to describe a situation they have already described. Pick up from their last message and go further.';
+  if (memory) sys += '\n\nCONTINUITY — carried over from earlier sessions with this person: ' + String(memory).slice(0, 900) + '. Treat it as known. Do not ask for it again, and do not repeat advice you have already given in it.';
+  if (directive) sys += '\n\nTHIS TURN — they asked for a specific piece of work: ' + String(directive).slice(0, 500);
+  sys += '\n\nPropose, do not present a menu. When the conversation reaches a point where one specific piece of work would move it (a plan, a room to prepare for, a note in the library, an influence question, a capability plan, a coach, an assessment), name that one thing in a single sentence at the end, and say why now. Never list several options and ask them to choose.';
   sys += '\n\nEvery answer names its source in one line: the person\'s file, a session, or a written LYC note. Never invent numbers, names or outcomes.';
   if (!hits.length) return sys;
   sys += '\n\n' + (ground ? 'LIBRARY — the only material you may use:\n' : 'REFERENCE — material from the LYC corpus that bears on this:\n');
@@ -1119,14 +1330,24 @@ async function handleChat(req, res, authed) {
   if (!last.trim()) { res.statusCode = 400; res.end(JSON.stringify({ error: 'empty' })); return; }
 
   const ground = body.ground === true;
-  const hits = retrieve(last, ground ? 6 : 3);
+  const userTurns = messages.filter(function (m) { return m.role === 'user'; }).map(function (m) { return String(m.content || ''); });
+  const turns = userTurns.length;
+  // retrieval reads the last two things they said: one short follow-up ("just now") carries no signal on its own
+  const q = userTurns.slice(-2).join(' \n ');
+  let hits = retrieve(q, ground ? 6 : 3);
+  if (turns > 1) {
+    // opening scripts are for the first turn. Later, they make the advisor sound like a bot rereading a playbook.
+    const isScript = function (h) { return /conversation_scripts/.test(String(h.src || '')); };
+    let k = 0;
+    hits = hits.filter(function (h) { return !isScript(h) || (k++ < 1); });
+  }
   if (ground && !hits.length) {
     res.statusCode = 200;
     res.end(JSON.stringify({ reply: 'The corpus does not cover that. Nothing in the notes, the papers or the sessions answers it, and I will not fill the gap from memory.', sources: [], grounded: true, model: null }));
     return;
   }
 
-  const sys = buildChatSystem(body.mode, hits, ground);
+  const sys = buildChatSystem(body.mode, hits, ground, turns, body.memory, body.directive);
   const out = await callModel({ messages: [{ role: 'system', content: sys }].concat(messages), max_tokens: body.max_tokens });
   if (out.error) {
     res.statusCode = out.error === 'not_configured' ? 503 : 502;
@@ -1139,7 +1360,7 @@ async function handleChat(req, res, authed) {
     model: out.model,
     usage: out.usage,
     grounded: ground,
-    sources: hits.map(function (h) { return { title: h.title, src: h.src }; })
+    sources: hits.filter(function (h) { return !/conversation_scripts/.test(String(h.src || '')); }).slice(0, 3).map(function (h) { return { title: h.title, src: h.src }; })
   }));
 }
 

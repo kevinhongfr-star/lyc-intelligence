@@ -393,6 +393,102 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
   .wrow .photo{width:32px;height:32px;flex:0 0 32px}
 }
 </style>
+
+<style id="echo-v7">
+/* ECHO v7 — 31 Dec 2026. Kevin's note: too much fuchsia, cards drifting out of line.
+   Accent stays, but only as a small mark. Every button is ink. Every bar is ink. */
+:root{ --accent:#C108AB; }
+/* buttons */
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000;border-color:#000}
+.btn:hover{background:var(--surface-2)}
+/* hero: paper, not gradient */
+.hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero::after{display:none}
+.hero .kicker{color:var(--muted)}
+.hero h1{color:var(--ink)}
+.hero .meta{color:var(--muted)}
+.hero-pill{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.ring-track{stroke:var(--line-2)}
+.ring-val{stroke:var(--ink)}
+.ring-txt{fill:var(--ink)}
+/* bars */
+.dim .bar>i,.bar-wide>i,.fbar>i{background:var(--ink)}
+/* ladder */
+.step.done{background:var(--surface-2);border-color:var(--line)}
+.step.done .t{color:var(--ink)} .step.done .n{color:var(--muted)}
+/* quiet chips */
+.badge{background:var(--surface-2);color:var(--ink-2)}
+.pill.pink,.tag.cv,.cv-yr{background:var(--surface-2);color:var(--ink-2);border-color:var(--line-2)}
+.ico.pink{background:var(--surface-2);color:var(--ink-2)}
+.seg b{background:var(--surface-2);color:var(--ink-2)}
+.photo{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+.cv-shapes i{background:var(--ink)}
+.tl li.now:before{background:var(--ink);border-color:var(--ink)}
+.rail button.active{background:var(--surface-2);color:var(--ink)}
+.bottomnav button.active{color:var(--ink)}
+.field input:focus{border-color:var(--ink);box-shadow:none}
+.sync-dot.on{background:var(--ink)}
+.lockup .sub{color:var(--ink-2)}
+/* alignment: cards the same height, columns that share a baseline */
+.lockup{align-items:center;gap:10px}
+.markimg{height:21px;width:auto}
+.wordmark{line-height:1}
+.cand-grid{align-items:stretch}
+.cand{height:100%}
+.cand .foot{margin-top:0}
+.cand .dims{margin-top:auto}
+.brief ul{list-style:none;margin:8px 0 0;padding:0}
+.brief li{position:relative;padding-left:14px;margin-bottom:5px}
+.brief li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:1px;background:var(--faint)}
+.dim{grid-template-columns:104px minmax(0,1fr) 34px;gap:9px}
+.dim .v{font-variant-numeric:tabular-nums}
+.cv-facts div{padding-bottom:7px}
+/* The facts strip sat flush against the card edge on both sides — give every cell air. */
+.cv-glance{background:var(--surface-2);border:1px solid var(--line)}
+.cv-glance div{padding:11px 14px;min-width:104px;border-right:1px solid var(--line)}
+.cv-glance div:last-child{border-right:none}
+.cv-glance span{white-space:nowrap;font-size:8.5px;letter-spacing:.1em;margin-bottom:3px}
+.cv-glance b{font-size:14px}
+.dblock{background:var(--surface);border:1px solid var(--line);padding:16px 20px;margin-top:14px}
+.dblock .sc-row{padding:8px 0}
+.cv-glance div:last-child b{word-break:break-word}
+.wrow{grid-template-columns:40px minmax(0,1.5fr) minmax(0,1fr) 84px}
+.seg{align-items:center}
+.section-head{align-items:flex-end}
+/* new blocks */
+.brief{margin-top:14px}
+.brief .brow{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+.brief .bcell{min-width:120px}
+.brief .bcell span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.brief .bcell b{font-weight:600;font-size:13px}
+.brief h4{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:2px}
+.brief .bnote{font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.brief ul{margin:6px 0 0 16px;padding:0}
+.brief li{font-size:12.5px;color:var(--ink-2);margin-bottom:4px}
+.brief details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.brief summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink-2)}
+.brief pre{margin-top:10px;white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;line-height:1.6;color:var(--ink-2);max-height:340px;overflow:auto}
+.fit{margin-top:14px;border:1px solid var(--line);background:var(--surface);padding:14px}
+.fit .fit-lede{font-size:13px;line-height:1.55;color:var(--ink);margin:0 0 10px;max-width:70ch}
+.fit h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;font-weight:500}
+.fit li{list-style:none;display:flex;gap:8px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;line-height:1.45}
+.fit li i{flex:0 0 auto;width:14px;text-align:center;font-style:normal;font-weight:700;color:var(--ink);opacity:.45}
+.fit li.watch i{color:#8A5B12}
+.fit li.watch{color:#6B4A11}
+.sc{margin-top:16px}
+.sc .sc-row{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.sc .sc-row:last-of-type{border-bottom:none}
+.sc select{border:1px solid var(--line-2);background:var(--surface);padding:6px 8px;font:inherit;font-size:12.5px;width:100%}
+.sc .sc-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;border-top:1px solid var(--line-2);padding-top:10px}
+.sc .sc-total b{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1}
+.sc .sc-total span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+#sc-note{width:100%;border:1px solid var(--line-2);padding:8px 10px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink);margin-top:8px}
+.sc-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.sc-msg{font-size:12px;margin-top:8px;min-height:14px}
+.sc-msg.ok{color:#1f7a4d}.sc-msg.err{color:#b3261e}
+@media(max-width:560px){.dim{grid-template-columns:88px minmax(0,1fr) 30px}.sc .sc-row{grid-template-columns:1fr 108px}}
+</style>
 </head>
 <body>
 
@@ -802,12 +898,40 @@ function marketPanel(cs, m) {
     </div>`;
 }
 
+
+// The brief: what the client is actually hiring for. Kept factual — role, must-haves, what
+// rules someone out, and the full JD on demand.
+function briefPanel(m) {
+  const b = m && m.brief;
+  if (!b) return "";
+  const must = (b.must || []).slice(0, 8);
+  const targets = (b.targets || []).slice(0, 8);
+  const meta = [["Location", b.where], ["Compensation", b.comp], ["Timing", b.when]].filter((x) => x[1]);
+  if (!must.length && !b.jd && !targets.length && !meta.length && !b.reject && !b.ideal) return "";
+  return `<div class="card pad brief reveal">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="min-width:0">
+        <h4>The brief</h4>
+        <div style="font-size:12.5px;color:var(--muted)">What this search is measured against</div>
+      </div>
+      <span class="tag">Requirements</span>
+    </div>
+    ${meta.length ? `<div class="brow">${meta.map(([k, v]) => `<div class="bcell"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+    ${b.note ? `<div class="bnote">${esc(b.note)}</div>` : ""}
+    ${must.length ? `<div style="margin-top:12px"><div class="cv-h">Must have</div><ul>${must.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${b.ideal ? `<div style="margin-top:12px"><div class="cv-h">What good looks like</div><div style="font-size:12.5px;color:var(--ink-2)">${esc(b.ideal)}</div></div>` : ""}
+    ${b.reject ? `<div style="margin-top:12px"><div class="cv-h">What rules them out</div><div style="font-size:12.5px;color:#6B4A11">${esc(b.reject)}</div></div>` : ""}
+    ${targets.length ? `<div style="margin-top:12px"><div class="cv-h">Target companies</div><div class="cv-chips">${targets.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>` : ""}
+    ${b.jd ? `<details><summary>Full job description</summary><pre>${esc(b.jd)}</pre></details>` : ""}
+  </div>`;
+}
+
 function viewOverview() {
   const m = currentMandate();
   if (!m) return `<div class="card empty">No live mandate on this account yet.</div>${footer()}`;
   const cs = candsFor(m.id);
   const c = m.counts || {};
-  return `${heroFor(m)}${mandateSwitcher()}
+  return `${heroFor(m)}${mandateSwitcher()}${briefPanel(m)}
     <div class="kpis">
       ${kpi(ICON.users, "pink", S.as && S.clientId ? "Screened" : "Scored", num(c.screened), "profiles against the brief")}
       ${kpi(ICON.user, "blue", "Presented", c.released ? num(c.presented) : "—", c.released ? "profiles sent to you" : "nothing released yet")}
@@ -1057,6 +1181,88 @@ function wireDecision(c) {
   });
 }
 
+
+// Why this person is on the list — the reasoning, in words, before any number.
+function fitBlock(c) {
+  const fit = Array.isArray(c.fit) ? c.fit : [];
+  if (!fit.length) return "";
+  if (!c.fit_intro && c.fit_intro !== "") c.fit_intro = "";
+  return `<div class="fit">
+    <h5>Why this candidate</h5>
+    ${c.fit_intro ? `<p class="fit-lede">${esc(c.fit_intro)}</p>` : ""}
+    <ul>${fit.map((f) => `<li class="${f.k === "watch" ? "watch" : ""}"><i>${f.k === "watch" ? "!" : "+"}</i><span>${esc(f.t)}</span></li>`).join("")}</ul>
+  </div>`;
+}
+
+// The scorecard. LYC scores every profile against the brief — an overall call and a mark on
+// each requirement — then moves them. Clients see the same shape without the numbers.
+function scoreBlock(c) {
+  const m = mandates().find((x) => x.id === c.mandate_id) || currentMandate();
+  const b = m && m.brief;
+  const shorten = (t) => {
+    const x = String(t || "").replace(/\s+/g, " ").trim();
+    if (x.length <= 44) return x;
+    return x.slice(0, 44).replace(/[\s,;:.]+\S*$/, "") + "…";
+  };
+  let crit = (b && Array.isArray(b.must) ? b.must : []).slice(0, 4).map(shorten);
+  if (!crit.length) crit = ["Fit to the brief", "Sector and market", "Track record", "Availability"];
+  const overall = c.score == null ? "" : Math.round(Number(c.score) / 10);
+  return `<div class="dblock sc" id="scorecard">
+    <h5>Scorecard</h5>
+    <div class="fb-hint">Mark each requirement 1–5, then the overall call. Saved straight onto the pipeline record.</div>
+    ${crit.map((k, i) => `<div class="sc-row"><span>${esc(k)}</span>
+      <select data-sc="${i}"><option value="">—</option>${[1, 2, 3, 4, 5].map((n) => `<option value="${n}">${n}</option>`).join("")}</select>
+    </div>`).join("")}
+    <div class="sc-total">
+      <div><b id="sc-avg">${c.score == null ? "—" : esc(Math.round(Number(c.score)) / 10)}</b><span>criteria average</span></div>
+      <div style="min-width:132px">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;text-align:right">Overall (1–10)</div>
+        <select id="sc-overall"><option value="">—</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<option value="${n}"${String(overall) === String(n) ? " selected" : ""}>${n}</option>`).join("")}</select>
+      </div>
+    </div>
+    <textarea id="sc-note" rows="2" placeholder="One line on why — this is what a colleague reads before the client call"></textarea>
+    <div class="sc-actions">
+      <button class="btn primary" id="sc-save">${svg(ICON.doc)}Save score</button>
+      <span class="hint" style="font-size:11px;color:var(--faint)">${c.score == null ? "not scored yet" : "currently " + esc(Math.round(Number(c.score))) + "/100"}</span>
+    </div>
+    <div id="sc-msg" class="sc-msg"></div>
+  </div>`;
+}
+
+function wireScore(c) {
+  const box = $("#scorecard");
+  if (!box) return;
+  const msg = $("#sc-msg");
+  const say = (t, err) => { if (msg) { msg.textContent = t; msg.className = "sc-msg" + (err ? " err" : " ok"); } };
+  const sel = [...box.querySelectorAll("[data-sc]")];
+  const avg = () => {
+    const v = sel.map((x) => Number(x.value)).filter((n) => n >= 1 && n <= 5);
+    return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
+  };
+  sel.forEach((x) => (x.onchange = () => { const a = avg(); const el = $("#sc-avg"); if (el) el.textContent = a == null ? "—" : a; }));
+  const btn = $("#sc-save");
+  if (btn) btn.onclick = async () => {
+    const pick = Number($("#sc-overall").value);
+    const a = avg();
+    const overall = pick >= 1 ? pick : (a == null ? null : Math.round(a * 2));
+    if (!overall) return say("Give an overall score first.", true);
+    const criteria = {};
+    sel.forEach((x, i) => { if (Number(x.value) >= 1) criteria["c" + (i + 1)] = Number(x.value); });
+    btn.disabled = true;
+    try {
+      const r = await api("/api/decide", { method: "POST", body: JSON.stringify({
+        mandate_id: c.mandate_id, contact_id: c.contact_id || c.id,
+        action: "score", score: overall * 10, criteria, note: ($("#sc-note") || {}).value || ""
+      }) });
+      c.score = overall * 10;
+      const badge = document.querySelector('[data-cand="' + c.id + '"] .score b');
+      if (badge) badge.textContent = String(c.score);
+      say("Saved — " + c.score + "/100 on the record.", false);
+    } catch (e) { say(e.message, true); }
+    finally { btn.disabled = false; }
+  };
+}
+
 function openDossier(id) {
   const c = allCands().find((x) => x.id === id);
   if (!c) return;
@@ -1095,8 +1301,10 @@ function openDossier(id) {
         <div><span>Now</span><b>${esc(c.company || "—")}</b></div>
       </div>
 
+      ${fitBlock(c)}
+
       ${c.confirmed === false ? `<div class="cv-nc"><b style="display:block;font-weight:600;margin-bottom:2px">Draft profile — not yet confirmed with the candidate</b>
-        ${c.missing && c.missing.length ? "We hold " + esc(c.missing.join(", ")) + " only. " : ""}This is the record as it stands; we complete the full history before any interview.</div>` : ""}
+        ${c.missing && c.missing.length ? "We hold " + esc(c.missing.join(" and ")) + " only — this is the record as it stands. " : ""}The full history is completed and confirmed with the candidate before any interview.</div>` : ""}
 
       <div class="cv-sec">
         <div class="cv-h">Profile</div>
@@ -1189,7 +1397,8 @@ function openDossier(id) {
   $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
   if (isStaffOnly()) {
     const fb = $("#fb-block");
-    if (fb) fb.outerHTML = decisionBlock(c);
+    if (fb) fb.outerHTML = scoreBlock(c) + decisionBlock(c);
+    wireScore(c);
     wireDecision(c);
   } else {
     wireFeedback(c);
