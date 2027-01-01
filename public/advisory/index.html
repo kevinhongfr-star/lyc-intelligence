@@ -1663,7 +1663,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       });
     });
     FNS.forEach(([k,l],i)=>{
-      const short={ceo:'C-SUITE',fin:'FINANCE',com:'COMMERCE',ops:'OPS',ppl:'PEOPLE',tech:'R&D / TECH',gen:'OTHER'}[k];
+      const short={ceo:'C-SUITE',fin:'FIN',com:'COMM',ops:'OPS',ppl:'PEOPLE',tech:'R&D',gen:'OTHER'}[k];
       g+=`<text x="${(padL+colW*(i+.5)).toFixed(1)}" y="${padT+cityList.length*rowH+16}" font-size="7.6" letter-spacing=".06em" text-anchor="middle" fill="${MUT}" font-family="${SANS}">${short}</text>`;
     });
     return fig(1,'Where the bench actually sits','Operators by city and function — circle area is headcount',
