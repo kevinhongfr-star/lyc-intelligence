@@ -101,12 +101,12 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .proof{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 
 /* challenge ticker cards */
-.tick{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:14px;text-align:left;width:100%;font-size:14.5px;line-height:1.4;color:var(--ink2);transition:border-color .2s,background .2s}
-.tick .box{flex:0 0 auto;width:19px;height:19px;border:1px solid var(--line2);margin-top:1px;position:relative;background:#fff}
+.tick{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;width:100%;font-size:14.5px;line-height:1.4;color:var(--ink2);transition:border-color .2s,background .2s}
+.tick .box{flex:0 0 auto;width:19px;height:19px;border:1px solid var(--line2);border-radius:6px;margin-top:1px;position:relative;background:#fff}
 .tick.on{border-color:var(--ink);background:#fff}
 .tick.on .box{background:var(--ink);border-color:var(--ink)}
 .tick.on .box:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
-.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;padding:13px 16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:var(--rp)}
+.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;border-radius:16px;padding:13px 16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:var(--rp)}
 
 /* before/after rows */
 .ba{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -481,6 +481,79 @@ input,select{border-radius:var(--r3)}
 
 .mfact{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
 .mod .ses b{font-weight:600}
+
+/* ── ask card (Portal) ── */
+.ask{border:1px solid var(--line);background:#fff;border-radius:24px;padding:14px;box-shadow:0 1px 2px rgba(15,17,21,.04);margin-top:18px}
+.askrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line2);border-radius:16px;padding:10px 10px 10px 14px}
+.askrow svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.6;flex:none}
+.askrow input{border:0;outline:0;flex:1;font-size:14px;font-family:var(--sans);color:var(--ink);background:transparent;min-width:0}
+.askrow input::placeholder{color:var(--faint)}
+.askgo{flex:none;width:38px;height:34px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+.askgo svg{stroke:#fff;width:15px;height:15px}
+.exline{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.exline .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.chip2{border:1px solid var(--line);background:var(--card2);border-radius:var(--rpill);padding:6px 11px;font-size:12px;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
+.chip2:hover{border-color:var(--line2)}
+
+/* ── staircase (Nova) ── */
+.stairs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:18px}
+@media(min-width:640px){.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;margin-top:20px}}
+.stp{background:#fff;border:1px solid var(--line);border-radius:14px 14px 8px 8px;padding:10px 9px;box-shadow:0 2px 6px rgba(15,17,21,.05)}
+.stp b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stp .nm{display:block;font-family:var(--serif);font-size:14.5px;line-height:1.2;margin:5px 0 4px;letter-spacing:-.01em}
+.stp .mt{display:block;font-size:10px;color:var(--faint)}
+.stp{min-height:0}
+.stp:nth-child(1){margin-left:0}.stp:nth-child(2){margin-left:7px}.stp:nth-child(3){margin-left:14px}.stp:nth-child(4){margin-left:21px}.stp:nth-child(5){margin-left:28px}
+@media(min-width:640px){
+.stp{margin-left:0!important}
+.stp:nth-child(1){min-height:86px}.stp:nth-child(2){min-height:108px}.stp:nth-child(3){min-height:130px}.stp:nth-child(4){min-height:152px}.stp:nth-child(5){min-height:174px}
+.stp:nth-child(5){background:var(--ink);border-color:var(--ink)}
+.stp:nth-child(5) b{color:#B9BCC4}.stp:nth-child(5) .nm{color:#fff}.stp:nth-child(5) .mt{color:#8E9199}
+}
+.stairnote{margin-top:8px}
+
+/* ── module rows (Portal list) ── */
+.modrow{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.modrow .tile{width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
+.modrow .tile svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.modrow .ttl{display:block;font-weight:600;font-size:15px}
+.modrow .sub2{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.modrow .cv{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.8;transition:transform .2s}
+details[open] > summary .cv{transform:rotate(90deg)}
+
+/* ── side panel (Connect) ── */
+.split{display:grid;gap:16px;margin-top:18px}
+@media(min-width:900px){.split{grid-template-columns:1.55fr 1fr;align-items:start}}
+.panel{border:1px solid var(--line);background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
+.phead{display:flex;gap:11px;align-items:center}
+.phead .av2{width:42px;height:42px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.phead .nm2{font-weight:600;font-size:15px;line-height:1.2}
+.phead .rl2{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:var(--rpill);border:1px solid var(--line);color:var(--ink2)}
+.tag.t1{border-color:#BFE3E1;background:#F1FAF9}
+.panel .pt{margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.na{display:flex;gap:9px;align-items:flex-start;margin-top:9px;cursor:pointer}
+.na .bx{width:15px;height:15px;border:1.4px solid var(--line2);border-radius:5px;flex:none;margin-top:2px;display:grid;place-items:center}
+.na.on .bx{background:var(--ink);border-color:var(--ink)}
+.na .bx svg{width:9px;height:9px;stroke:#fff;stroke-width:2.4;fill:none;opacity:0}
+.na.on .bx svg{opacity:1}
+.na .nt{font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.na.on .nt{color:var(--faint);text-decoration:line-through}
+.gapline{display:grid;gap:8px;margin-top:14px}
+@media(min-width:700px){.gapline{grid-template-columns:repeat(3,1fr)}}
+.gap{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px 14px}
+.gap .gt{font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:5px}
+.gap .gb{font-size:12px;color:var(--muted);line-height:1.45}
+.gap .ga{font-size:12px;color:var(--ink);line-height:1.45;margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+.metric{display:grid;gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:14px}
+@media(min-width:700px){.metric{grid-template-columns:repeat(4,1fr)}}
+.metric .m{background:#fff;padding:13px 14px}
+.metric .ml{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.metric .mv{font-family:var(--serif);font-size:16px;margin-top:5px;letter-spacing:-.01em}
+.mod summary{padding:0;align-items:center}
+.mod .body{padding:6px 0 2px}
+.mod .ttl{letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -509,12 +582,12 @@ input,select{border-radius:var(--r3)}
 <!-- ── START ───────────────────────────────────────────── -->
 <section class="screen" id="s-start">
   <div class="hero-head">
-  <p class="kick">For the people who hire China's leaders</p>
+  <p class="kick">For CHROs, HRBPs and in-house recruiters</p>
   <h1>The most expensive decision in China is a person.<br>The people who make it get no training for it.</h1>
   </div>
   <div class="hero-top">
   <div class="hero-copy">
-  <p class="lede">LYC Academy runs twenty-five live sessions on how a senior hire in China is really decided. We teach it on the job you are filling this week. One session is HKD 18,000 and comes with its own AI pack.</p>
+  <p class="lede">LYC Academy is the training arm of an executive search firm. Twenty-five live sessions teach your hiring team the method we use ourselves: how a C-suite appointment in China is scoped, priced, mapped and closed across borders. Built for the team that runs your hiring, and taught on a live role you are filling now. One session is HKD 18,000 and comes with its own AI pack.</p>
   <div class="cta">
     <a class="btn full" href="#/week">Start with your week</a>
     <a class="btn ghost full" href="#/dates">See the twelve dates</a>
@@ -713,7 +786,20 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-week">
   <p class="kick">Start here</p>
   <h2>Eight questions land on your desk every week. A job advert answers none of them.</h2>
-  <p class="lede">Tick the ones you have been asked in the last month. There is no scoring here. The year is built around these eight.</p>
+  <p class="lede">These are the questions an HRBP, an in-house recruiter or a CHRO brings to a cross-border search in China. Tick the ones you have been asked in the last month. There is no scoring here. The year is built around these eight.</p>
+
+  <div class="ask">
+    <div class="askrow">
+      <svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg>
+      <input id="askbox" placeholder="Your hiring question this week" aria-label="Your hiring question">
+      <div class="askgo"><svg viewBox="0 0 18 18"><path d="M2.5 9h12M10 4.5 14.5 9 10 13.5"/></svg></div>
+    </div>
+    <div class="exline"><span class="lbl">Asked by CHROs, HRBPs and recruiters</span>
+      <button class="chip2" data-q="0">A seat open for eight months</button>
+      <button class="chip2" data-q="2">Net and gross pay across two tax systems</button>
+      <button class="chip2" data-q="7">Who on the committee can stop it</button>
+    </div>
+  </div>
   <div class="grid" id="ticks"></div>
   <div class="tickcount" id="tickbar"><span id="ticktxt">Nothing ticked yet</span><a href="#/change" style="color:#fff;font-weight:600;white-space:nowrap">What changes →</a></div>
   <div class="cta"><a class="btn full" href="#/change">Show me what changes</a></div>
@@ -723,9 +809,29 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-change">
   <p class="kick">What you leave with</p>
   <h2>Six things you can do on Monday morning.</h2>
-  <p class="lede">Six working documents, each written during the session, on the role you are filling.</p>
+  <p class="lede">Six working documents, each written during the session on the role you are filling, so the team leaves with a method it can repeat without us.</p>
 
   <div class="grid" id="changeList"></div>
+
+  <div style="margin-top:26px">
+    <p class="kick">Where the gap sits</p>
+    <h3 style="font-size:19px;margin-top:6px">Three problems we hear from in-house hiring teams in China</h3>
+    <div class="gapline">
+      <div class="gap"><p class="gt">Headquarters does not trust the local shortlist</p><p class="gb">HQ reads a job title. The China market reads scope, reporting line and who the person can overrule. The team is asked to defend a list it cannot explain.</p><p class="ga">The fix: one method both sides read the same way.</p></div>
+      <div class="gap"><p class="gt">The team has the AI tools, not the judgement</p><p class="gb">A recruiter with a model can produce sixty CVs before lunch. No one trained the decision that comes after them.</p><p class="ga">The fix: a scorecard the committee accepts.</p></div>
+      <div class="gap"><p class="gt">The recruiter cannot hold a C-suite conversation</p><p class="gb">A regional president will not discuss a role with someone who has only ever run adverts and interviews. The vocabulary gap is the credibility gap.</p><p class="ga">The fix: leadership language, practised live.</p></div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px">
+    <p class="kick">Objective and result, agreed in writing</p>
+    <div class="metric">
+      <div class="m"><p class="ml">Objective</p><p class="mv">A shortlist HQ signs off</p></div>
+      <div class="m"><p class="ml">Result we review</p><p class="mv">Time from brief to signed offer</p></div>
+      <div class="m"><p class="ml">Result we review</p><p class="mv">Offer acceptance, first attempt</p></div>
+      <div class="m"><p class="ml">Result we review</p><p class="mv">Retention at eighteen months</p></div>
+    </div>
+  </div>
 
   <div class="card" style="margin-top:16px">
     <p class="kick">The firm behind it</p>
@@ -741,7 +847,7 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-evidence">
   <p class="kick">Evidence</p>
   <h2>Four ways to fill a job. Only one still works two years later.</h2>
-  <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
+  <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. It is the same scoring we use when we run an executive search for a client. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
   <div class="slogan" style="margin-top:20px">
     <p class="thin">Why this page exists</p>
     <p>The fee is small. A hire that fails in two years is not.</p>
@@ -1038,7 +1144,7 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-how">
   <p class="kick">Modality</p>
   <h2>Ninety minutes. Camera on. Your own job on the table.</h2>
-  <p class="lede">Live on Zoom, in English. There is no lecture. You write, and someone from another company reads your page before the session ends.</p>
+  <p class="lede">Live on Zoom, in English. There is no lecture. Each session takes one step of the method, applies it to a live role, and ends with your team writing the document that step produces. Someone from another company reads it before the session ends.</p>
 
 
   <div class="grid" id="steps"></div>
@@ -1063,7 +1169,17 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-programme">
   <p class="kick">The year</p>
   <h2>Five modules, in the order a real search happens.</h2>
-  <p class="lede">The sequence runs Feb 2027 to Jan 2028 and then begins again, so a company joining late still meets every module.</p>
+  <p class="lede">The sequence runs Feb 2027 to Jan 2028 and then begins again, so a company joining late still meets every module. Each step is five live sessions, ninety minutes, on Zoom, camera on. Every step carries its own AI pack and its own page of writing.</p>
+
+  <div class="stairs">
+    <div class="stp"><b>Module 1</b><span class="nm">The job</span><span class="mt">5 sessions · brief</span></div>
+    <div class="stp"><b>Module 2</b><span class="nm">The market</span><span class="mt">5 sessions · map</span></div>
+    <div class="stp"><b>Module 3</b><span class="nm">The price</span><span class="mt">5 sessions · band</span></div>
+    <div class="stp"><b>Module 4</b><span class="nm">The committee</span><span class="mt">5 sessions · map of vetoes</span></div>
+    <div class="stp"><b>Module 5</b><span class="nm">The yes</span><span class="mt">5 sessions · the close</span></div>
+  </div>
+  <p class="sm stairnote">Five modules in the order a decision is made. A team that joins at module three is placed in the next available cycle for modules one and two.</p>
+
   <div id="mods"></div>
 
   <div style="margin-top:26px">
@@ -1087,7 +1203,7 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-fees">
   <p class="kick">Fees</p>
   <h2>What it costs, and what you get.</h2>
-  <p class="lede">Charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. There is no placement fee and no commission, and you can send up to three people at no extra cost.</p>
+  <p class="lede">Training is charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. There is no placement fee and no commission, and you can send up to three people at no extra cost.</p>
   <div class="grid g3">
     <div class="fee">
       <p class="kick">One session</p>
@@ -1123,7 +1239,8 @@ input,select{border-radius:var(--r3)}
   <p class="kick">Enrolment</p>
   <h2>Register your company for a date</h2>
   <p class="lede">One person registers; the company pays. An invoice and the joining link follow within two working days.</p>
-  <div class="card" style="margin-top:18px">
+  <div class="split">
+  <div class="card" style="margin-top:0">
     <form id="reg">
       <label for="i-org">Company</label><input id="i-org" name="org" required placeholder="Company name">
       <label for="i-name">Your name</label><input id="i-name" name="name" required placeholder="Full name">
@@ -1143,6 +1260,20 @@ input,select{border-radius:var(--r3)}
       <p class="sm" style="margin-top:8px">An invoice and the joining link follow within two working days. If the date is full, the next available date is offered.</p>
       <p class="sm mono" data-ref style="margin-top:12px"></p>
     </div>
+  </div>
+
+  <div class="panel">
+    <div class="phead"><span class="av2">TA</span><div><p class="nm2">The team you are upskilling</p><p class="rl2">One function, three seats, one live search</p></div></div>
+    <div class="tags"><span class="tag t1">CHRO</span><span class="tag">HRBP</span><span class="tag">TA lead</span><span class="tag">Hiring manager</span><span class="tag">Executive search</span></div>
+    <p class="pt">Next actions after each session</p>
+    <div class="na on"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Rewrite the brief for one open C-suite role</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Map the market with the AI pack, then read twelve careers by scope</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Build the band net and gross with your reward team</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Name every approver, and the objection each one holds</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Bring the page to the committee and defend it</span></div>
+    <p class="pt">Partnership terms</p>
+    <p class="sm" style="margin-top:6px">An annual agreement with the talent function: agreed objectives, a quarterly review against them, and one live search reviewed each quarter by the partner who runs it.</p>
+  </div>
   </div>
 </section>
 
@@ -1306,6 +1437,16 @@ const TICKS=[
 ];
 document.getElementById('ticks').innerHTML=TICKS.map((t,i)=>
  `<button class="tick" data-i="${i}"><span class="box"></span><span>${t}</span></button>`).join('');
+document.querySelectorAll('.chip2').forEach(c=>c.addEventListener('click',()=>{
+  const t=document.querySelectorAll('.tick')[+c.dataset.q]; if(!t)return;
+  if(!t.classList.contains('on'))t.click();
+  t.scrollIntoView({block:'center',behavior:'smooth'});
+}));
+document.getElementById('askbox').addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return; e.preventDefault();
+  document.getElementById('ticks').scrollIntoView({block:'start',behavior:'smooth'});
+});
+document.querySelectorAll('.na').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('on')));
 document.getElementById('ticks').addEventListener('click',e=>{
   const b=e.target.closest('.tick'); if(!b)return;
   b.classList.toggle('on');
@@ -1337,9 +1478,16 @@ document.getElementById('steps').innerHTML=STEPS.map(s=>
  `<div class="step"><span class="n">${s[0]}</span><div><h3>${s[1]}</h3><p class="sm" style="margin-top:5px">${s[2]}</p></div></div>`).join('');
 
 /* ── modules ── */
+const MICO=[
+ '<path d="M4 2.5h6.5L14 6v9.5H4z"/><path d="M10.5 2.5V6H14"/><path d="M6.4 9.6h5M6.4 12.2h3.2"/>',
+ '<circle cx="9" cy="9" r="6.2"/><path d="M3 9h12M9 2.8c1.9 2 2.9 3.9 2.9 6.2S10.9 13.2 9 15.2c-1.9-2-2.9-3.9-2.9-6.2S7.1 4.8 9 2.8z"/>',
+ '<path d="M9 2.6v14.8"/><path d="M9 4.2h5.2a1.4 1.4 0 0 1 1.4 1.4v3a1.4 1.4 0 0 1-1.4 1.4H9"/><path d="M9 4.2H3.8A1.4 1.4 0 0 0 2.4 5.6v3a1.4 1.4 0 0 0 1.4 1.4H9"/>',
+ '<circle cx="6.4" cy="6.6" r="2.2"/><circle cx="12" cy="7.2" r="1.9"/><path d="M2.6 15c0-2.2 1.7-3.8 3.8-3.8s3.8 1.6 3.8 3.8"/><path d="M11 11.4c1.9.1 3.4 1.6 3.4 3.6"/>',
+ '<path d="M2.6 9.4 9 3.8l6.4 5.6"/><path d="M4.6 10.8v4.4h8.8v-4.4"/><path d="M7.4 15.2v-2.6h3.2v2.6"/>'
+];
 document.getElementById('mods').innerHTML=MODULES.map((m,i)=>
- `<details class="mod"${i===0?' open':''}><summary><span class="n">M${m.n}</span><span>${m.t}</span></summary>
-  <div class="body"><p class="mfact">Five sessions · HKD 68,000 · its own AI pack</p><p class="sm">${m.s}</p>
+ `<details class="mod"${i===0?' open':''}><summary><span class="modrow"><span class="tile"><svg viewBox="0 0 18 18">${MICO[i]}</svg></span><span><span class="ttl">${m.t}</span><span class="sub2">Module ${m.n} · five sessions</span></span><svg class="cv" viewBox="0 0 18 18"><path d="M7 3.5 12.5 9 7 14.5"/></svg></span></summary>
+  <div class="body"><p class="mfact">HKD 68,000 for the module · its own AI pack</p><p class="sm">${m.s}</p>
   ${m.ss.map(s=>`<div class="ses"><b>${s[0]} · ${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div></details>`).join('');
 
 /* ── packs ── */

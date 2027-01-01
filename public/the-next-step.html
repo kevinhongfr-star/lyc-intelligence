@@ -365,6 +365,47 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .tn.on i{color:var(--ink)}
 .tn.on i:before{content:"";display:inline-block;width:5px;height:5px;border-radius:99px;background:var(--rose);margin-right:6px;vertical-align:1px}
 @media(min-width:700px){.tri{grid-template-columns:repeat(3,1fr);gap:10px}}
+
+/* --- reference-derived components --- */
+.sechead{text-align:center;margin:36px 0 0}
+.sechead .lbl{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.sechead .lbl:before,.sechead .lbl:after{content:"";height:1px;width:56px;background:var(--line)}
+.sechead h2{font-family:var(--serif);font-size:clamp(23px,3vw,33px);font-weight:400;line-height:1.14;text-align:center;margin:12px auto 0;max-width:24ch;color:var(--ink)}
+.sechead h2:after{display:none}
+.sechead .sub{margin:10px auto 0;max-width:58ch;text-align:center;font-size:12.6px;line-height:1.62;color:var(--ink2)}
+
+.problems{display:grid;gap:10px;margin-top:18px}
+.pcard{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:26px 17px 16px;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
+.pcard>.tag{position:absolute;left:16px;top:0;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:5px 11px 4px;font-family:var(--mono);font-size:7.2px;letter-spacing:.14em;text-transform:uppercase}
+.pcard b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;line-height:1.2;color:var(--ink)}
+.pcard p{margin:8px 0 0;font-size:11.8px;line-height:1.55;color:var(--ink2)}
+
+.levels{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
+.lv{display:grid;grid-template-columns:12px 1fr;gap:13px;padding:15px 17px;border-bottom:1px solid #F4F0EA}
+.lv:last-child{border:0}
+.lv .dot{width:8px;height:8px;border-radius:99px;margin-top:6px}
+.lv .dot.l0{background:#CFC8BC} .lv .dot.l1{background:var(--blue)} .lv .dot.l2{background:var(--teal)} .lv .dot.l3{background:var(--rose)}
+.lv b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.lv b em{font-style:normal;font-family:var(--serif);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);margin-left:6px}
+.lv p{margin:4px 0 0;font-size:11.6px;line-height:1.5;color:var(--ink2)}
+
+.method{display:grid;gap:10px;margin-top:18px}
+.mcard{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 17px}
+.mcard i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--teal)}
+.mcard b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;margin:7px 0 7px;color:var(--ink)}
+.mcard p{margin:0;font-size:11.8px;line-height:1.55;color:var(--ink2)}
+
+.packgrid{display:grid;gap:10px;margin-top:20px}
+.pcard2{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:30px 16px 16px;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
+.pcard2>.tag{position:absolute;left:16px;top:0;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:5px 11px 4px;font-family:var(--mono);font-size:7.2px;letter-spacing:.14em;text-transform:uppercase}
+.pcard2 .lvl{position:absolute;right:16px;top:13px;font-family:var(--mono);font-size:7.4px;letter-spacing:.12em;color:var(--faint)}
+.pcard2 .ic{width:30px;height:30px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:var(--teal2);margin-bottom:9px}
+.pcard2 .ic svg{width:15px;height:15px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pcard2 b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink);line-height:1.2}
+.pcard2 p{margin:7px 0 0;font-size:11.6px;line-height:1.52;color:var(--ink2)}
+@media(min-width:700px){.problems{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.packgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:700px) and (max-width:999px){.problems .pcard:nth-child(3),.packgrid .pcard2:last-child{grid-column:1/-1}}
+@media(min-width:1000px){.problems{grid-template-columns:repeat(3,1fr)}.method{grid-template-columns:repeat(4,1fr)}.packgrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -416,6 +457,26 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           <p class="big">Your company will never tell you what your work is worth in China.<br><em>They have reasons.</em></p>
           <p class="body">So we say it. One morning in Shanghai, twelve people, nothing recorded. You leave with a number in writing, ten companies worth your time, five people who will recommend you, and a date to look again. The place costs HK$2,800, and the five AI packs come with it.</p>
           <div class="refusals"><span>We do not run courses and we do not place people</span></div>
+        </div>
+
+        <div class="sechead"><span class="lbl">The problem</span>
+          <h2>You are known inside the company. Outside, you are a CV.</h2>
+          <p class="sub">Three things make a senior career in China harder to plan than it was five years ago.</p>
+        </div>
+
+        <div class="problems">
+          <div class="pcard"><span class="tag">Career record</span>
+            <b>Your record is written for your company</b>
+            <p>Fifteen years of results, all in one company's language. A hiring committee outside reads the job title and guesses the rest.</p>
+          </div>
+          <div class="pcard"><span class="tag">Cross-border</span>
+            <b>Your experience is cross-cultural, and unpriced</b>
+            <p>You can lead in Chinese and report in English. Neither side can put a number on that, so both sides discount it.</p>
+          </div>
+          <div class="pcard"><span class="tag">AI and upskilling</span>
+            <b>The bar moved while you were running the business</b>
+            <p>AI tools now do the analysis juniors used to do. Boards pay for judgement, market access and P&amp;L evidence, and they ask for it differently than in 2020.</p>
+          </div>
         </div>
 
         <div class="cols">
@@ -504,6 +565,58 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           </div>
         </div>
         </div>
+        </div>
+
+        <div class="sechead"><span class="lbl">The gap</span>
+          <h2>Four levels. Most senior careers stop at level two.</h2>
+          <p class="sub">A career plan needs a position, not only a title. This is where we place you before the morning begins.</p>
+        </div>
+
+        <div class="levels">
+          <div class="lv"><span class="dot l0"></span><div><b>L0<em>Foundation</em></b><p>A CV and a job title. No market view, no target list, no written positioning.</p></div></div>
+          <div class="lv"><span class="dot l1"></span><div><b>L1<em>Advanced</em></b><p>A clear positioning and a written record of results. The search stays reactive: you wait for the phone.</p></div></div>
+          <div class="lv"><span class="dot l2"></span><div><b>L2<em>Collaborative</em></b><p>Ten tested companies, five sponsors who will refer you, and a narrative that works in both languages.</p></div></div>
+          <div class="lv"><span class="dot l3"></span><div><b>L3<em>Strategic</em></b><p>A dated career plan, a board-level network, and the choice between offers instead of the duty to accept one.</p></div></div>
+        </div>
+
+        <div class="sechead"><span class="lbl">The method</span>
+          <h2>Four moves, in the same order, on every date.</h2>
+          <p class="sub">The agenda does not change with the group. The diagnosis does.</p>
+        </div>
+
+        <div class="method">
+          <div class="mcard"><i>01</i><b>Career review</b><p>We read your record against the market: what is priced, what is discounted, and what is missing.</p></div>
+          <div class="mcard"><i>02</i><b>Positioning</b><p>You rewrite the record for the seats you want, then test it aloud against a Shanghai chairman and head office.</p></div>
+          <div class="mcard"><i>03</i><b>Job search</b><p>Ten companies worth your time, five people who will refer you, and a search calendar measured in quarters.</p></div>
+          <div class="mcard"><i>04</i><b>Transition</b><p>The offer, the negotiation and the first ninety days, whether you move inside or leave.</p></div>
+        </div>
+
+        <div class="sechead"><span class="lbl">The AI packs</span>
+          <h2>Five packs, built for the tools you already use.</h2>
+          <p class="sub">Included in every place and yours to keep: the prompts, the frameworks and the worked examples for the five jobs below.</p>
+        </div>
+
+        <div class="packgrid">
+          <div class="pcard2"><span class="tag">01 · Positioning</span><span class="lvl">L0</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
+            <b>Positioning</b><p>Your record rewritten for the seats you want, with the two lines you lead with and the achievements to stop mentioning.</p>
+          </div>
+          <div class="pcard2"><span class="tag">02 · Market map</span><span class="lvl">L1</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+            <b>Market map</b><p>Who is hiring at your level in China, who decides, and which sectors are still funding the seat.</p>
+          </div>
+          <div class="pcard2"><span class="tag">03 · Outreach</span><span class="lvl">L1</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/><path d="M8 8.5l3 6M16 8.5l-3 6M8.4 7h7.2"/></svg></span>
+            <b>Outreach</b><p>The message that gets a reply from a sponsor, and the warm path to each of the five names you will ask.</p>
+          </div>
+          <div class="pcard2"><span class="tag">04 · Interview</span><span class="lvl">L2</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span>
+            <b>Interview</b><p>C-suite questions, cross-cultural answers, and the four stories that carry evidence rather than adjectives.</p>
+          </div>
+          <div class="pcard2"><span class="tag">05 · Transition</span><span class="lvl">L3</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></span>
+            <b>Transition</b><p>Your first ninety days in a new seat, or the promotion case for the one you are already in.</p>
+          </div>
         </div>
 
         <div class="cols">
