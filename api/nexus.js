@@ -311,7 +311,7 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
 .mark{gap:0;align-items:center}
 .lg{display:grid;place-items:center;flex:none}
 .wblock{display:flex;flex-direction:column;gap:3px;line-height:1}
-.wm{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:.14em;color:var(--ink);
+.wm{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:.14em;margin-right:-.12em;color:var(--ink);
   display:flex;align-items:flex-start;gap:5px;line-height:1}
 .wm .ver{font-family:var(--serif);font-size:.62em;font-weight:500;letter-spacing:.06em;color:var(--muted);margin-left:.42em;
   line-height:1;margin-top:3px}
@@ -634,7 +634,7 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .runrow .rt b{font-size:12.5px;font-weight:600}
 .runrow .rt span{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap;flex:none}
 
-.mark .fdot{width:6px;height:6px;border-radius:50%;background:var(--mag);display:inline-block;margin-left:7px;flex:none}
+.mark .fdot{width:6px;height:6px;border-radius:50%;background:var(--mag);display:inline-block;margin-left:3px;flex:none}
 /* ---------- choosing a carnet ---------- */
 .cpath{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line2);
   border-radius:20px;padding:15px 16px;margin:0 0 9px;cursor:pointer;transition:border-color .16s,box-shadow .16s}
