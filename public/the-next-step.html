@@ -364,7 +364,8 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .tn.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset,0 10px 24px rgba(20,22,26,.05)}
 .tn.on i{color:var(--ink)}
 .tn.on i:before{content:"";display:inline-block;width:5px;height:5px;border-radius:99px;background:var(--rose);margin-right:6px;vertical-align:1px}
-@media(min-width:700px){.tri{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(min-width:700px){.tri{grid-template-columns:1fr 1fr;gap:10px}.tri .tn:first-child{grid-column:1/-1}}
+@media(max-width:699px){.tri{grid-template-columns:1fr}}
 
 /* --- reference-derived components --- */
 .sechead{text-align:center;margin:36px 0 0}
@@ -404,8 +405,14 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .pcard2 b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink);line-height:1.2}
 .pcard2 p{margin:7px 0 0;font-size:11.6px;line-height:1.52;color:var(--ink2)}
 @media(min-width:700px){.problems{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.packgrid{grid-template-columns:1fr 1fr}}
-@media(min-width:700px) and (max-width:999px){.problems .pcard:nth-child(3),.packgrid .pcard2:last-child{grid-column:1/-1}}
-@media(min-width:1000px){.problems{grid-template-columns:repeat(3,1fr)}.method{grid-template-columns:repeat(4,1fr)}.packgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px) and (max-width:999px){.method .mcard:nth-child(5),.packgrid .pcard2:nth-child(5){grid-column:1/-1}}
+@media(min-width:1000px){.method{grid-template-columns:repeat(5,1fr);gap:8px}.packgrid{grid-template-columns:repeat(5,1fr);gap:8px}}
+
+.fullrow{margin-top:8px}
+.fullrow .sechead:first-child{margin-top:18px}
+@media(min-width:700px){.fullrow .outs{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.fullrow .outs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:699px){.fullrow .outs{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -477,6 +484,10 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <b>The bar moved while you were running the business</b>
             <p>AI tools now do the analysis juniors used to do. Boards pay for judgement, market access and P&amp;L evidence, and they ask for it differently than in 2020.</p>
           </div>
+          <div class="pcard"><span class="tag">Promotion</span>
+            <b>The next title is not on the list</b>
+            <p>Head office flattens the layer above you and calls it efficiency. Your ambition has no path inside the company, and no plan outside it.</p>
+          </div>
         </div>
 
         <div class="cols">
@@ -529,7 +540,14 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 
         <p class="pull">Every seat is now compared with a local candidate who costs less and knows the market better.</p>
 
-        <h2 style="margin-top:26px">Two records</h2>
+        </div>
+        </div>
+
+        <div class="fullrow">
+        <div class="sechead"><span class="lbl">The market</span>
+          <h2>Two records, two prices.</h2>
+          <p class="sub">How a career reads depends on which side of the border is judging it.</p>
+        </div>
         <div class="rooms">
           <div class="room"><b>Global record only</b><span>you look junior to a Chinese board</span></div>
           <div class="room"><b>China record only</b><span>you look junior to head office</span></div>
@@ -537,7 +555,9 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         </div>
         <p class="src" style="margin-top:10px">130 Chinese companies in the Fortune Global 500, 2025 — four in 1996. They hire people who run a P&amp;L in Chinese and report to a board in English.</p>
 
-        <h2 style="margin-top:26px">Four things your company will not say</h2>
+        <div class="sechead"><span class="lbl">What is not said</span>
+          <h2>Four things your company will not say</h2>
+        </div>
         <div class="card">
           <p><b>You run China.</b> You do not decide for China.</p>
           <p><b>Head office has already costed your replacement.</b> Someone local, thirty-four, at a third of your salary.</p>
@@ -545,7 +565,9 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           <p><b>The level above you was removed.</b> It was not left empty.</p>
         </div>
 
-        <h2 style="margin-top:24px">What you take home</h2>
+        <div class="sechead"><span class="lbl">Outcomes</span>
+          <h2>What you take home, in writing.</h2>
+        </div>
         <div class="outs">
           <div class="out">
             <svg viewBox="0 0 24 24"><path d="M6 2h9l4 5v15H6z"/><path d="M9 12h7M9 16h7"/></svg>
@@ -565,7 +587,6 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           </div>
         </div>
         </div>
-        </div>
 
         <div class="sechead"><span class="lbl">The gap</span>
           <h2>Four levels. Most senior careers stop at level two.</h2>
@@ -580,7 +601,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         </div>
 
         <div class="sechead"><span class="lbl">The method</span>
-          <h2>Four moves, in the same order, on every date.</h2>
+          <h2>Five moves, in the same order, on every date.</h2>
           <p class="sub">The agenda does not change with the group. The diagnosis does.</p>
         </div>
 
@@ -588,7 +609,8 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           <div class="mcard"><i>01</i><b>Career review</b><p>We read your record against the market: what is priced, what is discounted, and what is missing.</p></div>
           <div class="mcard"><i>02</i><b>Positioning</b><p>You rewrite the record for the seats you want, then test it aloud against a Shanghai chairman and head office.</p></div>
           <div class="mcard"><i>03</i><b>Job search</b><p>Ten companies worth your time, five people who will refer you, and a search calendar measured in quarters.</p></div>
-          <div class="mcard"><i>04</i><b>Transition</b><p>The offer, the negotiation and the first ninety days, whether you move inside or leave.</p></div>
+          <div class="mcard"><i>04</i><b>Interview and price</b><p>C-suite questions, cross-cultural answers, and the money conversation, rehearsed once before it happens.</p></div>
+          <div class="mcard"><i>05</i><b>Transition</b><p>The first ninety days in a new seat, or the promotion case for the one you are already in.</p></div>
         </div>
 
         <div class="sechead"><span class="lbl">The AI packs</span>
