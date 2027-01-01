@@ -675,6 +675,10 @@ footer b{color:var(--ink);font-weight:600}
   .app.railtight .brand{justify-content:center}
   .app.railtight .rtoggle svg{transform:rotate(180deg)}
   .privacy{margin-top:10px}
+  html,body{height:100%;overflow:hidden}
+  .app{height:100vh;overflow:hidden;align-items:stretch}
+  .main{height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .rail{position:relative;top:auto;height:100vh;overflow-y:auto;overscroll-behavior:contain}
 }
 .burger{display:none}
 @media(max-width:999px){
@@ -815,7 +819,7 @@ footer b{color:var(--ink);font-weight:600}
       <span class="label"><i class="dot"></i>Global executive advisors on demand</span>
       <h1>Don’t guess.<br>Ask the one who did it.</h1>
       <p class="slogan">Advisory is a person, not a page.</p>
-      <p class="lede">Twenty-seven advisors have published the China decisions they took and what it moved. <span data-cnt></span> more sit behind them, matched to your need and introduced under NDA.</p>
+      <p class="lede">Thirty-one advisors have published the China decisions they took and what it moved. <span data-cnt></span> more sit behind them, matched to your need and introduced under NDA.</p>
       <div class="btns">
         <a href="#advisors" class="btn solid"><i class="dot" style="margin-right:2px"></i>See the advisors
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -827,7 +831,7 @@ footer b{color:var(--ink);font-weight:600}
     <section class="paths">
       <div class="tw">
         <span class="label">Starred advisors</span>
-        <div class="tn">27</div>
+        <div class="tn" data-advcnt>27</div>
         <p>Named, with a China case, a testimony and the interview they gave.</p>
       </div>
       <div class="tw">
@@ -932,9 +936,9 @@ footer b{color:var(--ink);font-weight:600}
     <div class="hero" style="padding-bottom:6px">
       <span class="label">Advisors</span>
       <h1 style="margin-bottom:10px">Who you can reach.</h1>
-      <p class="lede">Twenty-seven starred advisors, each with a China case and a recorded interview. <span data-cnt></span> more advisors sit behind them by function and city.</p>
+      <p class="lede">Thirty-one starred advisors, each with a China case and a recorded interview. <span data-cnt></span> more advisors sit behind them by function and city.</p>
       <div class="seg" id="seg">
-        <button data-s="starred" class="on">Starred <b>27</b></button>
+        <button data-s="starred" class="on">Starred <b data-advcnt>27</b></button>
         <button data-s="roster">All advisors <b data-cnt></b></button>
         <button data-s="bench">Bench <b>analysis</b></button>
       </div>
@@ -1008,9 +1012,9 @@ footer b{color:var(--ink);font-weight:600}
     <div class="cover">
       <span class="stamp">Cases</span>
       <div class="big">What they<br>decided.</div>
-      <p class="sub">Twenty-seven China business and leadership problems, and the decisions taken on them: what it cost, what moved, and what the advisor would ask you before you sign.</p>
+      <p class="sub">Thirty-one China business and leadership problems, and the decisions taken on them: what it cost, what moved, and what the advisor would ask you before you sign.</p>
       <div class="ridx" id="ridx"></div>
-      <p class="cap" style="margin-top:14px">Every record is tagged by the decision, not the industry — that is how we match you. Twenty-seven are starred, each with the case, the testimony and the audio. <span data-cnt></span> more are introduced only when you ask.</p>
+      <p class="cap" style="margin-top:14px">Every record is tagged by the decision, not the industry — that is how we match you. Thirty-one are starred, each with the case, the testimony and the audio. <span data-cnt></span> more are introduced only when you ask.</p>
     <div class="btns" style="margin-top:22px">
         <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Match me to an advisor</a>
       </div>
@@ -1096,7 +1100,7 @@ footer b{color:var(--ink);font-weight:600}
   <div class="fwrap">
     <img src="/advisory/img/logo.png" alt="LYC Partners">
     <p><b>LYC Partners</b> — global executive search and leadership advisory. Hong Kong.</p>
-    <p>GEA is the advisory practice of LYC Partners. Twenty-seven starred advisors with published China cases, 2,093 more across Greater China.</p>
+    <p>GEA is the advisory practice of LYC Partners. Thirty-one starred advisors with published China cases, 2,093 more across Greater China.</p>
     <div class="fl"><a href="#advisors">See the advisors</a><a href="#apply">Apply to join</a></div>
   </div>
 </footer>
@@ -1554,7 +1558,7 @@ mform.addEventListener('submit', async e => {
   const decision = document.getElementById('md').value.trim();
   if(decision.length < 12){ document.getElementById('md').focus(); return; }
   mgo.textContent = 'Reading it'; mgo.setAttribute('disabled', 'disabled');
-  mout.innerHTML = `<div class="mload"><span class="spin"></span>Reading the situation, then checking 27 records and ${R.length.toLocaleString('en-US')} operators.</div>`;
+  mout.innerHTML = `<div class="mload"><span class="spin"></span>Reading the situation, then checking ${A.length} records and ${R.length.toLocaleString('en-US')} operators.</div>`;
   const payload = {
     company: document.getElementById('mc').value,
     title: document.getElementById('mt').value,
@@ -1751,7 +1755,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
     const deep = Object.values(benchCity).filter(n=>n>=150).length;
     const kpi = [
       ['Operators on the bench', f(R.length), 'senior titles, Greater China'],
-      ['Starred records', '27', 'case + testimony + audio'],
+      ['Starred records', String(A.length), 'case + testimony + audio'],
       ['Titles that name a function', Math.round((R.length-(benchFn.gen||0))/R.length*100)+'%', 'the rest are unclassified'],
       ['Cities with real depth', String(deep), '150 operators or more']
     ];
@@ -1792,9 +1796,9 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       g+=`<text x="0" y="${y+10}" font-size="9.6" fill="${INK}" font-family="${SANS}">${esc(t.replace(/^./,c=>c.toUpperCase()))}</text>`;
       g+=`<rect x="${padL}" y="${y+4}" width="${W-padL-58}" height="9" fill="${TRACK}" rx="0"/>`;
       g+=`<rect x="${padL}" y="${y+4}" width="${w.toFixed(1)}" height="9" fill="${INK}" rx="0"/>`;
-      g+=`<text x="${W-6}" y="${y+12}" font-size="10.5" text-anchor="end" fill="${INK}" font-family="Georgia,serif">${tagCount[t]}<tspan fill="#B7B2A6" font-size="8.5"> /27</tspan></text>`;
+      g+=`<text x="${W-6}" y="${y+12}" font-size="10.5" text-anchor="end" fill="${INK}" font-family="Georgia,serif">${tagCount[t]}<tspan fill="#B7B2A6" font-size="8.5"> /${A.length}</tspan></text>`;
     });
-    return fig(2,'What the 27 records are about','Starred records by decision type — a record can carry more than one',
+    return fig(2,'What the records are about','Starred records by decision type — a record can carry more than one',
       `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
       'Tagged by the decision, not the industry.');
   }
@@ -1874,7 +1878,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       g+=`<path d="M${rootX+rootW} ${H/2} H${midX-14} V${y} H${leafX-8}" fill="none" stroke="rgba(15,17,21,.22)"/>`;
       g+=`<circle cx="${midX-14}" cy="${y}" r="2" fill="${TEAL}"/>`;
       g+=`<text x="${leafX}" y="${y+3.4}" font-size="10" fill="${INK}" font-family="${SANS}">${t.replace(/^./,c=>c.toUpperCase())}</text>`;
-      g+=`<text x="${leafX}" y="${y+15}" font-size="8.4" fill="${MUT}" font-family="${SANS}">${tagCount[t]} of 27 records carry it</text>`;
+      g+=`<text x="${leafX}" y="${y+15}" font-size="8.4" fill="${MUT}" font-family="${SANS}">${tagCount[t]} of ${A.length} records carry it</text>`;
     });
     return fig(4,'How a need is routed','One decision, five doors, a named record behind each',
       `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
@@ -1958,6 +1962,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
   document.querySelectorAll('.rail .rnav a, .rail .brand').forEach(a=>a.addEventListener('click',closeDrawer));
   window.addEventListener('hashchange',closeDrawer);
 
+  document.querySelectorAll('[data-advcnt]').forEach(e=>e.textContent=A.length);
   const adv=document.getElementById('v-advisors'), st=document.getElementById('sideToggle');
   function syncToggle(){
     const on=!adv.classList.contains('side-off');
