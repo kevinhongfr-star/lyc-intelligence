@@ -308,12 +308,12 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
 .serif,.intro h1,.dh .t,#gate .g h3{font-family:var(--serif)}
 .intro h1{font-weight:600;letter-spacing:-.012em}
 .sq{background:var(--mag)}
-.mark{gap:11px}
+.mark{gap:0;align-items:center}
 .lg{display:grid;place-items:center;flex:none}
 .wblock{display:flex;flex-direction:column;gap:3px;line-height:1}
-.wm{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.15em;color:var(--ink);
+.wm{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:.14em;margin-right:-.12em;color:var(--ink);
   display:flex;align-items:flex-start;gap:5px;line-height:1}
-.wm .ver{font-family:var(--sans);font-size:8.5px;font-weight:600;letter-spacing:.17em;color:var(--teal);
+.wm .ver{font-family:var(--serif);font-size:.62em;font-weight:500;letter-spacing:.06em;color:var(--muted);margin-left:.42em;
   line-height:1;margin-top:3px}
 .wsub{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .top .tr{gap:9px}
@@ -634,6 +634,7 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .runrow .rt b{font-size:12.5px;font-weight:600}
 .runrow .rt span{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap;flex:none}
 
+.mark .fdot{width:6px;height:6px;border-radius:50%;background:var(--mag);display:inline-block;margin-left:2px;flex:none}
 /* ---------- choosing a carnet ---------- */
 .cpath{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line2);
   border-radius:20px;padding:15px 16px;margin:0 0 9px;cursor:pointer;transition:border-color .16s,box-shadow .16s}
@@ -652,18 +653,8 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 <body>
 
 <header class="top">
-  <div class="mark" title="NEXUS 2.0 — LYC Partners">
-    <span class="lg">
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="var(--ink)"/>
-        <path d="M10 22.4V9.6l12 12.8V9.6" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="10" cy="22.4" r="2.5" fill="#0E9F8E"/>
-        <circle cx="22" cy="9.6" r="2.4" fill="#C108AB"/>
-      </svg>
-    </span>
-    <span class="wblock">
-      <span class="wm">NEXUS<span class="ver">2.0</span></span>
-    </span>
+  <div class="mark" title="NEXUS — LYC Partners">
+    <span class="wm">NEXUS</span><span class="fdot" aria-hidden="true"></span>
   </div>
   <div class="tr">
     <button class="ibtn" id="themeBtn" onclick="toggleTheme()" title="Light / dark" aria-label="Light or dark">
@@ -842,6 +833,11 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
       </div>
     </div>
 
+      <div class="card">
+        <div class="ch"><h3>Take it with you</h3><span class="sp">no account, no password</span></div>
+        <div class="note" style="margin:0">Your record lives in this browser: what you decided, what you kept, which programmes are running. This code carries it to another device. The thread stays behind.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pillbtn" onclick="copyRecord()">Copy my record</button><button class="ghost" onclick="resumeRecord()">Resume from a code</button></div>
+      </div>
     <!-- connect -->
     <div class="pane" id="p-connect">
       <div class="card mag">
@@ -1050,11 +1046,42 @@ var LADDER=[
  {id:'decision',t:'Name the decision',d:'say out loud what you are actually deciding'},
  {id:'plan',t:'One plan written',d:'a 90-day sequence, not a wish list'},
  {id:'library',t:'Three notes tapped',d:'the library used three times'},
- {id:'room',t:'One room prepped',d:'board, interview, first ninety days'},
+ {id:'room',t:'One meeting prepped',d:'board, interview, first ninety days'},
  {id:'review',t:'90-day review',d:'where you said you would be'}
 ];
 var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null,vol:[],path:null,member:{}};
 function nxLoad(){try{var r=localStorage.getItem('nx_mem');if(r){var o=JSON.parse(r);if(o&&o.c){NXM=o;}}}catch(e){}}
+
+/* ---------- carrying the record between devices ---------- */
+function nxCode(){
+  nxMigrate();
+  var c={}; for(var k in NXM){ if(k!=='thread') c[k]=NXM[k]; }
+  var j='NX1'+JSON.stringify(c);
+  var b=btoa(unescape(encodeURIComponent(j))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+  return 'NEXUS-'+b;
+}
+function copyRecord(){
+  var code=nxCode();
+  try{ navigator.clipboard.writeText(code).then(function(){toast('Record code copied');},function(){window.prompt('Copy this code',code);}); }
+  catch(e){ window.prompt('Copy this code',code); }
+}
+window.copyRecord=copyRecord;
+function resumeRecord(){
+  var v=window.prompt('Paste your NEXUS record code'); if(!v) return;
+  try{
+    var t=v.trim().replace(/^NEXUS-/,'').replace(/-/g,'+').replace(/_/g,'/');
+    while(t.length%4) t+='=';
+    var j=decodeURIComponent(escape(atob(t)));
+    if(j.slice(0,3)!=='NX1') throw 0;
+    var o=JSON.parse(j.slice(3));
+    if(!o||typeof o!=='object') throw 0;
+    var th=NXM.thread||[];
+    NXM=o; NXM.thread=th; NXM.path=null;
+    nxMigrate(); nxSave(); renderProgress(); renderProgramme(); toast('Record loaded · programmes and milestones');
+  }catch(e){ toast('That code did not read'); }
+}
+window.resumeRecord=resumeRecord;
+
 function nxSave(){try{localStorage.setItem('nx_mem',JSON.stringify(NXM));}catch(e){}}
 function dayKey(){var d=new Date();return d.toISOString().slice(0,10);}
 function weekKey(){var d=new Date();var onejan=new Date(d.getFullYear(),0,1);var w=Math.ceil(((d-onejan)/86400000+onejan.getDay()+1)/7);return d.getFullYear()+'-w'+w;}

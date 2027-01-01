@@ -118,7 +118,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 
 /* steps */
 .step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.step .n{font-family:var(--mono);font-size:11.5px;color:var(--mag2);padding-top:3px;min-width:26px}
+.step .n{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:3px;min-width:26px}
 .timeline{margin-top:16px;border:1px solid var(--line);background:#fff}
 .timeline .row{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}
 .timeline .row:last-child{border-bottom:0}
@@ -128,7 +128,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .mod{border:1px solid var(--line);background:#fff;margin-top:10px}
 .mod summary{padding:15px;font-weight:600;font-size:15.5px;list-style:none;display:flex;gap:12px;align-items:baseline;cursor:pointer}
 .mod summary::-webkit-details-marker{display:none}
-.mod summary .n{font-family:var(--mono);font-size:11.5px;color:var(--mag2)}
+.mod summary .n{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
 .mod .body{padding:0 15px 15px}
 .mod .ses{padding:11px 0;border-top:1px solid var(--line)}
 .mod .ses b{display:block;font-size:14px}
@@ -587,6 +587,81 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .msesr .r b{font-family:var(--mono);font-size:10px;color:var(--faint);font-weight:500;padding-top:2px}
 .msesr .r .nt2{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
 .msesr .r .nd{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ══ build 131: tighter geometry, one dark surface, app shell ══ */
+:root{--r:10px;--r2:8px;--r3:5px;--rl:12px}
+@media(min-width:1280px){
+  .topbar .in{max-width:1440px}
+  main{max-width:1440px;padding-left:212px}
+}
+.rail{display:none;position:fixed;top:74px;left:max(12px,calc((100vw - 1440px)/2));width:188px;height:calc(100vh - 92px);overflow:auto;padding:14px 0 20px;border-right:1px solid var(--line)}
+.rail .rh{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding:0 12px 8px}
+.rail a{display:grid;grid-template-columns:14px 1fr;gap:9px;align-items:center;padding:7px 12px;border-radius:8px;font-size:13px;color:var(--ink2);line-height:1.25}
+.rail a i{width:6px;height:6px;border-radius:2px;border:1px solid var(--line2);display:block}
+.rail a:hover{background:#fff}
+.rail a.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.rail a.on i{background:var(--teal);border-color:var(--teal)}
+.rail .rm{margin-top:14px;padding:10px 12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);line-height:1.6}
+@media(min-width:1280px){.rail{display:block}}
+@media(min-width:760px){.rail{top:86px}}
+
+/* geometry: nothing rounder than 12 */
+.card,.fig,.note,.panel,.mpane,.price,.metric,.ask,.mod,.gap,.person,.sheet .panel,.manif,.hero-media,.raci,.ladder .rung,.seg,.mrow,.sc,.pr,.metric .m,.tick,.stp,.modrow,.mfact,.cta .btn{--x:0}
+.card,.fig,.note,.panel,.mpane,.price,.metric,.ask,.mod,.gap,.person,.manif,.hero-media,.rader,.tick,.sc,.pr,.mrow,.metric .m,.stp{border-radius:12px}
+.price,.metric{border-radius:12px;overflow:hidden}
+.ask{border-radius:12px}
+.askrow{border-radius:8px}
+.askgo{border-radius:7px}
+.stp{border-radius:10px 10px 6px 6px}
+.fee{border-radius:12px}
+.mrow .tile{border-radius:8px}
+.modrow .tile{border-radius:8px}
+.pr{border-radius:0}
+.btn,.menubtn,.chip,.fab,.pill2,.pill3,.chip2,.tag,.buildchip,.seg,.seg button,.tickcount{border-radius:999px}
+
+/* one dark surface only: the buttons. dark cards become light */
+.sc.dark{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.sc.dark .lbl2{color:var(--teal)}
+.sc.dark h5{color:var(--ink)}
+.sc.dark .sm{color:var(--muted)}
+.sc.dark .spark{background:var(--mag);border-radius:1px}
+.sc.dark .pill3{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stp:nth-child(5){background:#fff;border-color:var(--line);box-shadow:inset 0 2px 0 var(--teal),0 2px 6px rgba(15,17,21,.05)}
+.stp:nth-child(5) b{color:var(--muted)}
+.stp:nth-child(5) .nm{color:var(--ink)}
+.stp:nth-child(5) .mt{color:var(--faint)}
+.tickcount{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--teal)}
+.tickcount a{color:var(--ink)!important}
+
+/* top bar search */
+.searchbox{display:none;flex:1;max-width:320px;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px}
+.searchbox svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.7}
+.searchbox input{border:0;outline:0;background:transparent;font:inherit;font-size:12.5px;color:var(--ink);width:100%}
+.searchbox input::placeholder{color:var(--faint)}
+@media(min-width:1100px){.searchbox{display:flex;margin-left:auto;margin-right:auto}}
+/* ── voices ── */
+.quotegrid{display:grid;gap:14px;margin-top:22px}
+@media(min-width:820px){.quotegrid{grid-template-columns:1fr 1fr}}
+.qq{margin:0;padding:22px 22px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.qq .qk{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+.qq blockquote{margin:0;font-family:var(--serif,Georgia,serif);font-size:17.5px;line-height:1.5;color:var(--ink);flex:1}
+.qq figcaption{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
+.qq .mono{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink)}
+.qq figcaption b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+.qq figcaption em{display:block;font-style:normal;font-size:12px;color:var(--muted);line-height:1.45}
+.qq.wide{background:var(--card2);border-color:var(--line2)}
+@media(min-width:820px){.qq.wide,.qq:last-child{grid-column:1/-1}}
+.qq.wide blockquote{font-size:20px}
+
+/* build 131 · last two dark surfaces -> light */
+.core{background:var(--card2);color:var(--ink);border:1px solid var(--line2);border-top:2px solid var(--teal);border-radius:14px}
+.core h4,.core .sm,.core p{color:var(--ink)}
+.fab{background:#FFF;border:1px solid var(--ink);box-shadow:0 4px 14px rgba(15,17,21,.10)}
+.fab span{background:var(--ink);display:block;width:15px;height:1.5px}
+/* portrait avatars in quotes */
+.qq .mono.ph{padding:0;overflow:hidden;border-color:var(--line2);background:var(--card2)}
+.qq .mono.ph img{width:100%;height:100%;object-fit:cover;display:block}
+
 </style>
 </head>
 <body>
@@ -601,27 +676,46 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <a href="#/change" data-r="change">What changes</a>
     <a href="#/evidence" data-r="evidence">Evidence</a>
     <a href="#/how" data-r="how">How it works</a>
+    <a href="#/voices" data-r="voices">Words</a>
     <a href="#/programme" data-r="programme">Programme</a>
     <a href="#/dates" data-r="dates">Dates</a>
     <a href="#/fees" data-r="fees">Fees</a>
   </nav>
-  <span class="buildchip">build 130</span>
+  <span class="buildchip">build 131</span>
   <button class="menubtn" onclick="openSheet()" aria-label="Menu"><span></span>&nbsp;&nbsp;Menu</button>
 </div>
+<div class="searchbox"><svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg><input id="qsearch" placeholder="Search the programme" aria-label="Search the programme"></div>
 <div class="prog"><i id="progbar"></i></div>
 </div>
+
+<aside class="rail" aria-label="Chapters">
+  <p class="rh">Academy</p>
+  <a href="#/start" data-r="start"><i></i>Overview</a>
+  <a href="#/china" data-r="china"><i></i>China reality</a>
+  <a href="#/week" data-r="week"><i></i>Your week</a>
+  <a href="#/change" data-r="change"><i></i>What changes</a>
+  <a href="#/evidence" data-r="evidence"><i></i>Evidence</a>
+  <a href="#/how" data-r="how"><i></i>How it runs</a>
+  <a href="#/voices" data-r="voices"><i></i>In their words</a>
+  <a href="#/programme" data-r="programme"><i></i>Programme</a>
+  <a href="#/dates" data-r="dates"><i></i>Dates</a>
+  <a href="#/fees" data-r="fees"><i></i>Fees</a>
+  <a href="#/enrol" data-r="enrol"><i></i>Enrol</a>
+  <a href="#/faq" data-r="faq"><i></i>Questions</a>
+  <p class="rm">25 sessions · 12 dates<br>HKD 18,000 a session</p>
+</aside>
 
 <main>
 
 <!-- ── START ───────────────────────────────────────────── -->
 <section class="screen" id="s-start">
   <div class="hero-head">
-  <p class="kick">For CHROs, HRBPs and in-house recruiters</p>
-  <h1>The most expensive decision in China is a person.<br>The people who make it get no training for it.</h1>
+  <p class="kick">A working method for CHROs, HRBPs and in-house recruitment</p>
+  <h1>One appointment.<br>Six parts of the work.</h1>
   </div>
   <div class="hero-top">
   <div class="hero-copy">
-  <p class="lede">LYC Academy is the training arm of an executive search firm. Twenty-five live sessions teach your hiring team the method we use ourselves: how a C-suite appointment in China is scoped, priced, mapped and closed across borders. Built for the team that runs your hiring, and taught on a live role you are filling now. One session is HKD 18,000 and comes with its own AI pack.</p>
+  <p class="lede">Twenty-five live sessions on the five instruments of a senior search in China: the role brief, the market map, the compensation band, the decision map and the close. Taught by the partners who run those searches. Each session is worked on a seat your team has open. One session is HKD 18,000, with its AI pack.</p>
   <div class="cta">
     <a class="btn full" href="#/week">Start with your week</a>
     <a class="btn ghost full" href="#/dates">See the twelve dates</a>
@@ -630,7 +724,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
 
   <div class="mission">
     <p class="mono lbl">Mission</p>
-    <p class="q">Every senior hire in China should be a decision you can explain and stand behind.</p>
+    <p class="q">The file a CHRO needs when a VP seat is open: the role, the market, the band, the vetoes, the close.</p>
     <p class="pos"><b>How we teach.</b> The same method our search team uses, applied to the job you are hiring for now.</p>
   </div>
   </div>
@@ -724,8 +818,8 @@ details[open] > summary .cv{transform:rotate(90deg)}
   </div>
 
   <div class="slogan">
-    <p class="thin">The whole argument, in one line</p>
-    <p>Everyone has candidates.<br>Very few have a <em>reason</em> to pick one.</p>
+    <p class="thin">What you are buying</p>
+    <p>25 sessions · 5 modules · 12 dates<br>HKD 18,000 a session</p>
   </div>
 
   <div class="sechead" style="margin-top:30px">
@@ -770,7 +864,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
       <p class="m2">AI made a CV cheap to produce. Judgement is still the expensive part.</p>
     </div>
     <div class="slogan" style="margin-top:24px">
-      <p>Two jobs share one job title. Only one of them is taught.</p>
+      <p>Two jobs share one title<br>mass hiring and executive search</p>
     </div>
   </div>
 
@@ -824,7 +918,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
 <!-- ── YOUR WEEK ───────────────────────────────────────── -->
 <section class="screen" id="s-week">
   <p class="kick">Start here</p>
-  <h2>Eight questions land on your desk every week. A job advert answers none of them.</h2>
+  <h2>Eight questions your hiring manager brings. Each one has a document behind it.</h2>
   <p class="lede">These are the questions an HRBP, an in-house recruiter or a CHRO brings to a cross-border search in China. Tick the ones you have been asked in the last month. There is no scoring here. The year is built around these eight.</p>
 
   <div class="ask">
@@ -847,8 +941,8 @@ details[open] > summary .cv{transform:rotate(90deg)}
 <!-- ── WHAT CHANGES ────────────────────────────────────── -->
 <section class="screen" id="s-change">
   <p class="kick">What you leave with</p>
-  <h2>Six things you can do on Monday morning.</h2>
-  <p class="lede">Six working documents, each written during the session on the role you are filling, so the team leaves with a method it can repeat without us.</p>
+  <h2>Six documents your team leaves with.</h2>
+  <p class="lede">One instrument per session, written on your own seat, kept by the team. Each one has a fixed format, so two people in the function produce the same file.</p>
 
   <div class="grid" id="changeList"></div>
 
@@ -886,11 +980,11 @@ details[open] > summary .cv{transform:rotate(90deg)}
 <!-- ── EVIDENCE ────────────────────────────────────────── -->
 <section class="screen" id="s-evidence">
   <p class="kick">Evidence</p>
-  <h2>Four ways to fill a job. Only one still works two years later.</h2>
+  <h2>Four ways to fill a job, scored on five tests.</h2>
   <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. It is the same scoring we use when we run an executive search for a client. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
   <div class="slogan" style="margin-top:20px">
     <p class="thin">Why this page exists</p>
-    <p>The fee is small. A hire that fails in two years is not.</p>
+    <p>18,000 a session · 68,000 a module<br>240,000 for the full year</p>
   </div>
 
   <div class="fig">
@@ -1183,7 +1277,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
 <!-- ── HOW ─────────────────────────────────────────────── -->
 <section class="screen" id="s-how">
   <p class="kick">Modality</p>
-  <h2>Ninety minutes. Camera on. Your own job on the table.</h2>
+  <h2>Ninety minutes, camera on, one seat per company.</h2>
   <p class="lede">Live on Zoom, in English. There is no lecture. Each session takes one step of the method, applies it to a live role, and ends with your team writing the document that step produces. Someone from another company reads it before the session ends.</p>
 
 
@@ -1205,20 +1299,52 @@ details[open] > summary .cv{transform:rotate(90deg)}
   </div>
 </section>
 
+<!-- ── VOICES ─────────────────────────────────────────── -->
+<section class="screen" id="s-voices">
+  <p class="kick">In their words</p>
+  <h2>The sentence that tells you which instrument was missing.</h2>
+  <p class="lede">Every line below is quoted from a recorded conversation with a senior executive, about an appointment that was live at the time. Names, roles and companies are as they were then.</p>
+
+  <div class="quotegrid">
+    <figure class="qq">
+      <p class="qk">Module 1 · The job</p>
+      <blockquote>“We were hiring for capabilities, not already necessarily developed skills.”</blockquote>
+      <figcaption><span class="mono">JL</span><span><b>Jenny Lai</b><em>President &amp; CEO, Mainland China, Hong Kong and Macau</em><em>Bluebell Group</em></span></figcaption>
+    </figure>
+
+    <figure class="qq">
+      <p class="qk">Module 2 · The market</p>
+      <blockquote>“If you have what I call fifteen cut from the same cloth, you get a one-channel business vision that most likely will not be able to challenge each other.”</blockquote>
+      <figcaption><span class="mono ph"><img src="advisory/photos/ep31.jpg" alt="" loading="lazy"></span><span><b>Anne Line Hansen</b><em>Founding Partner</em><em>ALH Advisory</em></span></figcaption>
+    </figure>
+
+    <figure class="qq">
+      <p class="qk">Module 3 · The price</p>
+      <blockquote>“If they are really critical and you need to keep them for a longer period, money will not do the job. Money alone is not enough.”</blockquote>
+      <figcaption><span class="mono ph"><img src="advisory/photos/ep38.jpg" alt="" loading="lazy"></span><span><b>Catarina Reis Rivotti</b><em>VP Finance, M&amp;A and Strategy</em><em>Rexroth China, a Bosch company</em></span></figcaption>
+    </figure>
+
+    <figure class="qq">
+      <p class="qk">Module 4 · The committee</p>
+      <blockquote>“There is a time where I regret not fighting hard to get the board to understand what I had understood, which was about how Brioni should function in China.”</blockquote>
+      <figcaption><span class="mono">FP</span><span><b>Francesco Pesci</b><em>Luxury executive, thirty years across Italy, France, Denmark and Japan</em><em>Brioni</em></span></figcaption>
+    </figure>
+
+    <figure class="qq">
+      <p class="qk">Module 5 · The yes</p>
+      <blockquote>“I wanted the ownership. The result from someone who owns it, versus someone who does it, is a totally different result.”</blockquote>
+      <figcaption><span class="mono ph"><img src="advisory/photos/ep33.jpg" alt="" loading="lazy"></span><span><b>Nance Tan</b><em>Beauty and fragrance leadership across Asia</em><em>Estée Lauder Companies · Shiseido · Coty</em></span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
 <!-- ── PROGRAMME ───────────────────────────────────────── -->
 <section class="screen" id="s-programme">
   <p class="kick">The year</p>
-  <h2>Five modules, in the order a real search happens.</h2>
-  <p class="lede">The sequence runs Feb 2027 to Jan 2028 and then begins again, so a company joining late still meets every module. Each step is five live sessions, ninety minutes, on Zoom, camera on. Every step carries its own AI pack and its own page of writing.</p>
+  <h2>Five modules, five sessions each, plus the page you write in every session.</h2>
+  <p class="lede">Every session produces one page of your own file, and every session comes with its AI pack. The sequence runs Feb 2027 to Jan 2028, then begins again, so a company joining late still meets every module.</p>
 
-  <div class="stairs">
-    <div class="stp"><b>Module 1</b><span class="nm">The job</span><span class="mt">5 sessions · brief</span></div>
-    <div class="stp"><b>Module 2</b><span class="nm">The market</span><span class="mt">5 sessions · map</span></div>
-    <div class="stp"><b>Module 3</b><span class="nm">The price</span><span class="mt">5 sessions · band</span></div>
-    <div class="stp"><b>Module 4</b><span class="nm">The committee</span><span class="mt">5 sessions · map of vetoes</span></div>
-    <div class="stp"><b>Module 5</b><span class="nm">The yes</span><span class="mt">5 sessions · the close</span></div>
-  </div>
-  <p class="sm stairnote">Five modules in the order a decision is made. A team that joins at module three is placed in the next available cycle for modules one and two.</p>
 
   <div class="mods2">
     <div class="mlist" id="mods"></div>
@@ -1273,7 +1399,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
   <p class="sm" style="margin-top:14px">Invoices are issued in HKD against the company, with a reference you can quote on the transfer. If a date is full, the next available date is offered before payment.</p>
   <div class="slogan" style="margin-top:30px">
     <p class="thin">What the money buys</p>
-    <p>You are buying the ability to explain your choice.</p>
+    <p>Six instruments, one per session<br>kept by the function, not by us</p>
   </div>
 </section>
 
@@ -1364,17 +1490,18 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <p class="kick" style="margin:8px 0 4px">LYC Academy</p>
     <p class="sm" style="margin-bottom:14px">Ten chapters. Read in order, or jump to the one you need.</p>
     <nav class="chapters">
-      <a href="#s-start"><i>01</i><span><b>The proposition</b><em>From recruiter to strategic partner</em></span></a>
+      <a href="#s-start"><i>01</i><span><b>The proposition</b><em>The file a CHRO signs</em></span></a>
       <a href="#s-china"><i>02</i><span><b>The China reality</b><em>Two markets, four rungs, where it dies</em></span></a>
       <a href="#s-week"><i>03</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
-      <a href="#s-change"><i>04</i><span><b>What changes</b><em>Six things you can do on Monday</em></span></a>
+      <a href="#s-change"><i>04</i><span><b>What changes</b><em>Six documents your team keeps</em></span></a>
       <a href="#s-evidence"><i>05</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
       <a href="#s-how"><i>06</i><span><b>How it is taught</b><em>Ninety minutes, cameras on</em></span></a>
-      <a href="#s-programme"><i>07</i><span><b>The programme</b><em>Five modules, six AI packs</em></span></a>
-      <a href="#s-dates"><i>08</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
-      <a href="#s-fees"><i>09</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
-      <a href="#s-enrol"><i>10</i><span><b>Enrol</b><em>Register for a date</em></span></a>
-      <a href="#s-faq"><i>11</i><span><b>Questions</b><em>And how to reach us</em></span></a>
+      <a href="#s-voices"><i>07</i><span><b>In their words</b><em>Five people, five instruments</em></span></a>
+      <a href="#s-programme"><i>08</i><span><b>The programme</b><em>Five modules, five sessions each</em></span></a>
+      <a href="#s-dates"><i>09</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
+      <a href="#s-fees"><i>10</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
+      <a href="#s-enrol"><i>11</i><span><b>Enrol</b><em>Register for a date</em></span></a>
+      <a href="#s-faq"><i>12</i><span><b>Questions</b><em>And how to reach us</em></span></a>
     </nav>
     <a class="btn full" href="#s-enrol" style="margin-top:16px">Reserve a seat</a>
     <p class="sm" style="margin-top:14px">contact@lyc-partners.ai</p>
@@ -1383,31 +1510,31 @@ details[open] > summary .cv{transform:rotate(90deg)}
 
 <script>
 const MODULES=[
-{n:1,t:"What the job actually is",s:"Job architecture for one senior role: decision rights, success profile, reporting line and the twelve-month scorecard your CHRO signs off before sourcing starts. Five sessions, one page per session.",ss:[
+{n:1,t:"The job",s:"Job architecture for one senior role: decision rights, success profile, reporting line and the twelve-month scorecard your CHRO signs off before sourcing starts. Five sessions, one page per session.",ss:[
 ["1.1","The appointment is defined before it is described","A description records the last holder's duties. A definition states what changes in twelve months, and what the person decides alone."],
 ["1.2","What the last holder did, and why it does not repeat","Departures carry information. The successor who is hired to repeat the predecessor usually fails for the same reason the predecessor left."],
 ["1.3","The three decisions the role owns","Authority is what a senior candidate reads first. Three named decisions are worth more than a page of responsibilities."],
 ["1.4","Reporting line, and the authority that goes with it","Where the role sits, who it can overrule, and what the group will not delegate. Written, not implied."],
 ["1.5","The first ninety days, written before the search begins","What the person is accountable for by the end of the first quarter, agreed before the first name is spoken."]]},
-{n:2,t:"Who in China can do the work",s:"Talent market mapping: bench strength by segment, internal mobility and succession options, competitor org charts, and how to read a career for scope rather than title.",ss:[
+{n:2,t:"The market",s:"Talent market mapping: bench strength by segment, internal mobility and succession options, competitor org charts, and how to read a career for scope rather than title.",ss:[
 ["2.1","Where the population sits: five employer types","Multinationals, domestic champions, private-equity portfolios, family groups, and the returning cross-border executive. Each prices and decides differently."],
 ["2.2","Reading a career for scope rather than title","A title states a rank. Scope states what the person controlled, at what revenue, with what authority, in what market."],
 ["2.3","The bench behind each name","How many people sit one level below the target role in each organisation, and who is ready to move."],
 ["2.4","Who has run a P&L, and who has only worked near one","The most common misread in cross-border hiring. Functional proximity is not accountability."],
 ["2.5","Building the map: the named population","The instrument itself: every organisation, every plausible name, and the count that replaces the phrase 'there must be someone'."]]},
-{n:3,t:"What it costs to fill, and what people believe about you",s:"Total rewards and pay positioning: the comp band built net and gross rather than looked up, local-plus packages and tax equalisation, retention risk, and what the employer brand says about you before you speak.",ss:[
+{n:3,t:"The price",s:"Total rewards and pay positioning: the comp band built net and gross rather than looked up, local-plus packages and tax equalisation, retention risk, and what the employer brand says about you before you speak.",ss:[
 ["3.1","Compensation bands across borders, net and gross","Two tax systems, two currencies, two ways of counting equity. The band is built on both sides of the border."],
 ["3.2","The same title, five different prices","Function, employer type and ownership all move the number. A single survey figure is an average of unlike things."],
 ["3.3","The value chain, and what it pays at each link","Where margin sits in your industry, and which roles therefore command a premium you cannot argue down."],
 ["3.4","Pay discipline and the exception that resets the market","One settlement above the band becomes the reference for every later appointment. The exception rule is agreed in advance."],
 ["3.5","What the market already believes about your company","Reputation sets the price before the first conversation. What candidates say about your process is part of the offer."]]},
-{n:4,t:"Who decides, and who can stop it",s:"Governance and stakeholder alignment: decision rights across the committee, veto mapping, talent review calibration, and the board pack that gets a senior appointment approved.",ss:[
+{n:4,t:"The committee",s:"Governance and stakeholder alignment: decision rights across the committee, veto mapping, talent review calibration, and the board pack that gets a senior appointment approved.",ss:[
 ["4.1","The brief: one owner, one page","A search with three owners produces three hires. The brief names the decision and the person who makes it."],
 ["4.2","The approving committee, and the vetoes inside it","Regional, group, family and function each hold a different objection. Mapping them is preparation, not politics."],
 ["4.3","Organisation design against what the market can supply","A structure designed before the market is checked produces a role that cannot be filled this year."],
 ["4.4","Confidentiality through the brief, the advertisement and the schedule","Where the vacancy leaks, and what an unnecessary advertisement costs in price and in trust."],
 ["4.5","The internal case, written for the board","The one-page argument that gets a senior appointment approved: the gap, the population, the price, the risk of waiting."]]},
-{n:5,t:"Getting a yes, and getting the person to arrive",s:"Offer, acceptance and landing: the EVP narrative, counter-offer defence, the ninety-day onboarding plan, and the quality-of-hire review at eighteen months.",ss:[
+{n:5,t:"The yes",s:"Offer, acceptance and landing: the EVP narrative, counter-offer defence, the ninety-day onboarding plan, and the quality-of-hire review at eighteen months.",ss:[
 ["5.1","The first approach: one message, no pitch","The strongest candidate will consider one approach. What is written in the first message determines whether there is a second."],
 ["5.2","The conversation that continues over weeks","Pacing, listening and the role story. Persuasion in these appointments is a sequence, not an event."],
 ["5.3","Assessment: what an interview can and cannot establish","Structure, evidence and the questions that separate a good presenter from a person who has done the work."],
@@ -1437,8 +1564,19 @@ const PACKS=[
 ["06","Interview scorecard pack","Produces a structured scorecard and a reference script, with the evidence each question must produce.","/ai-packs/06-scorecard.md"]
 ];
 
+/* ── search ── */
+(function(){
+  const q=document.getElementById('qsearch'); if(!q)return;
+  q.addEventListener('keydown',e=>{
+    if(e.key!=='Enter')return;
+    const t=q.value.trim().toLowerCase(); if(!t)return;
+    const hit=[...document.querySelectorAll('section.screen')].find(s=>s.textContent.toLowerCase().includes(t));
+    if(hit){location.hash='#/'+hit.id.replace('s-','');}
+  });
+})();
+
 /* ── routing ── */
-const SCREENS=['start','china','week','change','evidence','how','programme','dates','fees','enrol','faq'];
+const SCREENS=['start','china','week','change','evidence','how','voices','programme','dates','fees','enrol','faq'];
 function route(){
   const id=(location.hash.replace('#/','')||'start').split('?')[0];
   const target=SCREENS.includes(id)?id:'start';
@@ -1541,7 +1679,11 @@ const MICO=[
  '<circle cx="6.4" cy="6.6" r="2.2"/><circle cx="12" cy="7.2" r="1.9"/><path d="M2.6 15c0-2.2 1.7-3.8 3.8-3.8s3.8 1.6 3.8 3.8"/><path d="M11 11.4c1.9.1 3.4 1.6 3.4 3.6"/>',
  '<path d="M2.6 9.4 9 3.8l6.4 5.6"/><path d="M4.6 10.8v4.4h8.8v-4.4"/><path d="M7.4 15.2v-2.6h3.2v2.6"/>'
 ];
-const MTAG=["Job architecture","Talent market mapping","Total rewards","Governance & alignment","Offer & landing"];
+const MTAG=["what it owns · what it decides · what changes in a year",
+ "map the bench · read the career · count the employer types",
+ "build the band · net and gross · what they believe about you",
+ "who signs · who can stop it · the minute that binds",
+ "engage early · move them together · close it · get them to arrive"];
 function renderMods(k){
   document.getElementById('mods').innerHTML=MODULES.map((m,i)=>
    `<button class="mrow${i===k?' on':''}" data-i="${i}"><span class="tile"><svg viewBox="0 0 18 18">${MICO[i]}</svg></span><span><span class="tt">${m.t}</span><span class="st2">${MTAG[i]}</span></span><span class="ar2">›</span></button>`).join('');

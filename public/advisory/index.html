@@ -621,10 +621,10 @@ footer b{color:var(--ink);font-weight:600}
 
 /* lockup: GEA + fuchsia stop */
 .lock{display:inline-flex;align-items:baseline;gap:3px}
-.gword{font-family:var(--serif);font-size:20px;letter-spacing:.20em;color:var(--ink);line-height:1;margin-left:1px;margin-right:-.18em}
-.gdot{display:block;width:5px;height:5px;border-radius:50%;background:var(--mark);margin-bottom:3px;flex:0 0 5px}
+.gword{font-family:var(--serif);font-size:20px;letter-spacing:.20em;color:var(--ink);line-height:1;margin-left:1px;margin-right:-.1em}
+.gdot{display:block;width:5px;height:5px;border-radius:50%;background:var(--mark);margin-bottom:1px;flex:0 0 5px}
 .rail .gword{font-size:18px;letter-spacing:.24em}
-.rail .gdot{width:4.5px;height:4.5px;margin-bottom:2.5px}
+.rail .gdot{width:4.5px;height:4.5px;margin-bottom:1px}
 
 /* bench exhibits */
 #pane-bench{padding-top:4px}
@@ -658,6 +658,107 @@ footer b{color:var(--ink);font-weight:600}
   .seg button{flex:1 1 auto;padding:0 12px;font-size:11.5px;letter-spacing:.10em}
   .lock{gap:2px}
 }
+
+/* ============ collapsible chrome ============ */
+.rtoggle{margin-top:auto;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;background:0;cursor:pointer;
+  font-family:var(--sans);font-size:12.5px;color:var(--mut);border-radius:12px;width:100%}
+.rtoggle:hover{background:rgba(15,17,21,.035);color:var(--ink)}
+.rtoggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;flex:0 0 14px;transition:transform .2s}
+@media(min-width:1000px){
+  .app{transition:grid-template-columns .22s ease}
+  .app.railtight{grid-template-columns:78px minmax(0,1fr)}
+  .app.railtight .rail{padding:20px 10px 18px;align-items:center}
+  .app.railtight .rsub,.app.railtight .privacy,.app.railtight .gword,.app.railtight .rnav a span,.app.railtight .rtoggle span{display:none}
+  .app.railtight .rnav{width:100%}
+  .app.railtight .rnav a{justify-content:center;padding:11px 0;gap:0}
+  .app.railtight .rnav a.on::after{display:none}
+  .app.railtight .brand{justify-content:center}
+  .app.railtight .rtoggle svg{transform:rotate(180deg)}
+  .privacy{margin-top:10px}
+  html,body{height:100%;overflow:hidden}
+  .app{height:100vh;overflow:hidden;align-items:stretch}
+  .main{height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .rail{position:relative;top:auto;height:100vh;overflow-y:auto;overscroll-behavior:contain}
+}
+.burger{display:none}
+@media(max-width:999px){
+  .burger{display:flex;order:-1}
+  .rail{display:flex;flex-direction:column;position:fixed;left:0;top:0;height:100vh;width:270px;z-index:70;
+    transform:translateX(-103%);transition:transform .24s cubic-bezier(.4,0,.2,1);border-right:1px solid var(--line);
+    background:var(--paper);padding:18px 14px 20px}
+  body.drawer .rail{transform:none}
+  .rail .brand{gap:9px;padding:2px 6px 0}
+  .rail .gword{font-size:17px;letter-spacing:.22em}
+  .rsub{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:6px 6px 0}
+  .rnav{display:flex;flex-direction:column;gap:2px;margin-top:18px}
+  .rnav a{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:12px;
+    font-family:var(--sans);font-size:13.5px;color:var(--ink2)}
+  .rnav a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;flex:0 0 17px}
+  .rnav a.on{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .rsep{height:1px;background:var(--line);margin:14px 6px}
+  .privacy{margin-top:auto;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+  .privacy .lk{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);margin-bottom:10px}
+  .privacy .lk svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:1.6}
+  .privacy b{font-family:var(--sans);font-size:11px;letter-spacing:.11em;text-transform:uppercase;display:block}
+  .privacy p{font-family:var(--sans);font-size:11px;line-height:1.45;color:var(--mut);margin-top:6px}
+  .rtoggle{display:none}
+}
+.scrim{position:fixed;inset:0;background:rgba(15,17,21,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:65;display:none}
+@media(max-width:999px){.scrim{display:block}body.drawer .scrim{opacity:1;pointer-events:auto}}
+
+/* right panel: open / close */
+.panelbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-family:var(--sans);font-size:12px;color:var(--ink2);cursor:pointer;flex:0 0 auto}
+.panelbtn:hover{border-color:rgba(15,17,21,.3);color:var(--ink)}
+.panelbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.panelbtn[aria-pressed="false"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:999px){.panelbtn{display:none}}
+.side .sidex{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.side .sidex svg{width:13px;height:13px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+.side .sidex:hover{border-color:rgba(15,17,21,.35)}
+@media(min-width:1000px){
+  #v-advisors.side-off .pane{grid-template-columns:minmax(0,1fr)}
+  #v-advisors.side-off .side{display:none}
+}
+/* ============ phone simplification ============ */
+.dclose{display:none}
+@media(max-width:999px){
+  .rail{box-shadow:0 18px 60px rgba(15,17,21,.16)}
+  .dclose{display:flex;position:absolute;top:14px;right:12px;width:30px;height:30px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+  .dclose svg{width:13px;height:13px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+}
+@media(max-width:679px){
+  .nav .in{height:66px}
+  .nav a{font-size:10px;letter-spacing:0;gap:5px;padding-bottom:6px}
+  .nav svg{width:21px;height:21px}
+  #v-advisors h1{font-size:33px;line-height:1.05}
+  #v-advisors .lede,#v-advisors p.lede{font-size:15.5px;line-height:1.5}
+  #v-advisors .seg{gap:6px;margin:16px 0 6px}
+  #v-advisors .seg button{flex:1 1 0;min-width:0;height:42px;font-size:11.5px;letter-spacing:.02em;padding:0 6px;white-space:nowrap}
+  #v-advisors .lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #list .ac{position:relative;padding:15px 15px 14px 13px;gap:12px}
+  #list .ac .ph{width:46px;height:46px;flex:0 0 46px}
+  #list .ac .open{display:none}
+  #list .ac .ft{justify-content:flex-start}
+  #list .ac::after{content:"";position:absolute;top:20px;right:15px;width:6px;height:6px;
+    border-top:1.4px solid #8A8880;border-right:1.4px solid #8A8880;transform:rotate(45deg)}
+  #list .ac .nm{font-size:17px}
+  #list .ac .sub{font-size:12.5px}
+  #list .ac .sit{font-size:12.5px}
+}
+/* exhibit 5 — finance-style gap bars */
+.fig.wide{grid-column:span 2}
+@media(max-width:999px){.fig.wide{grid-column:auto}}
+.ex5{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:2px}
+@media(max-width:999px){.ex5{grid-template-columns:1fr;gap:12px}}
+.ex5 .notes{border-left:1px solid var(--line);padding-left:16px}
+@media(max-width:999px){.ex5 .notes{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
+.ex5 .notes h4{font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.ex5 .notes p{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--ink2);padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+.ex5 .notes p:last-child{border-bottom:0}
+.ex5 .notes b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -668,26 +769,34 @@ footer b{color:var(--ink);font-weight:600}
     <span class="lock"><span class="gword">GEA</span><b class="gdot" aria-hidden="true"></b></span>
   </a>
   <div class="rsub">Global Executive Advisors</div>
+  <button class="dclose" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <nav class="rnav">
-    <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg>Home</a>
-    <a href="#advisors" data-r="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg>Advisors</a>
-    <a href="#cases" data-r="cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg>Cases</a>
-    <a href="#match" data-r="match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg>Match</a>
-    <a href="#forum" data-r="forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg>Forum</a>
+    <a href="#home" data-r="home" title="Home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg><span>Home</span></a>
+    <a href="#advisors" data-r="advisors" title="Advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg><span>Advisors</span></a>
+    <a href="#cases" data-r="cases" title="Cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg><span>Cases</span></a>
+    <a href="#match" data-r="match" title="Match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg><span>Match</span></a>
+    <a href="#forum" data-r="forum" title="Forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg><span>Forum</span></a>
   </nav>
   <div class="rsep"></div>
   <nav class="rnav">
-    <a href="#apply" data-r="apply"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 2.6v5.7c0 4-3 6.9-7 8.2-4-1.3-7-4.2-7-8.2V7.1z"/><path d="M9 12.2l2 2 4-4.2"/></svg>Membership</a>
+    <a href="#apply" data-r="apply" title="Membership"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 2.6v5.7c0 4-3 6.9-7 8.2-4-1.3-7-4.2-7-8.2V7.1z"/><path d="M9 12.2l2 2 4-4.2"/></svg><span>Membership</span></a>
   </nav>
+  <button class="rtoggle" id="rtoggle" type="button" aria-label="Collapse the menu">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Collapse</span>
+  </button>
   <div class="privacy">
     <div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div>
     <b>Private by default</b>
     <p>A name is released to one advisor, after both sides sign an NDA.</p>
   </div>
 </aside>
+<div class="scrim" id="scrim"></div>
 <div class="main">
 <header class="top">
   <div class="bar">
+    <button class="icobtn burger" id="burger" type="button" aria-label="Open the menu">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
       <span class="lock"><span class="gword">GEA</span><b class="gdot" aria-hidden="true"></b></span>
     </a>
@@ -710,7 +819,7 @@ footer b{color:var(--ink);font-weight:600}
       <span class="label"><i class="dot"></i>Global executive advisors on demand</span>
       <h1>Don’t guess.<br>Ask the one who did it.</h1>
       <p class="slogan">Advisory is a person, not a page.</p>
-      <p class="lede">Twenty-seven advisors have published the China decisions they took and what it moved. <span data-cnt></span> more sit behind them, matched to your need and introduced under NDA.</p>
+      <p class="lede">Thirty-one advisors have published the China decisions they took and what it moved. <span data-cnt></span> more sit behind them, matched to your need and introduced under NDA.</p>
       <div class="btns">
         <a href="#advisors" class="btn solid"><i class="dot" style="margin-right:2px"></i>See the advisors
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -722,7 +831,7 @@ footer b{color:var(--ink);font-weight:600}
     <section class="paths">
       <div class="tw">
         <span class="label">Starred advisors</span>
-        <div class="tn">27</div>
+        <div class="tn" data-advcnt>27</div>
         <p>Named, with a China case, a testimony and the interview they gave.</p>
       </div>
       <div class="tw">
@@ -827,9 +936,9 @@ footer b{color:var(--ink);font-weight:600}
     <div class="hero" style="padding-bottom:6px">
       <span class="label">Advisors</span>
       <h1 style="margin-bottom:10px">Who you can reach.</h1>
-      <p class="lede">Twenty-seven starred advisors, each with a China case and a recorded interview. <span data-cnt></span> more advisors sit behind them by function and city.</p>
+      <p class="lede">Thirty-one starred advisors, each with a China case and a recorded interview. <span data-cnt></span> more advisors sit behind them by function and city.</p>
       <div class="seg" id="seg">
-        <button data-s="starred" class="on">Starred <b>27</b></button>
+        <button data-s="starred" class="on">Starred <b data-advcnt>27</b></button>
         <button data-s="roster">All advisors <b data-cnt></b></button>
         <button data-s="bench">Bench <b>analysis</b></button>
       </div>
@@ -841,6 +950,9 @@ footer b{color:var(--ink);font-weight:600}
         <input id="q" type="search" placeholder="A market, a sector, a problem…" autocomplete="off">
       </div>
       <div class="chips" id="chips"></div>
+      <button class="panelbtn" id="sideToggle" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M14 4.5v15"/></svg><span>Profile panel</span>
+      </button>
     </div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
@@ -900,9 +1012,9 @@ footer b{color:var(--ink);font-weight:600}
     <div class="cover">
       <span class="stamp">Cases</span>
       <div class="big">What they<br>decided.</div>
-      <p class="sub">Twenty-seven China business and leadership problems, and the decisions taken on them: what it cost, what moved, and what the advisor would ask you before you sign.</p>
+      <p class="sub">Thirty-one China business and leadership problems, and the decisions taken on them: what it cost, what moved, and what the advisor would ask you before you sign.</p>
       <div class="ridx" id="ridx"></div>
-      <p class="cap" style="margin-top:14px">Every record is tagged by the decision, not the industry — that is how we match you. Twenty-seven are starred, each with the case, the testimony and the audio. <span data-cnt></span> more are introduced only when you ask.</p>
+      <p class="cap" style="margin-top:14px">Every record is tagged by the decision, not the industry — that is how we match you. Thirty-one are starred, each with the case, the testimony and the audio. <span data-cnt></span> more are introduced only when you ask.</p>
     <div class="btns" style="margin-top:22px">
         <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Match me to an advisor</a>
       </div>
@@ -988,7 +1100,7 @@ footer b{color:var(--ink);font-weight:600}
   <div class="fwrap">
     <img src="/advisory/img/logo.png" alt="LYC Partners">
     <p><b>LYC Partners</b> — global executive search and leadership advisory. Hong Kong.</p>
-    <p>GEA is the advisory practice of LYC Partners. Twenty-seven starred advisors with published China cases, 2,093 more across Greater China.</p>
+    <p>GEA is the advisory practice of LYC Partners. Thirty-one starred advisors with published China cases, 2,093 more across Greater China.</p>
     <div class="fl"><a href="#advisors">See the advisors</a><a href="#apply">Apply to join</a></div>
   </div>
 </footer>
@@ -1236,6 +1348,7 @@ function renderSide(id){
   const a=A.find(x=>String(x.id)===String(id)) || A[0]; if(!a) return;
   sel=a.id;
   el.innerHTML=`
+    <button class="sidex" type="button" aria-label="Close the profile panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     ${a.p&&a.p!=='photos/'?`<img class="ph" src="${a.p}" alt="">`:`<div class="ph">${initial(a.n)}</div>`}
     <div class="nm">${esc(a.n)}</div>
     <div class="hd">${esc(a.s)}</div>
@@ -1247,7 +1360,7 @@ function renderSide(id){
       <button class="btn line" data-case="${a.id}">Open the case</button>
     </div>
     <div class="pr"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-      <p>Her name is released to you alone, after an NDA. Nothing about this search is public.</p></div>
+      <p>The name is released to you alone, after an NDA. Nothing about this search is public.</p></div>
     <div class="qt">“${esc((a.qt||'').slice(0,120))}”</div>`;
   el.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openSheet(b.dataset.case));
   document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',String(c.dataset.id)===String(a.id)));
@@ -1272,10 +1385,13 @@ function renderList(){
     el.onclick=e=>{
       if(e.target.closest('.open')){ e.preventDefault(); return openSheet(el.dataset.id); }
       e.preventDefault();
-      if(window.innerWidth>=1000){ renderSide(el.dataset.id); } else { openSheet(el.dataset.id); }
+      if(window.innerWidth>=1000){
+        if(window.GEA_openSide) window.GEA_openSide();
+        renderSide(el.dataset.id);
+      } else { openSheet(el.dataset.id); }
     };
   });
-  if(window.innerWidth>=1000){ renderSide(sel || (rows[0]&&rows[0].id)); }
+  if(window.innerWidth>=1000 && !(window.GEA_sideOff&&window.GEA_sideOff())){ renderSide(sel || (rows[0]&&rows[0].id)); }
 }
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value; renderList();});
 
@@ -1442,7 +1558,7 @@ mform.addEventListener('submit', async e => {
   const decision = document.getElementById('md').value.trim();
   if(decision.length < 12){ document.getElementById('md').focus(); return; }
   mgo.textContent = 'Reading it'; mgo.setAttribute('disabled', 'disabled');
-  mout.innerHTML = `<div class="mload"><span class="spin"></span>Reading the situation, then checking 27 records and ${R.length.toLocaleString('en-US')} operators.</div>`;
+  mout.innerHTML = `<div class="mload"><span class="spin"></span>Reading the situation, then checking ${A.length} records and ${R.length.toLocaleString('en-US')} operators.</div>`;
   const payload = {
     company: document.getElementById('mc').value,
     title: document.getElementById('mt').value,
@@ -1639,7 +1755,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
     const deep = Object.values(benchCity).filter(n=>n>=150).length;
     const kpi = [
       ['Operators on the bench', f(R.length), 'senior titles, Greater China'],
-      ['Starred records', '27', 'case + testimony + audio'],
+      ['Starred records', String(A.length), 'case + testimony + audio'],
       ['Titles that name a function', Math.round((R.length-(benchFn.gen||0))/R.length*100)+'%', 'the rest are unclassified'],
       ['Cities with real depth', String(deep), '150 operators or more']
     ];
@@ -1663,7 +1779,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       });
     });
     FNS.forEach(([k,l],i)=>{
-      const short={ceo:'C-SUITE',fin:'FINANCE',com:'COMMERCE',ops:'OPS',ppl:'PEOPLE',tech:'R&D / TECH',gen:'OTHER'}[k];
+      const short={ceo:'C-SUITE',fin:'FIN',com:'COMM',ops:'OPS',ppl:'PEOPLE',tech:'R&D',gen:'OTHER'}[k];
       g+=`<text x="${(padL+colW*(i+.5)).toFixed(1)}" y="${padT+cityList.length*rowH+16}" font-size="7.6" letter-spacing=".06em" text-anchor="middle" fill="${MUT}" font-family="${SANS}">${short}</text>`;
     });
     return fig(1,'Where the bench actually sits','Operators by city and function — circle area is headcount',
@@ -1680,9 +1796,9 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       g+=`<text x="0" y="${y+10}" font-size="9.6" fill="${INK}" font-family="${SANS}">${esc(t.replace(/^./,c=>c.toUpperCase()))}</text>`;
       g+=`<rect x="${padL}" y="${y+4}" width="${W-padL-58}" height="9" fill="${TRACK}" rx="0"/>`;
       g+=`<rect x="${padL}" y="${y+4}" width="${w.toFixed(1)}" height="9" fill="${INK}" rx="0"/>`;
-      g+=`<text x="${W-6}" y="${y+12}" font-size="10.5" text-anchor="end" fill="${INK}" font-family="Georgia,serif">${tagCount[t]}<tspan fill="#B7B2A6" font-size="8.5"> /27</tspan></text>`;
+      g+=`<text x="${W-6}" y="${y+12}" font-size="10.5" text-anchor="end" fill="${INK}" font-family="Georgia,serif">${tagCount[t]}<tspan fill="#B7B2A6" font-size="8.5"> /${A.length}</tspan></text>`;
     });
-    return fig(2,'What the 27 records are about','Starred records by decision type — a record can carry more than one',
+    return fig(2,'What the records are about','Starred records by decision type — a record can carry more than one',
       `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
       'Tagged by the decision, not the industry.');
   }
@@ -1717,6 +1833,35 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       `<div class="key"><span><b style="background:#C9C3B6"></b>bench share</span><span><b style="background:${FUCH}"></b>starred share</span><span>right: gap in points</span></div>`);
   }
 
+
+  /* FIG 5 — gap bars, finance style */
+  function figGapBars(){
+    const benchShare = k => (benchFn[k]||0)/R.length*100;
+    const starShare  = k => (starFn[k]||0)/A.length*100;
+    const rows = FNS.map(([k,l])=>({k,l,b:benchShare(k),s:starShare(k),d:starShare(k)-benchShare(k)}))
+                   .sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+    const W=560, H=rows.length*27+30, padL=96, tail=56, mid=(W-padL-tail)/2+padL, half=(W-padL-tail)/2-10;
+    const maxd = Math.max(6, Math.ceil(Math.max(...rows.map(r=>Math.abs(r.d)))/5)*5);
+    const x = d => mid + half*(d/maxd);
+    let g='';
+    g+=`<line x1="${mid}" y1="6" x2="${mid}" y2="${H-18}" stroke="${INK}" stroke-width="1"/>`;
+    g+=`<text x="${mid-8}" y="${H-5}" font-size="8" text-anchor="end" fill="#B7B2A6" font-family="${SANS}">more on the bench</text>`;
+    g+=`<text x="${mid+8}" y="${H-5}" font-size="8" fill="#B7B2A6" font-family="${SANS}">more starred</text>`;
+    rows.forEach((r,j)=>{
+      const y=16+27*j, x0=mid, x1=x(r.d), up=r.d>=0;
+      g+=`<text x="0" y="${y+3.2}" font-size="9.2" fill="${INK}" font-family="${SANS}">${r.l}</text>`;
+      g+=`<rect x="${Math.min(x0,x1).toFixed(1)}" y="${y-6}" width="${Math.max(1.2,Math.abs(x1-x0)).toFixed(1)}" height="12" fill="${up?INK:'rgba(15,17,21,.22)'}"/>`;
+      g+=`<text x="${W-4}" y="${y+3.2}" font-size="8.8" text-anchor="end" fill="${up?INK:'#8A8880'}" font-family="${SANS}">${up?'+':''}${r.d.toFixed(1)}</text>`;
+    });
+    const top = rows.slice(0,3);
+    const notes = top.map(r=>`<p><b>${r.l}</b> — bench ${r.b.toFixed(0)}%, starred ${r.s.toFixed(0)}%, gap ${r.d>=0?'+':''}${r.d.toFixed(1)}. ${r.d>0?'We vouch for people the bench does not hold.':'The pool is there; the reading is not.'}</p>`).join('');
+    return `<figure class="fig wide"><header><h3>Exhibit 5</h3><span class="no">GEA</span></header>
+      <div class="ttl">Where the reading is, against where the people are</div>
+      <div class="ex5"><div><svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg></div>
+      <div class="notes"><h4>What the gap says</h4>${notes}</div></div>
+      <p class="fcap">Gap in share points: starred records minus bench, by function. Grey bars are functions we reach deep into but have not read; black bars are functions we certify beyond the bench.</p></figure>`;
+  }
+
   /* FIG 4 — routing tree */
   function figRoute(){
     const W=430, H=232, rootX=0, rootW=96, midX=126, leafX=176;
@@ -1733,7 +1878,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       g+=`<path d="M${rootX+rootW} ${H/2} H${midX-14} V${y} H${leafX-8}" fill="none" stroke="rgba(15,17,21,.22)"/>`;
       g+=`<circle cx="${midX-14}" cy="${y}" r="2" fill="${TEAL}"/>`;
       g+=`<text x="${leafX}" y="${y+3.4}" font-size="10" fill="${INK}" font-family="${SANS}">${t.replace(/^./,c=>c.toUpperCase())}</text>`;
-      g+=`<text x="${leafX}" y="${y+15}" font-size="8.4" fill="${MUT}" font-family="${SANS}">${tagCount[t]} of 27 records carry it</text>`;
+      g+=`<text x="${leafX}" y="${y+15}" font-size="8.4" fill="${MUT}" font-family="${SANS}">${tagCount[t]} of ${A.length} records carry it</text>`;
     });
     return fig(4,'How a need is routed','One decision, five doors, a named record behind each',
       `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
@@ -1741,7 +1886,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
   }
 
   function fig(no,title,sub,svg,cap,extra){
-    return `<figure class="fig"><header><h3>Exhibit ${no}</h3><span class="no">GEA / bench</span></header>
+    return `<figure class="fig"><header><h3>Exhibit ${no}</h3><span class="no">GEA</span></header>
       <div class="ttl">${title}</div>${svg}<p class="fcap">${sub.replace(/\.?$/,'.')}${cap?' '+cap:''}</p>${extra||''}</figure>`;
   }
 
@@ -1781,7 +1926,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
   function buildBench(){
     if(built) return; built=true;
     document.getElementById('exh').innerHTML = exhibit();
-    document.getElementById('figs').innerHTML = figCoverage()+figMix()+figGap()+figRoute();
+    document.getElementById('figs').innerHTML = figCoverage()+figMix()+figGap()+figRoute()+figGapBars();
   }
 
   // three-way segment
@@ -1795,6 +1940,53 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       window.scrollTo({top:0,behavior:'smooth'});
     };
   });
+})();
+</script>
+
+<script>
+(function(){
+  const app=document.getElementById('app')||document.querySelector('.app');
+  const rt=document.getElementById('rtoggle');
+  if(rt){
+    if(localStorage.getItem('gea.rail')==='railtight') app.classList.add('railtight');
+    rt.onclick=()=>{
+      app.classList.toggle('railtight');
+      localStorage.setItem('gea.rail', app.classList.contains('railtight')?'railtight':'full');
+    };
+  }
+  const burger=document.getElementById('burger'), scrim=document.getElementById('scrim');
+  const closeDrawer=()=>document.body.classList.remove('drawer');
+  if(burger) burger.onclick=()=>document.body.classList.toggle('drawer');
+  if(scrim) scrim.onclick=closeDrawer;
+  const dclose=document.querySelector('.dclose'); if(dclose) dclose.onclick=closeDrawer;
+  document.querySelectorAll('.rail .rnav a, .rail .brand').forEach(a=>a.addEventListener('click',closeDrawer));
+  window.addEventListener('hashchange',closeDrawer);
+
+  document.querySelectorAll('[data-advcnt]').forEach(e=>e.textContent=A.length);
+  const adv=document.getElementById('v-advisors'), st=document.getElementById('sideToggle');
+  function syncToggle(){
+    const on=!adv.classList.contains('side-off');
+    if(st){ st.setAttribute('aria-pressed', String(on)); }
+  }
+  if(st){
+    st.onclick=()=>{
+      adv.classList.toggle('side-off');
+      syncToggle();
+      if(!adv.classList.contains('side-off')){
+        const first=document.querySelector('#list .ac');
+        if(first) renderSide(first.dataset.id);
+      }
+    };
+  }
+  syncToggle();
+  window.GEA_sideOff = ()=>adv.classList.contains('side-off');
+  window.GEA_openSide = ()=>{ adv.classList.remove('side-off'); syncToggle(); };
+  // close button lives inside the panel, re-bound after each render
+  const host=document.getElementById('side');
+  new MutationObserver(()=>{
+    const x=host.querySelector('.sidex');
+    if(x) x.onclick=()=>{ adv.classList.add('side-off'); syncToggle(); };
+  }).observe(host,{childList:true});
 })();
 </script>
 </body>
