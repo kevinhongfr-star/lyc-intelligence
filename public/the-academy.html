@@ -98,15 +98,15 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 .hero-media{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
 .hero-media img{width:100%;height:clamp(210px,52vw,340px);object-fit:cover}
 .hero-media .cap{padding:12px 14px;background:#fff;border-top:1px solid var(--line)}
-.proof{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.proof{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 
 /* challenge ticker cards */
-.tick{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:14px;text-align:left;width:100%;font-size:14.5px;line-height:1.4;color:var(--ink2);transition:border-color .2s,background .2s}
-.tick .box{flex:0 0 auto;width:19px;height:19px;border:1px solid var(--line2);margin-top:1px;position:relative;background:#fff}
+.tick{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;width:100%;font-size:14.5px;line-height:1.4;color:var(--ink2);transition:border-color .2s,background .2s}
+.tick .box{flex:0 0 auto;width:19px;height:19px;border:1px solid var(--line2);border-radius:6px;margin-top:1px;position:relative;background:#fff}
 .tick.on{border-color:var(--ink);background:#fff}
 .tick.on .box{background:var(--ink);border-color:var(--ink)}
 .tick.on .box:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
-.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;padding:13px 16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:var(--rp)}
+.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;border-radius:16px;padding:13px 16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:var(--rp)}
 
 /* before/after rows */
 .ba{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -144,7 +144,7 @@ h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
 
 /* fees */
 .fee{padding:16px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px;border-radius:var(--rl)}
-.fee.hi{border-color:#E5C9DE;background:linear-gradient(180deg,#FBF2F8,#fff)}
+.fee.hi{border-color:var(--line2);background:#fff;box-shadow:0 0 0 1px var(--ink) inset,0 2px 8px rgba(15,17,21,.05)}
 .fee .p{font-size:27px;font-weight:600;letter-spacing:-.02em}
 .fee ul{list-style:none;display:grid;gap:7px;font-size:13.5px;color:var(--ink2);margin:4px 0 6px}
 .fee li:before{content:"— ";color:var(--faint)}
@@ -468,6 +468,92 @@ input,select{border-radius:var(--r3)}
 .card,.fee,.note{box-shadow:0 1px 2px rgba(15,17,21,.04)}
 .card{border-radius:20px;padding:18px}
 
+
+/* ── price strip ── */
+.price{display:grid;gap:1px;margin-top:10px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--line)}
+@media(min-width:700px){.price{grid-template-columns:repeat(3,1fr);gap:1px}}
+.pr{background:#fff;padding:14px 16px}
+.pr .lbl2{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.pr .amt{font-family:var(--serif);font-size:24px;letter-spacing:-.02em;margin:6px 0 3px}
+.pr .sm{font-size:11.5px;color:var(--muted);line-height:1.4}
+.mod .lv{font-family:var(--mono);font-size:8px;letter-spacing:.04em}
+
+
+.mfact{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.mod .ses b{font-weight:600}
+
+/* ── ask card (Portal) ── */
+.ask{border:1px solid var(--line);background:#fff;border-radius:24px;padding:14px;box-shadow:0 1px 2px rgba(15,17,21,.04);margin-top:18px}
+.askrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line2);border-radius:16px;padding:10px 10px 10px 14px}
+.askrow svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.6;flex:none}
+.askrow input{border:0;outline:0;flex:1;font-size:14px;font-family:var(--sans);color:var(--ink);background:transparent;min-width:0}
+.askrow input::placeholder{color:var(--faint)}
+.askgo{flex:none;width:38px;height:34px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+.askgo svg{stroke:#fff;width:15px;height:15px}
+.exline{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.exline .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.chip2{border:1px solid var(--line);background:var(--card2);border-radius:var(--rpill);padding:6px 11px;font-size:12px;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
+.chip2:hover{border-color:var(--line2)}
+
+/* ── staircase (Nova) ── */
+.stairs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:18px}
+@media(min-width:640px){.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;margin-top:20px}}
+.stp{background:#fff;border:1px solid var(--line);border-radius:14px 14px 8px 8px;padding:10px 9px;box-shadow:0 2px 6px rgba(15,17,21,.05)}
+.stp b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stp .nm{display:block;font-family:var(--serif);font-size:14.5px;line-height:1.2;margin:5px 0 4px;letter-spacing:-.01em}
+.stp .mt{display:block;font-size:10px;color:var(--faint)}
+.stp{min-height:0}
+.stp:nth-child(1){margin-left:0}.stp:nth-child(2){margin-left:7px}.stp:nth-child(3){margin-left:14px}.stp:nth-child(4){margin-left:21px}.stp:nth-child(5){margin-left:28px}
+@media(min-width:640px){
+.stp{margin-left:0!important}
+.stp:nth-child(1){min-height:86px}.stp:nth-child(2){min-height:108px}.stp:nth-child(3){min-height:130px}.stp:nth-child(4){min-height:152px}.stp:nth-child(5){min-height:174px}
+.stp:nth-child(5){background:var(--ink);border-color:var(--ink)}
+.stp:nth-child(5) b{color:#B9BCC4}.stp:nth-child(5) .nm{color:#fff}.stp:nth-child(5) .mt{color:#8E9199}
+}
+.stairnote{margin-top:8px}
+
+/* ── module rows (Portal list) ── */
+.modrow{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.modrow .tile{width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
+.modrow .tile svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.modrow .ttl{display:block;font-weight:600;font-size:15px}
+.modrow .sub2{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.modrow .cv{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.8;transition:transform .2s}
+details[open] > summary .cv{transform:rotate(90deg)}
+
+/* ── side panel (Connect) ── */
+.split{display:grid;gap:16px;margin-top:18px}
+@media(min-width:900px){.split{grid-template-columns:1.55fr 1fr;align-items:start}}
+.panel{border:1px solid var(--line);background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
+.phead{display:flex;gap:11px;align-items:center}
+.phead .av2{width:42px;height:42px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.phead .nm2{font-weight:600;font-size:15px;line-height:1.2}
+.phead .rl2{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:var(--rpill);border:1px solid var(--line);color:var(--ink2)}
+.tag.t1{border-color:#BFE3E1;background:#F1FAF9}
+.panel .pt{margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.na{display:flex;gap:9px;align-items:flex-start;margin-top:9px;cursor:pointer}
+.na .bx{width:15px;height:15px;border:1.4px solid var(--line2);border-radius:5px;flex:none;margin-top:2px;display:grid;place-items:center}
+.na.on .bx{background:var(--ink);border-color:var(--ink)}
+.na .bx svg{width:9px;height:9px;stroke:#fff;stroke-width:2.4;fill:none;opacity:0}
+.na.on .bx svg{opacity:1}
+.na .nt{font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.na.on .nt{color:var(--faint);text-decoration:line-through}
+.gapline{display:grid;gap:8px;margin-top:14px}
+@media(min-width:700px){.gapline{grid-template-columns:repeat(3,1fr)}}
+.gap{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px 14px}
+.gap .gt{font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:5px}
+.gap .gb{font-size:12px;color:var(--muted);line-height:1.45}
+.gap .ga{font-size:12px;color:var(--ink);line-height:1.45;margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+.metric{display:grid;gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:14px}
+@media(min-width:700px){.metric{grid-template-columns:repeat(4,1fr)}}
+.metric .m{background:#fff;padding:13px 14px}
+.metric .ml{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.metric .mv{font-family:var(--serif);font-size:16px;margin-top:5px;letter-spacing:-.01em}
+.mod summary{padding:0;align-items:center}
+.mod .body{padding:6px 0 2px}
+.mod .ttl{letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -496,28 +582,28 @@ input,select{border-radius:var(--r3)}
 <!-- ── START ───────────────────────────────────────────── -->
 <section class="screen" id="s-start">
   <div class="hero-head">
-  <p class="kick">For the people who hire China's leaders</p>
-  <h1>The most expensive thing in China is a person.<br>Almost nobody is trained to appoint one.</h1>
+  <p class="kick">For CHROs, HRBPs and in-house recruiters</p>
+  <h1>The most expensive decision in China is a person.<br>The people who make it get no training for it.</h1>
   </div>
   <div class="hero-top">
   <div class="hero-copy">
-  <p class="lede">LYC Academy is the method behind that appointment. Twenty-five live sessions, taught by the people who run the searches, on the vacancy sitting on your desk this week.</p>
+  <p class="lede">LYC Academy is the training arm of an executive search firm. Twenty-five live sessions teach your hiring team the method we use ourselves: how a C-suite appointment in China is scoped, priced, mapped and closed across borders. Built for the team that runs your hiring, and taught on a live role you are filling now. One session is HKD 18,000 and comes with its own AI pack.</p>
   <div class="cta">
     <a class="btn full" href="#/week">Start with your week</a>
     <a class="btn ghost full" href="#/dates">See the twelve dates</a>
   </div>
-  <div class="proof"><span>25 live sessions</span><span>90 minutes</span><span>15 companies</span><span>HKD 18,000</span></div>
+  <div class="proof"><span>25 live sessions</span><span>90 minutes</span><span>15 companies</span><span>HKD 18,000 a session</span></div>
 
   <div class="mission">
     <p class="mono lbl">Mission</p>
-    <p class="q">Make every senior appointment in China defensible — to the board that approves it, to the candidate who accepts it, and to the person who has to live with it.</p>
-    <p class="pos"><b>Position.</b> Not a training provider. The method inside the search.</p>
+    <p class="q">Every senior hire in China should be a decision you can explain and stand behind.</p>
+    <p class="pos"><b>How we teach.</b> The same method our search team uses, applied to the job you are hiring for now.</p>
   </div>
   </div>
 
   <div class="hero-media">
-    <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing a mandate document in a daylight briefing room">
-    <div class="cap"><span class="kick">Taught from the searches we run</span><p class="sm" style="margin-top:5px">A senior mandate, reviewed with the person who owns the vacancy.</p></div>
+    <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing search notes in a daylight office">
+    <div class="cap"><span class="kick">Taught from the searches we run</span><p class="sm" style="margin-top:5px">A live search, reviewed with the person who owns the job.</p></div>
   </div>
   </div>
 
@@ -525,7 +611,7 @@ input,select{border-radius:var(--r3)}
     <div class="sc">
       <p class="lbl2">You are here</p>
       <h5>The appointment</h5>
-      <p class="sm">Module 1 of 5 · first session 24 February 2027</p>
+      <p class="sm">Module 1 of 5. First session 24 February 2027. HKD 18,000 a session, AI pack included.</p>
       <a class="pill2" href="#/week">Preview the week <b>→</b></a>
     </div>
     <div class="sc dark">
@@ -535,6 +621,12 @@ input,select{border-radius:var(--r3)}
       <p class="sm">Fifteen companies a session. Three people each.</p>
       <a class="pill3" href="#/enrol">Request a seat <b>→</b></a>
     </div>
+  </div>
+
+  <div class="price">
+    <div class="pr"><p class="lbl2">One session</p><p class="amt">HKD 18,000</p><p class="sm">Ninety minutes. AI pack included.</p></div>
+    <div class="pr"><p class="lbl2">One module</p><p class="amt">HKD 68,000</p><p class="sm">Five sessions. Three people from your team. AI packs included.</p></div>
+    <div class="pr"><p class="lbl2">The full year</p><p class="amt">HKD 240,000</p><p class="sm">All twenty-five sessions, up to five people. AI packs included.</p></div>
   </div>
 
   <div class="grid g3">
@@ -547,14 +639,14 @@ input,select{border-radius:var(--r3)}
     <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em><b>Live searches</b>every case is one we ran</em></span>
     <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em><b>Your vacancy</b>not a case study</em></span>
     <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em><b>One page out</b>written before you leave</em></span>
-    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em><b>Committee-ready</b>defensible in the room</em></span>
+    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em><b>Committee-ready</b>a decision you can defend</em></span>
   </div>
   <div class="arch">
     <div class="orn"><span></span><dot></dot><i>Concept</i><dot></dot><span></span></div>
     <h3>One appointment. Six parts of the work.</h3>
-    <p class="sub">Five modules and one page, in the order the decision is actually made. Every part is taught on the vacancy you are holding.</p>
+    <p class="sub">Five modules, five sessions each, plus the page you write in every session. Every session comes with its AI pack.</p>
     <div class="agrid">
-      <div class="acol left"><div class="mod"><span class="mtab">Module 1</span><span class="lv">L0</span><h4>The job</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>what it owns</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>what it decides</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>what changes in a year</em></span></div></div><div class="mod"><span class="mtab">Module 2</span><span class="lv">L1</span><h4>The market</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="12,5.8 10.2,10.2 5.8,12 7.6,7.6 12,5.8"/></svg><em>map the bench</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>read the career</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>count the twelve</em></span></div></div><div class="mod"><span class="mtab">Module 3</span><span class="lv">L1</span><h4>The price</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="3" y1="15" x2="3" y2="10"/><line x1="8" y1="15" x2="8" y2="4"/><line x1="13" y1="15" x2="13" y2="7"/></svg><em>build the band</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em>net and gross</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.4"/><path d="M4.5 15c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4"/><circle cx="3.6" cy="8.4" r="1.7"/><circle cx="14.4" cy="8.4" r="1.7"/></svg><em>what they believe</em></span></div></div></div>
+      <div class="acol left"><div class="mod"><span class="mtab">Module 1</span><span class="lv">5 sessions</span><h4>The job</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>what it owns</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>what it decides</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>what changes in a year</em></span></div></div><div class="mod"><span class="mtab">Module 2</span><span class="lv">5 sessions</span><h4>The market</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="12,5.8 10.2,10.2 5.8,12 7.6,7.6 12,5.8"/></svg><em>map the bench</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>read the career</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>count the twelve</em></span></div></div><div class="mod"><span class="mtab">Module 3</span><span class="lv">5 sessions</span><h4>The price</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="3" y1="15" x2="3" y2="10"/><line x1="8" y1="15" x2="8" y2="4"/><line x1="13" y1="15" x2="13" y2="7"/></svg><em>build the band</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em>net and gross</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.4"/><path d="M4.5 15c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4"/><circle cx="3.6" cy="8.4" r="1.7"/><circle cx="14.4" cy="8.4" r="1.7"/></svg><em>what they believe</em></span></div></div></div>
       <div class="core">
         <span class="tab2">The centre</span>
         <h4>The appointment</h4>
@@ -565,13 +657,13 @@ input,select{border-radius:var(--r3)}
           <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="5.8,9.2 8.2,11.6 12.4,6.8"/></svg><em>who<br>says yes</em></span>
         </div>
       </div>
-      <div class="acol right"><div class="mod"><span class="mtab">Module 4</span><span class="lv">L2</span><h4>The committee</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>who signs</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 2.1v4.7c0 3.7-2.6 5.9-6 7.2-3.4-1.3-6-3.5-6-7.2V4.1z"/><polyline points="6.4,8.8 8.4,10.8 11.8,7.2"/></svg><em>who can stop it</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>the minute that binds</em></span></div></div><div class="mod"><span class="mtab">Module 5</span><span class="lv">L2</span><h4>The yes</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em>engage early</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="2.5" y1="9" x2="14.5" y2="9"/><polyline points="11,5 15,9 11,13"/></svg><em>move them together</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>close it</em></span></div></div><div class="mod"><span class="mtab">The page</span><span class="lv">L3</span><h4>Your vacancy</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>your own role</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>written before you leave</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5h4.2A2.3 2.3 0 0 1 9 5.8v9.7A2.3 2.3 0 0 0 6.7 13.2H2.5z"/><path d="M15.5 3.5h-4.2A2.3 2.3 0 0 0 9 5.8v9.7a2.3 2.3 0 0 1 2.3-2.3h4.2z"/></svg><em>read by the room</em></span></div></div></div>
+      <div class="acol right"><div class="mod"><span class="mtab">Module 4</span><span class="lv">5 sessions</span><h4>The committee</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>who signs</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 2.1v4.7c0 3.7-2.6 5.9-6 7.2-3.4-1.3-6-3.5-6-7.2V4.1z"/><polyline points="6.4,8.8 8.4,10.8 11.8,7.2"/></svg><em>who can stop it</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>the minute that binds</em></span></div></div><div class="mod"><span class="mtab">Module 5</span><span class="lv">5 sessions</span><h4>The yes</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em>engage early</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="2.5" y1="9" x2="14.5" y2="9"/><polyline points="11,5 15,9 11,13"/></svg><em>move them together</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>close it</em></span></div></div><div class="mod"><span class="mtab">The page</span><span class="lv">one page</span><h4>Your vacancy</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>your own role</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>written before you leave</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5h4.2A2.3 2.3 0 0 1 9 5.8v9.7A2.3 2.3 0 0 0 6.7 13.2H2.5z"/><path d="M15.5 3.5h-4.2A2.3 2.3 0 0 0 9 5.8v9.7a2.3 2.3 0 0 1 2.3-2.3h4.2z"/></svg><em>read by another company</em></span></div></div></div>
     </div>
     <div class="aleG">
-      <span class="l"><i style="background:#0E9E97"></i><b>L0</b> Foundational · read a mandate</span>
-      <span class="l"><i style="background:#0F1115"></i><b>L1</b> Advanced · run the map</span>
-      <span class="l"><i style="background:#6A6D75"></i><b>L2</b> Collaborative · hold the room</span>
-      <span class="l"><i style="background:#C108AB"></i><b>L3</b> Strategic · set the line</span>
+      <span class="l"><i style="background:#0E9E97"></i><b>25</b> sessions, 90 minutes each</span>
+      <span class="l"><i style="background:#0F1115"></i><b>5</b> modules, five sessions each</span>
+      <span class="l"><i style="background:#6A6D75"></i><b>6</b> AI packs, one per instrument</span>
+      <span class="l"><i style="background:#C108AB"></i><b>1</b> page written every session</span>
     </div>
   </div>
   </div>
@@ -599,11 +691,11 @@ input,select{border-radius:var(--r3)}
 
   <div class="slogan">
     <p class="thin">The whole argument, in one line</p>
-    <p>Nobody is short of candidates.<br>Everybody is short of a <em>reason</em>.</p>
+    <p>Everyone has candidates.<br>Very few have a <em>reason</em> to pick one.</p>
   </div>
 
   <div class="sechead" style="margin-top:30px">
-    <p class="kick">Who is in the room</p>
+    <p class="kick">Who decides</p>
     <h3 style="margin-top:6px">The six people who decide a senior appointment — and the ones you have to move</h3>
   </div>
   <div class="room">
@@ -622,7 +714,7 @@ input,select{border-radius:var(--r3)}
   <div class="notes">
     <a class="note" href="#/programme"><span class="cat">Compensation</span><h4>Why the band and the budget disagree</h4><p>The number in the policy and the number a candidate will accept are two different documents.</p><span class="go">Module 3 · what it costs to fill</span></a>
     <a class="note" href="#/programme"><span class="cat">Assessment</span><h4>Reading a career for scope, not for title</h4><p>Two people, same title, twelve years apart in what they have actually been responsible for.</p><span class="go">Module 2 · who in China can do the work</span></a>
-    <a class="note" href="#/programme"><span class="cat">Governance</span><h4>The committee that says no in month four</h4><p>Most appointments do not fail at offer. They fail in a room you were not invited to.</p><span class="go">Module 4 · who decides, and who can stop it</span></a>
+    <a class="note" href="#/programme"><span class="cat">Governance</span><h4>The committee that says no in month four</h4><p>Most appointments do not fail at offer. They fail in a meeting you were not invited to.</p><span class="go">Module 4 · who decides, and who can stop it</span></a>
   </div>
 </section>
 
@@ -630,7 +722,7 @@ input,select{border-radius:var(--r3)}
 <!-- ── CHINA ───────────────────────────────────────────── -->
 <section class="screen" id="s-china">
   <p class="kick">The China reality</p>
-  <h2>In China, a title is a translation.</h2>
+  <h2>In China, the same job title can mean two different jobs.</h2>
 
   <div class="manif">
     <p class="m1">The same title covers the whole company in Shanghai and one plant in Suzhou. The CV arrives identical. The job is not.</p>
@@ -666,12 +758,12 @@ input,select{border-radius:var(--r3)}
     <div class="hd"><b>Local, regional, global — the four rungs</b><span class="sm mono">figure 3</span></div>
     <div class="bd">
       <div class="ladder">
-        <div class="rung"><span class="n">1</span><div><b>Runs a function, in one city</b><p>Mandate: deliver a service. Decides: within a budget. Stakeholders: your own boss. Fails on: the next city.</p></div></div>
-        <div class="rung"><span class="n">2</span><div><b>Runs a P&amp;L, across China</b><p>Mandate: a number, not a service. Decides: hiring, pricing, and which provinces to abandon. The first time you carry a result you cannot blame on the market.</p></div></div>
+        <div class="rung"><span class="n">1</span><div><b>Runs a function, in one city</b><p>Brief: deliver a service. Decides: within a budget. Stakeholders: your own boss. Fails on: the next city.</p></div></div>
+        <div class="rung"><span class="n">2</span><div><b>Runs a P&amp;L, across China</b><p>Brief: a number rather than a service. Decides: hiring, pricing, and which provinces to abandon. The first time you carry a result you cannot blame on the market.</p></div></div>
         <div class="rung"><span class="n">3</span><div><b>Runs China for a global group</b><p>Two reporting lines, two languages, one headcount. The work is translation: explaining China upward, and the group downward, without losing either.</p></div></div>
-        <div class="rung"><span class="n">4</span><div><b>Runs a global line from China</b><p>The rung almost nobody plans for. Your peers are in Munich and Atlanta, your team is in Shenzhen, and the assumption of where the centre is has flipped.</p></div></div>
+        <div class="rung"><span class="n">4</span><div><b>Runs a global line from China</b><p>The rung most people never plan for. Your peers are in Munich and Atlanta, your team is in Shenzhen, and the assumption of where the centre is has flipped.</p></div></div>
       </div>
-      <p class="fignote">A career in China used to stop at rung two. The people now being placed at rung three and four are the reason a search in this market cannot be run on Western assumptions — and the reason the room in module 4 argues about sponsors, not job descriptions.</p>
+      <p class="fignote">A career in China used to stop at rung two. People are now placed at rung three and four, which is why a search in this market cannot be run on Western assumptions, and why module 4 spends its time on sponsors rather than job descriptions.</p>
     </div>
   </div>
 
@@ -683,7 +775,7 @@ input,select{border-radius:var(--r3)}
       <div class="mrow"><div class="lab">No sponsor above the hiring manager</div><div class="tk"><i style="width:60%"></i></div><div class="val">18%</div></div>
       <div class="mrow"><div class="lab">Band set before the market was read</div><div class="tk"><i class="warn" style="width:53%"></i></div><div class="val">16%</div></div>
       <div class="mrow"><div class="lab">Candidate never engaged before the offer</div><div class="tk"><i class="warn" style="width:47%"></i></div><div class="val">14%</div></div>
-      <p class="fignote">Our own reading of the searches we have lost or rescued, not an industry survey. The top line is the one you can fix on a Monday: write the scope, not the title.</p>
+      <p class="fignote">Our own reading of the searches we have lost or rescued, not an industry survey. The top line is the part you can fix on a Monday. Write the scope; the title can wait.</p>
     </div>
   </div>
 
@@ -693,8 +785,21 @@ input,select{border-radius:var(--r3)}
 <!-- ── YOUR WEEK ───────────────────────────────────────── -->
 <section class="screen" id="s-week">
   <p class="kick">Start here</p>
-  <h2>Eight questions land on your desk. Not one has a recruiting answer.</h2>
-  <p class="lede">Tick the ones you have been asked in the last month. This is not a test — the year is built for the eight.</p>
+  <h2>Eight questions land on your desk every week. A job advert answers none of them.</h2>
+  <p class="lede">These are the questions an HRBP, an in-house recruiter or a CHRO brings to a cross-border search in China. Tick the ones you have been asked in the last month. There is no scoring here. The year is built around these eight.</p>
+
+  <div class="ask">
+    <div class="askrow">
+      <svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg>
+      <input id="askbox" placeholder="Your hiring question this week" aria-label="Your hiring question">
+      <div class="askgo"><svg viewBox="0 0 18 18"><path d="M2.5 9h12M10 4.5 14.5 9 10 13.5"/></svg></div>
+    </div>
+    <div class="exline"><span class="lbl">Asked by CHROs, HRBPs and recruiters</span>
+      <button class="chip2" data-q="0">A seat open for eight months</button>
+      <button class="chip2" data-q="2">Net and gross pay across two tax systems</button>
+      <button class="chip2" data-q="7">Who on the committee can stop it</button>
+    </div>
+  </div>
   <div class="grid" id="ticks"></div>
   <div class="tickcount" id="tickbar"><span id="ticktxt">Nothing ticked yet</span><a href="#/change" style="color:#fff;font-weight:600;white-space:nowrap">What changes →</a></div>
   <div class="cta"><a class="btn full" href="#/change">Show me what changes</a></div>
@@ -704,9 +809,29 @@ input,select{border-radius:var(--r3)}
 <section class="screen" id="s-change">
   <p class="kick">What you leave with</p>
   <h2>Six things you can do on Monday morning.</h2>
-  <p class="lede">Not skills on a certificate. Six artefacts, each written in the room, on your own role.</p>
+  <p class="lede">Six working documents, each written during the session on the role you are filling, so the team leaves with a method it can repeat without us.</p>
 
   <div class="grid" id="changeList"></div>
+
+  <div style="margin-top:26px">
+    <p class="kick">Where the gap sits</p>
+    <h3 style="font-size:19px;margin-top:6px">Three problems we hear from in-house hiring teams in China</h3>
+    <div class="gapline">
+      <div class="gap"><p class="gt">Headquarters does not trust the local shortlist</p><p class="gb">HQ reads a job title. The China market reads scope, reporting line and who the person can overrule. The team is asked to defend a list it cannot explain.</p><p class="ga">The fix: one method both sides read the same way.</p></div>
+      <div class="gap"><p class="gt">The team has the AI tools, not the judgement</p><p class="gb">A recruiter with a model can produce sixty CVs before lunch. No one trained the decision that comes after them.</p><p class="ga">The fix: a scorecard the committee accepts.</p></div>
+      <div class="gap"><p class="gt">The recruiter cannot hold a C-suite conversation</p><p class="gb">A regional president will not discuss a role with someone who has only ever run adverts and interviews. The vocabulary gap is the credibility gap.</p><p class="ga">The fix: leadership language, practised live.</p></div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px">
+    <p class="kick">Objective and result, agreed in writing</p>
+    <div class="metric">
+      <div class="m"><p class="ml">Objective</p><p class="mv">A shortlist HQ signs off</p></div>
+      <div class="m"><p class="ml">Result we review</p><p class="mv">Time from brief to signed offer</p></div>
+      <div class="m"><p class="ml">Result we review</p><p class="mv">Offer acceptance, first attempt</p></div>
+      <div class="m"><p class="ml">Result we review</p><p class="mv">Retention at eighteen months</p></div>
+    </div>
+  </div>
 
   <div class="card" style="margin-top:16px">
     <p class="kick">The firm behind it</p>
@@ -721,11 +846,11 @@ input,select{border-radius:var(--r3)}
 <!-- ── EVIDENCE ────────────────────────────────────────── -->
 <section class="screen" id="s-evidence">
   <p class="kick">Evidence</p>
-  <h2>Four ways to fill a seat. One survives the board.</h2>
-  <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
+  <h2>Four ways to fill a job. Only one still works two years later.</h2>
+  <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. It is the same scoring we use when we run an executive search for a client. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
   <div class="slogan" style="margin-top:20px">
-    <p class="thin">Why anyone should care about a matrix</p>
-    <p>A fee is a rounding error next to a hire that fails in eighteen months.</p>
+    <p class="thin">Why this page exists</p>
+    <p>The fee is small. A hire that fails in two years is not.</p>
   </div>
 
   <div class="fig">
@@ -764,7 +889,7 @@ input,select{border-radius:var(--r3)}
         <tr><td class="d">Search partner</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci">R</td><td class="raci">R</td><td class="raci">C</td></tr>
       </table>
       </div>
-      <p class="fignote">A approves, D does the work, C is consulted and can stop it, I is told afterwards. The middle three columns are where searches die: a role with no agreed Shape gets mapped twice, and an appointment nobody Consulted in week six is refused in week nine.</p>
+      <p class="fignote">A approves, D does the work, C is consulted and can stop it, I is told afterwards. The middle three columns are where searches die: a role with no agreed Shape gets mapped twice, and an appointment with no Consultation in week six is refused in week nine.</p>
     </div>
   </div>
 
@@ -772,8 +897,8 @@ input,select{border-radius:var(--r3)}
     <div class="hd"><b>Fourteen weeks, six approvals</b><span class="sm mono">figure 7</span></div>
     <div class="bd">
       <div class="strip">
-        <div class="stg"><span class="w">W1–2</span><div><b>Shape</b><p>Scope, mandate, the three things the person must have done. Signed by the hiring manager and the CHRO.</p></div></div>
-        <div class="stg"><span class="w">W2–4</span><div><b>Map</b><p>Every company that could hold the person, and every person in those companies. This is the part nobody sees and everything depends on.</p></div></div>
+        <div class="stg"><span class="w">W1–2</span><div><b>Shape</b><p>What the job owns, and the three things the person must have done before. Signed by the hiring manager and the CHRO.</p></div></div>
+        <div class="stg"><span class="w">W2–4</span><div><b>Map</b><p>Every company that could hold the person, and every person in those companies. This is the part most people never see, and everything depends on it.</p></div></div>
         <div class="stg"><span class="w">W4–6</span><div><b>Assess</b><p>Six questions, same six for everyone. The reasons are written down, so two assessors can disagree in writing.</p></div></div>
         <div class="stg"><span class="w">W5–9</span><div><b>Approach</b><p>Trust is built before the first call. Who is spoken to, by whom, and what they were told about the role.</p></div></div>
         <div class="stg"><span class="w">W9</span><div><b>Decide</b><p>The committee. Three names, each with the case against them written next to the case for.</p></div></div>
@@ -805,7 +930,7 @@ input,select{border-radius:var(--r3)}
         <circle class="bub" cx="434" cy="202" r="28"/><text class="bubs" x="468" y="205">Returned</text><text class="bubs" x="468" y="217">overseas</text>
         <circle class="bub" cx="226" cy="231" r="34"/><text class="bubt" x="226" y="229" text-anchor="middle">Functional</text><text class="bubt" x="226" y="242" text-anchor="middle">specialists</text>
       </svg></div>
-      <p class="fignote">Bubble size is the depth of the pool in China, not the quality of it. The top-left is the trap: the widest scope sits in the coldest part of the market, so a role written without naming the segment gets mapped to the wrong quadrant and then blamed on the market.</p>
+      <p class="fignote">Bubble size shows how deep the pool is in China. It says nothing about quality. The top-left is the trap: the widest scope sits in the coldest part of the market, so a role written without naming the segment gets mapped to the wrong quadrant and then blamed on the market.</p>
     </div>
   </div>
 
@@ -857,7 +982,7 @@ input,select{border-radius:var(--r3)}
         <text x="306" y="207">10</text>
         </g>
       </svg></div>
-      <p class="fignote">One hundred points, six questions, the same six for every candidate in the search. A score is only worth the argument underneath it, which is why the reasoning is written in the room and kept.</p>
+      <p class="fignote">One hundred points, six questions, the same six for every candidate in the search. A score is only worth the argument underneath it, which is why the reasoning is written down in the session and kept.</p>
     </div>
   </div>
 
@@ -911,7 +1036,7 @@ input,select{border-radius:var(--r3)}
         <div class="b2"><span class="n">2</span><span class="l">Reposition. Right person, wrong scope.</span></div>
         <div class="b3"><span class="n">1</span><span class="l">Newly promoted. Protect the first six months.</span></div>
       </div></div>
-      <p class="fignote">Thirty people in one review, drawn as a nine-box. The only box with a decision attached to it is the bottom-left: four people, one year of drift, and the cost lands on somebody else's budget. Internal mobility is where most China appointments are actually won or lost, and it is the part of the map nobody draws.</p>
+      <p class="fignote">Thirty people in one review, drawn as a nine-box. The only box with a decision attached to it is the bottom-left: four people, one year of drift, and the cost lands on somebody else's budget. Internal mobility is where most China appointments are actually won or lost, and it is the part of the map most people skip.</p>
     </div>
   </div>
 
@@ -934,7 +1059,7 @@ input,select{border-radius:var(--r3)}
       <div class="mrow"><div class="lab">Search fee, senior appointment</div><div class="tk"><i style="width:17%"></i></div><div class="val">0.3×</div></div>
       <div class="mrow"><div class="lab">Six months of a vacant seat</div><div class="tk"><i class="warn" style="width:28%"></i></div><div class="val">0.5×</div></div>
       <div class="mrow"><div class="lab">A hire who leaves inside eighteen months</div><div class="tk"><i style="width:100%"></i></div><div class="val">1.8×</div></div>
-      <p class="fignote">Multiples of the first-year package, our arithmetic rather than a survey. The fee is the smallest number on the page, which is why arguing about the fee is arguing about the wrong number. Every session is taught on that basis: what you are protecting is the third line, not the first.</p>
+      <p class="fignote">Multiples of the first-year package, our arithmetic rather than a survey. The fee is the smallest number on the page, which is why arguing about the fee is arguing about the wrong number. Every session is taught on that basis. The number you are protecting is the third line.</p>
     </div>
   </div>
 
@@ -951,7 +1076,7 @@ input,select{border-radius:var(--r3)}
         <g class="bubs"><text x="96" y="44" text-anchor="middle">120 hrs</text><text x="216" y="78" text-anchor="middle">90</text><text x="336" y="112" text-anchor="middle">60</text><text x="456" y="156" text-anchor="middle">30</text><text x="576" y="178" text-anchor="middle">15</text></g>
         <text class="ax" x="46" y="10">Teaching hours you receive</text>
       </svg></div>
-      <p class="fignote">This is how the five modules are built: the heaviest support in the first year, less each year after, because the point is a practice you can run without us. By year eight the graph has inverted — you are the one teaching, and the firm's own people are in the room.</p>
+      <p class="fignote">This is how the five modules are built: the heaviest support in the first year, less each year after, because the point is a practice you can run without us. By year eight the graph has inverted — you are the one teaching, and the firm's own people are in the session.</p>
     </div>
   </div>
 
@@ -1018,16 +1143,16 @@ input,select{border-radius:var(--r3)}
 <!-- ── HOW ─────────────────────────────────────────────── -->
 <section class="screen" id="s-how">
   <p class="kick">Modality</p>
-  <h2>Ninety minutes. Camera on. Your own vacancy on the table.</h2>
-  <p class="lede">Live on Zoom, in English. Nobody presents at you for an hour. You write, and your page is read by a second company in the room.</p>
+  <h2>Ninety minutes. Camera on. Your own job on the table.</h2>
+  <p class="lede">Live on Zoom, in English. There is no lecture. Each session takes one step of the method, applies it to a live role, and ends with your team writing the document that step produces. Someone from another company reads it before the session ends.</p>
 
 
   <div class="grid" id="steps"></div>
 
   <div class="timeline">
-    <div class="row"><b>5 min</b><span>One question goes round the room: what is on your desk this week.</span></div>
+    <div class="row"><b>5 min</b><span>One question goes round the group: what is on your desk this week.</span></div>
     <div class="row"><b>15 min</b><span>The method for the session, taught on a live search, not a case study.</span></div>
-    <div class="row"><b>30 min</b><span>You write the instrument — the mandate, the map, the band — for your own vacancy.</span></div>
+    <div class="row"><b>30 min</b><span>You write one instrument for your own job: the brief, the market map, or the pay band.</span></div>
     <div class="row"><b>25 min</b><span>Two other companies read it and say what does not hold.</span></div>
     <div class="row"><b>13 min</b><span>You change one line, and only one.</span></div>
     <div class="row"><b>2 min</b><span>What you do before the next date.</span></div>
@@ -1043,8 +1168,18 @@ input,select{border-radius:var(--r3)}
 <!-- ── PROGRAMME ───────────────────────────────────────── -->
 <section class="screen" id="s-programme">
   <p class="kick">The year</p>
-  <h2>Five modules, in the order a search actually happens.</h2>
-  <p class="lede">The sequence runs Feb 2027 to Jan 2028 and then begins again, so a company joining late still meets every module.</p>
+  <h2>Five modules, in the order a real search happens.</h2>
+  <p class="lede">The sequence runs Feb 2027 to Jan 2028 and then begins again, so a company joining late still meets every module. Each step is five live sessions, ninety minutes, on Zoom, camera on. Every step carries its own AI pack and its own page of writing.</p>
+
+  <div class="stairs">
+    <div class="stp"><b>Module 1</b><span class="nm">The job</span><span class="mt">5 sessions · brief</span></div>
+    <div class="stp"><b>Module 2</b><span class="nm">The market</span><span class="mt">5 sessions · map</span></div>
+    <div class="stp"><b>Module 3</b><span class="nm">The price</span><span class="mt">5 sessions · band</span></div>
+    <div class="stp"><b>Module 4</b><span class="nm">The committee</span><span class="mt">5 sessions · map of vetoes</span></div>
+    <div class="stp"><b>Module 5</b><span class="nm">The yes</span><span class="mt">5 sessions · the close</span></div>
+  </div>
+  <p class="sm stairnote">Five modules in the order a decision is made. A team that joins at module three is placed in the next available cycle for modules one and two.</p>
+
   <div id="mods"></div>
 
   <div style="margin-top:26px">
@@ -1067,35 +1202,35 @@ input,select{border-radius:var(--r3)}
 <!-- ── FEES ────────────────────────────────────────────── -->
 <section class="screen" id="s-fees">
   <p class="kick">Fees</p>
-  <h2>What it costs, and what the fee buys.</h2>
-  <p class="lede">Charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. No placement fee, no commission, no per-seat charge.</p>
+  <h2>What it costs, and what you get.</h2>
+  <p class="lede">Training is charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. There is no placement fee and no commission, and you can send up to three people at no extra cost.</p>
   <div class="grid g3">
     <div class="fee">
       <p class="kick">One session</p>
       <p class="p">HKD 18,000</p>
       <p class="sm">Any one of the twenty-five.</p>
-      <ul><li>Up to three people from your company</li><li>The one-page document from that session</li><li>Recording and captions</li></ul>
+      <ul><li>Up to three people from your company</li><li>The AI pack for that session, with updates</li><li>The one page you write in the session</li><li>Recording and captions</li></ul>
       <a class="btn full" href="#/enrol">Book one session</a>
     </div>
     <div class="fee hi">
       <p class="kick">One module · most companies</p>
       <p class="p">HKD 68,000</p>
       <p class="sm">Five sessions on one part of the problem.</p>
-      <ul><li>Five sessions, five documents</li><li>One advisory call on a live vacancy</li><li>The six AI packs, with updates</li></ul>
+      <ul><li>Five sessions, five pages written</li><li>Every AI pack for the module, with updates</li><li>One advisory call on a live job</li></ul>
       <a class="btn full" href="#/enrol">Book a module</a>
     </div>
     <div class="fee">
       <p class="kick">All five modules</p>
       <p class="p">HKD 240,000</p>
       <p class="sm">The year.</p>
-      <ul><li>All twenty-five sessions, any date</li><li>Up to five people from your company</li><li>Two advisory calls per quarter</li><li>A review of one live search per quarter</li></ul>
+      <ul><li>All twenty-five sessions, any date</li><li>All six AI packs, with updates</li><li>Up to five people from your company</li><li>Two advisory calls per quarter</li><li>A review of one live search per quarter</li></ul>
       <a class="btn full" href="#/enrol">Book the year</a>
     </div>
   </div>
   <p class="sm" style="margin-top:14px">Invoices are issued in HKD against the company, with a reference you can quote on the transfer. If a date is full, the next available date is offered before payment.</p>
   <div class="slogan" style="margin-top:30px">
-    <p class="thin">What the fee is actually buying</p>
-    <p>Not teaching. The right to sit in committee without guessing.</p>
+    <p class="thin">What the money buys</p>
+    <p>You are buying the ability to explain your choice.</p>
   </div>
 </section>
 
@@ -1104,7 +1239,8 @@ input,select{border-radius:var(--r3)}
   <p class="kick">Enrolment</p>
   <h2>Register your company for a date</h2>
   <p class="lede">One person registers; the company pays. An invoice and the joining link follow within two working days.</p>
-  <div class="card" style="margin-top:18px">
+  <div class="split">
+  <div class="card" style="margin-top:0">
     <form id="reg">
       <label for="i-org">Company</label><input id="i-org" name="org" required placeholder="Company name">
       <label for="i-name">Your name</label><input id="i-name" name="name" required placeholder="Full name">
@@ -1125,6 +1261,20 @@ input,select{border-radius:var(--r3)}
       <p class="sm mono" data-ref style="margin-top:12px"></p>
     </div>
   </div>
+
+  <div class="panel">
+    <div class="phead"><span class="av2">TA</span><div><p class="nm2">The team you are upskilling</p><p class="rl2">One function, three seats, one live search</p></div></div>
+    <div class="tags"><span class="tag t1">CHRO</span><span class="tag">HRBP</span><span class="tag">TA lead</span><span class="tag">Hiring manager</span><span class="tag">Executive search</span></div>
+    <p class="pt">Next actions after each session</p>
+    <div class="na on"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Rewrite the brief for one open C-suite role</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Map the market with the AI pack, then read twelve careers by scope</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Build the band net and gross with your reward team</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Name every approver, and the objection each one holds</span></div>
+    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Bring the page to the committee and defend it</span></div>
+    <p class="pt">Partnership terms</p>
+    <p class="sm" style="margin-top:6px">An annual agreement with the talent function: agreed objectives, a quarterly review against them, and one live search reviewed each quarter by the partner who runs it.</p>
+  </div>
+  </div>
 </section>
 
 <!-- ── FAQ ─────────────────────────────────────────────── -->
@@ -1132,9 +1282,9 @@ input,select{border-radius:var(--r3)}
   <p class="kick">Questions</p>
   <h2>The questions people ask before joining</h2>
   <div style="margin-top:14px">
-    <details class="faq"><summary>Is this a course?</summary><p>No. It is an institution with a fixed calendar and a published standard. A company joins for a year rather than buying seats, and the output is a document per session, written for your own vacancy.</p></details>
+    <details class="faq"><summary>Is this a course?</summary><p>It is twenty-five live sessions on a fixed calendar, with a published standard. A company joins for a year instead of buying seats, and every session ends with one page written for a job of your own.</p></details>
     <details class="faq"><summary>Who should attend from one company?</summary><p>The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
-    <details class="faq"><summary>Will competitors be in the room?</summary><p>Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
+    <details class="faq"><summary>Will competitors be in the same session?</summary><p>Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
     <details class="faq"><summary>Can we start with one session?</summary><p>Yes — HKD 18,000, any session, up to three people. Most companies take 24 February first, because it carries two modules.</p></details>
     <details class="faq"><summary>Is the material in English?</summary><p>Sessions run in English. The documents you produce are in whichever language your board reads, and the AI packs work in both.</p></details>
     <details class="faq"><summary>What happens to what we write?</summary><p>It belongs to your company. LYC keeps the recording for the companies that attended, and nothing else.</p></details>
@@ -1157,7 +1307,7 @@ input,select{border-radius:var(--r3)}
     <div>
       <p class="k">Enquiries</p>
       <p><a href="mailto:contact@lyc-partners.ai" style="color:var(--ink2);border-bottom:1px solid var(--line2)">contact@lyc-partners.ai</a><br><a href="https://lyc-partners.ai" style="color:var(--ink2);border-bottom:1px solid var(--line2)">lyc-partners.ai</a></p>
-      <p style="margin-top:12px">© 2026 LYC Partners. LYC Academy is a programme of the firm, not a separate school.</p>
+      <p style="margin-top:12px">© 2026 LYC Partners. LYC Academy is a programme of the firm.</p>
     </div>
   </div>
 </footer>
@@ -1208,10 +1358,10 @@ const MODULES=[
 ["3.3","The value chain, and what it pays at each link","Where margin sits in your industry, and which roles therefore command a premium you cannot argue down."],
 ["3.4","Pay discipline and the exception that resets the market","One settlement above the band becomes the reference for every later appointment. The exception rule is agreed in advance."],
 ["3.5","What the market already believes about your company","Reputation sets the price before the first conversation. What candidates say about your process is part of the offer."]]},
-{n:4,t:"Who decides, and who can stop it",s:"Five sessions on the machinery inside the company: who owns the mandate, who can veto it, and how confidentiality survives the process.",ss:[
-["4.1","The mandate: one owner, one document","A search with three owners produces three hires. The mandate names the decision and the person who makes it."],
+{n:4,t:"Who decides, and who can stop it",s:"Five sessions on how a company really makes the decision: who owns the brief, who can veto it, and how confidentiality survives the process.",ss:[
+["4.1","The brief: one owner, one page","A search with three owners produces three hires. The brief names the decision and the person who makes it."],
 ["4.2","The approving committee, and the vetoes inside it","Regional, group, family and function each hold a different objection. Mapping them is preparation, not politics."],
-["4.3","Organisation design against what the market can supply","A structure designed before the market is checked produces a role nobody can fill this year."],
+["4.3","Organisation design against what the market can supply","A structure designed before the market is checked produces a role that cannot be filled this year."],
 ["4.4","Confidentiality through the brief, the advertisement and the schedule","Where the vacancy leaks, and what an unnecessary advertisement costs in price and in trust."],
 ["4.5","The internal case, written for the board","The one-page argument that gets a senior appointment approved: the gap, the population, the price, the risk of waiting."]]},
 {n:5,t:"Getting a yes, and getting the person to arrive",s:"Five sessions on the part most companies treat as luck: one approach, paced over weeks, and the assessment that follows it.",ss:[
@@ -1224,7 +1374,7 @@ const MODULES=[
 const CAL=[
 ["24 Feb 2027","Modules 1 and 2","Opening date — the definition of the appointment, then the population"],
 ["31 Mar 2027","Module 3","Price: the band constructed across borders"],
-["28 Apr 2027","Module 4","The mandate and the vetoes"],
+["28 Apr 2027","Module 4","The brief and the vetoes"],
 ["26 May 2027","Module 5","The approach and the arrival"],
 ["30 Jun 2027","Module 1","Second cycle begins"],
 ["28 Jul 2027","Module 2","The named population"],
@@ -1236,7 +1386,7 @@ const CAL=[
 ["26 Jan 2028","Module 3","Price, again"]
 ];
 const PACKS=[
-["01","Mandate pack","Turns a job description into a one-page mandate: what the person owns, decides and is measured on.","/ai-packs/01-mandate.md"],
+["01","Brief pack","Turns a job description into a one-page brief: what the person owns, decides and is measured on.","/ai-packs/01-mandate.md"],
 ["02","Market map pack","Builds a named population from what you paste in: employer types, bench depth, and who is worth approaching.","/ai-packs/02-market-map.md"],
 ["03","Compensation pack","Constructs a band across borders on a net and gross basis, with named sources and the gaps it cannot close.","/ai-packs/03-compensation.md"],
 ["04","Executive CV pack","Reads a senior CV for scope rather than title, and prints the questions the document does not answer.","/ai-packs/04-cv-reading.md"],
@@ -1281,12 +1431,22 @@ const TICKS=[
  "What should we be paying, net and gross, when the candidate is taxed somewhere else?",
  "Is this shortlist the whole market, or just the people who answered an advert?",
  "Why did the last person we hired leave before eighteen months?",
- "Should we promote from inside, or is nobody actually ready?",
+ "Should we promote from inside, or is no one actually ready?",
  "Why does the one we want keep saying no at the offer stage?",
  "Who on that committee can stop this, and what do they want to hear?"
 ];
 document.getElementById('ticks').innerHTML=TICKS.map((t,i)=>
  `<button class="tick" data-i="${i}"><span class="box"></span><span>${t}</span></button>`).join('');
+document.querySelectorAll('.chip2').forEach(c=>c.addEventListener('click',()=>{
+  const t=document.querySelectorAll('.tick')[+c.dataset.q]; if(!t)return;
+  if(!t.classList.contains('on'))t.click();
+  t.scrollIntoView({block:'center',behavior:'smooth'});
+}));
+document.getElementById('askbox').addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return; e.preventDefault();
+  document.getElementById('ticks').scrollIntoView({block:'start',behavior:'smooth'});
+});
+document.querySelectorAll('.na').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('on')));
 document.getElementById('ticks').addEventListener('click',e=>{
   const b=e.target.closest('.tick'); if(!b)return;
   b.classList.toggle('on');
@@ -1311,16 +1471,23 @@ document.getElementById('changeList').innerHTML=CHANGES.map(c=>
 const STEPS=[
  ["01","Bring a live vacancy","The role you are stuck on. Not a case study, not somebody else's hiring problem."],
  ["02","Ninety minutes, fifteen companies","Zoom, camera on, in English. No two companies from the same business."],
- ["03","Write the instrument in the room","Thirty minutes of writing, on your own role, with the method in front of you."],
+ ["03","Write the instrument in the session","Thirty minutes of writing, on your own role, with the method in front of you."],
  ["04","Two companies read it before you leave","They say what does not hold, and you change one line."]
 ];
 document.getElementById('steps').innerHTML=STEPS.map(s=>
  `<div class="step"><span class="n">${s[0]}</span><div><h3>${s[1]}</h3><p class="sm" style="margin-top:5px">${s[2]}</p></div></div>`).join('');
 
 /* ── modules ── */
+const MICO=[
+ '<path d="M4 2.5h6.5L14 6v9.5H4z"/><path d="M10.5 2.5V6H14"/><path d="M6.4 9.6h5M6.4 12.2h3.2"/>',
+ '<circle cx="9" cy="9" r="6.2"/><path d="M3 9h12M9 2.8c1.9 2 2.9 3.9 2.9 6.2S10.9 13.2 9 15.2c-1.9-2-2.9-3.9-2.9-6.2S7.1 4.8 9 2.8z"/>',
+ '<path d="M9 2.6v14.8"/><path d="M9 4.2h5.2a1.4 1.4 0 0 1 1.4 1.4v3a1.4 1.4 0 0 1-1.4 1.4H9"/><path d="M9 4.2H3.8A1.4 1.4 0 0 0 2.4 5.6v3a1.4 1.4 0 0 0 1.4 1.4H9"/>',
+ '<circle cx="6.4" cy="6.6" r="2.2"/><circle cx="12" cy="7.2" r="1.9"/><path d="M2.6 15c0-2.2 1.7-3.8 3.8-3.8s3.8 1.6 3.8 3.8"/><path d="M11 11.4c1.9.1 3.4 1.6 3.4 3.6"/>',
+ '<path d="M2.6 9.4 9 3.8l6.4 5.6"/><path d="M4.6 10.8v4.4h8.8v-4.4"/><path d="M7.4 15.2v-2.6h3.2v2.6"/>'
+];
 document.getElementById('mods').innerHTML=MODULES.map((m,i)=>
- `<details class="mod"${i===0?' open':''}><summary><span class="n">M${m.n}</span><span>${m.t}</span></summary>
-  <div class="body"><p class="sm">${m.s}</p>
+ `<details class="mod"${i===0?' open':''}><summary><span class="modrow"><span class="tile"><svg viewBox="0 0 18 18">${MICO[i]}</svg></span><span><span class="ttl">${m.t}</span><span class="sub2">Module ${m.n} · five sessions</span></span><svg class="cv" viewBox="0 0 18 18"><path d="M7 3.5 12.5 9 7 14.5"/></svg></span></summary>
+  <div class="body"><p class="mfact">HKD 68,000 for the module · its own AI pack</p><p class="sm">${m.s}</p>
   ${m.ss.map(s=>`<div class="ses"><b>${s[0]} · ${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div></details>`).join('');
 
 /* ── packs ── */
@@ -1360,7 +1527,7 @@ fetch('/api/academy/seats').then(r=>r.ok?r.json():null).then(d=>{
 /* ── instruments ── */
 function dlInstruments(){
   const files={
-   '01-mandate.txt':'THE MANDATE\n\nRole:\nCity:\nReports to:\n\nWhat changes in twelve months:\n\nThree decisions this person owns:\n1.\n2.\n3.\n\nWhat they are measured on:\n\nWhat the company will not delegate:\n',
+   '01-brief.txt':'THE BRIEF\n\nRole:\nCity:\nReports to:\n\nWhat changes in twelve months:\n\nThree decisions this person owns:\n1.\n2.\n3.\n\nWhat they are measured on:\n\nWhat the company will not delegate:\n',
    '02-market-map.txt':'THE MARKET MAP\n\nEmployer type | Organisation | Names | Bench depth | Ready to move\n\n1.\n2.\n3.\n\nCount of plausible names:\n',
    '03-band.txt':'THE BAND\n\nBase (local) | Base (home) | Variable | Equity | Net | Gross\n\nLow:\nMid:\nHigh:\n\nThe exception rule:\n',
    '04-cv-reading.txt':'READING A CV FOR SCOPE\n\nWhat they controlled:\nRevenue:\nHeadcount:\nAuthority:\nMarket:\n\nWhat the document does not answer:\n1.\n2.\n3.\n',

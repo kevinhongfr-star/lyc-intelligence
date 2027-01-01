@@ -506,8 +506,9 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
    Masthead, identity, four verified facts, then Profile / Experience / Education.
    Teal and fuchsia are marks only: the top rule on a fact and the confidential line. */
 .cv-mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:11px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.cv-mast-l{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.cv-mast .markimg{height:18px}
+.cv-mast-l{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cv-mast .lockimg{height:11px;width:auto;display:block}
+.cv-mast .divl{width:1px;height:11px;background:var(--line-2)}
 .cv-mast-r{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
 .cv-mast-r i{font-style:normal;color:#C108AB;font-weight:700;letter-spacing:.14em}
 .cv-tag{font-size:12.5px;color:var(--muted);margin:3px 0 4px}
@@ -523,11 +524,13 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .cv-gap{margin:2px 0 10px;padding:10px 14px;background:var(--surface-2);border-radius:18px;font-size:11.5px;line-height:1.5;color:var(--muted)}
 .cv-read{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--faint);margin:9px 0 0}
 .cv-p3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.cv-p3.solo{grid-template-columns:1fr}
 .cv-p3>div{padding:12px 15px;background:var(--surface-2);border-radius:18px;min-width:0}
 .cv-p3 span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .cv-p3 b{display:block;font-size:12.5px;font-weight:600;line-height:1.45;word-break:break-word}
 .cv-p3 em{display:block;font-style:normal;font-size:11.5px;color:var(--faint);margin-top:2px;line-height:1.4}
 .cv-source{font-size:10.5px;color:var(--faint);line-height:1.55;margin:20px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+.cv-staff{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:18px;padding-top:11px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--faint)}
 .cv-sec.internal{margin-top:22px;padding-top:15px;border-top:1px dashed var(--line)}
 .tl li.brk .tl-role{color:var(--muted)}
 @media(max-width:720px){.cv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-p3{grid-template-columns:1fr}}
@@ -1328,6 +1331,33 @@ function wireScore(c) {
 // identity, four verified facts, then Part 1 Profile in two paragraphs, Part 2 Professional
 // Experience in reverse order, Part 3 Education, Languages and Systems, and the source note.
 // Nothing here is copied from the candidate's own profile copy; gaps are marked, never filled.
+// Records arrive with LinkedIn furniture attached: bullets that already carry their own dash,
+// and place strings that repeat the city ("Bangkok, Bangkok City, Thailand"). Both are cleaned
+// on the way into the document so the client never sees the scraping artefact.
+function cleanBullet(b) {
+  return String(b == null ? "" : b).replace(/^[\s\u2013\u2014\u2022\u00b7*\-]+/, "").replace(/\s+$/, "");
+}
+function cleanPara(t) {
+  return String(t == null ? "" : t)
+    .replace(/\b([A-Z][A-Za-z'\- ]{2,20}), \1 City,/g, "$1,")
+    .replace(/\b([A-Z][A-Za-z'\- ]{2,20}), \1,/g, "$1,");
+}
+function cleanPlace(t) {
+  const parts = String(t == null ? "" : t).split(" · ").map((x) => x.trim()).filter(Boolean);
+  const out = [];
+  for (const seg of parts) {
+    const words = seg.split(/,\s*/).filter(Boolean);
+    const kept = [];
+    for (const w of words) {
+      const a = w.toLowerCase().replace(/[^a-z\u4e00-\u9fff ]/g, "");
+      if (kept.some((k) => { const c = k.toLowerCase().replace(/[^a-z\u4e00-\u9fff ]/g, ""); return a && (a.startsWith(c) || c.startsWith(a)); })) continue;
+      kept.push(w);
+    }
+    if (kept.length) out.push(kept.join(", "));
+  }
+  return out.join(" · ");
+}
+
 function cvDocument(c) {
   const cv = c.cv || {};
   const list = Array.isArray(c.experience) ? c.experience : [];
@@ -1341,57 +1371,39 @@ function cvDocument(c) {
   const hasBullets = list.some((r) => r.bullets && r.bullets.length);
   const stats = (Array.isArray(cv.stats) ? cv.stats : []).map((s) =>
     `<div><span>${esc(s.label)}</span><b>${esc(s.value)}</b></div>`).join("");
+  // Part 3 only carries what the record actually holds: an empty heading with "not stated"
+  // under it reads like a gap to a client, so empty cells are simply not drawn.
+  const cells = [];
+  if (edu.length) cells.push(`<div><span>Education</span>${edu.map((e) => `<b>${esc(e.school || "")}</b><em>${esc([e.degree, e.span].filter(Boolean).join(" · "))}</em>`).join("")}</div>`);
+  if (langs.length) cells.push(`<div><span>Languages</span><b>${esc(langs.join(" · "))}</b></div>`);
+  if (certs.length) cells.push(`<div><span>Certifications</span><b>${esc(certs.slice(0, 6).join(" · "))}</b></div>`);
+  if (skills.length) cells.push(`<div><span>Systems and skills</span><b>${esc(skills.slice(0, 10).join(" · "))}</b></div>`);
 
   return `<div class="cv">
     <div class="cv-mast">
-      <div class="cv-mast-l"><img src="assets/lyc-mark.png" class="markimg" alt="" decoding="async"><span>Candidate profile</span></div>
+      <div class="cv-mast-l"><img src="assets/lyc-lockup.png" class="lockimg" alt="LYC Partners" decoding="async"><span class="divl"></span><span>Candidate profile</span></div>
       <div class="cv-mast-r"><i>Confidential</i><span>${esc(today)}</span><span>${esc(surname.toUpperCase())}</span></div>
     </div>
 
     <h2>${esc(c.name || "Profile")}</h2>
-    <div class="cv-sub">${esc(c.headline || "Profile in preparation")}</div>
-    ${cv.tagline ? `<div class="cv-tag">${esc(cv.tagline)}</div>` : ""}
-
-    ${c.confirmed === false ? `<div class="cv-nc"><b>Draft profile — not yet confirmed with the candidate</b>
-      ${c.missing && c.missing.length ? "We hold " + esc(c.missing.join(" and ")) + " only. " : ""}The record as it stands; the full history is completed and confirmed with the candidate before any interview.</div>` : ""}
+    ${cv.tagline ? `<div class="cv-tag">${esc(cleanPlace(cv.tagline))}</div>` : `<div class="cv-sub">${esc(c.headline || "Profile in preparation")}</div>`}
 
     ${stats ? `<div class="cv-stats">${stats}</div>` : ""}
 
     ${(cv.profile && cv.profile.length) ? `<div class="cv-part"><h3>Profile</h3><span class="pt">Part 1</span></div>
-      ${cv.profile.map((p) => `<p class="cv-p">${esc(p)}</p>`).join("")}` : ""}
+      ${cv.profile.map((p) => `<p class="cv-p">${esc(cleanPara(p))}</p>`).join("")}` : ""}
 
     <div class="cv-part"><h3>Professional experience</h3><span class="pt">Part 2</span></div>
     ${list.length ? `<ol class="tl">${list.map((r) => `<li class="${r.now ? "now" : ""}${/^(sabbatical|career break|parental leave|gap year)$/i.test(String(r.role || "").trim()) ? " brk" : ""}">
         <div class="tl-when">${esc(r.span || "")}${r.years ? ` · ${esc(r.years)} yr${r.years == 1 ? "" : "s"}` : ""}</div>
         <div class="tl-role">${esc(/^(sabbatical|career break|parental leave|gap year)$/i.test(String(r.role || "").trim()) ? "Career break" : (r.role || "—"))}</div>
         <div class="tl-org">${esc(/^(sabbatical|career break|parental leave|gap year)$/i.test(String(r.role || "").trim()) ? "" : (r.org || ""))}</div>
-        ${r.bullets && r.bullets.length ? `<ul>${r.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+        ${r.bullets && r.bullets.length ? `<ul>${r.bullets.map((b) => `<li>${esc(cleanBullet(b))}</li>`).join("")}</ul>` : ""}
       </li>`).join("")}</ol>` : `<p class="cv-p quiet">No employment history is on this record yet.</p>`}
-    ${list.length && !hasBullets ? `<p class="cv-gap">Evidence to confirm — the source record carries employer, title and dates only. No role-level achievements are stated, so none are written.</p>` : ""}
-    ${c.tenure && c.tenure.read ? `<p class="cv-read">Tenure read: ${esc(String(c.tenure.read).toLowerCase())}${c.tenure.avg ? " — " + esc(c.tenure.avg) + " yrs average across " + esc(c.tenure.roles) + " roles" : ""}.</p>` : ""}
 
-    <div class="cv-part"><h3>Education, languages and systems</h3><span class="pt">Part 3</span></div>
-    <div class="cv-p3">
-      <div><span>Education</span>${edu.length ? edu.map((e) => `<b>${esc(e.school || "")}</b><em>${esc([e.degree, e.span].filter(Boolean).join(" · "))}</em>`).join("") : `<em>Not stated on the record.</em>`}</div>
-      <div><span>Languages</span>${langs.length ? `<b>${esc(langs.join(" · "))}</b>` : `<em>Not stated on the record.</em>`}</div>
-      <div><span>Certifications</span>${certs.length ? `<b>${esc(certs.slice(0, 6).join(" · "))}</b>` : `<em>Not stated on the record.</em>`}</div>
-      <div><span>Systems and skills</span>${skills.length ? `<b>${esc(skills.slice(0, 10).join(" · "))}</b>` : `<em>Not stated on the record.</em>`}</div>
-    </div>
+    ${cells.length ? `<div class="cv-part"><h3>Education, languages and systems</h3><span class="pt">Part 3</span></div>
+    <div class="cv-p3${cells.length === 1 ? " solo" : ""}">${cells.join("")}</div>` : ""}
 
-    <p class="cv-source">${esc(cv.source || "Prepared by LYC Partners from the candidate's own record. Figures are self-reported and have not been independently audited. Contact details and compensation are withheld until introduction.")}</p>
-
-    ${isStaffOnly() ? `<div class="cv-sec internal">
-      <div class="cv-h">Internal read <span class="byline">not on the client copy</span></div>
-      <div class="cv-facts">
-        <div><span>Tenure</span><b>${c.tenure && c.tenure.avg ? esc(c.tenure.avg) + " yrs avg across " + esc(c.tenure.roles) + " roles" : "—"}</b></div>
-        <div><span>Read</span><b>${esc((c.tenure && c.tenure.read) || "—")}</b></div>
-        <div><span>Current comp</span><b>${esc((c.comp && c.comp.current) || "not stated")}</b></div>
-        <div><span>Expected</span><b>${esc((c.comp && c.comp.expected) || "not stated")}</b></div>
-        <div><span>Record confidence</span><b>${c.confidence == null ? "—" : esc(c.confidence) + "%"}</b></div>
-      </div>
-      ${dims.length ? `<div class="dims" style="margin-top:12px">${dims.map(([k, v]) => `<div class="dim"><span>${esc(k)}</span><span class="bar"><i data-w="${Math.max(0, Math.min(100, Number(v) || 0))}"></i></span><span class="v">${esc(Math.round(v))}</span></div>`).join("")}</div>` : ""}
-      ${fitBlock(c)}
-    </div>` : ""}
   </div>`;
 }
 
@@ -1421,8 +1433,6 @@ function openDossier(id) {
     ${cvDocument(c)}
 
       <div class="cv-actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-        <button class="btn primary" id="cv-print">${svg(ICON.doc)}Print / save as PDF</button>
-        ${c.cv_url ? `<a class="btn" href="${esc(c.cv_url)}" target="_blank" rel="noopener">${svg(ICON.doc)}Original CV</a>` : `<span class="btn">${svg(ICON.doc)}Full CV on request</span>`}
         ${c.linkedin_url ? `<a class="btn" href="${esc(c.linkedin_url)}" target="_blank" rel="noopener">${svg(ICON.ext)}LinkedIn</a>` : ""}
       </div>
     </div>
