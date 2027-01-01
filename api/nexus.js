@@ -634,7 +634,7 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .runrow .rt b{font-size:12.5px;font-weight:600}
 .runrow .rt span{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap;flex:none}
 
-.mark .fdot{width:6px;height:6px;border-radius:50%;background:var(--mag);display:inline-block;margin-left:3px;flex:none}
+.mark .fdot{width:6px;height:6px;border-radius:50%;background:var(--mag);display:inline-block;margin-left:2px;flex:none}
 /* ---------- choosing a carnet ---------- */
 .cpath{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line2);
   border-radius:20px;padding:15px 16px;margin:0 0 9px;cursor:pointer;transition:border-color .16s,box-shadow .16s}
@@ -833,6 +833,11 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
       </div>
     </div>
 
+      <div class="card">
+        <div class="ch"><h3>Take it with you</h3><span class="sp">no account, no password</span></div>
+        <div class="note" style="margin:0">Your record lives in this browser: what you decided, what you kept, which programmes are running. This code carries it to another device. The thread stays behind.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pillbtn" onclick="copyRecord()">Copy my record</button><button class="ghost" onclick="resumeRecord()">Resume from a code</button></div>
+      </div>
     <!-- connect -->
     <div class="pane" id="p-connect">
       <div class="card mag">
@@ -1046,6 +1051,37 @@ var LADDER=[
 ];
 var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null,vol:[],path:null,member:{}};
 function nxLoad(){try{var r=localStorage.getItem('nx_mem');if(r){var o=JSON.parse(r);if(o&&o.c){NXM=o;}}}catch(e){}}
+
+/* ---------- carrying the record between devices ---------- */
+function nxCode(){
+  nxMigrate();
+  var c={}; for(var k in NXM){ if(k!=='thread') c[k]=NXM[k]; }
+  var j='NX1'+JSON.stringify(c);
+  var b=btoa(unescape(encodeURIComponent(j))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+  return 'NEXUS-'+b;
+}
+function copyRecord(){
+  var code=nxCode();
+  try{ navigator.clipboard.writeText(code).then(function(){toast('Record code copied');},function(){window.prompt('Copy this code',code);}); }
+  catch(e){ window.prompt('Copy this code',code); }
+}
+window.copyRecord=copyRecord;
+function resumeRecord(){
+  var v=window.prompt('Paste your NEXUS record code'); if(!v) return;
+  try{
+    var t=v.trim().replace(/^NEXUS-/,'').replace(/-/g,'+').replace(/_/g,'/');
+    while(t.length%4) t+='=';
+    var j=decodeURIComponent(escape(atob(t)));
+    if(j.slice(0,3)!=='NX1') throw 0;
+    var o=JSON.parse(j.slice(3));
+    if(!o||typeof o!=='object') throw 0;
+    var th=NXM.thread||[];
+    NXM=o; NXM.thread=th; NXM.path=null;
+    nxMigrate(); nxSave(); renderProgress(); renderProgramme(); toast('Record loaded · programmes and milestones');
+  }catch(e){ toast('That code did not read'); }
+}
+window.resumeRecord=resumeRecord;
+
 function nxSave(){try{localStorage.setItem('nx_mem',JSON.stringify(NXM));}catch(e){}}
 function dayKey(){var d=new Date();return d.toISOString().slice(0,10);}
 function weekKey(){var d=new Date();var onejan=new Date(d.getFullYear(),0,1);var w=Math.ceil(((d-onejan)/86400000+onejan.getDay()+1)/7);return d.getFullYear()+'-w'+w;}
