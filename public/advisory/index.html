@@ -744,6 +744,17 @@ footer b{color:var(--ink);font-weight:600}
   #list .ac .sub{font-size:12.5px}
   #list .ac .sit{font-size:12.5px}
 }
+/* exhibit 5 — finance-style gap bars */
+.fig.wide{grid-column:span 2}
+@media(max-width:999px){.fig.wide{grid-column:auto}}
+.ex5{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:2px}
+@media(max-width:999px){.ex5{grid-template-columns:1fr;gap:12px}}
+.ex5 .notes{border-left:1px solid var(--line);padding-left:16px}
+@media(max-width:999px){.ex5 .notes{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
+.ex5 .notes h4{font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.ex5 .notes p{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--ink2);padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+.ex5 .notes p:last-child{border-bottom:0}
+.ex5 .notes b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -1818,6 +1829,35 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       `<div class="key"><span><b style="background:#C9C3B6"></b>bench share</span><span><b style="background:${FUCH}"></b>starred share</span><span>right: gap in points</span></div>`);
   }
 
+
+  /* FIG 5 — gap bars, finance style */
+  function figGapBars(){
+    const benchShare = k => (benchFn[k]||0)/R.length*100;
+    const starShare  = k => (starFn[k]||0)/A.length*100;
+    const rows = FNS.map(([k,l])=>({k,l,b:benchShare(k),s:starShare(k),d:starShare(k)-benchShare(k)}))
+                   .sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+    const W=560, H=rows.length*27+30, padL=96, tail=56, mid=(W-padL-tail)/2+padL, half=(W-padL-tail)/2-10;
+    const maxd = Math.max(6, Math.ceil(Math.max(...rows.map(r=>Math.abs(r.d)))/5)*5);
+    const x = d => mid + half*(d/maxd);
+    let g='';
+    g+=`<line x1="${mid}" y1="6" x2="${mid}" y2="${H-18}" stroke="${INK}" stroke-width="1"/>`;
+    g+=`<text x="${mid-8}" y="${H-5}" font-size="8" text-anchor="end" fill="#B7B2A6" font-family="${SANS}">more on the bench</text>`;
+    g+=`<text x="${mid+8}" y="${H-5}" font-size="8" fill="#B7B2A6" font-family="${SANS}">more starred</text>`;
+    rows.forEach((r,j)=>{
+      const y=16+27*j, x0=mid, x1=x(r.d), up=r.d>=0;
+      g+=`<text x="0" y="${y+3.2}" font-size="9.2" fill="${INK}" font-family="${SANS}">${r.l}</text>`;
+      g+=`<rect x="${Math.min(x0,x1).toFixed(1)}" y="${y-6}" width="${Math.max(1.2,Math.abs(x1-x0)).toFixed(1)}" height="12" fill="${up?INK:'rgba(15,17,21,.22)'}"/>`;
+      g+=`<text x="${W-4}" y="${y+3.2}" font-size="8.8" text-anchor="end" fill="${up?INK:'#8A8880'}" font-family="${SANS}">${up?'+':''}${r.d.toFixed(1)}</text>`;
+    });
+    const top = rows.slice(0,3);
+    const notes = top.map(r=>`<p><b>${r.l}</b> — bench ${r.b.toFixed(0)}%, starred ${r.s.toFixed(0)}%, gap ${r.d>=0?'+':''}${r.d.toFixed(1)}. ${r.d>0?'We vouch for people the bench does not hold.':'The pool is there; the reading is not.'}</p>`).join('');
+    return `<figure class="fig wide"><header><h3>Exhibit 5</h3><span class="no">GEA</span></header>
+      <div class="ttl">Where the reading is, against where the people are</div>
+      <div class="ex5"><div><svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg></div>
+      <div class="notes"><h4>What the gap says</h4>${notes}</div></div>
+      <p class="fcap">Gap in share points: starred records minus bench, by function. Grey bars are functions we reach deep into but have not read; black bars are functions we certify beyond the bench.</p></figure>`;
+  }
+
   /* FIG 4 — routing tree */
   function figRoute(){
     const W=430, H=232, rootX=0, rootW=96, midX=126, leafX=176;
@@ -1882,7 +1922,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
   function buildBench(){
     if(built) return; built=true;
     document.getElementById('exh').innerHTML = exhibit();
-    document.getElementById('figs').innerHTML = figCoverage()+figMix()+figGap()+figRoute();
+    document.getElementById('figs').innerHTML = figCoverage()+figMix()+figGap()+figRoute()+figGapBars();
   }
 
   // three-way segment
