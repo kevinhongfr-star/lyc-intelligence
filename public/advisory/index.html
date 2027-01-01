@@ -285,6 +285,84 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .mission .ms b{font-weight:400;border-bottom:2px solid var(--mark)}
 .orbit{display:grid;gap:12px;margin:26px 0 4px}
 /* hover */
+/* ============ v2 shell: premium / private ============ */
+.app{min-height:100vh}
+.rail{display:none}
+@media(min-width:1000px){
+  .app{display:grid;grid-template-columns:238px minmax(0,1fr);align-items:start}
+  .rail{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:20px 16px 18px;
+    border-right:1px solid var(--line);background:var(--paper)}
+  .rail .brand{gap:9px;padding:2px 6px 0}
+  .rail .gmark,.rail .gmark svg{width:26px;height:26px;flex:0 0 26px}
+  .rail .gword{font-size:17px;letter-spacing:.22em}
+  .rsub{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:6px 6px 0}
+  .rnav{display:flex;flex-direction:column;gap:2px;margin-top:18px}
+  .rnav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;
+    font-family:var(--sans);font-size:13.5px;color:var(--ink2);transition:background .15s,color .15s}
+  .rnav a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 17px}
+  .rnav a:hover{background:rgba(15,17,21,.035);color:var(--ink)}
+  .rnav a.on{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+  .rnav a.on::after{content:'';width:6px;height:6px;border-radius:999px;background:var(--accent);margin-left:auto}
+  .rsep{height:1px;background:var(--line);margin:14px 6px}
+  .privacy{margin-top:auto;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+  .privacy .lk{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);margin-bottom:10px}
+  .privacy .lk svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:1.6}
+  .privacy b{font-family:var(--sans);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);display:block}
+  .privacy p{font-family:var(--sans);font-size:11px;line-height:1.45;color:var(--mut);margin-top:6px}
+  .top .bar{max-width:none;padding:0 28px;height:66px}
+  .topnav{display:none}
+  .wrap{max-width:1120px;padding:0 28px}
+  .main{min-width:0}
+}
+/* top bar */
+.gsearch{display:flex;align-items:center;gap:9px;flex:1;max-width:420px;height:38px;padding:0 13px;
+  border:1px solid var(--line);border-radius:999px;background:#fff}
+.gsearch svg{width:15px;height:15px;stroke:var(--mut);fill:none;stroke-width:1.8;flex:0 0 15px}
+.gsearch input{border:0;outline:0;background:0;font-family:var(--sans);font-size:13px;color:var(--ink);width:100%}
+.gsearch input::placeholder{color:var(--mut)}
+.acts{display:flex;align-items:center;gap:10px}
+.pill{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);
+  border:1px solid var(--line);border-radius:999px;padding:6px 10px;display:none}
+@media(min-width:680px){.pill{display:inline-flex;align-items:center;gap:7px}.pill i{width:5px;height:5px;border-radius:999px;background:var(--accent);display:block}}
+.icobtn{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:#fff;display:flex;
+  align-items:center;justify-content:center;position:relative}
+.icobtn svg{width:15px;height:15px;stroke:var(--ink2);fill:none;stroke-width:1.7}
+.icobtn i{position:absolute;top:7px;right:8px;width:5px;height:5px;border-radius:999px;background:var(--mark)}
+.me{width:32px;height:32px;border-radius:999px;background:var(--ink);color:var(--paper);display:flex;align-items:center;
+  justify-content:center;font-family:var(--sans);font-size:11px;letter-spacing:.06em}
+.top .brand{display:flex}
+@media(min-width:1000px){.top .brand{display:none}.gsearch{max-width:520px}}
+
+/* advisors: LinkedIn-style list + side profile */
+#v-advisors .wrap{position:relative}
+.side{display:none}
+@media(min-width:1000px){
+  #v-advisors .pane{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:26px;row-gap:0;align-items:start}
+  #v-advisors .pane>.toolbar{grid-column:1/-1;grid-row:1;position:static;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  #v-advisors .pane>.toolbar .search{max-width:300px;height:40px;flex:0 0 300px}
+  #v-advisors .pane>.toolbar .chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin:0}
+  #v-advisors .pane>.count{grid-column:1;grid-row:2;padding:0 0 8px}
+  #v-advisors .pane>.list{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  #v-advisors .pane>.btns,#v-advisors .pane>.note{grid-column:1;grid-row:4}
+  .side{display:block;grid-column:2;grid-row:2/6;position:sticky;top:84px;background:#fff;border:1px solid var(--line);
+    border-radius:20px;padding:18px;box-shadow:0 18px 40px -34px rgba(15,17,21,.5)}
+}
+.side .ph{width:72px;height:72px;border-radius:999px;object-fit:cover;background:#EAE6DE;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:20px;color:#8A8880}
+.side .nm{font-size:23px;line-height:1.15;letter-spacing:-.02em;margin:14px 0 4px}
+.side .hd{font-family:var(--sans);font-size:12.5px;line-height:1.45;color:var(--mut)}
+.side .mt{font-family:var(--sans);font-size:12px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.side .badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.side .bg{font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+.side .bg priv{color:var(--ink)}
+.side .act{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.side .act .btn{width:100%;min-height:46px;font-size:14px}
+.side .pr{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.side .pr svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:1.7;flex:0 0 13px;margin-top:2px}
+.side .pr p{font-family:var(--sans);font-size:10.5px;line-height:1.5;color:var(--mut)}
+.side .qt{font-size:16px;line-height:1.45;font-style:italic;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
 /* forum */
 /* forum */
 .rooms{display:flex;flex-direction:column;gap:12px;margin-top:24px}
@@ -479,32 +557,114 @@ footer b{color:var(--ink);font-weight:600}
   .wrap{max-width:1260px}
   .list{grid-template-columns:1fr 1fr}
 }
+
+/* ===== final: advisors master/detail ===== */
+@media(min-width:1000px){
+  #v-advisors .pane{display:grid;grid-template-columns:minmax(0,1fr) 342px;grid-template-rows:auto auto auto auto auto;
+    column-gap:26px;align-items:start}
+  #v-advisors .pane>.toolbar{grid-column:1/-1;grid-row:1;position:static;display:flex;align-items:center;gap:10px;
+    flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  #v-advisors .pane>.toolbar .search{max-width:300px;flex:0 0 300px;height:40px}
+  #v-advisors .pane>.toolbar .chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin:0}
+  #v-advisors .pane>.count{grid-column:1;grid-row:2;padding:0 0 8px}
+  #v-advisors .pane>.list{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  #v-advisors .pane>.btns{grid-column:1;grid-row:4}
+  #v-advisors .pane>.note{grid-column:1;grid-row:5}
+  #v-advisors .pane>.side{grid-column:2;grid-row:2/6;display:block;position:sticky;top:84px}
+  #v-advisors .ac.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+}
+#v-advisors .side{display:none}
+@media(min-width:1000px){#v-advisors .side{display:block}}
+
+/* premium scale + mobile bar */
+@media(min-width:680px) and (max-width:999px){
+  #v-advisors h1,#v-cases h1,#v-match h1,#v-forum h1{font-size:38px}
+  .cover .big{font-size:52px}
+}
+@media(min-width:1000px){
+  #v-advisors h1,#v-cases h1,#v-match h1,#v-forum h1{font-size:44px}
+  .cover .big{font-size:58px}
+  .cover .sub{max-width:520px}
+}
+@media(max-width:679px){
+  .top .bar{gap:10px}
+  .gsearch{max-width:none;flex:1;height:36px;padding:0 11px}
+  .gsearch input{font-size:12px}
+  .acts .me,.acts .icobtn{display:none}
+  .gmark,.gmark svg{width:26px;height:26px}
+  .gword{font-size:16px;letter-spacing:.16em}
+}
+.side .ph{width:88px;height:88px;font-size:24px}
+
+@media(min-width:680px) and (max-width:999px){
+  #v-advisors .pane{display:block}
+  #v-advisors .pane>.toolbar{position:static;display:block;padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  #v-advisors .pane>.toolbar .search{max-width:none;width:100%;height:44px;margin-bottom:12px}
+  #v-advisors .pane>.toolbar .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+  #v-advisors .pane>.count{padding:0 0 10px}
+  #v-advisors .list{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  #v-advisors .side{display:none}
+}
+@media(min-width:1000px){.mform{max-width:620px}}
+/* cases: no magazine features */
+#v-cases .feature{display:none}
+@media(min-width:1000px){#v-cases .cover .big,#v-forum .cover .big,#v-match .cover .big{font-size:46px;line-height:1.08}}
+@media(min-width:680px) and (max-width:999px){#v-cases .cover .big,#v-forum .cover .big,#v-match .cover .big{font-size:40px;line-height:1.1}}
+@media(max-width:679px){#v-cases .cover .big,#v-forum .cover .big,#v-match .cover .big{font-size:34px;line-height:1.12}}
 </style>
 </head>
 <body>
 
+<div class="app">
+<aside class="rail">
+  <a class="brand" href="#home" aria-label="GEA">
+    <span class="gmark" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+          <text x="15" y="24.4" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" fill="#0E8C86">G</text>
+          <circle cx="23.6" cy="16.4" r="1.8" fill="#C108AB"/>
+        </svg>
+    </span>
+    <span class="gword">GEA</span>
+  </a>
+  <div class="rsub">Global Executive Advisors</div>
+  <nav class="rnav">
+    <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg>Home</a>
+    <a href="#advisors" data-r="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg>Advisors</a>
+    <a href="#cases" data-r="cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg>Cases</a>
+    <a href="#match" data-r="match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg>Match</a>
+    <a href="#forum" data-r="forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg>Forum</a>
+  </nav>
+  <div class="rsep"></div>
+  <nav class="rnav">
+    <a href="#apply" data-r="apply"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 2.6v5.7c0 4-3 6.9-7 8.2-4-1.3-7-4.2-7-8.2V7.1z"/><path d="M9 12.2l2 2 4-4.2"/></svg>Membership</a>
+  </nav>
+  <div class="privacy">
+    <div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div>
+    <b>Private by default</b>
+    <p>A name is released to one advisor, after both sides sign an NDA.</p>
+  </div>
+</aside>
+<div class="main">
 <header class="top">
   <div class="bar">
     <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
       <span class="gmark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="10.5" fill="#0E8C86"/>
-        <path d="M23.4 10.8A9 9 0 1 0 22.4 22.4L22.4 16.6H17.2" fill="none" stroke="#FBFAF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="17" cy="16.6" r="1.6" fill="#C108AB"/>
+        <svg viewBox="0 0 32 32">
+          <text x="15" y="24.4" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" fill="#0E8C86">G</text>
+          <circle cx="23.6" cy="16.4" r="1.8" fill="#C108AB"/>
         </svg>
       </span>
       <span class="gword">GEA</span>
-      <span class="grule" aria-hidden="true"></span>
-      <span class="gsub">Global Executive Advisors</span>
     </a>
-    <nav class="topnav">
-      <a href="#home" data-t="home">Home</a>
-      <a href="#advisors" data-t="advisors">Advisors</a>
-      <a href="#cases" data-t="cases">Cases</a>
-      <a href="#match" data-t="match">Match</a>
-      <a href="#forum" data-t="forum">Forum</a>
-    </nav>
-    <span class="toptag">Advisors on demand</span>
+    <label class="gsearch">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16.2 16.2l4.6 4.6"/></svg>
+      <input id="gsearch" type="search" placeholder="Search advisors, cases, a China problem" autocomplete="off">
+    </label>
+    <div class="acts">
+      <span class="pill"><i></i>Private</span>
+      <button class="icobtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg><i></i></button>
+      <span class="me">KH</span>
+    </div>
   </div>
 </header>
 
@@ -647,6 +807,7 @@ footer b{color:var(--ink);font-weight:600}
     </div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
+    <aside class="side" id="side" aria-live="polite"></aside>
     </div>
 
     <div class="pane" id="pane-roster" style="display:none">
@@ -699,7 +860,7 @@ footer b{color:var(--ink);font-weight:600}
       <div class="big">What they<br>decided.</div>
       <p class="sub">Twenty-seven China business and leadership problems, and the decisions taken on them: what it cost, what moved, and what the advisor would ask you before you sign.</p>
       <div class="ridx" id="ridx"></div>
-      <p class="cap" style="margin-top:14px">Twenty-seven are starred, with a case and a testimony. <span data-cnt></span> more are introduced only when you ask.</p>
+      <p class="cap" style="margin-top:14px">Every record is tagged by the decision, not the industry — that is how we match you. Twenty-seven are starred, each with the case, the testimony and the audio. <span data-cnt></span> more are introduced only when you ask.</p>
     <div class="btns" style="margin-top:22px">
         <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Match me to an advisor</a>
       </div>
@@ -789,14 +950,16 @@ footer b{color:var(--ink);font-weight:600}
     <div class="fl"><a href="#advisors">See the advisors</a><a href="#apply">Apply to join</a></div>
   </div>
 </footer>
+</div><!-- /main -->
+</div><!-- /app -->
 
 <nav class="nav">
   <div class="in">
-    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Home</a>
-    <a href="#match" data-tab="match"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M8.5 11h5"/></svg>Match</a>
-    <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c1.2-3.6 3.4-5.2 6-5.2s4.8 1.6 6 5.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 19c.6-2.4 1.8-3.6 3.5-3.6"/></svg>Advisors</a>
-    <a href="#issue" data-tab="cases"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Records</a>
-    <a href="#apply" data-tab="apply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Apply</a>
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg>Home</a>
+    <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg>Advisors</a>
+    <a href="#cases" data-tab="cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg>Cases</a>
+    <a href="#match" data-tab="match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg>Match</a>
+    <a href="#forum" data-tab="forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg>Forum</a>
   </div>
 </nav>
 
@@ -1023,6 +1186,31 @@ function strengthShape(a){
   const mx=Math.max(...v);
   return `<span class="sa" aria-hidden="true">${v.map(x=>`<s class="${x>=mx?'on':''}" style="height:${6+x*3}px"></s>`).join('')}</span>`;
 }
+
+/* ---------- side profile ---------- */
+let sel=null;
+function renderSide(id){
+  const el=document.getElementById('side'); if(!el) return;
+  const a=A.find(x=>String(x.id)===String(id)) || A[0]; if(!a) return;
+  sel=a.id;
+  el.innerHTML=`
+    ${a.p&&a.p!=='photos/'?`<img class="ph" src="${a.p}" alt="">`:`<div class="ph">${initial(a.n)}</div>`}
+    <div class="nm">${esc(a.n)}</div>
+    <div class="hd">${esc(a.s)}</div>
+    <div class="mt">${esc(a.ctx)}</div>
+    <div class="badges"><span class="bg">Starred</span><span class="bg">Verified record</span><span class="bg">NDA</span></div>
+    <div class="fit" style="margin-top:12px">${fitBand(a)}${strengthShape(a)}</div>
+    <div class="act">
+      <a class="btn solid" href="#match">Request this introduction</a>
+      <button class="btn line" data-case="${a.id}">Open the case</button>
+    </div>
+    <div class="pr"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+      <p>Her name is released to you alone, after an NDA. Nothing about this search is public.</p></div>
+    <div class="qt">“${esc((a.qt||'').slice(0,120))}”</div>`;
+  el.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openSheet(b.dataset.case));
+  document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',String(c.dataset.id)===String(a.id)));
+}
+
 function renderList(){
   const rows=A.filter(matches);
   count.textContent = rows.length+' of '+A.length+' advisors';
@@ -1038,7 +1226,14 @@ function renderList(){
           <span class="open">Open the case <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </div></a>`).join('') || `<p class="cap">No record matches that. Try a broader word — China, integration, board.</p>`;
-  list.querySelectorAll('.ac').forEach(el=>el.onclick=e=>{e.preventDefault(); openSheet(el.dataset.id);});
+  list.querySelectorAll('.ac').forEach(el=>{
+    el.onclick=e=>{
+      if(e.target.closest('.open')){ e.preventDefault(); return openSheet(el.dataset.id); }
+      e.preventDefault();
+      if(window.innerWidth>=1000){ renderSide(el.dataset.id); } else { openSheet(el.dataset.id); }
+    };
+  });
+  if(window.innerWidth>=1000){ renderSide(sel || (rows[0]&&rows[0].id)); }
 }
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value; renderList();});
 
@@ -1329,12 +1524,17 @@ function route(){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+target));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===target));
   document.querySelectorAll('.topnav a').forEach(a=>a.classList.toggle('on',a.dataset.t===target));
+  document.querySelectorAll('.rnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===target));
   if(top==='a'){ const id=h.split('/')[1]; if(id) openSheet(id); }
   else if(sheet.classList.contains('on')) sheet.classList.remove('on');
   if(!h.startsWith('#')) window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 renderChips(); renderList(); route();
+
+/* global search → advisors */
+const gs=document.getElementById('gsearch');
+if(gs){ gs.addEventListener('keydown',e=>{ if(e.key==='Enter'){ query=gs.value.trim(); location.hash='#advisors'; setFilter('all',query); } }); }
 
 /* ---------- apply ---------- */
 document.getElementById('applyform').addEventListener('submit',async e=>{
