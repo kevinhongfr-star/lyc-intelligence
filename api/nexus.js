@@ -311,7 +311,7 @@ body::before{background:radial-gradient(620px 300px at 50% 0%,var(--glow),transp
 .mark{gap:0;align-items:center}
 .lg{display:grid;place-items:center;flex:none}
 .wblock{display:flex;flex-direction:column;gap:3px;line-height:1}
-.wm{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.13em;color:var(--ink);
+.wm{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:.14em;color:var(--ink);
   display:flex;align-items:flex-start;gap:5px;line-height:1}
 .wm .ver{font-family:var(--serif);font-size:.62em;font-weight:500;letter-spacing:.06em;color:var(--muted);margin-left:.42em;
   line-height:1;margin-top:3px}
@@ -653,8 +653,8 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 <body>
 
 <header class="top">
-  <div class="mark" title="NEXUS 2.0 — LYC Partners">
-    <span class="wm">NEXUS<span class="ver">2.0</span></span><span class="fdot" aria-hidden="true"></span>
+  <div class="mark" title="NEXUS — LYC Partners">
+    <span class="wm">NEXUS</span><span class="fdot" aria-hidden="true"></span>
   </div>
   <div class="tr">
     <button class="ibtn" id="themeBtn" onclick="toggleTheme()" title="Light / dark" aria-label="Light or dark">
