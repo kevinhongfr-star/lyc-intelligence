@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   const company = String(b.company || '').trim().slice(0, 120);
   const role = String(b.role || '').trim().slice(0, 160);
   const note = String(b.note || '').trim().slice(0, 1500);
-  const kind = String(b.kind || 'intro').slice(0, 30); // intro | apply
+  const kind = ['intro','apply','forum'].includes(String(b.kind||'intro')) ? String(b.kind||'intro') : 'intro';
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     res.status(400).json({ ok: false, error: 'A working email is the only thing we need to come back to you.' });
@@ -37,7 +37,7 @@ export default async function handler(req, res) {
   }
 
   const row = {
-    entity_type: kind === 'apply' ? 'advisory_apply' : 'advisory_request',
+    entity_type: kind === 'apply' ? 'advisory_apply' : (kind === 'forum' ? 'advisory_forum' : 'advisory_request'),
     entity_id: crypto.randomUUID(),
     author_name: name || email,
     content: JSON.stringify({ email, name, company, role, note, at: new Date().toISOString(), kind })
