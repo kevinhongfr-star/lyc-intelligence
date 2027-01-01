@@ -293,7 +293,7 @@ footer .brand span{font-size:9.4px;font-weight:600;letter-spacing:.13em}
 .pull{font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.01em;margin-top:16px;color:var(--ink)}
 
 .stat{border-top:3px solid var(--teal)}
-.statpair .stat:nth-child(2){border-top:3px solid var(--ink)}
+.statpair .stat:nth-child(2){border-top:3px solid var(--teal)}
 .room.hot{background:#fff;border-left:3px solid var(--teal)}
 
 .pos{font-size:15px;line-height:1.5;color:var(--ink2);max-width:52ch}
@@ -354,6 +354,17 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .leave li:before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:99px;background:var(--teal)}
 .meta{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:18px;line-height:1.9}
 #read h1,#read .lead,#read .spine,#read .leave,#read .meta,#read .readWho,#read .qs,#read h2{max-width:760px}
+
+.practices{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+.tri{display:grid;gap:8px}
+.tn{display:block;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 16px 15px;position:relative}
+.tn b{display:block;padding-right:72px;font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink);line-height:1.2}
+.tn span{display:block;font-size:11.4px;line-height:1.45;color:var(--mut);margin-top:4px;padding-right:52px}
+.tn i{position:absolute;right:15px;top:16px;font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.tn.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset,0 10px 24px rgba(20,22,26,.05)}
+.tn.on i{color:var(--ink)}
+.tn.on i:before{content:"";display:inline-block;width:5px;height:5px;border-radius:99px;background:var(--rose);margin-right:6px;vertical-align:1px}
+@media(min-width:700px){.tri{grid-template-columns:repeat(3,1fr);gap:10px}}
 </style>
 </head>
 <body>
@@ -509,11 +520,19 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <h2 style="margin-top:22px">What it costs</h2>
         <div class="card">
           <div class="price"><div><b>One morning in Shanghai</b><span>Everything below, and your page in 48 hours</span></div><i>HK$2,800</i></div>
-          <div class="price"><div><b>The morning + ninety days</b><span>Plus the written review, five AI packs, one call</span></div><i>HK$3,200</i></div>
-          <div class="price"><div><b>A year of the desk</b><span>Plus two reviews and priority on new dates</span></div><i>HK$3,600</i></div>
-          <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 / 4,000 / 4,400. One person per company.</p>
+          <div class="price"><div><b>A year of the desk</b><span>The page, five AI packs, two reviews, priority on dates</span></div><i>HK$3,600</i></div>
+          <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 and HK$4,400. One person per company.</p>
         </div>
         </div>
+        </div>
+
+        <div class="practices">
+          <p class="eyebrow" style="margin-bottom:10px">The practice</p>
+          <div class="tri">
+            <a class="tn on" href="#book" data-go="book"><i>Open now</i><b>The Next Step</b><span>One morning. One page. What you are worth here.</span></a>
+            <div class="tn"><i>Later</i><b>The Council</b><span>Twelve who keep meeting, once a quarter, off the record.</span></div>
+            <div class="tn"><i>Later</i><b>The Academy</b><span>The five packs, taught in the room instead of read alone.</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -768,6 +787,7 @@ function ctaFor(screen){
   c.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'))})});
 }
 function go(id){
+  if(id==='read'&&!state.q) state.q='worth';
   document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
   document.querySelectorAll('nav.tabs button,nav.topnav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
   if(id==='read') fillRead();
