@@ -149,9 +149,12 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 
 /* brand lockup */
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.gmark{width:30px;height:30px;flex:0 0 30px;display:block}
-.gmark svg{width:30px;height:30px;display:block}
-@media(min-width:680px){.gmark,.gmark svg{width:33px;height:33px}.gmark{flex:0 0 33px}}
+.gmark{position:relative;width:26px;height:30px;flex:0 0 26px;display:block}
+.gmark .gl{font-family:var(--serif);font-style:normal;font-size:30px;line-height:28px;color:#0E8C86;
+  display:block;width:100%;text-align:center;letter-spacing:-.02em;margin-top:-1px}
+.gmark .gd{position:absolute;right:1px;top:12.5px;width:5px;height:5px;border-radius:50%;background:#C108AB;display:block}
+
+@media(min-width:680px){.gmark{width:30px;height:34px;flex:0 0 30px}.gmark .gl{font-size:34px;line-height:32px}.gmark .gd{top:14.5px;right:1px;width:5.5px;height:5.5px}}
 .gword{font-family:var(--serif);font-size:19px;letter-spacing:.18em;color:var(--ink);line-height:1;margin-left:1px}
 .grule{width:1px;height:18px;background:var(--line);flex:0 0 1px}
 .gsub{font-family:var(--sans);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);line-height:1.35;white-space:nowrap;flex:0 0 auto}
@@ -293,7 +296,7 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
   .rail{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:20px 16px 18px;
     border-right:1px solid var(--line);background:var(--paper)}
   .rail .brand{gap:9px;padding:2px 6px 0}
-  .rail .gmark,.rail .gmark svg{width:26px;height:26px;flex:0 0 26px}
+  .rail .gmark{width:26px;height:30px;flex:0 0 26px}.rail .gmark .gl{font-size:30px;line-height:28px}
   .rail .gword{font-size:17px;letter-spacing:.22em}
   .rsub{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:6px 6px 0}
   .rnav{display:flex;flex-direction:column;gap:2px;margin-top:18px}
@@ -591,7 +594,7 @@ footer b{color:var(--ink);font-weight:600}
   .gsearch{max-width:none;flex:1;height:36px;padding:0 11px}
   .gsearch input{font-size:12px}
   .acts .me,.acts .icobtn{display:none}
-  .gmark,.gmark svg{width:26px;height:26px}
+  .gmark{width:24px;height:28px}.gmark .gl{font-size:27px;line-height:26px}.gmark .gd{top:11.5px;right:1px;width:4.5px;height:4.5px}
   .gword{font-size:16px;letter-spacing:.16em}
 }
 .side .ph{width:88px;height:88px;font-size:24px}
@@ -611,6 +614,10 @@ footer b{color:var(--ink);font-weight:600}
 @media(min-width:1000px){#v-cases .cover .big,#v-forum .cover .big,#v-match .cover .big{font-size:46px;line-height:1.08}}
 @media(min-width:680px) and (max-width:999px){#v-cases .cover .big,#v-forum .cover .big,#v-match .cover .big{font-size:40px;line-height:1.1}}
 @media(max-width:679px){#v-cases .cover .big,#v-forum .cover .big,#v-match .cover .big{font-size:34px;line-height:1.12}}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 300px;column-gap:52px}}
+.btns .assure{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+  margin:12px 0 0;text-align:center;line-height:1.6}
+@media(max-width:679px){.btns .assure{text-align:left;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -619,10 +626,7 @@ footer b{color:var(--ink);font-weight:600}
 <aside class="rail">
   <a class="brand" href="#home" aria-label="GEA">
     <span class="gmark" aria-hidden="true">
-      <svg viewBox="0 0 32 32">
-          <text x="15" y="24.4" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" fill="#0E8C86">G</text>
-          <circle cx="23.6" cy="16.4" r="1.8" fill="#C108AB"/>
-        </svg>
+      <i class="gl">G</i><b class="gd"></b>
     </span>
     <span class="gword">GEA</span>
   </a>
@@ -649,10 +653,7 @@ footer b{color:var(--ink);font-weight:600}
   <div class="bar">
     <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
       <span class="gmark" aria-hidden="true">
-        <svg viewBox="0 0 32 32">
-          <text x="15" y="24.4" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" fill="#0E8C86">G</text>
-          <circle cx="23.6" cy="16.4" r="1.8" fill="#C108AB"/>
-        </svg>
+        <i class="gl">G</i><b class="gd"></b>
       </span>
       <span class="gword">GEA</span>
     </a>
@@ -680,6 +681,7 @@ footer b{color:var(--ink);font-weight:600}
         <a href="#advisors" class="btn solid"><i class="dot" style="margin-right:2px"></i>See the advisors
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#match" class="btn line">Match my need</a>
+        <p class="assure">By introduction only · Under NDA</p>
       </div>
     </div>
 
