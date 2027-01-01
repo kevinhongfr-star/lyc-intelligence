@@ -541,7 +541,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .na .nt{font-size:12.5px;line-height:1.4;color:var(--ink2)}
 .na.on .nt{color:var(--faint);text-decoration:line-through}
 .gapline{display:grid;gap:8px;margin-top:14px}
-@media(min-width:700px){.gapline{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.gapline{grid-template-columns:repeat(2,1fr)}}
 .gap{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px 14px}
 .gap .gt{font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:5px}
 .gap .gb{font-size:12px;color:var(--muted);line-height:1.45}
@@ -554,6 +554,39 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .mod summary{padding:0;align-items:center}
 .mod .body{padding:6px 0 2px}
 .mod .ttl{letter-spacing:-.01em}
+
+/* ── app build stamp ── */
+.buildchip{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:var(--rpill);padding:5px 9px}
+
+/* ── segmented control ── */
+.seg{display:inline-flex;gap:3px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rpill);padding:3px;margin-top:14px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;font-family:var(--sans);font-size:12.5px;color:var(--ink2);padding:7px 13px;border-radius:var(--rpill);white-space:nowrap;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,17,21,.08);font-weight:600}
+[hidden]{display:none!important}
+
+/* ── programme two-pane ── */
+.mods2{display:grid;gap:12px;margin-top:16px}
+@media(min-width:900px){.mods2{grid-template-columns:330px 1fr;align-items:start}}
+.mlist{display:grid;gap:7px}
+.mrow{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:left;cursor:pointer;width:100%;transition:border-color .15s,box-shadow .15s}
+.mrow:hover{border-color:var(--line2)}
+.mrow.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.mrow .tile{width:36px;height:36px;border-radius:12px;background:var(--card2);display:grid;place-items:center}
+.mrow .tile svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.mrow .tt{display:block;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.mrow .st2{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+.mrow .ar2{color:var(--muted);font-size:13px}
+.mpane{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
+.mpane .pk2{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mpane h3{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.02em;margin:7px 0 4px}
+.mpane .pprice{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.mpane .pprice span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:var(--rpill);padding:4px 8px;color:var(--ink2)}
+.mpane .pbody{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.msesr{display:grid;gap:0;margin-top:12px}
+.msesr .r{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.msesr .r b{font-family:var(--mono);font-size:10px;color:var(--faint);font-weight:500;padding-top:2px}
+.msesr .r .nt2{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.msesr .r .nd{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -572,6 +605,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <a href="#/dates" data-r="dates">Dates</a>
     <a href="#/fees" data-r="fees">Fees</a>
   </nav>
+  <span class="buildchip">build 130</span>
   <button class="menubtn" onclick="openSheet()" aria-label="Menu"><span></span>&nbsp;&nbsp;Menu</button>
 </div>
 <div class="prog"><i id="progbar"></i></div>
@@ -723,12 +757,17 @@ details[open] > summary .cv{transform:rotate(90deg)}
 <section class="screen" id="s-china">
   <p class="kick">The China reality</p>
   <h2>In China, the same job title can mean two different jobs.</h2>
+  <div class="seg" id="cseg">
+    <button class="on" data-cn="0">Two markets</button>
+    <button data-cn="1">The four rungs</button>
+    <button data-cn="2">Where it fails</button>
+  </div>
 
   <div class="manif">
     <p class="m1">The same title covers the whole company in Shanghai and one plant in Suzhou. The CV arrives identical. The job is not.</p>
     <div class="row2">
-      <p class="m2">The market is not short of executives. It is short of executives who can be introduced.</p>
-      <p class="m2">AI made the CV cheap. It did not make judgement cheap.</p>
+      <p class="m2">China has plenty of executives. Very few of them can be introduced to a board.</p>
+      <p class="m2">AI made a CV cheap to produce. Judgement is still the expensive part.</p>
     </div>
     <div class="slogan" style="margin-top:24px">
       <p>Two jobs share one job title. Only one of them is taught.</p>
@@ -814,22 +853,23 @@ details[open] > summary .cv{transform:rotate(90deg)}
   <div class="grid" id="changeList"></div>
 
   <div style="margin-top:26px">
-    <p class="kick">Where the gap sits</p>
-    <h3 style="font-size:19px;margin-top:6px">Three problems we hear from in-house hiring teams in China</h3>
+    <p class="kick">Pain points, in the language of the function</p>
+    <h3 style="font-size:19px;margin-top:6px">Four items on the CHRO agenda we are asked to fix</h3>
     <div class="gapline">
-      <div class="gap"><p class="gt">Headquarters does not trust the local shortlist</p><p class="gb">HQ reads a job title. The China market reads scope, reporting line and who the person can overrule. The team is asked to defend a list it cannot explain.</p><p class="ga">The fix: one method both sides read the same way.</p></div>
-      <div class="gap"><p class="gt">The team has the AI tools, not the judgement</p><p class="gb">A recruiter with a model can produce sixty CVs before lunch. No one trained the decision that comes after them.</p><p class="ga">The fix: a scorecard the committee accepts.</p></div>
-      <div class="gap"><p class="gt">The recruiter cannot hold a C-suite conversation</p><p class="gb">A regional president will not discuss a role with someone who has only ever run adverts and interviews. The vocabulary gap is the credibility gap.</p><p class="ga">The fix: leadership language, practised live.</p></div>
+      <div class="gap"><p class="gt">The workforce plan and the hiring plan are different documents</p><p class="gb">Job architecture sets headcount; the TA team is measured on time-to-fill. When a VP role opens there is no success profile, no approved comp band and no internal mobility option in one place, so the search starts from zero.</p><p class="ga">The fix: one role brief the CHRO and the CFO both sign.</p></div>
+      <div class="gap"><p class="gt">Bench strength above director level is a guess</p><p class="gb">Succession maps stop at director. For VP and above the team has no market map and no competitor org chart, so the shortlist is whatever the search firm sends that week.</p><p class="ga">The fix: a talent market map the function owns.</p></div>
+      <div class="gap"><p class="gt">Quality of hire is not on the dashboard</p><p class="gb">The metrics that get reported are time-to-fill, cost-per-hire and offer acceptance. No report carries the retention rate at eighteen months or the hiring manager's rating at six, and those are the two numbers the board asks for.</p><p class="ga">The fix: define quality of hire, then track it.</p></div>
+      <div class="gap"><p class="gt">Total rewards cannot price a cross-border package</p><p class="gb">Local-plus, tax equalisation, equity vesting across two jurisdictions. Reward builds the number; TA has to defend it to a candidate comparing it with a Shanghai offer and a Singapore one.</p><p class="ga">The fix: band net and gross, with the gaps named.</p></div>
     </div>
   </div>
 
   <div style="margin-top:24px">
     <p class="kick">Objective and result, agreed in writing</p>
     <div class="metric">
-      <div class="m"><p class="ml">Objective</p><p class="mv">A shortlist HQ signs off</p></div>
-      <div class="m"><p class="ml">Result we review</p><p class="mv">Time from brief to signed offer</p></div>
-      <div class="m"><p class="ml">Result we review</p><p class="mv">Offer acceptance, first attempt</p></div>
-      <div class="m"><p class="ml">Result we review</p><p class="mv">Retention at eighteen months</p></div>
+      <div class="m"><p class="ml">Objective</p><p class="mv">A shortlist regional HQ signs off</p></div>
+      <div class="m"><p class="ml">Metric we review</p><p class="mv">Time-to-fill, brief to signed offer</p></div>
+      <div class="m"><p class="ml">Metric we review</p><p class="mv">Offer acceptance, first attempt</p></div>
+      <div class="m"><p class="ml">Metric we review</p><p class="mv">Quality of hire at eighteen months</p></div>
     </div>
   </div>
 
@@ -1180,7 +1220,10 @@ details[open] > summary .cv{transform:rotate(90deg)}
   </div>
   <p class="sm stairnote">Five modules in the order a decision is made. A team that joins at module three is placed in the next available cycle for modules one and two.</p>
 
-  <div id="mods"></div>
+  <div class="mods2">
+    <div class="mlist" id="mods"></div>
+    <div class="mpane" id="mpane"></div>
+  </div>
 
   <div style="margin-top:26px">
     <p class="kick">The AI packs</p>
@@ -1340,31 +1383,31 @@ details[open] > summary .cv{transform:rotate(90deg)}
 
 <script>
 const MODULES=[
-{n:1,t:"What the job actually is",s:"Five sessions on the definition of the appointment: what this person owns, decides and is measured on, written down before anyone is approached.",ss:[
+{n:1,t:"What the job actually is",s:"Job architecture for one senior role: decision rights, success profile, reporting line and the twelve-month scorecard your CHRO signs off before sourcing starts. Five sessions, one page per session.",ss:[
 ["1.1","The appointment is defined before it is described","A description records the last holder's duties. A definition states what changes in twelve months, and what the person decides alone."],
 ["1.2","What the last holder did, and why it does not repeat","Departures carry information. The successor who is hired to repeat the predecessor usually fails for the same reason the predecessor left."],
 ["1.3","The three decisions the role owns","Authority is what a senior candidate reads first. Three named decisions are worth more than a page of responsibilities."],
 ["1.4","Reporting line, and the authority that goes with it","Where the role sits, who it can overrule, and what the group will not delegate. Written, not implied."],
 ["1.5","The first ninety days, written before the search begins","What the person is accountable for by the end of the first quarter, agreed before the first name is spoken."]]},
-{n:2,t:"Who in China can do the work",s:"Five sessions on the population: where these people are employed, how deep each bench runs, and how to read a career for scope rather than title.",ss:[
+{n:2,t:"Who in China can do the work",s:"Talent market mapping: bench strength by segment, internal mobility and succession options, competitor org charts, and how to read a career for scope rather than title.",ss:[
 ["2.1","Where the population sits: five employer types","Multinationals, domestic champions, private-equity portfolios, family groups, and the returning cross-border executive. Each prices and decides differently."],
 ["2.2","Reading a career for scope rather than title","A title states a rank. Scope states what the person controlled, at what revenue, with what authority, in what market."],
 ["2.3","The bench behind each name","How many people sit one level below the target role in each organisation, and who is ready to move."],
 ["2.4","Who has run a P&L, and who has only worked near one","The most common misread in cross-border hiring. Functional proximity is not accountability."],
 ["2.5","Building the map: the named population","The instrument itself: every organisation, every plausible name, and the count that replaces the phrase 'there must be someone'."]]},
-{n:3,t:"What it costs to fill, and what people believe about you",s:"Five sessions on price: how a band is constructed rather than looked up, and how the market's view of your company changes what you have to pay.",ss:[
+{n:3,t:"What it costs to fill, and what people believe about you",s:"Total rewards and pay positioning: the comp band built net and gross rather than looked up, local-plus packages and tax equalisation, retention risk, and what the employer brand says about you before you speak.",ss:[
 ["3.1","Compensation bands across borders, net and gross","Two tax systems, two currencies, two ways of counting equity. The band is built on both sides of the border."],
 ["3.2","The same title, five different prices","Function, employer type and ownership all move the number. A single survey figure is an average of unlike things."],
 ["3.3","The value chain, and what it pays at each link","Where margin sits in your industry, and which roles therefore command a premium you cannot argue down."],
 ["3.4","Pay discipline and the exception that resets the market","One settlement above the band becomes the reference for every later appointment. The exception rule is agreed in advance."],
 ["3.5","What the market already believes about your company","Reputation sets the price before the first conversation. What candidates say about your process is part of the offer."]]},
-{n:4,t:"Who decides, and who can stop it",s:"Five sessions on how a company really makes the decision: who owns the brief, who can veto it, and how confidentiality survives the process.",ss:[
+{n:4,t:"Who decides, and who can stop it",s:"Governance and stakeholder alignment: decision rights across the committee, veto mapping, talent review calibration, and the board pack that gets a senior appointment approved.",ss:[
 ["4.1","The brief: one owner, one page","A search with three owners produces three hires. The brief names the decision and the person who makes it."],
 ["4.2","The approving committee, and the vetoes inside it","Regional, group, family and function each hold a different objection. Mapping them is preparation, not politics."],
 ["4.3","Organisation design against what the market can supply","A structure designed before the market is checked produces a role that cannot be filled this year."],
 ["4.4","Confidentiality through the brief, the advertisement and the schedule","Where the vacancy leaks, and what an unnecessary advertisement costs in price and in trust."],
 ["4.5","The internal case, written for the board","The one-page argument that gets a senior appointment approved: the gap, the population, the price, the risk of waiting."]]},
-{n:5,t:"Getting a yes, and getting the person to arrive",s:"Five sessions on the part most companies treat as luck: one approach, paced over weeks, and the assessment that follows it.",ss:[
+{n:5,t:"Getting a yes, and getting the person to arrive",s:"Offer, acceptance and landing: the EVP narrative, counter-offer defence, the ninety-day onboarding plan, and the quality-of-hire review at eighteen months.",ss:[
 ["5.1","The first approach: one message, no pitch","The strongest candidate will consider one approach. What is written in the first message determines whether there is a second."],
 ["5.2","The conversation that continues over weeks","Pacing, listening and the role story. Persuasion in these appointments is a sequence, not an event."],
 ["5.3","Assessment: what an interview can and cannot establish","Structure, evidence and the questions that separate a good presenter from a person who has done the work."],
@@ -1477,6 +1520,19 @@ const STEPS=[
 document.getElementById('steps').innerHTML=STEPS.map(s=>
  `<div class="step"><span class="n">${s[0]}</span><div><h3>${s[1]}</h3><p class="sm" style="margin-top:5px">${s[2]}</p></div></div>`).join('');
 
+/* ── china tabs ── */
+(function(){
+  const figs=[...document.querySelectorAll('#s-china > .fig')];
+  if(!figs.length)return;
+  const show=k=>figs.forEach((f,i)=>{f.hidden = i!==k;});
+  show(0);
+  document.getElementById('cseg').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    document.querySelectorAll('#cseg button').forEach(x=>x.classList.toggle('on',x===b));
+    show(+b.dataset.cn);
+  });
+})();
+
 /* ── modules ── */
 const MICO=[
  '<path d="M4 2.5h6.5L14 6v9.5H4z"/><path d="M10.5 2.5V6H14"/><path d="M6.4 9.6h5M6.4 12.2h3.2"/>',
@@ -1485,10 +1541,22 @@ const MICO=[
  '<circle cx="6.4" cy="6.6" r="2.2"/><circle cx="12" cy="7.2" r="1.9"/><path d="M2.6 15c0-2.2 1.7-3.8 3.8-3.8s3.8 1.6 3.8 3.8"/><path d="M11 11.4c1.9.1 3.4 1.6 3.4 3.6"/>',
  '<path d="M2.6 9.4 9 3.8l6.4 5.6"/><path d="M4.6 10.8v4.4h8.8v-4.4"/><path d="M7.4 15.2v-2.6h3.2v2.6"/>'
 ];
-document.getElementById('mods').innerHTML=MODULES.map((m,i)=>
- `<details class="mod"${i===0?' open':''}><summary><span class="modrow"><span class="tile"><svg viewBox="0 0 18 18">${MICO[i]}</svg></span><span><span class="ttl">${m.t}</span><span class="sub2">Module ${m.n} · five sessions</span></span><svg class="cv" viewBox="0 0 18 18"><path d="M7 3.5 12.5 9 7 14.5"/></svg></span></summary>
-  <div class="body"><p class="mfact">HKD 68,000 for the module · its own AI pack</p><p class="sm">${m.s}</p>
-  ${m.ss.map(s=>`<div class="ses"><b>${s[0]} · ${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div></details>`).join('');
+const MTAG=["Job architecture","Talent market mapping","Total rewards","Governance & alignment","Offer & landing"];
+function renderMods(k){
+  document.getElementById('mods').innerHTML=MODULES.map((m,i)=>
+   `<button class="mrow${i===k?' on':''}" data-i="${i}"><span class="tile"><svg viewBox="0 0 18 18">${MICO[i]}</svg></span><span><span class="tt">${m.t}</span><span class="st2">${MTAG[i]}</span></span><span class="ar2">›</span></button>`).join('');
+  const m=MODULES[k];
+  document.getElementById('mpane').innerHTML=
+   `<p class="pk2">Module ${m.n} · ${MTAG[k]}</p><h3>${m.t}</h3>
+    <div class="pprice"><span>Five sessions</span><span>HKD 68,000</span><span>AI pack included</span><span>One page written</span></div>
+    <p class="pbody">${m.s}</p>
+    <div class="msesr">${m.ss.map(x=>`<div class="r"><b>${x[0]}</b><span><span class="nt2">${x[1]}</span><span class="nd">${x[2]}</span></span></div>`).join('')}</div>`;
+}
+renderMods(0);
+document.getElementById('mods').addEventListener('click',e=>{
+  const b=e.target.closest('.mrow'); if(!b)return; renderMods(+b.dataset.i);
+  if(window.innerWidth<900) document.getElementById('mpane').scrollIntoView({block:'start',behavior:'smooth'});
+});
 
 /* ── packs ── */
 document.getElementById('packs').innerHTML=PACKS.map(p=>
