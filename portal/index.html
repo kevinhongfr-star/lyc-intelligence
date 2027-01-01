@@ -1530,8 +1530,6 @@ function openDossier(id) {
   } else {
     wireFeedback(c);
   }
-  const pbtn = $("#cv-print");
-  if (pbtn) pbtn.onclick = () => { window.print(); };
   const body = $("#d-body");
   if (body && keepScroll) body.scrollTop = keepScroll;
   animate();
