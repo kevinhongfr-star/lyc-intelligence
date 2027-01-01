@@ -1071,7 +1071,7 @@ function openSheet(id){
     </div>
     <div class="quote"><q>${esc(a.qt||'')}</q><span class="at">${esc(a.n)} · testimony, Leaders in Motion ep. ${a.ep}</span></div>
     ${a.mp3?`<div class="aud"><div class="hd"><span>Their voice · the interview</span><span>${mm}</span></div>
-      <audio controls preload="none" src="${a.mp3}"></audio></div>`:''}
+      <audio controls preload="metadata" src="${a.mp3}"></audio></div>`:''}
     <div class="blk"><span class="label">Ask them</span><p>${esc(a.ask)}</p></div>
     <div class="actions">
       <a class="btn solid" href="#match" onclick="document.getElementById('sheet').classList.remove('on')">Match my need to this advisor</a>
