@@ -504,18 +504,19 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 @media(max-width:560px){.dim{grid-template-columns:88px minmax(0,1fr) 30px}.sc .sc-row{grid-template-columns:1fr 108px}}
 /* ── the candidate file as a document, in the house CV order ────────────────
    Masthead, identity, four verified facts, then Profile / Experience / Education.
-   Teal and fuchsia are marks only: the top rule on a fact and the confidential line. */
-.cv-mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:11px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+   Teal and fuchsia are marks only — a rule, never type, never a fill: the teal top rule
+   on a fact, the fuchsia rule closing the masthead. Everything set in ink. */
+.cv-mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:11px;border-bottom:2px solid #C108AB;flex-wrap:wrap}
 .cv-mast-l{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.cv-mast .lockimg{height:11px;width:auto;display:block}
+.cv-mast .lockimg{height:12px;width:auto;display:block}
 .cv-mast .divl{width:1px;height:11px;background:var(--line-2)}
 .cv-mast-r{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
-.cv-mast-r i{font-style:normal;color:#C108AB;font-weight:700;letter-spacing:.14em}
+.cv-mast-r i{font-style:normal;color:var(--ink);font-weight:700;letter-spacing:.14em}
 .cv-tag{font-size:12.5px;color:var(--muted);margin:3px 0 4px}
 .cv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 4px}
 .cv-stats>div{background:var(--surface-2);border:1px solid var(--line);border-top:2px solid #0E9E97;border-radius:18px;padding:11px 14px;min-width:0}
 .cv-stats span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.cv-stats b{display:block;font-size:14.5px;line-height:1.25;color:#0E9E97;word-break:break-word}
+.cv-stats b{display:block;font-size:14.5px;line-height:1.25;color:var(--ink);word-break:break-word}
 .cv-stats b.sm{font-size:11.5px;line-height:1.3;letter-spacing:.01em}
 .cv-part{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 .cv-part h3{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:0;letter-spacing:.01em}
@@ -1435,7 +1436,7 @@ function cvDocument(c) {
 
   return `<div class="cv">
     <div class="cv-mast">
-      <div class="cv-mast-l"><img src="assets/lyc-lockup.png" class="lockimg" alt="LYC Partners" decoding="async"><span class="divl"></span><span>Candidate profile</span></div>
+      <div class="cv-mast-l"><img src="assets/lyc-wordmark.png" class="lockimg" alt="LYC Partners" decoding="async"><span class="divl"></span><span>Candidate profile</span></div>
       <div class="cv-mast-r"><i>Confidential</i><span>${esc(today)}</span><span>${esc(surname.toUpperCase())}</span></div>
     </div>
 
