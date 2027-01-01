@@ -364,7 +364,8 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .tn.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset,0 10px 24px rgba(20,22,26,.05)}
 .tn.on i{color:var(--ink)}
 .tn.on i:before{content:"";display:inline-block;width:5px;height:5px;border-radius:99px;background:var(--rose);margin-right:6px;vertical-align:1px}
-@media(min-width:700px){.tri{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(min-width:700px){.tri{grid-template-columns:1fr 1fr;gap:10px}.tri .tn:first-child{grid-column:1/-1}}
+@media(max-width:699px){.tri{grid-template-columns:1fr}}
 
 /* --- reference-derived components --- */
 .sechead{text-align:center;margin:36px 0 0}
