@@ -413,6 +413,9 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 @media(min-width:700px){.fullrow .outs{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.fullrow .outs{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:699px){.fullrow .outs{grid-template-columns:1fr 1fr}}
+.rgrid{display:block}
+@media(min-width:1000px){.rgrid{display:grid;grid-template-columns:1.32fr .88fr;gap:46px;align-items:start}.rside{position:sticky;top:86px}}
+#read .rmain h1{max-width:24ch}
 </style>
 </head>
 <body>
@@ -654,7 +657,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <div class="col">
         <h2 style="margin-top:22px">What it costs</h2>
         <div class="card">
-          <div class="price"><div><b>One morning in Shanghai</b><span>Your page in 48 hours, the twelve questions, the five AI packs</span></div><i>HK$2,800</i></div>
+          <div class="price"><div><b>One morning in Shanghai</b><span>One morning, your page in 48 hours, the twelve questions, all five AI packs</span></div><i>HK$2,800</i></div>
           <div class="price"><div><b>A year of the desk</b><span>All of that, two more reviews, and priority on new dates</span></div><i>HK$3,600</i></div>
           <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 and HK$4,400. One person per company.</p>
         </div>
@@ -676,20 +679,23 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
     <section class="screen" id="read">
       <div class="pad">
         <p class="eyebrow">Your read</p>
-        <p class="readWho" id="readWho">For the executive who runs the China business</p>
-        <h1 id="readQ">Choose the question that is yours.</h1>
-        <p class="lead" id="askText" style="max-width:60ch"></p>
-
-        <div class="spine" id="doList"></div>
-
-        <div class="leave card">
-          <span class="tag">What you leave with</span>
-          <ul id="resList"></ul>
+        <div class="rgrid">
+          <div class="rmain">
+            <p class="readWho" id="readWho">For the executive who runs the China business</p>
+            <h1 id="readQ">Six questions. One of them is yours.</h1>
+            <p class="lead" id="askText" style="max-width:60ch"></p>
+            <div class="spine" id="doList"></div>
+          </div>
+          <div class="rside">
+            <div class="leave card">
+              <span class="tag">What you leave with</span>
+              <ul id="resList"></ul>
+            </div>
+            <p class="meta">Shanghai, 5–7 January · twelve a morning · ninety minutes · English · HK$2,800 with the five AI packs</p>
+          </div>
         </div>
 
-        <p class="meta">Three mornings · Shanghai · twelve a morning · ninety minutes · English</p>
-
-        <h2 style="margin-top:20px">Try another question</h2>
+        <h2 style="margin-top:20px">Another question, another read</h2>
         <div class="qs" id="questions2"></div>
       </div>
     </section>
@@ -698,36 +704,36 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
     <section class="screen" id="programme">
       <div class="pad">
         <p class="eyebrow">The programme</p>
-        <h1>The same ninety minutes, three mornings running.</h1>
-        <div class="tl"><div><b>M1</b><span>How the morning works</span></div><div><b>M2</b><span>Your record, read aloud</span></div><div><b>M3</b><span>Your list and your price</span></div></div>
-        <p class="pos" style="margin-top:12px">You choose one date. The agenda is the same each morning. The twelve people are not. HK$2,800, and the five AI packs are included.</p>
+        <h1>Three mornings in Shanghai. A career plan you can defend.</h1>
+        <div class="tl"><div><b>M1</b><span>Where you stand</span></div><div><b>M2</b><span>What the market pays</span></div><div><b>M3</b><span>Your plan and your price</span></div></div>
+        <p class="pos" style="margin-top:12px">You pick one date. The agenda is the same each morning, the twelve people are not. HK$2,800 for the morning, your page in writing two days later, and five AI packs to keep working with.</p>
 
         <div class="days">
           <div class="day">
             <div class="top"><span class="d">Morning one</span><span class="h">Tue 5 Jan</span></div>
-            <h3>How it works, and the rule</h3>
+            <h3>Where you stand, and what the market pays for it</h3>
             <div class="ag">
-              <div class="r"><span class="tm">0–10</span><span class="tx"><b>Everyone in one sentence</b>What you last ran, and what you are for.</span></div>
-              <div class="r"><span class="tm">10–25</span><span class="tx"><b>The rule, then the market</b>Nothing forwarded and nothing recorded. Why people at this level are never hired from an application.</span></div>
-              <div class="r"><span class="tm">25–90</span><span class="tx"><b>One record, read twice</b>How a Shanghai chairman hears it, and how head office hears it. Then how a search consultant writes it down.</span></div>
+              <div class="r"><span class="tm">0–10</span><span class="tx"><b>Everyone in one sentence</b>The business you run, the seat you want next, and the gap you already suspect.</span></div>
+              <div class="r"><span class="tm">10–25</span><span class="tx"><b>The rule, then the market</b>Nothing forwarded, nothing recorded. Why a senior seat in China is decided before the job is posted, and what that does to your search.</span></div>
+              <div class="r"><span class="tm">25–90</span><span class="tx"><b>One record, read twice</b>Your record as a Shanghai chairman hears it, and as head office hears it. Then the version a search consultant writes into a shortlist.</span></div>
             </div>
           </div>
           <div class="day">
             <div class="top"><span class="d">Morning two</span><span class="h">Wed 6 Jan</span></div>
-            <h3>Your record, read in this market</h3>
+            <h3>Your record against the market, line by line</h3>
             <div class="ag">
-              <div class="r"><span class="tm">0–20</span><span class="tx"><b>The read, continued</b>Two more records, and what each one is worth here.</span></div>
-              <div class="r"><span class="tm">20–45</span><span class="tx"><b>Break, then the desk</b>Each person asks one question, and we answer it in front of the group.</span></div>
-              <div class="r"><span class="tm">45–90</span><span class="tx"><b>Where the jobs are</b>Six ways into a senior seat in China, and how long a search really takes.</span></div>
+              <div class="r"><span class="tm">0–20</span><span class="tx"><b>The read, continued</b>Two more records. What each one is worth here, and which achievement will read as luck in this market.</span></div>
+              <div class="r"><span class="tm">20–45</span><span class="tx"><b>Break, then the desk</b>Each person brings one real decision: a promotion, a move, an offer, a redundancy. We answer it in front of the group.</span></div>
+              <div class="r"><span class="tm">45–90</span><span class="tx"><b>Where the jobs are</b>Six routes into a senior seat in China, how long each one takes, and who decides.</span></div>
             </div>
           </div>
           <div class="day">
             <div class="top"><span class="d">Morning three</span><span class="h">Thu 7 Jan</span></div>
-            <h3>Your list, your price, your date</h3>
+            <h3>Your plan, your price, and the date you look again</h3>
             <div class="ag">
-              <div class="r"><span class="tm">0–30</span><span class="tx"><b>The page, in your own hand</b>Ten companies, the five people who would recommend you, the test for each name.</span></div>
-              <div class="r"><span class="tm">30–70</span><span class="tx"><b>Money and the conversation</b>Your price here, the floor you would resent, how to say no without closing a door.</span></div>
-              <div class="r"><span class="tm">70–90</span><span class="tx"><b>Seven days, said out loud</b>What you do before Monday. It goes into the page.</span></div>
+              <div class="r"><span class="tm">0–30</span><span class="tx"><b>The page, in your own hand</b>Ten companies worth your time, five people who would recommend you, and the test you apply to each name.</span></div>
+              <div class="r"><span class="tm">30–70</span><span class="tx"><b>Money and the conversation</b>The range for the seat you are actually going for, the floor you would resent, and how to say no without closing a door.</span></div>
+              <div class="r"><span class="tm">70–90</span><span class="tx"><b>Seven days, said out loud</b>What you do before Monday, written into the page with a date against it.</span></div>
             </div>
           </div>
         </div>
@@ -737,11 +743,11 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <h2 style="margin-top:22px">What the place includes</h2>
         <div class="card">
           <ul style="list-style:none;padding:0;margin:0">
-            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">Your record read aloud and corrected in front of the group</li>
-            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">The one page, written within 48 hours</li>
-            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">The twelve questions, before you arrive</li>
-            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">Five AI skills packs — positioning, market map, outreach, interview, transition</li>
-            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0">The ninety-day review: one call and a written readout</li>
+            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">Your record read aloud, and corrected in front of twelve peers</li>
+            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">The one page: positioning, target list, price range, written within 48 hours</li>
+            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">The twelve questions, sent before you arrive</li>
+            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0;border-bottom:1px solid #F4F0EA">Five AI packs to keep: positioning, market map, outreach, interview, transition</li>
+            <li style="font-size:13px;line-height:1.5;color:var(--ink2);padding:6px 0">The ninety-day review: one call, a written readout, and the next ninety days set</li>
           </ul>
         </div>
 
@@ -750,20 +756,20 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <h2 style="margin-top:22px">Prices</h2>
         <div class="card">
           <div class="price"><div><b>The morning</b><span>Your page in 48 hours, the twelve questions, the five AI packs</span></div><i>HK$2,800</i></div>
-          <div class="price"><div><b>The year</b><span>One morning, the page, all five packs, a year on call, two more reviews</span></div><i>HK$3,600</i></div>
-          <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 and HK$4,400. Every add-on below stays available on either.</p>
+          <div class="price"><div><b>The year</b><span>The morning, the page, a year on call, two more reviews, all five packs kept current</span></div><i>HK$3,600</i></div>
+          <p class="note" style="margin-top:10px">Early prices to 2 January, then HK$3,600 and HK$4,400. Every add-on below stays available on either date.</p>
         </div>
         </div>
         </div>
 
         <h2 style="margin-top:22px">Add what you need</h2>
         <div class="card">
-          <div class="price"><div><b>CV and record review</b><span>Two pages rewritten, and the two lines to lead with</span></div><i>1,800</i></div>
-          <div class="price"><div><b>Interview preparation</b><span>Ninety minutes, four stories, the money script</span></div><i>2,400</i></div>
-          <div class="price"><div><b>Networking and market plan</b><span>Fifty companies, five recommenders, twelve weeks</span></div><i>1,600</i></div>
-          <div class="price"><div><b>The internal move</b><span>Sponsor map, one-page case, the conversation rehearsed</span></div><i>2,800</i></div>
+          <div class="price"><div><b>CV and record review</b><span>Two pages rewritten for the seats you want, and the two lines to lead with</span></div><i>1,800</i></div>
+          <div class="price"><div><b>Interview preparation</b><span>Ninety minutes, four C-suite stories, the money script</span></div><i>2,400</i></div>
+          <div class="price"><div><b>Networking and market plan</b><span>Fifty companies, five recommenders, a twelve-week search calendar</span></div><i>1,600</i></div>
+          <div class="price"><div><b>The internal move</b><span>Sponsor map, a one-page case for the promotion, the conversation rehearsed</span></div><i>2,800</i></div>
           <div class="price"><div><b>Mapping sprint</b><span>Ten companies, three levels of decision-maker, ten days</span></div><i>2,800</i></div>
-          <div class="price"><div><b>The ninety-day review</b><span>One call and a written readout, if you are not on a package</span></div><i>1,600</i></div>
+          <div class="price"><div><b>The ninety-day review</b><span>One call and a written readout, if you are not already on a package</span></div><i>1,600</i></div>
         </div>
       </div>
     </section>
@@ -832,29 +838,29 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 <script>
 var QS=[
  {id:'worth',t:'Is what I have done worth anything outside my current company?',
-  ask:'Inside your company your record is understood. Outside it, no one has watched you work, so your record is judged on the wrong evidence by people who have never seen you make a decision.',
-  do:['We read your record the way a Shanghai chairman and head office would read it, side by side, and show you where the two readings disagree.','We name what you hold that a local peer cannot, and which achievements would read as luck in this market.','We tell you the number you are worth here, in a range, and the floor below which you should not go.'],
-  res:['The number, in writing','The two lines to lead with','The achievements to stop mentioning']},
+  ask:'Inside your company your record is understood. Outside it, no one has watched you work, so your record gets judged on the wrong evidence by people who never saw you make a decision.',
+  do:['We read your record twice, once as a Shanghai chairman would and once as head office would, and show you where the two readings disagree.','We list what you hold that a local peer cannot, and which achievements will read as luck in this market.','We price the seat you are going for, in a range, with the floor you should refuse.','We write the two lines you lead with, and name the ones you stop saying.'],
+  res:['The number, in writing','The two lines to lead with','The achievements to stop mentioning','Ten companies where that record is priced properly']},
  {id:'senior',t:'Will anyone here hire me at my level?',
-  ask:'At your level almost nothing is filled from an application. The shortlist is made before the job is advertised. Being senior is not the problem. Not knowing the six people who write the shortlist is.',
-  do:['We show you which search firms and which individuals inside them actually handle roles at your level.','We map the five people who would recommend you, and test each name: would they take the call.','We tell you which roles you will not be considered for here, and why, before you spend a year finding out.'],
-  res:['Five named recommenders','The firms that matter, and the person inside each','A realistic list of ten companies, not fifty']},
+  ask:'At your level almost nothing is filled from an application. The shortlist is written before the job is advertised, and being senior does not put you on it. Knowing who writes it does.',
+  do:['We show you which search firms handle seats at your level, and the person inside each one.','We name the five people who would recommend you, and test each name: would they take the call.','We tell you which roles you will not be considered for here, before you spend a year finding out.','We rehearse the first approach, so the first call is not your practice run.'],
+  res:['Five named recommenders','The firms that matter, and the person inside each','Ten companies, chosen and tested','The approach script for the first call']},
  {id:'ceiling',t:'The job above me has gone. Do I leave or make a case to stay?',
-  ask:'When growth slows, companies flatten, and a flat company removes the level above you instead of adding one. Most people take it as a personal failure. Then they look too late, or they stay too long.',
-  do:['We separate three limits: the market, your company, and you. The answer is different for each.','If it is the company: a sponsor map, a one-page case for the seat, and the date by which the decision is made.','If it is the market: the ten companies and the five recommenders, and a date to look again.'],
-  res:['Which limit you are actually under','Either an internal case, with a sponsor and a date','Or the page: ten companies, five recommenders']},
+  ask:'When growth slows, companies flatten, and a flat company removes the level above you instead of adding one. Most people read it as personal failure, then look too late or stay too long.',
+  do:['We separate the three limits: the market, your company, and you. Each one has a different answer.','If the limit is the company: a sponsor map, a one-page case for the seat, and a date for the decision.','If the limit is the market: ten companies, five recommenders, and a date to look again.','We rehearse the conversation with your sponsor once, before you have it for real.'],
+  res:['Which limit you are actually under','A sponsor map for the internal case','The one-page case, written','A date, either way']},
  {id:'china',t:'How do I move into China without starting again?',
-  ask:'A record built elsewhere does not travel by itself. Companies here either treat your background as a bridge worth paying for, or as a risk they would rather not take. They decide which in the first ten minutes.',
-  do:['We write your record in the terms a Shanghai operator uses: what you can hold, what you can fix, what you can open.','We identify the companies where a bridge is the job, rather than a nice-to-have.','We rehearse the two conversations that decide it: the chairman, and head office.'],
-  res:['A China-specific positioning line','Ten companies where the bridge is the role','The four stories that answer a China panel']},
+  ask:'A record built elsewhere does not travel by itself. Companies here treat your background as a bridge worth paying for, or as a risk they would rather not take. They decide in the first ten minutes.',
+  do:['We write your record in the terms a Shanghai operator uses: what you can hold, what you can fix, what you can open.','We name the companies where the bridge is the job, rather than a nice thing to have.','We rehearse the two conversations that decide it: the chairman, and head office.','We mark what a local peer will always have over you, and how you answer it without apologising.'],
+  res:['A China-specific positioning line','Ten companies where the bridge is the role','Four stories that answer a China panel','The answer to the local-candidate question']},
  {id:'start',t:'I have not applied for a job in fifteen years. Where do I start?',
-  ask:'Applying is the last step, not the first. Doing it first is why a search takes a year. What is missing is a read of the market and a shortlist you have tested.',
-  do:['We start from the ten companies, not the CV. Each name is tested: is there a seat, and would they take the call.','We tell you what to do in the first seven days, in order, and what to ignore.','We review the CV last, once the target is clear — two pages, and the two lines to lead with.'],
-  res:['Ten companies, tested','A seven-day plan in order','A CV rewritten around the target, not the past']},
+  ask:'Applying is the last step, not the first. Doing it first is why a search takes a year. What is missing is a read of the market and a shortlist you have already tested.',
+  do:['We start from ten companies, not from the CV. Each name is tested: is there a seat, and would they take the call.','We give you the first seven days in order, and tell you what to ignore.','We review the CV last, once the target is clear: two pages, and the two lines to lead with.','We set the calendar: when to approach, when to follow up, when to look again.'],
+  res:['Ten companies, tested','A seven-day plan, in order','A CV rewritten around the target','A search calendar measured in quarters']},
  {id:'price',t:'What is my price here — and what happens if I take too little?',
   ask:'Your price is set by the seat, the sector and the city, not by your last package. Take too little once and every later conversation starts from the lower number.',
-  do:['We give you the range for the seat you are actually going for, in Shanghai and in the sectors where you are credible.','We separate base, bonus and the things that are negotiable here but not elsewhere.','We rehearse the money conversation once, so you are not improvising when it happens.'],
-  res:['A range, and the floor you should refuse','What is negotiable in China, and what is not','The money script, rehearsed']}
+  do:['We give you the range for the seat you are actually going for, in Shanghai and in the sectors where you are credible.','We separate base, bonus, and what is negotiable here but not elsewhere.','We rehearse the money conversation once, so you are not improvising when it happens.','We write the floor and the walk-away line, so the number does not move under pressure.'],
+  res:['A range, and the floor you refuse','What is negotiable in China','The money script, rehearsed','The walk-away line, written']}
 ];
 var SIT=[
  {id:'lead',t:'I run a business in China'},
@@ -892,7 +898,7 @@ function fillRead(){
       meta=document.querySelector('#read .meta');
   who.textContent=s?('For: '+s.t.toLowerCase()):'For the executive who runs the China business';
   if(!q){
-    document.getElementById('readQ').textContent='Pick the question that is yours.';
+    document.getElementById('readQ').textContent='Six questions. One of them is yours.';
     ask.textContent=''; ask.style.display='none';
     spine.innerHTML=''; spine.style.display='none';
     leave.style.display='none'; meta.style.display='none';
