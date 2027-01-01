@@ -619,6 +619,21 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .mtag.off{color:var(--muted)}
 .card.unit.lock{opacity:.55}
 
+
+.cpath.run{border-color:var(--ink)}
+.mbar{height:3px;background:var(--line2);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.mbar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.mtag.run{color:var(--ink)}
+.pgroup .pgn{text-transform:none;letter-spacing:0;font-size:10px;color:var(--faint);margin-left:8px}
+.backlink{background:none;border:0;font:inherit;font-size:11px;color:var(--muted);cursor:pointer;padding:0 0 10px;letter-spacing:.02em}
+.backlink:hover{color:var(--ink)}
+.runrow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line2);padding:11px 0 3px;cursor:pointer}
+.runrow:first-of-type{border-top:0}
+.runrow .rt{display:flex;align-items:baseline;gap:8px}
+.runrow .rt b{min-width:0}
+.runrow .rt b{font-size:12.5px;font-weight:600}
+.runrow .rt span{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap;flex:none}
+
 /* ---------- choosing a carnet ---------- */
 .cpath{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line2);
   border-radius:20px;padding:15px 16px;margin:0 0 9px;cursor:pointer;transition:border-color .16s,box-shadow .16s}
@@ -980,7 +995,7 @@ function openDrawer(p){
   document.getElementById('drawer').className='drawer on';
   document.getElementById('scrim').className='scrim on';
   document.getElementById('drawer').setAttribute('aria-hidden','false');
-  var HEAD={progress:['Progress','Where you stand, and what unlocks next'],programme:['Programmes','Field notes, and the four you can be part of'],plan:['Plan','The ninety days, in three phases'],reports:['Reports','What has been written up'],skills:['Skills','The jobs an engagement keeps returning to'],library:['Library','The papers this practice is built on'],profile:['You','Who you are, and what is held about you'],connect:['Model','Which mind answers, and where it comes from']};
+  var HEAD={progress:['Progress','Where you stand, and what unlocks next'],programme:['Programmes','Twenty-one programmes · run as many as you need, at once'],plan:['Plan','The ninety days, in three phases'],reports:['Reports','What has been written up'],skills:['Skills','The jobs an engagement keeps returning to'],library:['Library','The papers this practice is built on'],profile:['You','Who you are, and what is held about you'],connect:['Model','Which mind answers, and where it comes from']};
   var hh=HEAD[p]||HEAD.progress, t1=document.getElementById('dhT'), t2=document.getElementById('dhS');
   if(t1) t1.textContent=hh[0]; if(t2) t2.textContent=hh[1];
   var tbKey=(p==='programme'?'progress':p);
@@ -1134,8 +1149,19 @@ function renderProgress(){
   html+='<div class="lvlname">Level '+lvl+'</div><div class="lvlnote">'+(nxt?nxt.t:'complete')+'</div>';
   html+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
   html+='<div class="note" style="margin-top:10px">'+n+' of '+LADDER.length+' steps'+(nxt?(' · next: '+nxt.t.toLowerCase()):'')+'</div></div>';
-  var __c=volPath();
-  html+='<div class="card"><div class="ch"><h3>Carnet de vol</h3><span class="sp">'+(__c?(volDone()+' of '+volTotal()+' milestones'):'five paths')+'</span></div><div class="note">'+(__c?__c.t+' — '+__c.d:'Pick the one that matches the work in front of you.')+'</div><button class="pillbtn" style="margin-top:10px" onclick="openDrawer(\\'programme\\')">'+(__c?'Open the carnet':'Choose a carnet')+'</button></div>';
+  nxMigrate();
+  var running=NXM.active.map(progById).filter(Boolean), kept=0, tot=0;
+  for(var ri=0;ri<running.length;ri++){ var pc=progCount(running[ri]); kept+=pc[0]; tot+=pc[1]; }
+  html+='<div class="card"><div class="ch"><h3>What you are running</h3><span class="sp">'+(running.length?(running.length+' programmes · '+kept+' of '+tot):'none yet')+'</span></div>';
+  if(!running.length){
+    html+='<div class="note">Nothing yet. Pick a carnet, or open the programme you are already part of — you can carry several at once.</div>';
+  } else {
+    for(var rj=0;rj<running.length;rj++){
+      var rp=running[rj], rc=progCount(rp);
+      html+='<button class="runrow" onclick="openProgramme(\\''+rp.id+'\\')"><div class="rt"><b>'+rp.t+'</b><span>'+prodMeta(rp).t+' · '+rc[0]+' / '+rc[1]+'</span></div>'+barHtml(rc[0],rc[1])+'</button>';
+    }
+  }
+  html+='<button class="pillbtn" style="margin-top:12px" onclick="openDrawer(\\'programme\\')">'+(running.length?'All programmes':'Choose a programme')+'</button></div>';
   html+='<div class="card"><div class="ch"><h3>The ladder</h3><span class="sp">moves as you work</span></div><div class="ladder">';
   var firstOpen=true;
   for(var i=0;i<LADDER.length;i++){
@@ -1225,92 +1251,172 @@ var CARNETS=[
    {t:'The ninety days',d:'The sequence, with dates',n:8,p:'Sequence my next ninety days on this: what happens in each thirty, who owns it, and what I personally do.'}]}
  ]}
 ];
-/* ---------- the four programmes you can be part of ---------- */
+/* ---------- the catalogue: many programmes, several at once ---------- */
+var PRODMETA={
+ carnet:{t:'Carnet de vol',d:'Field notes you choose for yourself'},
+ nextstep:{t:'The Next Step',d:'A morning in Shanghai, and five AI packs'},
+ pulse:{t:'The Pulse',d:'A monthly edition, and dashboards on your own decision'},
+ academy:{t:'The Academy',d:'Twenty-five sessions, five modules'},
+ council:{t:'The Council',d:'Six evenings a year, one place per company'}
+};
+function M(t,d,n,p){ return {t:t,d:d,n:n||8,p:p}; }
 var PROGS=[
- {id:'nextstep',mem:true,fee:'A morning in Shanghai · five AI packs',sh:'a morning · five packs',t:'The Next Step',d:'For the executive whose company knows their salary and not their worth here',units:[
-  {t:'Career review',d:'Before you write anything, say what you are worth',ms:[
-   {t:'Answer the six questions',d:'The one that actually hurts',n:10,p:'Of the six questions this programme is built on — what my work is worth outside my company, whether anyone here will hire me at my level, whether to leave or make a case to stay — which one is actually mine right now, and why?'},
-   {t:'Say what you are worth',d:'In numbers and in scope',n:10,p:'Help me state what my work is worth in this market, in scope and in money, using evidence I can name rather than how I feel about it.'},
-   {t:'The thing that travels',d:'What survives the border',n:8,p:'Which parts of what I have done travel across the border into a China role, and which parts only worked because of the company I was inside?'}]},
-  {t:'Positioning',d:'What you are, said in one page',ms:[
-   {t:'Write your positioning',d:'One page, no adjectives',n:12,p:'Write my positioning for this market in one page: what I do, for whom, with evidence, and without a single adjective about myself.'},
-   {t:'The CV in Chinese terms',d:'Same career, different reading',n:10,p:'Rewrite the top third of my CV so a China hiring committee reads the same career I lived, and tell me what you removed.'},
-   {t:'The proof you can show',d:'Two artefacts, not a claim',n:8,p:'What two pieces of proof would settle the question of whether I can do this at this level, and how do I get them in a month?'}]},
-  {t:'Market map and outreach',d:'Twenty firms, ten messages',ms:[
-   {t:'Map the twenty firms',d:'Names, not categories',n:12,p:'Map twenty firms in this market that would plausibly hire me at this level, grouped by why they would, and name them.'},
-   {t:'The first ten messages',d:'Written to be answered',n:10,p:'Write the first ten outreach messages, each to a named person, short enough to be answered, and tell me what I am asking for.'},
-   {t:'The headhunter conversation',d:'What to say when they call',n:8,p:'A search firm calls me next week about a role. What do I say in the first three minutes so the conversation stays on my terms?'}]},
-  {t:'Interview and transition',d:'The room, then the ninety days',ms:[
-   {t:'The interview that decides it',d:'The question you will be asked',n:10,p:'What is the one question this interview will actually turn on, and what is my honest answer, prepared not performed?'},
-   {t:'What you ask them',d:'Scope, boss, and the real brief',n:8,p:'What do I ask them, in order, to find out whether the scope is real — the boss, the brief, and who can overrule me?'},
-   {t:'The ninety days after the offer',d:'Your own first quarter',n:10,p:'Write my first ninety days in the new role: what I decide in each thirty, who I meet, and what I do not touch.'}]}
- ]},
- {id:'pulse',mem:true,fee:'One edition a month · US$1,500 an edition',sh:'monthly edition',t:'The Pulse',d:'For the leader with one decision in front of him this quarter',units:[
-  {t:'This month',d:'Read one edition into your own quarter',ms:[
-   {t:'Read the lead exhibit',d:'Then say what changed',n:10,p:'Summarise this month’s lead exhibit in five lines, then tell me what it changes about how I read my own market.'},
-   {t:'Which exhibit is your decision',d:'Find the one that is yours',n:6,p:'Which of this month’s exhibits sits closest to a decision I actually have to make this quarter, and why that one?'},
-   {t:'The number that moves you',d:'One figure, one consequence',n:8,p:'Which single figure in this edition should change a number in my own plan, and what would I change it to?'}]},
-  {t:'Run it as a dashboard',d:'China against the benchmark, then four moves',ms:[
-   {t:'The China-against-benchmark line',d:'Where we differ, and why',n:8,p:'Give me the China-against-global-benchmark line for my sector, in one sentence I can say in a meeting, with the caveat attached.'},
-   {t:'Four moves, dates and owners',d:'Written so it can be chased',n:10,p:'Turn this edition into four moves for my organisation, each with an owner and a date, and say which one I should not do.'},
-   {t:'What your headquarters hears',d:'The version that travels',n:10,p:'Rewrite this edition’s argument for my headquarters: what they will accept, what they will push back on, and the one line I lead with.'}]},
-  {t:'Go deeper',d:'The paid layer starts with a question',n:0,ms:[
-   {t:'Ask for the custom topic',d:'One topic, one dashboard',n:8,p:'I want a dashboard on a topic of my own. Help me write the request: the decision behind it, what I already hold, and what I need inside six months.'},
-   {t:'The questions we cannot answer',d:'That is the honest list',n:6,p:'What questions does my situation raise that no edition can answer, and what would it take to answer them properly?'},
-   {t:'The thirty-day digest',d:'One page a month, kept',n:10,p:'Write my one-page monthly digest: what I read, what I decided, what moved, so it accumulates rather than gets forgotten.'}]}
- ]},
- {id:'academy',mem:true,fee:'Twenty-five sessions · five modules',sh:'25 sessions',t:'The Academy',d:'For the CHRO, HRBP and in-house recruiter who runs the search',units:[
-  {t:'The job',d:'Five sessions on the brief',ms:[
-   {t:'Before the session: the brief',d:'One job you actually own',n:8,p:'Take one live role I am searching for. Write the brief: what the job is for, what success looks like in eighteen months, and who else has an opinion on it.'},
-   {t:'After: one page on your own job',d:'The page the session produces',n:10,p:'Give me the one page this module produces, filled with my own live search rather than an example.'},
-   {t:'Apply it in a live search',d:'This week, not later',n:8,p:'Where in my live search this week do I use the brief, and what do I say to the hiring manager to test it?'}]},
-  {t:'The market',d:'Five sessions on the map',ms:[
-   {t:'Map the market you can defend',d:'Named firms, level, why',n:10,p:'Map the market for this role: the firms, the level, the people, and what I would say if the CHRO asked why this map is right.'},
-   {t:'Test the map against reality',d:'Three calls that disprove it',n:8,p:'Which three conversations would tell me the map is wrong, and what do I ask in each?'}]},
-  {t:'The price',d:'Five sessions on the band',ms:[
-   {t:'Set the band you will defend',d:'Not the band you hope for',n:10,p:'Build the compensation band for this role with the evidence behind it, and the version I use when a candidate asks for more than the band.'},
-   {t:'The counter-offer conversation',d:'The one that always comes',n:8,p:'The candidate gets a counter-offer from their current employer. Walk me through the conversation, in order, without overselling.'}]},
-  {t:'The committee',d:'Five sessions on the vetoes',ms:[
-   {t:'Map the vetoes',d:'Who can stop this hire',n:10,p:'Who can stop this hire, what each of them needs to see, and in what order do I take them through it?'},
-   {t:'HQ and the local shortlist',d:'The trust problem, named',n:10,p:'Headquarters does not trust the local shortlist. What is the actual objection, and what do I send so the next conversation is different?'}]},
-  {t:'The yes',d:'Five sessions on the close',ms:[
-   {t:'The close, rehearsed',d:'What you say, in order',n:10,p:'Rehearse the close with me: the sequence, the words, the pause, and what I do if they say they need a week.'},
-   {t:'Proof it worked',d:'Four measures, not a feeling',n:8,p:'Which four measures prove this search worked — time to offer, acceptance first attempt, retention at eighteen months, and what else?'},
-   {t:'The quarterly review',d:'The partnership, kept alive',n:8,p:'Write the agenda for the quarterly review with the talent function, built on results rather than activity.'}]}
- ]},
- {id:'council',mem:true,fee:'Six evenings a year · one place per company',sh:'six evenings',t:'The Council',d:'For the person who runs China, and answers to a centre that has not caught up',units:[
-  {t:'Before the evening',d:'A paper, and one decision',ms:[
-   {t:'Bring the decision, not the topic',d:'One sentence, one owner',n:8,p:'The next Council evening wants one decision from me, not a topic. Help me find it and write it in one sentence.'},
-   {t:'Read the paper',d:'Then disagree with it',n:10,p:'Read the paper for the next evening and tell me where it is wrong for my company, and what I would say out loud.'}]},
-  {t:'The evening',d:'Twelve leaders, one decision each',ms:[
-   {t:'Say the unsayable',d:'What you would not say inside',n:10,p:'What is the thing I would say at the Council but never inside my own company, and what makes it unsayable there?'},
-   {t:'The same problem, elsewhere',d:'A car firm, a bank, a chemical group',n:6,p:'Show me the same structural problem in three other companies, so I can see that mine is not personal.'}]},
+/* ---- The Next Step ---- */
+ {id:'ns-worth',prod:'nextstep',t:'What your work is worth',d:'Start with the question you have been avoiding',units:[
+  {t:'The six questions',d:'One of them is yours',ms:[
+   M('Answer the six','The one that actually hurts',10,'Of the six questions this work is built on — what my work is worth outside my company, whether anyone here will hire me at my level, whether to leave or make a case to stay — which is actually mine right now, and why that one?'),
+   M('The scope you would be hired into','In this market, at your level',10,'What role would I actually be hired into in this market at my level, in scope and in title, and what evidence do I have for it?'),
+   M('The band, with its evidence','A number you could say out loud',10,'Give me the band this market pays for that scope, with the evidence behind it, and the version I could say out loud to a search firm.')]},
+  {t:'The honest position',d:'What travels, and what does not',ms:[
+   M('The thing that travels','What survives the border',8,'Which parts of what I have done travel across the border into a China role, and which parts only worked because of the company I was inside?'),
+   M('The thing that does not','Built on an institution, not on you',8,'What in my record is really the institution speaking, and what would a hiring committee here say about that?')]}]},
+ {id:'ns-position',prod:'nextstep',t:'The positioning sprint',d:'Same career, read the way this market reads it',units:[
+  {t:'One page',d:'No adjectives',ms:[
+   M('Write your positioning','What you do, for whom, with evidence',12,'Write my positioning for this market in one page: what I do, for whom, with evidence, and without a single adjective about myself.'),
+   M('The CV in Chinese terms','Same career, different reading',10,'Rewrite the top third of my CV so a China hiring committee reads the same career I lived, and tell me what you removed and why.'),
+   M('Three lines for a search firm','Short enough to be forwarded',8,'Write three lines about me a search consultant could forward internally without editing.')]},
+  {t:'The proof',d:'Two artefacts, not a claim',ms:[
+   M('Two artefacts','What settles the question',8,'What two pieces of proof would settle whether I can do this at this level here, and how do I get them inside a month?'),
+   M('The first ten minutes','What you show, not say',8,'In the first ten minutes of a conversation, what do I show rather than claim, and in what order?')]}]},
+ {id:'ns-market',prod:'nextstep',t:'The market map',d:'Twenty firms, named, and the first ten messages',units:[
+  {t:'The map',d:'Names, not categories',ms:[
+   M('Map the twenty firms','Grouped by why they would',12,'Map twenty firms in this market that would plausibly hire me at this level, grouped by why they would, and name them.'),
+   M('The ones that will not','And why not, honestly',8,'Which firms on that list will not hire me, and what does that tell me about the map rather than about me?')]},
+  {t:'The approach',d:'Written to be answered',ms:[
+   M('The first ten messages','Each to a named person',10,'Write the first ten outreach messages, each to a named person, short enough to be answered, and tell me what I am asking for.'),
+   M('The introduction you can ask for','Who can give it',8,'Who could introduce me, what exactly do I ask them for, and in how many words?'),
+   M('The search firm call','The first three minutes',8,'A search firm calls about a role next week. What do I say in the first three minutes so the conversation stays on my terms?')]}]},
+ {id:'ns-close',prod:'nextstep',t:'The interview and the offer',d:'The room, the questions, and the first ninety days',units:[
+  {t:'The room',d:'What it actually turns on',ms:[
+   M('The question it turns on','Prepared, not performed',10,'What is the one question this interview will actually turn on, and what is my honest answer?'),
+   M('What you ask them','Scope, boss, and the real brief',8,'What do I ask them, in order, to test whether the scope is real — the boss, the brief, and who can overrule me?'),
+   M('The counter-offer','The one that always comes',8,'They counter-offer to keep me. Walk me through the conversation in order, without overselling and without burning it.')]},
+  {t:'After the yes',d:'Your own first quarter',ms:[
+   M('Your first ninety days','What you decide in each thirty',10,'Write my first ninety days in the role: what I decide in each thirty, who I meet, and what I do not touch.'),
+   M('The scope you hold','What you refuse politely',8,'Which parts of the scope I should refuse in the first quarter, and how do I say no without sounding like I am not ready?')]}]},
+/* ---- The Pulse ---- */
+ {id:'pl-edition',prod:'pulse',t:'This edition, read into your quarter',d:'One edition a month, one decision at a time',units:[
+  {t:'Read it',d:'Then say what changed',ms:[
+   M('Read the lead exhibit','Five lines, then the consequence',10,'Summarise this month’s lead exhibit in five lines, then tell me what it changes about how I read my own market.'),
+   M('Which exhibit is your decision','Find the one that is yours',6,'Which of this month’s exhibits sits closest to a decision I actually have to make this quarter, and why that one?'),
+   M('The number that moves you','One figure, one consequence',8,'Which single figure in this edition should change a number in my own plan, and what would I change it to?')]},
+  {t:'Write it',d:'Four moves with dates and owners',ms:[
+   M('The China-against-benchmark line','One sentence you can say',8,'Give me the China-against-global-benchmark line for my sector in one sentence I can say in a meeting, with the caveat attached.'),
+   M('Four moves, dates and owners','Written so it can be chased',10,'Turn this edition into four moves for my organisation, each with an owner and a date, and say which one I should not do.'),
+   M('What your headquarters hears','The version that travels',10,'Rewrite this edition’s argument for my headquarters: what they accept, what they push back on, and the one line I lead with.')]},
+  {t:'Keep it',d:'So it accumulates',ms:[
+   M('The one page you file','A month you can point to',8,'Write the one page I file for this month: what I read, what I decided, what I will check next month.'),
+   M('What changed your view','And what did not',6,'What in this edition changed my view, and what did I read and decide to ignore — and is that defensible?')]}]},
+ {id:'pl-benchmark',prod:'pulse',t:'China against the benchmark',d:'Where the market differs, and why it matters to your plan',units:[
+  {t:'The line',d:'Difference, not comparison',ms:[
+   M('Where we differ','And why the difference persists',8,'Where does my market differ from the global benchmark in a way that will not close in two years, and what does that mean for my plan?'),
+   M('The caveat you attach','Honesty that buys credibility',6,'What caveat do I attach to a benchmark number so that it survives a challenge in a board meeting?')]},
+  {t:'Your own numbers',d:'Re-base the plan',ms:[
+   M('The figure in your plan that moves','One number',8,'Which number in my plan should move because of the benchmark, and what does the plan look like after I re-base it?'),
+   M('What you stop forecasting','The vanity line',6,'Which forecast in my plan is really a hope, and what replaces it?')]}]},
+ {id:'pl-topic',prod:'pulse',t:'Custom dashboard · the country head is leaving',d:'The eight blocks, on a decision you actually have',units:[
+  {t:'The eight blocks',d:'Same layout every time',ms:[
+   M('The decision and the market','Blocks one and two',10,'Take my version of this decision and fill the first two blocks: the decision in one sentence, then what the market is actually doing about it.'),
+   M('What leaders say','Quoted, no names',8,'Give me what leaders say privately about this, in their words, with the names removed, and say which quote I should not repeat.'),
+   M('What we hold, dated','And what is older than six months',8,'What do we already hold on this topic, with a last-verified date, and which parts are too old to show?')]},
+  {t:'The moves',d:'Dated and owned',ms:[
+   M('Four moves with dates','Nothing vague',10,'Give me four moves on this decision, each with a date and an owner, and the one I should argue against.'),
+   M('Who owns each','And who will not do it',6,'For each move, who owns it, who will quietly not do it, and how do I find out early?')]},
+  {t:'The paid layer',d:'Where the questions we cannot answer start',ms:[
+   M('The questions we cannot answer','That is the honest list',6,'What does this situation ask that no dashboard can answer, and what would it take to answer it properly?'),
+   M('The request you send','Specific enough to quote',8,'Write the request I send for a custom report: the decision, what I hold, what I need, and the deadline I actually have.')]}]},
+ {id:'pl-digest',prod:'pulse',t:'The monthly digest',d:'One page a month, so it accumulates',units:[
+  {t:'Each month',d:'Kept, not remembered',ms:[
+   M('What you read','Three lines',6,'Three lines on what I read this month, in my own words, so that six months from now I can see what I thought.'),
+   M('What you decided','And on what evidence',8,'What did I decide this month because of what I read, and what evidence would have changed that decision?'),
+   M('What moved','Numbers, not moods',6,'What actually moved this month in my market or my organisation, in numbers, and what did not move that I expected to?')]},
+  {t:'Twice a year',d:'The re-read',ms:[
+   M('The re-read','Six months at once',10,'Read my last six digests and tell me the pattern I cannot see from inside it.'),
+   M('What you would tell a peer','The version without the detail',8,'What would I tell a peer in the same seat, in three sentences, that I have learned from these six months?')]}]},
+/* ---- The Academy ---- */
+ {id:'ac-job',prod:'academy',t:'Module 1 · The job',d:'Five sessions on the brief',units:[
+  {t:'The brief',d:'One live role you own',ms:[
+   M('Before the session: the brief','What the job is for',8,'Take one live role I am searching for and write the brief: what the job is for, what success looks like in eighteen months, and who else has an opinion on it.'),
+   M('After: one page on your own job','The page the session produces',10,'Give me the one page this module produces, filled with my own live search rather than an example.'),
+   M('Apply it this week','In the search, not later',8,'Where in my live search this week do I use the brief, and what do I say to the hiring manager to test it?')]}]},
+ {id:'ac-market',prod:'academy',t:'Module 2 · The market',d:'Five sessions on the map',units:[
+  {t:'The map',d:'Named firms, level, why',ms:[
+   M('Map the market you can defend','And the version HQ accepts',10,'Map the market for this role — firms, level, people — and give me the version I would defend if the CHRO asked why this map is right.'),
+   M('Test the map against reality','Three calls that disprove it',8,'Which three conversations would tell me the map is wrong, and what do I ask in each?')]}]},
+ {id:'ac-price',prod:'academy',t:'Module 3 · The price',d:'Five sessions on the band',units:[
+  {t:'The band',d:'Evidence, then the number',ms:[
+   M('Set the band you will defend','Not the band you hope for',10,'Build the compensation band for this role with the evidence behind it, and the version I use when a candidate asks for more than the band.'),
+   M('The counter-offer conversation','The one that always comes',8,'The candidate gets a counter-offer from their employer. Walk me through that conversation in order, without overselling.')]}]},
+ {id:'ac-committee',prod:'academy',t:'Module 4 · The committee',d:'Five sessions on the vetoes',units:[
+  {t:'The vetoes',d:'Who can stop the hire',ms:[
+   M('Map the vetoes','What each needs to see',10,'Who can stop this hire, what each of them needs to see, and in what order do I take them through it?'),
+   M('HQ and the local shortlist','The trust problem, named',10,'Headquarters does not trust the local shortlist. What is the actual objection, and what do I send so the next conversation is different?')]}]},
+ {id:'ac-yes',prod:'academy',t:'Module 5 · The yes',d:'Five sessions on the close',units:[
+  {t:'The close',d:'Rehearsed, not improvised',ms:[
+   M('The close, rehearsed','The sequence, the words, the pause',10,'Rehearse the close with me: the sequence, the words, the pause, and what I do if they ask for a week.'),
+   M('Proof it worked','Four measures, not a feeling',8,'Which four measures prove this search worked — time to offer, acceptance first attempt, retention at eighteen months, and what else?'),
+   M('The quarterly review','Results, not activity',8,'Write the agenda for the quarterly review with the talent function, built on results rather than activity.')]}]},
+/* ---- The Council ---- */
+ {id:'co-evening',prod:'council',t:'The next evening',d:'A paper before it, one decision after it',units:[
+  {t:'Before',d:'Bring the decision, not the topic',ms:[
+   M('Say the decision in one sentence','One owner, one date',8,'The next Council evening wants one decision from me, not a topic. Help me find it and write it in one sentence.'),
+   M('Read the paper, then disagree','Where it is wrong for you',10,'Read the paper for the next evening and tell me where it is wrong for my company, and what I would say out loud.')]},
   {t:'After',d:'What changed, in writing',ms:[
-   {t:'What you changed',d:'One move, dated',n:8,p:'What one move do I take inside my company because of the evening, by when, and how will I know it worked?'},
-   {t:'What you take to the centre',d:'The authority argument',n:8,p:'Write the argument I take to my headquarters about where authority should sit in China, in language they accept.'},
-   {t:'The next paper',d:'Your case, as a case',n:8,p:'Turn my own case into a paper short enough to read before an evening, with the names and numbers removed.'}]}
- ]}
+   M('What you changed','One move, dated',8,'What one move do I take inside my company because of the evening, by when, and how will I know it worked?'),
+   M('What you take to the centre','The version they accept',8,'Write the argument I take to my headquarters about where authority should sit in China, in language they accept.'),
+   M('The thing you would not say inside','And why not',8,'What is the thing I would say at the Council but never inside my own company, and what makes it unsayable there?')]}]},
+ {id:'co-authority',prod:'council',t:'Where authority sits',d:'The argument you make to your headquarters',units:[
+  {t:'Diagnose',d:'Where the fork actually is',ms:[
+   M('Where the fork is','A name, not a feeling',10,'Where in my organisation does a decision actually fork between here and headquarters, and who decides at the fork?'),
+   M('What it costs','In time and in people',8,'What does that fork cost us a year, in decision time and in the people who leave because of it?')]},
+  {t:'Argue',d:'In their language',ms:[
+   M('The authority argument','Written for the centre',10,'Write the case for moving decision rights on this one thing, in the language my headquarters already uses, with the risk they will ask about answered.'),
+   M('The one line you lead with','Short enough to repeat',6,'What is the one line I lead with when I raise this, short enough that my boss can repeat it upward?')]}]},
+ {id:'co-case',prod:'council',t:'Your case, as a case',d:'The paper only you could write',units:[
+  {t:'Write it',d:'Names and numbers removed',ms:[
+   M('The case with the names removed','So it can be read by peers',10,'Turn my own situation into a paper short enough to read before an evening, with the names and numbers removed.'),
+   M('The decision it asks for','One, not several',6,'What single decision does my paper ask twelve other leaders to react to, and is that the useful question?')]},
+  {t:'Use it',d:'What you do with the answer',ms:[
+   M('Who reads it first','Inside your company',8,'Who inside my company should read this paper before anyone outside does, and what do I want from them?'),
+   M('What you do with the answer','The next move',8,'Having heard the Council, what is the next move, and what would make me drop the whole line?')]}]}
 ];
 function allProgs(){ return CARNETS.concat(PROGS); }
-function isMember(p){ if(!p.mem) return true; return !!(NXM.member&&NXM.member[p.id]); }
-function joinProg(id){ NXM.member=NXM.member||{}; NXM.member[id]=true; nxSave(); var p=volPath(); toast('On the programme · '+(p?p.t:'started')); renderProgramme(); renderProgress(); }
+function prodOf(p){ return p.prod||'carnet'; }
+function prodMeta(p){ return PRODMETA[prodOf(p)]||PRODMETA.carnet; }
+function isMemberProg(p){ return prodOf(p)!=='carnet'; }
+function isMember(p){ if(!isMemberProg(p)) return true; return !!(NXM.member&&NXM.member[prodOf(p)]); }
+function joinProg(id){ var p=progById(id); if(!p) return; NXM.member=NXM.member||{}; NXM.member[prodOf(p)]=true; nxSave(); toast('On '+prodMeta(p).t+' · programmes open'); renderProgramme(); renderProgress(); }
 window.joinProg=joinProg;
-function askAbout(id){ var p=null; for(var i=0;i<PROGS.length;i++) if(PROGS[i].id===id) p=PROGS[i]; if(!p) return; closeDrawer(); ask('I am looking at '+p.t+'. What does it cost, who is it for, and does it fit what I am trying to do right now?'); }
+function askAbout(id){ var p=progById(id); if(!p) return; closeDrawer(); ask('I am looking at '+p.t+', part of '+prodMeta(p).t+'. What does it involve, who is it for, and does it fit what I am trying to do right now?'); }
 window.askAbout=askAbout;
-var __ALL=null;
-function volPath(){ var A=allProgs(); for(var i=0;i<A.length;i++) if(A[i].id===NXM.path) return A[i]; return null; }
-function volKey(u,i){ return NXM.path+':'+u+':'+i; }
+function progById(id){ var A=allProgs(); for(var i=0;i<A.length;i++) if(A[i].id===id) return A[i]; return null; }
+function nxMigrate(){
+  if(!Array.isArray(NXM.active)) NXM.active = (NXM.path?[NXM.path]:[]);
+  NXM.member = NXM.member||{};
+  NXM.vol = NXM.vol||[];
+}
+function isActive(id){ nxMigrate(); return NXM.active.indexOf(id)>=0; }
+function addActive(id){ nxMigrate(); if(!isActive(id)){ NXM.active.push(id); } NXM.open=id; nxSave(); renderProgramme(); renderProgress(); }
+window.addActive=addActive;
+function dropActive(id){ nxMigrate(); NXM.active=NXM.active.filter(function(x){return x!==id;}); nxSave(); renderProgramme(); renderProgress(); toast('Removed from your work · records kept'); }
+window.dropActive=dropActive;
+function openProg(){ nxMigrate(); return NXM.open?progById(NXM.open):null; }
+function openProgramme(id){ NXM.open=id; nxSave(); renderProgramme(); }
+window.openProgramme=openProgramme;
+function backToCatalogue(){ NXM.open=null; nxSave(); renderProgramme(); }
+window.backToCatalogue=backToCatalogue;
+function volKey(u,i){ var p=openProg(); return (p?p.id:'x')+':'+u+':'+i; }
 function volHas(k){ NXM.vol=NXM.vol||[]; return NXM.vol.indexOf(k)>=0; }
-function volDone(){ NXM.vol=NXM.vol||[]; var c=volPath(); if(!c) return 0; var n=0; for(var u=0;u<c.units.length;u++) for(var i=0;i<c.units[u].ms.length;i++) if(volHas(c.id+':'+u+':'+i)) n++; return n; }
-function volTotal(){ var c=volPath(); if(!c) return 0; var n=0; for(var u=0;u<c.units.length;u++) n+=c.units[u].ms.length; return n; }
+function progCount(p){ var d=0,n=0; for(var u=0;u<p.units.length;u++) for(var i=0;i<p.units[u].ms.length;i++){ n++; if((NXM.vol||[]).indexOf(p.id+':'+u+':'+i)>=0) d++; } return [d,n]; }
+function volDone(p){ p=p||openProg(); return p?progCount(p)[0]:0; }
+function volTotal(p){ p=p||openProg(); return p?progCount(p)[1]:0; }
 function volOpen(u,i){ for(var j=0;j<i;j++){ if(!volHas(volKey(u,j))) return false; } return true; }
 function volStreak(){ var n=0,d=new Date(); for(var i=0;i<400;i++){ var k=d.toISOString().slice(0,10); if(NXM.days&&NXM.days[k]){ n++; d.setDate(d.getDate()-1);} else break; } return n; }
 var __volPending=null;
-function setPath(id){ NXM.path=id; nxSave(); renderProgramme(); renderProgress(); }
-window.setPath=setPath;
 function startVol(u,i){
-  var c=volPath(); if(!c) return;
-  if(c.mem && u>0 && !isMember(c)) return;
+  var c=openProg(); if(!c) return;
+  if(isMemberProg(c) && u>0 && !isMember(c)) return;
+  if(isMemberProg(c) && !isActive(c.id)) addActive(c.id);
   var m=c.units[u].ms[i];
   __volPending=c.id+':'+u+':'+i;
   closeDrawer(); ask(m.p);
@@ -1320,59 +1426,74 @@ function volComplete(){
   if(!__volPending) return;
   var k=__volPending; __volPending=null;
   NXM.vol=NXM.vol||[];
-  if(NXM.vol.indexOf(k)<0){ NXM.vol.push(k); nxSave(); toast('Milestone kept · '+volDone()+' of '+volTotal()); }
+  if(NXM.vol.indexOf(k)<0){
+    NXM.vol.push(k); nxSave();
+    var p=progById(k.split(':')[0]);
+    toast('Kept · '+(p?p.t+' ':'')+progCount(p)[0]+' of '+progCount(p)[1]);
+  }
   renderProgramme(); renderProgress();
 }
-function nextVolTitle(){
-  var c=volPath(); if(!c) return '';
-  for(var u=0;u<c.units.length;u++) for(var i=0;i<c.units[u].ms.length;i++){
-    if(volOpen(u,i)&&!volHas(c.id+':'+u+':'+i)) return c.units[u].ms[i].t.toLowerCase();
+function nextVolTitle(p){
+  p=p||openProg(); if(!p) return '';
+  for(var u=0;u<p.units.length;u++) for(var i=0;i<p.units[u].ms.length;i++){
+    if(volOpen(u,i)&&!volHas(p.id+':'+u+':'+i)) return p.units[u].ms[i].t.toLowerCase();
   }
   return 'the review';
 }
-function progCounts(x){ var n=0,d=0; for(var u=0;u<x.units.length;u++) for(var i=0;i<x.units[u].ms.length;i++){ n++; if((NXM.vol||[]).indexOf(x.id+':'+u+':'+i)>=0) d++; } return [d,n]; }
-function progRows(list){
-  var html='';
-  for(var i=0;i<list.length;i++){
-    var x=list[i], c=progCounts(x), inIt=isMember(x);
-    html+='<button class="cpath'+(inIt&&x.mem?' on':'')+'" onclick="setPath(\\''+x.id+'\\')"><div class="ct">'+x.t+(x.mem?(inIt?' <span class="mtag">member</span>':' <span class="mtag off">membership</span>'):'')+'</div>';
-    html+='<div class="cd">'+x.d+'</div>';
-    html+='<div class="cm">'+x.units.length+' units · '+c[1]+' milestones'+(c[0]?(' · '+c[0]+' kept'):'')+(x.fee?(' · '+x.fee):'')+'</div></button>';
-  }
-  return html;
+function barHtml(d,n){ var pc=n?Math.round(d/n*100):0; return '<div class="mbar"><i style="width:'+pc+'%"></i></div>'; }
+function progRow(x){
+  var c=progCount(x), inIt=isMember(x), act=isActive(x.id);
+  return '<button class="cpath'+(act?' run':'')+'" onclick="openProgramme(\\''+x.id+'\\')"><div class="ct">'+x.t
+   +(act?' <span class="mtag run">running</span>':(isMemberProg(x)&&!inIt?' <span class="mtag off">'+(PRODMETA[prodOf(x)].t.replace('The ','')).toLowerCase()+'</span>':''))
+   +'</div><div class="cd">'+x.d+'</div>'
+   +(c[0]?barHtml(c[0],c[1]):'')
+   +'<div class="cm">'+x.units.length+' units · '+c[1]+' milestones'+(c[0]?(' · '+c[0]+' kept'):'')+'</div></button>';
 }
 function renderProgramme(){
   var box=document.getElementById('p-programme'); if(!box) return;
-  var c=volPath(), html='';
-  if(!c){
-    html+='<div class="note" style="margin:0 0 10px">Two ways in. The carnet is the field notes you choose for yourself. The four below come with a programme you are already part of.</div>';
-    html+='<div class="pgroup">Carnet de vol · choose your path</div>'+progRows(CARNETS);
-    html+='<div class="pgroup">The practice · included with a programme</div>'+progRows(PROGS);
+  nxMigrate();
+  var html='';
+  if(!NXM.open){
+    var act=NXM.active.map(progById).filter(Boolean);
+    if(act.length){
+      html+='<div class="pgroup">In progress · '+act.length+'</div>';
+      for(var i=0;i<act.length;i++){
+        var x=act[i], c=progCount(x);
+        html+='<button class="cpath run" onclick="openProgramme(\\''+x.id+'\\')"><div class="ct">'+x.t+'<span class="mtag run">'+c[0]+' / '+c[1]+'</span></div><div class="cd">'+prodMeta(x).t+' · '+x.d+'</div>'+barHtml(c[0],c[1])+'</button>';
+      }
+    } else {
+      html+='<div class="note" style="margin:0 0 4px">Nothing running yet. Pick one, or pick four — you can carry several at once, and each keeps its own record.</div>';
+    }
+    var order=['carnet','nextstep','pulse','academy','council'];
+    for(var o=0;o<order.length;o++){
+      var pid=order[o], list=allProgs().filter(function(q){return prodOf(q)===pid;});
+      var m=PRODMETA[pid];
+      html+='<div class="pgroup">'+m.t+' · '+list.length+' programme'+(list.length>1?'s':'')+'<span class="pgn">'+m.d+'</span></div>';
+      for(var j=0;j<list.length;j++) html+=progRow(list[j]);
+    }
     box.innerHTML=html; return;
   }
-  var cc=progCounts(c), done=cc[0], tot=cc[1], st=volStreak(), inIt=isMember(c);
-  html+='<div class="carneth"><div class="cn">'+done+'<span>of '+tot+'</span></div><div class="cs"><b>'+(st>1?st+'-day streak':'Started')+'</b><span>'+(done?('next: '+nextVolTitle()):(c.mem?(inIt?'logged from your own work':'unit one is open to anyone'):'the first milestone is six minutes'))+'</span></div></div>';
-  html+='<div class="ptitle">'+c.t+'<button class="chg" onclick="setPath(null)">change</button></div>';
-  if(c.mem && !inIt){
-    html+='<div class="card apply"><div class="ch"><h3>Comes with the programme</h3><span class="sp">'+(c.sh||'membership')+'</span></div>';
-    html+='<div class="note">'+(c.fee?c.fee+'. ':'')+'Unit one is open to anyone. Units two and three, and the milestones in them, belong to people on '+c.t+'. If you already are, say so and your records start here.</div>';
-    html+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pillbtn" onclick="joinProg(\\''+c.id+'\\')">I am on '+c.t+'</button><button class="ghost" onclick="askAbout(\\''+c.id+'\\')">Ask about joining</button></div></div>';
-  } else if(c.mem){
-    html+='<div class="card apply"><div class="ch"><h3>On the programme</h3><span class="sp">'+(c.sh||'member')+'</span></div><div class="note">Each milestone is written to be done with the work you already have in front of you. Tap one and it opens in the chat.</div></div>';
-  } else if(NXM.tier!=='program'){
-    html+='<div class="card apply"><div class="ch"><h3>Apply for the programme</h3><span class="sp">90 days</span></div>';
-    html+='<div class="note">'+tot+' milestones across '+c.units.length+' units, one review at the end. The carnet is where the reading turns into something you did.</div>';
-    html+='<button class="pillbtn" style="margin-top:12px" onclick="applyProgramme()">Apply for the ninety days</button></div>';
+  var c=openProg(); if(!c){ NXM.open=null; return renderProgramme(); }
+  var cc=progCount(c), done=cc[0], tot=cc[1], st=volStreak(), inIt=isMember(c), act2=isActive(c.id), pm=prodMeta(c);
+  html+='<button class="backlink" onclick="backToCatalogue()">← All programmes</button>';
+  html+='<div class="carneth"><div class="cn">'+done+'<span>of '+tot+'</span></div><div class="cs"><b>'+(st>1?st+'-day streak':(act2?'Running':'Not started'))+'</b><span>'+(done?('next: '+nextVolTitle(c)):'the first milestone is six minutes')+'</span></div></div>';
+  html+='<div class="ptitle">'+c.t+'<button class="chg" onclick="backToCatalogue()">change</button></div>';
+  html+='<div class="note" style="margin:-6px 0 12px">'+pm.t+' · '+c.d+'</div>';
+  if(isMemberProg(c) && !inIt){
+    html+='<div class="card apply"><div class="ch"><h3>Comes with '+pm.t+'</h3><span class="sp">unit one open</span></div>';
+    html+='<div class="note">Unit one is open to anyone. The later units belong to people on '+pm.t+'. If you are already on it, say so once and every programme under it opens.</div>';
+    html+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pillbtn" onclick="joinProg(\\''+c.id+'\\')">I am on '+pm.t+'</button><button class="ghost" onclick="askAbout(\\''+c.id+'\\')">Ask about it</button></div></div>';
+  } else if(!act2){
+    html+='<div class="card apply"><div class="ch"><h3>Not in your work yet</h3><span class="sp">'+tot+' milestones</span></div><div class="note">Add it and it joins whatever else you are running. Nothing else stops, and the record is kept either way.</div><button class="pillbtn" style="margin-top:12px" onclick="addActive(\\''+c.id+'\\')">Add to my work</button></div>';
   } else {
-    var wk=Math.max(1,Math.ceil((new Date()-new Date(NXM.program.started))/604800000));
-    html+='<div class="card apply"><div class="ch"><h3>On the programme</h3><span class="sp">week '+wk+' of 13</span></div><div class="note">'+(NXM.program.name||c.t)+' · started '+NXM.program.started+'</div></div>';
+    html+='<div class="card apply"><div class="ch"><h3>Running</h3><span class="sp">'+done+' of '+tot+'</span></div>'+barHtml(done,tot)+'<div class="note" style="margin-top:10px">One of '+NXM.active.length+' you are carrying. Tap a milestone and it opens in the chat.</div><button class="ghost" style="margin-top:10px" onclick="dropActive(\\''+c.id+'\\')">Remove from my work</button></div>';
   }
   for(var u3=0;u3<c.units.length;u3++){
     var unit=c.units[u3], uc=0;
     for(var q2=0;q2<unit.ms.length;q2++) if(volHas(c.id+':'+u3+':'+q2)) uc++;
-    if(c.mem && u3>0 && !inIt){
-      html+='<div class="card unit lock"><div class="uh"><span class="n">'+(u3+1)+'</span><span class="t">'+unit.t+'</span><span class="x">'+(isMember(c)?'':'members')+'</span></div>';
-      html+='<div class="note" style="padding:2px 2px 10px">'+unit.ms.length+' milestones. Opens when you are on '+c.t+'.</div></div>';
+    if(isMemberProg(c) && u3>0 && !inIt){
+      html+='<div class="card unit lock"><div class="uh"><span class="n">'+(u3+1)+'</span><span class="t">'+unit.t+'</span><span class="x">members</span></div>';
+      html+='<div class="note" style="padding:2px 2px 10px">'+unit.ms.length+' milestones. Opens when you are on '+pm.t+'.</div></div>';
       continue;
     }
     html+='<div class="card unit"><div class="uh"><span class="n">'+(u3+1)+'</span><span class="t">'+unit.t+'</span><span class="x">'+uc+' / '+unit.ms.length+'</span></div>';
@@ -1388,7 +1509,8 @@ function renderProgramme(){
   }
   box.innerHTML=html;
 }
-function applyProgramme(){ unlockProgramme(); var q=volPath(); if(q&&!q.mem) NXM.program.name=q.t; nxSave(); renderProgramme(); renderProgress(); }
+window.renderProgramme=renderProgramme;
+function applyProgramme(){ if(!openProg()) return; unlockProgramme(); var q=openProg(); if(q) NXM.program.name=q.t; nxSave(); renderProgramme(); renderProgress(); }
 window.applyProgramme=applyProgramme;
 window.renderProgramme=renderProgramme;
 
@@ -2003,7 +2125,7 @@ function buildChatSystem(mode, hits, ground, turns, memory, directive) {
   if (memory) sys += '\n\nCONTINUITY — carried over from earlier sessions with this person: ' + String(memory).slice(0, 900) + '. Treat it as known. Do not ask for it again, and do not repeat advice you have already given in it.';
   if (directive) sys += '\n\nTHIS TURN — they asked for a specific piece of work: ' + String(directive).slice(0, 500);
   sys += '\n\nPropose, do not present a menu. When the conversation reaches a point where one specific piece of work would move it (a plan, a room to prepare for, a note in the library, an influence question, a capability plan, a coach, an assessment), name that one thing in a single sentence at the end, and say why now. Never list several options and ask them to choose.';
-  sys += '\n\nWHAT THEY MAY BE PART OF — the practice has four paid programmes, and Nexus is the same advisor inside all of them. Describe them only when asked, in one line each, with no selling: The Next Step, a morning in Shanghai plus five AI packs, for an executive working out what their work is worth outside their own company; The Pulse, a monthly market edition plus custom topic dashboards, for a leader with one decision this quarter; The Academy, twenty-five live sessions in five modules for a CHRO, HRBP or in-house recruiter; The Council, six evenings a year, a paper before each, one decision each, for the person who runs China. People also keep a Carnet de vol, field notes they choose themselves, five paths with ninety days of milestones. Never invent a price, a date or a benefit that is not in this line.';
+  sys += '\n\nWHAT THEY MAY BE PART OF — the practice has four paid programmes, and Nexus is the same advisor inside all of them. Describe them only when asked, in one line each, with no selling: The Next Step, a morning in Shanghai plus five AI packs, for an executive working out what their work is worth outside their own company; The Pulse, a monthly market edition plus custom topic dashboards, for a leader with one decision this quarter; The Academy, twenty-five live sessions in five modules for a CHRO, HRBP or in-house recruiter; The Council, six evenings a year, a paper before each, one decision each, for the person who runs China. Each product holds several programmes, not one, and a person can carry several at once, each with its own milestones and its own record: the Next Step has four (what your work is worth, the positioning sprint, the market map, the interview and the offer); the Pulse has four (this edition read into the quarter, the benchmark, a custom dashboard on a real decision, the monthly digest); the Academy has five, one per module; the Council has three. On top of that everyone keeps a Carnet de vol, five paths of field notes they choose for themselves. If someone asks what to do next, propose one programme and one milestone, never a menu. Never invent a price, a date or a benefit that is not in this line.';
   sys += '\n\nEvery answer names its source in one line: the person\'s file, a session, or a written LYC note. Never invent numbers, names or outcomes.';
   if (!hits.length) return sys;
   sys += '\n\n' + (ground ? 'LIBRARY — the only material you may use:\n' : 'REFERENCE — material from the LYC corpus that bears on this:\n');
