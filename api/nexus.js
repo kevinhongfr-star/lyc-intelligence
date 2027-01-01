@@ -610,6 +610,20 @@ input:focus,select:focus,.opt.on{border-color:var(--ink)}
 .vn.now:hover .mk{border-color:var(--ink)}
 .vn.now:hover .tx b{text-decoration:underline;text-underline-offset:2px}
 
+
+/* ---------- choosing a carnet ---------- */
+.cpath{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line2);
+  border-radius:20px;padding:15px 16px;margin:0 0 9px;cursor:pointer;transition:border-color .16s,box-shadow .16s}
+.cpath:hover{border-color:var(--ink);box-shadow:0 10px 28px rgba(15,17,21,.07)}
+.cpath .ct{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:-.012em;color:var(--ink)}
+.cpath .cd{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.cpath .cm{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:9px}
+.ptitle{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.012em;margin:0 0 12px;
+  display:flex;align-items:baseline;gap:10px}
+.ptitle .chg{margin-left:auto;background:none;border:0;font:inherit;font-size:10.5px;color:var(--muted);
+  cursor:pointer;letter-spacing:.06em;text-transform:uppercase}
+.ptitle .chg:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -1016,7 +1030,7 @@ var LADDER=[
  {id:'room',t:'One room prepped',d:'board, interview, first ninety days'},
  {id:'review',t:'90-day review',d:'where you said you would be'}
 ];
-var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null,vol:[]};
+var NXM={thread:[],c:{turns:0,decision:0,plan:0,library:0,room:0},days:{},tier:'free',program:null,dir:null,vol:[],path:null};
 function nxLoad(){try{var r=localStorage.getItem('nx_mem');if(r){var o=JSON.parse(r);if(o&&o.c){NXM=o;}}}catch(e){}}
 function nxSave(){try{localStorage.setItem('nx_mem',JSON.stringify(NXM));}catch(e){}}
 function dayKey(){var d=new Date();return d.toISOString().slice(0,10);}
@@ -1112,7 +1126,8 @@ function renderProgress(){
   html+='<div class="lvlname">Level '+lvl+'</div><div class="lvlnote">'+(nxt?nxt.t:'complete')+'</div>';
   html+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
   html+='<div class="note" style="margin-top:10px">'+n+' of '+LADDER.length+' steps'+(nxt?(' · next: '+nxt.t.toLowerCase()):'')+'</div></div>';
-  html+='<div class="card"><div class="ch"><h3>Carnet de vol</h3><span class="sp">'+volDone()+' of '+volTotal()+' milestones</span></div><div class="note">Field notes, one lesson at a time.</div><button class="pillbtn" style="margin-top:10px" onclick="openDrawer(\\'programme\\')">Open the carnet</button></div>';
+  var __c=volPath();
+  html+='<div class="card"><div class="ch"><h3>Carnet de vol</h3><span class="sp">'+(__c?(volDone()+' of '+volTotal()+' milestones'):'five paths')+'</span></div><div class="note">'+(__c?__c.t+' — '+__c.d:'Pick the one that matches the work in front of you.')+'</div><button class="pillbtn" style="margin-top:10px" onclick="openDrawer(\\'programme\\')">'+(__c?'Open the carnet':'Choose a carnet')+'</button></div>';
   html+='<div class="card"><div class="ch"><h3>The ladder</h3><span class="sp">moves as you work</span></div><div class="ladder">';
   var firstOpen=true;
   for(var i=0;i<LADDER.length;i++){
@@ -1126,46 +1141,97 @@ function renderProgress(){
   box.innerHTML=html;
 }
 
-/* ---------- Carnet de vol: field notes as a path with milestones ---------- */
-var VOL=[
- {id:'speed',t:'Speed and decision rights',d:'The China Clock',ms:[
-  {t:'Read the note',d:'What the book says about how fast the centre decides',n:6,p:'In five lines: what does the China Clock book claim about decision speed, and what does a European tempo cost a foreign group operating in China?'},
-  {t:'Find it in your own week',d:'Name one decision that moved slower than it should have',n:8,p:'Find it in my own week: which decision in my organisation is slowed by a circuit I could actually name, and who sits inside that circuit?'},
-  {t:'Write your field note',d:'150 words, in your own words, from what you saw',n:10,p:'Help me write a field note of 150 words on what I saw this week about decision rights — my observation, not a summary of the book.'},
-  {t:'Move one decision',d:'One decision faster in the next thirty days, and how',n:6,p:'Name the one decision I will move faster in the next thirty days, who has to agree, and the first move this week.'}
+/* ---------- Carnet de vol: five paths, each a logbook of field notes ---------- */
+var CARNETS=[
+ {id:'tempo',t:'Speed, and the China clock',d:'For operators running a two-tempo organisation',units:[
+  {t:'The tempo you actually run',d:'Reading the gap between the centre and the market',ms:[
+   {t:'Read the claim',d:'What the book says about how fast the centre decides',n:6,p:'In five lines: what does the China Clock book claim about decision speed, and what does a European tempo cost a foreign group operating in China?'},
+   {t:'Find it in your week',d:'One decision that moved slower than it should have',n:8,p:'Which decision in my own organisation is slowed by a circuit I could actually name, and who sits inside that circuit?'},
+   {t:'Name the circuit',d:'Draw the route a decision really takes',n:10,p:'Draw the route a real decision takes in my organisation, in steps and in people, and tell me where it actually forks.'},
+   {t:'Write your field note',d:'150 words, from what you saw, not what you read',n:10,p:'Help me write a field note of 150 words on what I saw this week about decision rights — my observation, not a summary of the book.'}]},
+  {t:'Where the rhythm breaks',d:'Meetings, absence, and what you keep',ms:[
+   {t:'The meeting that decides nothing',d:'The one you sit in that ratifies, not decides',n:8,p:'Which meeting do I sit in that ratifies rather than decides, and what would have to change for the decision to happen there?'},
+   {t:'Who is absent',d:'The person whose presence would change the room',n:6,p:'Who is not in my room who should be, what do they hold, and what stops them being there?'},
+   {t:'What you will stop',d:'One ritual you end, and what replaces it',n:8,p:'Which ritual should I end, what replaces it in the same week, and who will resist?'},
+   {t:'The read',d:'What the last month tells you about the tempo',n:6,p:'Looking at the last month only: what does the pattern of decisions tell me about the tempo I am actually running, not the one I describe?'}]},
+  {t:'Proof',d:'What you can show a board',ms:[
+   {t:'Instrument it',d:'One number that proves speed or its absence',n:6,p:'What single number would show a board whether we decide fast or slow, and how would I collect it without a project?'},
+   {t:'Move one decision',d:'Faster in thirty days, and how',n:6,p:'Name the one decision I will move faster in the next thirty days, who has to agree, and the first move this week.'},
+   {t:'The quarter read',d:'What changed, in three lines',n:8,p:'In three lines, what changed this quarter about how fast we decide — evidence, not intention.'},
+   {t:'The line for the board',d:'One sentence that survives a CFO',n:6,p:'Give me one sentence about our decision speed that a CFO could not dismiss, and the number behind it.'}]}
  ]},
- {id:'gap',t:'The leadership gap',d:'Succession, and what it hides',ms:[
-  {t:'Read the claim',d:'What the succession paper actually argues',n:6,p:'What does the succession gap paper actually claim, what evidence does it rest on, and what would falsify it?'},
-  {t:'Place yourself on it',d:'Where your organisation sits, honestly',n:8,p:'Where does my organisation actually sit against that gap — and what is the evidence I would accept, not the evidence I would like?'},
-  {t:'Three lines for the board',d:'The version that survives a board conversation',n:10,p:'Write the three lines I would say to my board about this, in language that survives a challenge from a CFO.'},
-  {t:'One move this quarter',d:'The smallest thing that changes the trajectory',n:6,p:'What is the one move this quarter that changes the trajectory, and what would I have to stop doing to make room for it?'}
+ {id:'board',t:'The board seat',d:'Getting it, then being useful in it',units:[
+  {t:'Readiness',d:'What you actually bring a board',ms:[
+   {t:'Audit your currency',d:'What a board would pay for, honestly',n:8,p:'What do I bring that a board would actually pay for, and what is the evidence rather than the claim?'},
+   {t:'The gap',d:'The one thing missing from the case',n:8,p:'What is the one thing missing from my board case — sector depth, P&L scale, governance, or the story — and how would I close it in a year?'},
+   {t:'The story',d:'Three lines a chair would repeat',n:10,p:'Write the three lines about me that a chair would repeat to another chair, without adjectives.'}]},
+  {t:'Getting in',d:'The route, not the application',ms:[
+   {t:'Map the chair',d:'Who actually seats people like you',n:6,p:'For the boards I want, who actually seats people like me, and how does that differ from the published route?'},
+   {t:'The sponsor',d:'The one who would say your name',n:6,p:'Who would say my name in a room I am not in, and what do they need from me first?'},
+   {t:'The approach',d:'The first conversation, and its ask',n:8,p:'Draft the opening of the first conversation with that sponsor — one paragraph, one ask, no CV attached.'}]},
+  {t:'In the room',d:'The first year of being useful',ms:[
+   {t:'The three questions',d:'What the first meeting really tests',n:6,p:'What are the three questions a board will test me on in the first meeting, and what is each one really asking?'},
+   {t:'Your first intervention',d:'The one contribution that earns a second term',n:8,p:'What should my first substantive intervention be, and why that one rather than the one I would naturally make?'},
+   {t:'The paper',d:'One page, no adjectives',n:10,p:'Draft the one-page paper I would bring to my second meeting — a decision, the options, the recommendation, the risk.'}]}
  ]},
- {id:'hq',t:'Influence at headquarters',d:'Where the centre actually decides',ms:[
-  {t:'Map the centre',d:'Who decides what, where you are not in the room',n:8,p:'Map it: for the decisions that affect my P&L, who actually decides, who influences, and where am I not in the room?'},
-  {t:'Name the missing sponsor',d:'The one relationship that would change the read',n:6,p:'Who is the sponsor I do not yet have at the centre, what do they need from me before they would back me, and how would they find out?'},
-  {t:'Draft the two paragraphs',d:'The case you would send them, short',n:10,p:'Draft the two paragraphs I would send that sponsor — specific, no adjectives, one ask.'},
-  {t:'Make the ask',d:'What you ask for, of whom, by when',n:5,p:'What exactly do I ask for, of whom, by when — and what do I offer in return?'}
+ {id:'hq',t:'Influence at headquarters',d:'Where the centre decides without you',units:[
+  {t:'Map the centre',d:'Who decides what, and where you are absent',ms:[
+   {t:'Who decides',d:'The decisions that touch your P&L',n:8,p:'For the decisions that affect my P&L, who actually decides, who influences, and where am I not in the room?'},
+   {t:'The informal route',d:'How the centre really makes up its mind',n:8,p:'What is the informal route a proposal takes at the centre before it becomes formal, and who walks it?'},
+   {t:'Your read',d:'What they currently believe about you',n:6,p:'What does the centre currently believe about me, and what is the evidence for that belief?'}]},
+  {t:'The sponsor',d:'One relationship that changes the read',ms:[
+   {t:'Name them',d:'The sponsor you do not yet have',n:6,p:'Who is the sponsor I do not yet have at the centre, what do they need from me before they would back me, and how would they find out?'},
+   {t:'The case',d:'Two paragraphs, one ask',n:10,p:'Draft the two paragraphs I would send that sponsor — specific, no adjectives, one ask.'},
+   {t:'The ask',d:'What you ask for, of whom, by when',n:5,p:'What exactly do I ask for, of whom, by when — and what do I offer in return?'}]},
+  {t:'Standing',d:'Turning one win into a position',ms:[
+   {t:'The one move',d:'The move that shifts how you are read',n:8,p:'What single move would shift how the centre reads me, and why would it work when the obvious one would not?'},
+   {t:'Visibility',d:'Where you are seen, and by whom',n:6,p:'Where am I currently seen at the centre, by whom, and what is the cheapest way to change that in ninety days?'},
+   {t:'The quarter',d:'What you will have by the end of it',n:6,p:'By the end of this quarter, what will be true about my standing that is not true today?'}]}
+ ]},
+ {id:'pipeline',t:'The leadership pipeline',d:'Building people who could replace you',units:[
+  {t:'Diagnosis',d:'What the gap actually is',ms:[
+   {t:'Read the claim',d:'What the succession paper argues, and its limit',n:6,p:'What does the succession gap paper actually claim, what evidence does it rest on, and what would falsify it?'},
+   {t:'Your bench',d:'Who could take your seat, honestly',n:8,p:'Who could take my seat in twelve months, what is missing in each, and which of those gaps is mine to fix?'},
+   {t:'The evidence',d:'What you would accept, not what you hope',n:6,p:'What evidence would I accept that someone is ready, and what evidence have I been accepting instead?'}]},
+  {t:'Build',d:'Exposure, not courses',ms:[
+   {t:'The two roles',d:'The jobs that grow people',n:8,p:'Which two roles in my organisation actually grow people, and who should be in them next year?'},
+   {t:'The exposure',d:'One room each, this quarter',n:6,p:'What exposure would each of my two strongest people need this quarter, and who can give it?'},
+   {t:'The sponsorship',d:'Your name, used deliberately',n:6,p:'Where should I put my name behind someone this quarter, and what is the risk to me if it fails?'}]},
+  {t:'Succession',d:'The conversation you have been avoiding',ms:[
+   {t:'The name',d:'One name, said out loud',n:5,p:'If I had to name my successor today, one name, who is it and what stops me saying it?'},
+   {t:'The risk',d:'What breaks if you go',n:6,p:'What breaks in this organisation if I leave in ninety days, and what should I fix first?'},
+   {t:'The handover',d:'The ninety days that make it real',n:8,p:'Design the ninety days that would make the handover real rather than ceremonial.'}]}
+ ]},
+ {id:'ai',t:'AI and the mandate',d:'Leading the change without being the technologist',units:[
+  {t:'The real question',d:'What is actually being decided',ms:[
+   {t:'What is being decided',d:'The decision under the programme',n:6,p:'Underneath the AI programme, what decision is actually being made about my organisation, and who is making it?'},
+   {t:'Your standing',d:'Why you, or why not you',n:6,p:'Why am I the person to lead this, and what would make that untrue in six months?'},
+   {t:'The fear in the room',d:'What nobody is saying',n:8,p:'What is nobody saying in the room about this change, and what would it cost to say it first?'}]},
+  {t:'The move',d:'One use case that earns the next one',ms:[
+   {t:'The first use case',d:'Small, visible, and real',n:8,p:'Which first use case would be small enough to ship and visible enough to matter, and why that one?'},
+   {t:'The coalition',d:'Three people who make it happen',n:6,p:'Who are the three people without whom this does not happen, and what does each of them get?'},
+   {t:'The failure mode',d:'How this dies',n:6,p:'How does this initiative most likely die, and what would prevent that specifically?'}]},
+  {t:'Leadership',d:'What you stop doing',ms:[
+   {t:'What you stop',d:'The work that no longer needs you',n:6,p:'What work should I stop doing personally because of this change, and who picks it up?'},
+   {t:'The story',d:'How you explain it in one minute',n:8,p:'Give me the one-minute version I would say to the whole company, no jargon, no promise I cannot keep.'},
+   {t:'The ninety days',d:'The sequence, with dates',n:8,p:'Sequence my next ninety days on this: what happens in each thirty, who owns it, and what I personally do.'}]}
  ]}
 ];
-function volDone(){ NXM.vol=NXM.vol||[]; return NXM.vol.length; }
-function volTotal(){ var n=0; for(var i=0;i<VOL.length;i++)n+=VOL[i].ms.length; return n; }
-function volKey(u,i){ return VOL[u].id+':'+i; }
+function volPath(){ for(var i=0;i<CARNETS.length;i++) if(CARNETS[i].id===NXM.path) return CARNETS[i]; return null; }
+function volKey(u,i){ return NXM.path+':'+u+':'+i; }
 function volHas(k){ NXM.vol=NXM.vol||[]; return NXM.vol.indexOf(k)>=0; }
+function volDone(){ NXM.vol=NXM.vol||[]; var c=volPath(); if(!c) return 0; var n=0; for(var u=0;u<c.units.length;u++) for(var i=0;i<c.units[u].ms.length;i++) if(volHas(c.id+':'+u+':'+i)) n++; return n; }
+function volTotal(){ var c=volPath(); if(!c) return 0; var n=0; for(var u=0;u<c.units.length;u++) n+=c.units[u].ms.length; return n; }
 function volOpen(u,i){ for(var j=0;j<i;j++){ if(!volHas(volKey(u,j))) return false; } return true; }
-function volStreak(){
-  var n=0,d=new Date();
-  for(var i=0;i<400;i++){
-    var k=d.toISOString().slice(0,10);
-    if(NXM.days&&NXM.days[k]){ n++; d.setDate(d.getDate()-1); } else break;
-  }
-  return n;
-}
+function volStreak(){ var n=0,d=new Date(); for(var i=0;i<400;i++){ var k=d.toISOString().slice(0,10); if(NXM.days&&NXM.days[k]){ n++; d.setDate(d.getDate()-1);} else break; } return n; }
 var __volPending=null;
+function setPath(id){ NXM.path=id; nxSave(); renderProgramme(); renderProgress(); }
+window.setPath=setPath;
 function startVol(u,i){
-  var m=VOL[u].ms[i], k=volKey(u,i);
-  __volPending=k;
-  closeDrawer();
-  ask(m.p);
+  var c=volPath(); if(!c) return;
+  var m=c.units[u].ms[i];
+  __volPending=c.id+':'+u+':'+i;
+  closeDrawer(); ask(m.p);
 }
 window.startVol=startVol;
 function volComplete(){
@@ -1175,43 +1241,54 @@ function volComplete(){
   if(NXM.vol.indexOf(k)<0){ NXM.vol.push(k); nxSave(); toast('Milestone kept · '+volDone()+' of '+volTotal()); }
   renderProgramme(); renderProgress();
 }
+function nextVolTitle(){
+  var c=volPath(); if(!c) return '';
+  for(var u=0;u<c.units.length;u++) for(var i=0;i<c.units[u].ms.length;i++){
+    if(volOpen(u,i)&&!volHas(c.id+':'+u+':'+i)) return c.units[u].ms[i].t.toLowerCase();
+  }
+  return 'the review';
+}
 function renderProgramme(){
-  var box=document.getElementById('p-programme'); if(!box)return;
+  var box=document.getElementById('p-programme'); if(!box) return;
+  var c=volPath(), html='';
+  if(!c){
+    html+='<div class="note" style="margin:0 0 12px">Five carnets. Pick the one that matches the work in front of you; your notes stay with it if you change your mind.</div>';
+    for(var i=0;i<CARNETS.length;i++){
+      var x=CARNETS[i], n=0; for(var u=0;u<x.units.length;u++) n+=x.units[u].ms.length;
+      var doneIn=0; for(var u2=0;u2<x.units.length;u2++) for(var q=0;q<x.units[u2].ms.length;q++) if((NXM.vol||[]).indexOf(x.id+':'+u2+':'+q)>=0) doneIn++;
+      html+='<button class="cpath" onclick="setPath(\\''+x.id+'\\')"><div class="ct">'+x.t+'</div><div class="cd">'+x.d+'</div>';
+      html+='<div class="cm">'+x.units.length+' units · '+n+' milestones'+(doneIn?(' · '+doneIn+' kept'):' · 90 days')+'</div></button>';
+    }
+    box.innerHTML=html; return;
+  }
   var done=volDone(), tot=volTotal(), st=volStreak();
-  var html='';
   html+='<div class="carneth"><div class="cn">'+done+'<span>of '+tot+'</span></div><div class="cs"><b>'+(st>1?st+'-day streak':'Started')+'</b><span>'+(done?('next: '+nextVolTitle()):'the first milestone is six minutes')+'</span></div></div>';
+  html+='<div class="ptitle">'+c.t+'<button class="chg" onclick="setPath(null)">change</button></div>';
   if(NXM.tier!=='program'){
     html+='<div class="card apply"><div class="ch"><h3>Apply for the programme</h3><span class="sp">90 days</span></div>';
-    html+='<div class="note">Twelve milestones across three units, one review at the end. The carnet is where the reading turns into something you did.</div>';
+    html+='<div class="note">'+tot+' milestones across '+c.units.length+' units, one review at the end. The carnet is where the reading turns into something you did.</div>';
     html+='<button class="pillbtn" style="margin-top:12px" onclick="applyProgramme()">Apply for the ninety days</button></div>';
   } else {
     var wk=Math.max(1,Math.ceil((new Date()-new Date(NXM.program.started))/604800000));
-    html+='<div class="card apply"><div class="ch"><h3>On the programme</h3><span class="sp">week '+wk+' of 13</span></div><div class="note">'+(NXM.program.name||'Advisory')+' · started '+NXM.program.started+'</div></div>';
+    html+='<div class="card apply"><div class="ch"><h3>On the programme</h3><span class="sp">week '+wk+' of 13</span></div><div class="note">'+(NXM.program.name||c.t)+' · started '+NXM.program.started+'</div></div>';
   }
-  for(var u=0;u<VOL.length;u++){
-    var unit=VOL[u], dn=0;
-    for(var q=0;q<unit.ms.length;q++) if(volHas(volKey(u,q))) dn++;
-    html+='<div class="card unit"><div class="uh"><span class="n">'+(u+1)+'</span><span class="t">'+unit.t+'</span><span class="x">'+dn+' / '+unit.ms.length+'</span></div>';
+  for(var u3=0;u3<c.units.length;u3++){
+    var unit=c.units[u3], dn=0;
+    for(var q2=0;q2<unit.ms.length;q2++) if(volHas(c.id+':'+u3+':'+q2)) dn++;
+    html+='<div class="card unit"><div class="uh"><span class="n">'+(u3+1)+'</span><span class="t">'+unit.t+'</span><span class="x">'+dn+' / '+unit.ms.length+'</span></div>';
     for(var i=0;i<unit.ms.length;i++){
-      var m=unit.ms[i], k=volKey(u,i);
-      var state=volHas(k)?'done':(volOpen(u,i)?'now':'lock');
+      var m=unit.ms[i], k=c.id+':'+u3+':'+i, state=volHas(k)?'done':(volOpen(u3,i)?'now':'lock');
       if(state==='lock'){
         html+='<div class="vn lock"><div class="mk">'+(i+1)+'</div><div class="tx"><b>'+m.t+'</b><span>'+m.d+'</span></div><div class="mm">'+m.n+' min</div></div>';
       } else {
-        html+='<button class="vn '+state+'" onclick="startVol('+u+','+i+')"><div class="mk">'+(state==='done'?'✓':(i+1))+'</div><div class="tx"><b>'+m.t+'</b><span>'+m.d+'</span></div><div class="mm">'+(state==='done'?'again':m.n+' min')+'</div></button>';
+        html+='<button class="vn '+state+'" onclick="startVol('+u3+','+i+')"><div class="mk">'+(state==='done'?'✓':(i+1))+'</div><div class="tx"><b>'+m.t+'</b><span>'+m.d+'</span></div><div class="mm">'+(state==='done'?'again':m.n+' min')+'</div></button>';
       }
     }
     html+='</div>';
   }
   box.innerHTML=html;
 }
-function nextVolTitle(){
-  for(var u=0;u<VOL.length;u++) for(var i=0;i<VOL[u].ms.length;i++){
-    if(volOpen(u,i)&&!volHas(volKey(u,i))) return VOL[u].ms[i].t.toLowerCase();
-  }
-  return 'the review';
-}
-function applyProgramme(){ unlockProgramme(); renderProgramme(); }
+function applyProgramme(){ unlockProgramme(); if(NXM.path) NXM.program.name=volPath().t; nxSave(); renderProgramme(); }
 window.applyProgramme=applyProgramme;
 window.renderProgramme=renderProgramme;
 
