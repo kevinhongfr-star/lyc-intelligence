@@ -658,6 +658,92 @@ footer b{color:var(--ink);font-weight:600}
   .seg button{flex:1 1 auto;padding:0 12px;font-size:11.5px;letter-spacing:.10em}
   .lock{gap:2px}
 }
+
+/* ============ collapsible chrome ============ */
+.rtoggle{margin-top:auto;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;background:0;cursor:pointer;
+  font-family:var(--sans);font-size:12.5px;color:var(--mut);border-radius:12px;width:100%}
+.rtoggle:hover{background:rgba(15,17,21,.035);color:var(--ink)}
+.rtoggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;flex:0 0 14px;transition:transform .2s}
+@media(min-width:1000px){
+  .app{transition:grid-template-columns .22s ease}
+  .app.railtight{grid-template-columns:78px minmax(0,1fr)}
+  .app.railtight .rail{padding:20px 10px 18px;align-items:center}
+  .app.railtight .rsub,.app.railtight .privacy,.app.railtight .gword,.app.railtight .rnav a span,.app.railtight .rtoggle span{display:none}
+  .app.railtight .rnav{width:100%}
+  .app.railtight .rnav a{justify-content:center;padding:11px 0;gap:0}
+  .app.railtight .rnav a.on::after{display:none}
+  .app.railtight .brand{justify-content:center}
+  .app.railtight .rtoggle svg{transform:rotate(180deg)}
+  .privacy{margin-top:10px}
+}
+.burger{display:none}
+@media(max-width:999px){
+  .burger{display:flex;order:-1}
+  .rail{display:flex;flex-direction:column;position:fixed;left:0;top:0;height:100vh;width:270px;z-index:70;
+    transform:translateX(-103%);transition:transform .24s cubic-bezier(.4,0,.2,1);border-right:1px solid var(--line);
+    background:var(--paper);padding:18px 14px 20px}
+  body.drawer .rail{transform:none}
+  .rail .brand{gap:9px;padding:2px 6px 0}
+  .rail .gword{font-size:17px;letter-spacing:.22em}
+  .rsub{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:6px 6px 0}
+  .rnav{display:flex;flex-direction:column;gap:2px;margin-top:18px}
+  .rnav a{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:12px;
+    font-family:var(--sans);font-size:13.5px;color:var(--ink2)}
+  .rnav a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;flex:0 0 17px}
+  .rnav a.on{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .rsep{height:1px;background:var(--line);margin:14px 6px}
+  .privacy{margin-top:auto;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+  .privacy .lk{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);margin-bottom:10px}
+  .privacy .lk svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:1.6}
+  .privacy b{font-family:var(--sans);font-size:11px;letter-spacing:.11em;text-transform:uppercase;display:block}
+  .privacy p{font-family:var(--sans);font-size:11px;line-height:1.45;color:var(--mut);margin-top:6px}
+  .rtoggle{display:none}
+}
+.scrim{position:fixed;inset:0;background:rgba(15,17,21,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:65;display:none}
+@media(max-width:999px){.scrim{display:block}body.drawer .scrim{opacity:1;pointer-events:auto}}
+
+/* right panel: open / close */
+.panelbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-family:var(--sans);font-size:12px;color:var(--ink2);cursor:pointer;flex:0 0 auto}
+.panelbtn:hover{border-color:rgba(15,17,21,.3);color:var(--ink)}
+.panelbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.panelbtn[aria-pressed="false"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:999px){.panelbtn{display:none}}
+.side .sidex{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.side .sidex svg{width:13px;height:13px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+.side .sidex:hover{border-color:rgba(15,17,21,.35)}
+@media(min-width:1000px){
+  #v-advisors.side-off .pane{grid-template-columns:minmax(0,1fr)}
+  #v-advisors.side-off .side{display:none}
+}
+/* ============ phone simplification ============ */
+.dclose{display:none}
+@media(max-width:999px){
+  .rail{box-shadow:0 18px 60px rgba(15,17,21,.16)}
+  .dclose{display:flex;position:absolute;top:14px;right:12px;width:30px;height:30px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+  .dclose svg{width:13px;height:13px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+}
+@media(max-width:679px){
+  .nav .in{height:66px}
+  .nav a{font-size:10px;letter-spacing:0;gap:5px;padding-bottom:6px}
+  .nav svg{width:21px;height:21px}
+  #v-advisors h1{font-size:33px;line-height:1.05}
+  #v-advisors .lede,#v-advisors p.lede{font-size:15.5px;line-height:1.5}
+  #v-advisors .seg{gap:6px;margin:16px 0 6px}
+  #v-advisors .seg button{flex:1 1 0;min-width:0;height:42px;font-size:11.5px;letter-spacing:.02em;padding:0 6px;white-space:nowrap}
+  #v-advisors .lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #list .ac{position:relative;padding:15px 15px 14px 13px;gap:12px}
+  #list .ac .ph{width:46px;height:46px;flex:0 0 46px}
+  #list .ac .open{display:none}
+  #list .ac .ft{justify-content:flex-start}
+  #list .ac::after{content:"";position:absolute;top:20px;right:15px;width:6px;height:6px;
+    border-top:1.4px solid #8A8880;border-right:1.4px solid #8A8880;transform:rotate(45deg)}
+  #list .ac .nm{font-size:17px}
+  #list .ac .sub{font-size:12.5px}
+  #list .ac .sit{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -668,26 +754,34 @@ footer b{color:var(--ink);font-weight:600}
     <span class="lock"><span class="gword">GEA</span><b class="gdot" aria-hidden="true"></b></span>
   </a>
   <div class="rsub">Global Executive Advisors</div>
+  <button class="dclose" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <nav class="rnav">
-    <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg>Home</a>
-    <a href="#advisors" data-r="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg>Advisors</a>
-    <a href="#cases" data-r="cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg>Cases</a>
-    <a href="#match" data-r="match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg>Match</a>
-    <a href="#forum" data-r="forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg>Forum</a>
+    <a href="#home" data-r="home" title="Home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg><span>Home</span></a>
+    <a href="#advisors" data-r="advisors" title="Advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg><span>Advisors</span></a>
+    <a href="#cases" data-r="cases" title="Cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg><span>Cases</span></a>
+    <a href="#match" data-r="match" title="Match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg><span>Match</span></a>
+    <a href="#forum" data-r="forum" title="Forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg><span>Forum</span></a>
   </nav>
   <div class="rsep"></div>
   <nav class="rnav">
-    <a href="#apply" data-r="apply"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 2.6v5.7c0 4-3 6.9-7 8.2-4-1.3-7-4.2-7-8.2V7.1z"/><path d="M9 12.2l2 2 4-4.2"/></svg>Membership</a>
+    <a href="#apply" data-r="apply" title="Membership"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 2.6v5.7c0 4-3 6.9-7 8.2-4-1.3-7-4.2-7-8.2V7.1z"/><path d="M9 12.2l2 2 4-4.2"/></svg><span>Membership</span></a>
   </nav>
+  <button class="rtoggle" id="rtoggle" type="button" aria-label="Collapse the menu">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Collapse</span>
+  </button>
   <div class="privacy">
     <div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div>
     <b>Private by default</b>
     <p>A name is released to one advisor, after both sides sign an NDA.</p>
   </div>
 </aside>
+<div class="scrim" id="scrim"></div>
 <div class="main">
 <header class="top">
   <div class="bar">
+    <button class="icobtn burger" id="burger" type="button" aria-label="Open the menu">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
       <span class="lock"><span class="gword">GEA</span><b class="gdot" aria-hidden="true"></b></span>
     </a>
@@ -841,6 +935,9 @@ footer b{color:var(--ink);font-weight:600}
         <input id="q" type="search" placeholder="A market, a sector, a problem…" autocomplete="off">
       </div>
       <div class="chips" id="chips"></div>
+      <button class="panelbtn" id="sideToggle" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M14 4.5v15"/></svg><span>Profile panel</span>
+      </button>
     </div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
@@ -1236,6 +1333,7 @@ function renderSide(id){
   const a=A.find(x=>String(x.id)===String(id)) || A[0]; if(!a) return;
   sel=a.id;
   el.innerHTML=`
+    <button class="sidex" type="button" aria-label="Close the profile panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     ${a.p&&a.p!=='photos/'?`<img class="ph" src="${a.p}" alt="">`:`<div class="ph">${initial(a.n)}</div>`}
     <div class="nm">${esc(a.n)}</div>
     <div class="hd">${esc(a.s)}</div>
@@ -1247,7 +1345,7 @@ function renderSide(id){
       <button class="btn line" data-case="${a.id}">Open the case</button>
     </div>
     <div class="pr"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-      <p>Her name is released to you alone, after an NDA. Nothing about this search is public.</p></div>
+      <p>The name is released to you alone, after an NDA. Nothing about this search is public.</p></div>
     <div class="qt">“${esc((a.qt||'').slice(0,120))}”</div>`;
   el.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openSheet(b.dataset.case));
   document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',String(c.dataset.id)===String(a.id)));
@@ -1272,10 +1370,13 @@ function renderList(){
     el.onclick=e=>{
       if(e.target.closest('.open')){ e.preventDefault(); return openSheet(el.dataset.id); }
       e.preventDefault();
-      if(window.innerWidth>=1000){ renderSide(el.dataset.id); } else { openSheet(el.dataset.id); }
+      if(window.innerWidth>=1000){
+        if(window.GEA_openSide) window.GEA_openSide();
+        renderSide(el.dataset.id);
+      } else { openSheet(el.dataset.id); }
     };
   });
-  if(window.innerWidth>=1000){ renderSide(sel || (rows[0]&&rows[0].id)); }
+  if(window.innerWidth>=1000 && !(window.GEA_sideOff&&window.GEA_sideOff())){ renderSide(sel || (rows[0]&&rows[0].id)); }
 }
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value; renderList();});
 
@@ -1741,7 +1842,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
   }
 
   function fig(no,title,sub,svg,cap,extra){
-    return `<figure class="fig"><header><h3>Exhibit ${no}</h3><span class="no">GEA / bench</span></header>
+    return `<figure class="fig"><header><h3>Exhibit ${no}</h3><span class="no">GEA</span></header>
       <div class="ttl">${title}</div>${svg}<p class="fcap">${sub.replace(/\.?$/,'.')}${cap?' '+cap:''}</p>${extra||''}</figure>`;
   }
 
@@ -1795,6 +1896,52 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
       window.scrollTo({top:0,behavior:'smooth'});
     };
   });
+})();
+</script>
+
+<script>
+(function(){
+  const app=document.getElementById('app')||document.querySelector('.app');
+  const rt=document.getElementById('rtoggle');
+  if(rt){
+    if(localStorage.getItem('gea.rail')==='railtight') app.classList.add('railtight');
+    rt.onclick=()=>{
+      app.classList.toggle('railtight');
+      localStorage.setItem('gea.rail', app.classList.contains('railtight')?'railtight':'full');
+    };
+  }
+  const burger=document.getElementById('burger'), scrim=document.getElementById('scrim');
+  const closeDrawer=()=>document.body.classList.remove('drawer');
+  if(burger) burger.onclick=()=>document.body.classList.toggle('drawer');
+  if(scrim) scrim.onclick=closeDrawer;
+  const dclose=document.querySelector('.dclose'); if(dclose) dclose.onclick=closeDrawer;
+  document.querySelectorAll('.rail .rnav a, .rail .brand').forEach(a=>a.addEventListener('click',closeDrawer));
+  window.addEventListener('hashchange',closeDrawer);
+
+  const adv=document.getElementById('v-advisors'), st=document.getElementById('sideToggle');
+  function syncToggle(){
+    const on=!adv.classList.contains('side-off');
+    if(st){ st.setAttribute('aria-pressed', String(on)); }
+  }
+  if(st){
+    st.onclick=()=>{
+      adv.classList.toggle('side-off');
+      syncToggle();
+      if(!adv.classList.contains('side-off')){
+        const first=document.querySelector('#list .ac');
+        if(first) renderSide(first.dataset.id);
+      }
+    };
+  }
+  syncToggle();
+  window.GEA_sideOff = ()=>adv.classList.contains('side-off');
+  window.GEA_openSide = ()=>{ adv.classList.remove('side-off'); syncToggle(); };
+  // close button lives inside the panel, re-bound after each render
+  const host=document.getElementById('side');
+  new MutationObserver(()=>{
+    const x=host.querySelector('.sidex');
+    if(x) x.onclick=()=>{ adv.classList.add('side-off'); syncToggle(); };
+  }).observe(host,{childList:true});
 })();
 </script>
 </body>
