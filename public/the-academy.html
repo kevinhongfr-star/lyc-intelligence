@@ -662,6 +662,19 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .qq .mono.ph{padding:0;overflow:hidden;border-color:var(--line2);background:var(--card2)}
 .qq .mono.ph img{width:100%;height:100%;object-fit:cover;display:block}
 
+/* video row */
+.vrow{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.vrow{grid-template-columns:repeat(3,1fr)}}
+.vcard{display:block;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.vcard .vph{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
+.vcard .vph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.vcard:hover .vph img{transform:scale(1.03)}
+.vcard .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#FFF;border:1px solid var(--ink);display:grid;place-items:center}
+.vcard .vp::after{content:"";width:0;height:0;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.vcard b{display:block;margin-top:11px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.vcard em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.45}
+.vph iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 </style>
 </head>
 <body>
@@ -1297,6 +1310,29 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <p class="lede" style="margin-top:8px;font-size:15px">One senior role, open or about to be. Its title, its city, how long it has been open, and who else in the company has an opinion about it. That is the whole prerequisite.</p>
     <button class="btn ghost" style="margin-top:14px" onclick="dlInstruments()">Download the six blank instruments</button>
   </div>
+
+  <div style="margin-top:34px">
+    <p class="kick">The register</p>
+    <h3 style="margin-top:8px">Three recorded conversations. Same camera, same ninety minutes, same way of arguing.</h3>
+    <p class="lede" style="margin-top:8px">Two of them are about hiring. The third is about the judgement a leader has to defend when the data stops helping.</p>
+    <div class="vrow">
+      <button class="vcard" data-yt="j4LqdN91Tfc" aria-label="Play Building Trust in Global Leadership">
+        <span class="vph"><img src="video/j4LqdN91Tfc.jpg" onerror="this.style.display='none'" alt="" loading="lazy"><span class="vp"></span></span>
+        <b>Building Trust in Global Leadership</b>
+        <em>A recorded conversation with an executive we work with</em>
+      </button>
+      <button class="vcard" data-yt="ExpdaQ0vPWY" aria-label="Play Hiring and Coaching High Achievers in Sales">
+        <span class="vph"><img src="video/ExpdaQ0vPWY.jpg" onerror="this.style.display='none'" alt="" loading="lazy"><span class="vp"></span></span>
+        <b>Hiring and coaching high achievers</b>
+        <em>What a hiring manager actually tests for</em>
+      </button>
+      <button class="vcard" data-yt="NL-0faV0cR8" aria-label="Play AI, leadership and intuition">
+        <span class="vph"><img src="video/NL-0faV0cR8.jpg" onerror="this.style.display='none'" alt="" loading="lazy"><span class="vp"></span></span>
+        <b>AI, leadership and intuition</b>
+        <em>Where judgement still has to sit, and why</em>
+      </button>
+    </div>
+  </div>
 </section>
 
 <!-- ── VOICES ─────────────────────────────────────────── -->
@@ -1698,6 +1734,14 @@ renderMods(0);
 document.getElementById('mods').addEventListener('click',e=>{
   const b=e.target.closest('.mrow'); if(!b)return; renderMods(+b.dataset.i);
   if(window.innerWidth<900) document.getElementById('mpane').scrollIntoView({block:'start',behavior:'smooth'});
+});
+
+/* ── video ── */
+document.querySelectorAll('.vcard').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const id=b.dataset.yt, ph=b.querySelector('.vph');
+    ph.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Recorded conversation"></iframe>';
+  },{once:true});
 });
 
 /* ── packs ── */
