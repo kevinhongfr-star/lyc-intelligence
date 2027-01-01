@@ -589,7 +589,19 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .msesr .r .nt2{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
 .msesr .r .nd{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
 
-/* build 133 · packs wait behind registration */
+/* build 134 · the argument */
+.whyh{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.2vw,43px);line-height:1.1;letter-spacing:-.025em;margin-top:12px;max-width:23ch}
+.args{margin-top:26px;border-top:1px solid var(--line2)}
+.arg{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:22px 0 20px;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.arg{grid-template-columns:44px 1fr;gap:20px;padding:26px 0 24px}}
+.arg .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);padding-top:8px;margin:0}
+.arg h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.5vw,27px);line-height:1.22;letter-spacing:-.015em;margin:0}
+.arg p{margin:9px 0 0;font-size:15px;line-height:1.62;color:var(--ink2);max-width:62ch}
+.whysay{margin-top:24px;padding:22px 20px;background:var(--card2);border:1px solid var(--line2);border-top:2px solid var(--teal);border-radius:12px}
+.whysay p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.1vw,22px);line-height:1.42;letter-spacing:-.012em;max-width:40ch}
+.whysay p.sm{margin-top:12px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:58ch}
+
+/* build 134 · packs wait behind registration */
 .lock{display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   font:500 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
 .lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
@@ -690,18 +702,18 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <span class="wordmark"><span class="sup">LYC</span><span class="ac">Academy</span><span class="dot"></span></span>
   </a>
   <nav class="desknav">
+    <a href="#/why" data-r="why">Why</a>
     <a href="#/china" data-r="china">China</a>
     <a href="#/week" data-r="week">Your week</a>
     <a href="#/change" data-r="change">What changes</a>
     <a href="#/evidence" data-r="evidence">Evidence</a>
     <a href="#/how" data-r="how">How it works</a>
-    <a href="#/voices" data-r="voices">Words</a>
     <a href="#/programme" data-r="programme">Programme</a>
     <a href="#/dates" data-r="dates">Dates</a>
     <a href="#/fees" data-r="fees">Fees</a>
   </nav>
   <div class="searchbox"><svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg><input id="qsearch" placeholder="Search" aria-label="Search the programme"></div>
-  <span class="buildchip">build 133</span>
+  <span class="buildchip">build 134</span>
   <button class="menubtn" onclick="openSheet()" aria-label="Menu"><span></span>&nbsp;&nbsp;Menu</button>
 </div>
 <div class="prog"><i id="progbar"></i></div>
@@ -710,6 +722,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
 <aside class="rail" aria-label="Chapters">
   <p class="rh">Academy</p>
   <a href="#/start" data-r="start"><i></i>Overview</a>
+  <a href="#/why" data-r="why"><i></i>The argument</a>
   <a href="#/china" data-r="china"><i></i>China reality</a>
   <a href="#/week" data-r="week"><i></i>Your week</a>
   <a href="#/change" data-r="change"><i></i>What changes</a>
@@ -862,6 +875,50 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <a class="note" href="#/programme"><span class="cat">Compensation</span><h4>Why the band and the budget disagree</h4><p>The number in the policy and the number a candidate will accept are two different documents.</p><span class="go">Module 3 · what it costs to fill</span></a>
     <a class="note" href="#/programme"><span class="cat">Assessment</span><h4>Reading a career for scope, not for title</h4><p>Two people, same title, twelve years apart in what they have actually been responsible for.</p><span class="go">Module 2 · who in China can do the work</span></a>
     <a class="note" href="#/programme"><span class="cat">Governance</span><h4>The committee that says no in month four</h4><p>Most appointments do not fail at offer. They fail in a meeting you were not invited to.</p><span class="go">Module 4 · who decides, and who can stop it</span></a>
+  </div>
+</section>
+
+
+<!-- ── THE ARGUMENT ────────────────────────────────────── -->
+<section class="screen" id="s-why">
+  <p class="kick">Before the programme</p>
+  <h2 class="whyh">Recruitment in China became a commodity.<br>The senior seat did not.</h2>
+  <p class="lede">Platforms made the front of hiring cheap, fast and countable. The back of it — the seat that carries a market, a plant or a P&amp;L — is still settled by five people who each want something different, and by teams that were never taught how to move them.</p>
+
+  <div class="args">
+    <div class="arg">
+      <p class="n">01</p>
+      <div>
+        <h3>A CV in, a CV out, and everyone called it hiring.</h3>
+        <p>Job boards, then platforms, then AI screening turned the first half of recruitment into a transaction: post, filter, forward, repeat. It got faster every year. It also taught a generation of hiring teams that the work ends when the list of names arrives.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <p class="n">02</p>
+      <div>
+        <h3>The number the team was judged on was speed.</h3>
+        <p>Days to fill. Cost per hire. Applications per role. Nothing in that arithmetic pays a person for reading a market, pricing a seat across two tax systems, or telling a board its list is wrong. So the skill that actually decides a senior hire stopped being taught, and stopped being paid.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <p class="n">03</p>
+      <div>
+        <h3>So the people who knew the work left.</h3>
+        <p>Recruiters who could map a bench, argue a band and hold a committee together were pushed into volume roles, or out of the market. The function kept the headcount and lost the ability. What is left in most companies can fill an easy job quickly, and cannot fill a hard one at all.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <p class="n">04</p>
+      <div>
+        <h3>A senior hire is not a longer list. It is a decision in five parts.</h3>
+        <p>Someone has to define the seat before it is described, establish who in the market could actually do it, put a defensible price on it, find the two people who can stop it, and move the candidate and the committee at the same time. That is influence work, across functions and across countries. It is not sourcing, and it is not a CV.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="whysay">
+    <p>The companies that hire well are not the ones with the best tools. They are the ones where somebody inside can run the search themselves.</p>
+    <p class="sm">That is what this teaches: CHROs, HRBPs and in-house recruitment leads who can define the seat, read the market, price it, carry the committee and close — in China, and across the borders their companies hire over. Twenty-five sessions. One instrument each.</p>
   </div>
 </section>
 
@@ -1531,20 +1588,21 @@ details[open] > summary .cv{transform:rotate(90deg)}
   <div class="panel">
     <button class="x" onclick="closeSheet()" aria-label="Close">×</button>
     <p class="kick" style="margin:8px 0 4px">LYC Academy</p>
-    <p class="sm" style="margin-bottom:14px">Ten chapters. Read in order, or jump to the one you need.</p>
+    <p class="sm" style="margin-bottom:14px">Thirteen chapters. Read in order, or jump to the one you need.</p>
     <nav class="chapters">
       <a href="#s-start"><i>01</i><span><b>The proposition</b><em>The file a CHRO signs</em></span></a>
-      <a href="#s-china"><i>02</i><span><b>The China reality</b><em>Two markets, four rungs, where it dies</em></span></a>
-      <a href="#s-week"><i>03</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
-      <a href="#s-change"><i>04</i><span><b>What changes</b><em>Six documents your team keeps</em></span></a>
-      <a href="#s-evidence"><i>05</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
-      <a href="#s-how"><i>06</i><span><b>How it is taught</b><em>Ninety minutes, cameras on</em></span></a>
-      <a href="#s-voices"><i>07</i><span><b>In their words</b><em>Five people, five instruments</em></span></a>
-      <a href="#s-programme"><i>08</i><span><b>The programme</b><em>Five modules, five sessions each</em></span></a>
-      <a href="#s-dates"><i>09</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
-      <a href="#s-fees"><i>10</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
-      <a href="#s-enrol"><i>11</i><span><b>Enrol</b><em>Register for a date</em></span></a>
-      <a href="#s-faq"><i>12</i><span><b>Questions</b><em>And how to reach us</em></span></a>
+      <a href="#s-why"><i>02</i><span><b>The argument</b><em>A commodity, and a decision</em></span></a>
+      <a href="#s-china"><i>03</i><span><b>The China reality</b><em>Two markets, four rungs, where it dies</em></span></a>
+      <a href="#s-week"><i>04</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
+      <a href="#s-change"><i>05</i><span><b>What changes</b><em>Six documents your team keeps</em></span></a>
+      <a href="#s-evidence"><i>06</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
+      <a href="#s-how"><i>07</i><span><b>How it is taught</b><em>Ninety minutes, cameras on</em></span></a>
+      <a href="#s-voices"><i>08</i><span><b>In their words</b><em>Five people, five instruments</em></span></a>
+      <a href="#s-programme"><i>09</i><span><b>The programme</b><em>Five modules, five sessions each</em></span></a>
+      <a href="#s-dates"><i>10</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
+      <a href="#s-fees"><i>11</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
+      <a href="#s-enrol"><i>12</i><span><b>Enrol</b><em>Register for a date</em></span></a>
+      <a href="#s-faq"><i>13</i><span><b>Questions</b><em>And how to reach us</em></span></a>
     </nav>
     <a class="btn full" href="#s-enrol" style="margin-top:16px">Reserve a seat</a>
     <p class="sm" style="margin-top:14px">contact@lyc-partners.ai</p>
@@ -1619,7 +1677,7 @@ const PACKS=[
 })();
 
 /* ── routing ── */
-const SCREENS=['start','china','week','change','evidence','how','voices','programme','dates','fees','enrol','faq'];
+const SCREENS=['start','why','china','week','change','evidence','how','voices','programme','dates','fees','enrol','faq'];
 function route(){
   const id=(location.hash.replace('#/','')||'start').split('?')[0];
   const target=SCREENS.includes(id)?id:'start';
