@@ -285,6 +285,57 @@ section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .mission .ms b{font-weight:400;border-bottom:2px solid var(--mark)}
 .orbit{display:grid;gap:12px;margin:26px 0 4px}
 /* hover */
+/* forum */
+/* forum */
+.rooms{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.room{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px 16px 14px}
+.room .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.room .nm{font-size:22px;line-height:1.15;letter-spacing:-.018em}
+.room .ct{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.room .ln{height:2px;width:40px;background:var(--accent);border-radius:999px;margin:10px 0 12px}
+.room .msg{margin-top:8px;max-width:100%}
+.room .who{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:7px}
+.room .mo{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.room .mo.on{display:block}
+.fpost{display:flex;flex-direction:column;gap:9px}
+.fpost input,.fpost textarea,.fpost select{font-family:var(--sans);font-size:14px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:999px;background:#fff;color:var(--ink);outline:0;width:100%}
+.fpost textarea{border-radius:18px;min-height:74px;line-height:1.45}
+.fpost .row{display:flex;gap:8px}
+.fpost .note{font-family:var(--sans);font-size:11.5px;color:var(--mut);line-height:1.45}
+@media(min-width:680px){.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+
+/* case sheet */
+/* case sheet: audio, result, thread */
+.aud{margin:10px 0 0;border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:#fff}
+.aud .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--sans);font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.aud audio{width:100%;height:34px;display:block}
+.res{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.res .big{font-size:32px;line-height:1;letter-spacing:-.03em;color:var(--accent);flex:0 0 auto;min-width:76px}
+.res p{font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.thr{margin-top:22px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.thr .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.thr .hd b{font-weight:500;color:var(--ink);letter-spacing:.06em;text-transform:none;font-size:12px}
+.thr .bd{padding:14px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;font-family:var(--sans);font-size:12.5px;line-height:1.5;padding:9px 12px;border-radius:14px}
+.msg.them{background:#F2EEE6;color:var(--ink2);border-bottom-left-radius:5px}
+.msg.you{background:var(--ink);color:var(--paper);align-self:flex-end;border-bottom-right-radius:5px}
+.thr .ft{padding:10px 14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:10.5px;color:var(--mut);display:flex;gap:8px;align-items:center}
+
+/* advisor fit visuals */
+.fit{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
+.fit .star{font-size:10px}
+.band{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.ac .band i{display:inline-block;width:5px;height:5px;border-radius:999px;background:var(--accent);margin-right:6px;vertical-align:1px}
+.sa{display:flex;align-items:flex-end;gap:3px;height:16px}
+.sa s{display:block;width:4px;border-radius:999px;background:#D9D3C6;text-decoration:none}
+.sa s.on{background:var(--accent)}
+.star{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.star svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;flex:0 0 12px}
+
 .mod:hover{border-color:rgba(15,17,21,.24);box-shadow:0 18px 34px -26px rgba(15,17,21,.45)}
 .mod{transition:border-color .18s ease,box-shadow .18s ease;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;position:relative;
   box-shadow:0 1px 0 rgba(15,17,21,.02),0 10px 24px -18px rgba(15,17,21,.3)}
@@ -448,10 +499,10 @@ footer b{color:var(--ink);font-weight:600}
     </a>
     <nav class="topnav">
       <a href="#home" data-t="home">Home</a>
-      <a href="#match" data-t="match">Match</a>
       <a href="#advisors" data-t="advisors">Advisors</a>
-      <a href="#issue" data-t="issue">Records</a>
-      <a href="#apply" data-t="apply">Apply</a>
+      <a href="#cases" data-t="cases">Cases</a>
+      <a href="#match" data-t="match">Match</a>
+      <a href="#forum" data-t="forum">Forum</a>
     </nav>
     <span class="toptag">Advisors on demand</span>
   </div>
@@ -464,24 +515,24 @@ footer b{color:var(--ink);font-weight:600}
       <span class="label"><i class="dot"></i>Global executive advisors on demand</span>
       <h1>Don’t guess.<br>Ask the one who did it.</h1>
       <p class="slogan">Advisory is a person, not a page.</p>
-      <p class="lede">One decision in China or Asia. Twenty-seven operators have already taken it and written down how. <span data-cnt></span> more answer the phone.</p>
+      <p class="lede">Twenty-seven advisors have published the China decisions they took and what it moved. <span data-cnt></span> more sit behind them, matched to your need and introduced under NDA.</p>
       <div class="btns">
-        <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Start with your decision
-          <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
-        <a href="#advisors" class="btn line">Meet the Council</a>
+        <a href="#advisors" class="btn solid"><i class="dot" style="margin-right:2px"></i>See the advisors
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#match" class="btn line">Match my need</a>
       </div>
     </div>
 
     <section class="paths">
       <div class="tw">
-        <span class="label">On record</span>
+        <span class="label">Starred advisors</span>
         <div class="tn">27</div>
-        <p>Council members. One decision each, written down, with the number it moved.</p>
+        <p>Named, with a China case, a testimony and the interview they gave.</p>
       </div>
       <div class="tw">
-        <span class="label">On call</span>
+        <span class="label">Advisors</span>
         <div class="tn" data-cnt></div>
-        <p>Senior operators in Greater China. Matched to you when a record is not enough.</p>
+        <p>Senior operators across Greater China, listed by function and city.</p>
       </div>
     </section>
 
@@ -491,7 +542,7 @@ footer b{color:var(--ink);font-weight:600}
       <h2 class="posline">For the executive who has to decide in China — and has <em>nobody to ask</em> who has already decided.</h2>
       <div class="pos3">
         <div><span class="k">Who it is for</span><p>The person who has to sign. Not a team, not a deck — the one name on the line.</p></div>
-        <div><span class="k">What it is</span><p>A bench of operators who already signed, and their record of what happened next.</p></div>
+        <div><span class="k">What it is</span><p>Advisors who already made the China call, their cases, and a conversation under NDA.</p></div>
         <div><span class="k">Why now</span><p>The generation that built modern China is handing over. The one taking it has nobody to call.</p></div>
       </div>
     </section>
@@ -503,16 +554,16 @@ footer b{color:var(--ink);font-weight:600}
 
     <section id="what">
       <div class="sec-head" style="text-align:center">
-        <div class="spec"><i></i><span>The whole product</span><i></i></div>
-        <h2 style="margin-top:14px">Six moves. One bench.</h2>
-        <p class="lede" style="margin:10px auto 0;max-width:520px">Everything in GEA is one of these six. There is nothing else in it.</p>
+        <div class="spec"><i></i><span>The advisor journey</span><i></i></div>
+        <h2 style="margin-top:14px">Six moves. One advisor.</h2>
+        <p class="lede" style="margin:10px auto 0;max-width:520px">How you go from a China problem to the person who has already solved one.</p>
       </div>
       <div class="orbit" id="board"></div>
       <div class="legend">
-        <div><span class="ld" style="background:#0E8C86"></span><div><b>L0 — START</b><p>What you can read tonight.</p></div></div>
-        <div><span class="ld" style="background:#0E8C86"></span><div><b>L1 — ON RECORD</b><p>Who has written it down.</p></div></div>
-        <div><span class="ld" style="background:#0E8C86"></span><div><b>L2 — ON CALL</b><p>Who answers when you ask.</p></div></div>
-        <div><span class="ld" style="background:#C108AB"></span><div><b>L3 — IN THE ROOM</b><p>Who you actually meet.</p></div></div>
+        <div><span class="ld" style="background:#0E8C86"></span><div><b>L0 — WHO</b><p>The advisors you can find.</p></div></div>
+        <div><span class="ld" style="background:#0E8C86"></span><div><b>L1 — WHAT HAPPENED</b><p>The cases, written down.</p></div></div>
+        <div><span class="ld" style="background:#0E8C86"></span><div><b>L2 — MATCH</b><p>Who fits your need.</p></div></div>
+        <div><span class="ld" style="background:#C108AB"></span><div><b>L3 — THE ROOM</b><p>Who you actually meet.</p></div></div>
       </div>
     </section>
 
@@ -578,15 +629,15 @@ footer b{color:var(--ink);font-weight:600}
 <main class="view" id="v-advisors">
   <div class="wrap">
     <div class="hero" style="padding-bottom:6px">
-      <span class="label">The bench</span>
+      <span class="label">Advisors</span>
       <h1 style="margin-bottom:10px">Who you can reach.</h1>
-      <p class="lede">Twenty-seven Council members on record. <span data-cnt></span> senior operators on call.</p>
+      <p class="lede">Twenty-seven starred advisors, each with a China case and a recorded interview. <span data-cnt></span> more advisors sit behind them by function and city.</p>
       <div class="seg" id="seg">
-        <button data-s="council" class="on">Council <b>27</b></button>
-        <button data-s="roster">On call <b data-cnt></b></button>
+        <button data-s="starred" class="on">Starred <b>27</b></button>
+        <button data-s="roster">All advisors <b data-cnt></b></button>
       </div>
     </div>
-    <div class="pane" id="pane-council">
+    <div class="pane" id="pane-starred">
     <div class="toolbar">
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
@@ -630,7 +681,7 @@ footer b{color:var(--ink);font-weight:600}
         <textarea id="md" required placeholder="One or two sentences. What has to be decided, by when, and what happens if it is got wrong."></textarea></div>
       <div class="f"><label for="mx">The situation</label><input id="mx" placeholder="Post-merger integration, Shanghai, 400 staff, 3 plants"></div>
       <div class="f"><label for="mo">What you are measured on</label><input id="mo" placeholder="Keeping the OEM customers through the transition"></div>
-      <button class="btn solid" type="submit" id="mgo">Match me to the bench</button>
+      <button class="btn solid" type="submit" id="mgo">Match me to an advisor</button>
     </form>
     <div class="how">
       <div><b>Nothing is stored</b><p>Your words go to our server, get read, and are not saved. No profile, no account, no follow-up sequence.</p></div>
@@ -641,16 +692,16 @@ footer b{color:var(--ink);font-weight:600}
 </main>
 
 <!-- ISSUE -->
-<main class="view" id="v-issue">
+<main class="view" id="v-cases">
   <div class="wrap">
     <div class="cover">
-      <span class="stamp">The record</span>
+      <span class="stamp">Cases</span>
       <div class="big">What they<br>decided.</div>
-      <p class="sub">Twenty-seven operators. One decision each, written down: what it cost, what moved, and what they would ask you before you sign.</p>
+      <p class="sub">Twenty-seven China business and leadership problems, and the decisions taken on them: what it cost, what moved, and what the advisor would ask you before you sign.</p>
       <div class="ridx" id="ridx"></div>
-      <p class="cap" style="margin-top:14px">Twenty-seven of them are on the record. <span data-cnt></span> more are on call and are introduced only when you ask.</p>
+      <p class="cap" style="margin-top:14px">Twenty-seven are starred, with a case and a testimony. <span data-cnt></span> more are introduced only when you ask.</p>
     <div class="btns" style="margin-top:22px">
-        <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Match me to the bench</a>
+        <a href="#match" class="btn solid"><i class="dot" style="margin-right:2px"></i>Match me to an advisor</a>
       </div>
     </div>
 
@@ -687,6 +738,20 @@ footer b{color:var(--ink);font-weight:600}
   </div>
 </main>
 
+<!-- FORUM -->
+<main class="view" id="v-forum">
+  <div class="wrap">
+    <div class="hero" style="padding-bottom:8px">
+      <span class="label">Forum</span>
+      <h1 style="margin-bottom:10px">The room.</h1>
+      <p class="lede">Conversations about doing business and leading in China. Opened by topic, answered by advisors who have run it. Nothing is quoted here without consent.</p>
+    </div>
+    <div class="rooms" id="rooms"></div>
+    <p class="cap" style="margin-top:18px">Rooms are read by the LYC team before anything is published. Questions are forwarded to the advisors in that room; names are exchanged only with the person who asked, after an NDA.</p>
+  </div>
+</main>
+
+
 <!-- APPLY -->
 <main class="view" id="v-apply">
   <div class="wrap">
@@ -720,8 +785,8 @@ footer b{color:var(--ink);font-weight:600}
   <div class="fwrap">
     <img src="/advisory/img/logo.png" alt="LYC Partners">
     <p><b>LYC Partners</b> — global executive search and leadership advisory. Hong Kong.</p>
-    <p>GEA is the advisory practice of LYC Partners. Twenty-seven Council members on record, 2,093 senior operators on call across Greater China.</p>
-    <div class="fl"><a href="#match">Start with a decision</a><a href="#apply">Ask to join</a></div>
+    <p>GEA is the advisory practice of LYC Partners. Twenty-seven starred advisors with published China cases, 2,093 more across Greater China.</p>
+    <div class="fl"><a href="#advisors">See the advisors</a><a href="#apply">Apply to join</a></div>
   </div>
 </footer>
 
@@ -730,7 +795,7 @@ footer b{color:var(--ink);font-weight:600}
     <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Home</a>
     <a href="#match" data-tab="match"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M8.5 11h5"/></svg>Match</a>
     <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c1.2-3.6 3.4-5.2 6-5.2s4.8 1.6 6 5.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 19c.6-2.4 1.8-3.6 3.5-3.6"/></svg>Advisors</a>
-    <a href="#issue" data-tab="issue"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Records</a>
+    <a href="#issue" data-tab="cases"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>Records</a>
     <a href="#apply" data-tab="apply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Apply</a>
   </div>
 </nav>
@@ -771,23 +836,23 @@ const IC = {
  chain:'<path d="M9 15l6-6"/><path d="M13 7.5l2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M11 16.5l-2 2a3.5 3.5 0 0 1-5-5l2-2"/>'
 };
 const BOARD=[
- {n:'Match', c:'L0', tag:'01 — Read', d:'Say the decision in one sentence. Get back the people who have taken it.', t:[['quote','Your sentence'],['wave','Signals'],['grid','Coverage']]},
- {n:'Record', c:'L1', tag:'02 — On record', d:'The written account: the call, the move, the number it moved.', t:[['book','The record'],['target','The call'],['bars','The result']]},
- {n:'Council', c:'L1', tag:'03 — The 27', d:'Twenty-seven operators who signed their name to it, in their own words.', t:[['who','Named'],['quote','Quoted'],['pin','Where']]},
- {n:'Bench', c:'L2', tag:'04 — On call', d:'2,093 senior operators across Greater China, listed by city and function.', t:[['pin','City'],['layers','Function'],['hash','Count']]},
- {n:'Introduction', c:'L3', tag:'05 — The intro', d:'One name, one hour, after an NDA. Never before.', t:[['shield','NDA'],['who','The name'],['clock','A time']]},
- {n:'Next step', c:'L3', tag:'06 — The work', d:'Advisory, interim leadership, a board review, or a search we run for you.', t:[['steps','The plan'],['arrow','The move'],['target','The hire']]}
+ {n:'Advisors', c:'L0', tag:'01 — Who', d:'A directory of operators, by function, sector and city. Starred ones carry a case.', t:[['who','Named'],['pin','City'],['layers','Function']]},
+ {n:'Cases', c:'L1', tag:'02 — The China problem', d:'Business and leadership challenges as they were actually met: the call, the cost, the result.', t:[['book','The case'],['target','The call'],['bars','The result']]},
+ {n:'Match', c:'L2', tag:'03 — Your need', d:'Describe the need. Get the advisors who have met it, and the reason each one is named.', t:[['quote','Your need'],['wave','Signals'],['grid','Coverage']]},
+ {n:'Conversation', c:'L3', tag:'04 — Under NDA', d:'One advisor, one hour, confidential. Nothing about you is public, ever.', t:[['shield','NDA'],['clock','A time'],['chain','One thread']]},
+ {n:'Results', c:'L3', tag:'05 — What moved', d:'What was decided, what changed, and the number attached to it.', t:[['bars','The number'],['steps','The move'],['target','The outcome']]},
+ {n:'Testimony', c:'L3', tag:'06 — In their words', d:'The quote, the recorded interview, the case they will defend.', t:[['quote','The line'],['wave','The audio'],['who','The person']]}
 ];
 const board = document.getElementById('board');
 if(board){
   const ic = k => `<svg viewBox="0 0 24 24">${IC[k]||''}</svg>`;
   board.innerHTML = `<div class="core">
       <div class="lbl">GEA — the structure</div>
-      <div class="nm">One bench.</div>
+      <div class="nm">One advisor.</div>
       <div class="rl"></div>
-      <div class="row">${ic('who')}<span>Your decision, in your words</span></div>
-      <div class="row">${ic('book')}<span>Their record, in theirs</span></div>
-      <div class="row">${ic('who')}<span>Their name, when you ask</span></div>
+      <div class="row">${ic('quote')}<span>Your China need, in your words</span></div>
+      <div class="row">${ic('book')}<span>Their case, in theirs</span></div>
+      <div class="row">${ic('shield')}<span>One conversation, under NDA</span></div>
     </div>` + BOARD.map((m,i)=>`<div class="mod m${i+1}">
       <span class="chip"><i class="dot" style="margin:0;background:${m.c==='L3'?'var(--mark)':'var(--accent)'}"></i><b>${m.c}</b> ${m.tag}</span>
       <div class="nm">${m.n}</div><div class="rl"></div>
@@ -811,7 +876,7 @@ if(ridx){
 const NEEDS=[
  ['A general manager','We need to replace the GM of our China business and I do not trust the internal candidate.'],
  ['An acquisition','We have signed to buy a Chinese company and the local management team is already leaving.'],
- ['A successor','My successor bench for the next three years is thin and the board is asking about it.'],
+ ['A successor','My successor pipeline for the next three years is thin and the board is asking about it.'],
  ['A new market','We are entering China and I have never run a market I did not grow up in.'],
  ['A failing venture','Our joint venture in China is drifting and neither side wants to say it out loud.'],
  ['A board','I need a non-executive who has actually operated in China, not advised on it.']
@@ -830,7 +895,7 @@ const SCEN = [
  {q:'“I am running a market I did not grow up in.”', tag:'career', label:'First two years · cross-border'},
  {q:'“The regional CEO we hired is not working out.”', tag:'leadership', label:'Hiring and exit · Asia'},
  {q:'“My board wants a China plan and I have never run one.”', tag:'governance', label:'Board and strategy'},
- {q:'“My successor bench for 2027 is thin.”', tag:'team', label:'Succession and talent'},
+ {q:'“My successor pipeline for 2027 is thin.”', tag:'team', label:'Succession and talent'},
  {q:'“We are competing with a Chinese company in our own market.”', tag:'technical', label:'Competition and capability'}
 ];
 const scen = document.getElementById('scen');
@@ -870,18 +935,107 @@ function matches(a){
   const t=(a.n+' '+a.s+' '+a.ctx+' '+a.prob).toLowerCase();
   return (filt==='all'||has(a,filt)) && (!query || t.includes(query.toLowerCase()));
 }
+/* ---------- forum ---------- */
+const ROOMS=[
+ {k:'integration', n:'Integrating what you bought in China', w:/integration|merger|acquisition|acquired company|post-merger/gi, q:'Deal signed. Two companies still running side by side.'},
+ {k:'gm', n:'Replacing or keeping the China GM', w:/general manager|regional ceo|successor|chief executive|country manager/gi, q:'The regional CEO is not working out. Promote inside or go outside?'},
+ {k:'team', n:'A local team that stays', w:/attrition|retention|turnover|talent|succession|bench/gi, q:'Attrition, retention money, and who actually holds the customer.'},
+ {k:'board', n:'Boards and governance in China', w:/board of directors|board member|board|shareholder|joint venture|governance/gi, q:'Who sits on the board, who signs, and what the HQ assumes.'},
+ {k:'career', n:'Running a market you did not grow up in', w:/cross-border|cross border|career|first two years|expatriate|localis|localiz|foreign/gi, q:'First two years, first mistake, first win.'},
+ {k:'compete', n:'Competing with a Chinese manufacturer', w:/competit|manufactur|supplier|factory|plant|cost position|speed/gi, q:'Speed, cost, and what a German plant cannot do.'}
+];
+const cut=(t,n)=>{ if(!t) return ''; if(t.length<=n) return t; const c=t.slice(0,n); return c.slice(0,c.lastIndexOf(' '))+'…'; };
+const hits=(a,r)=>{ const t=(a.ctx||'')+' '+(a.prob||'')+' '+(a.did||'')+' '+(a.qt||''); const m=t.match(r.w); return m?m.length:0; };
+const topical=(a,r)=>{
+  const pool=(a.prob||'')+'. '+(a.did||'')+'. '+(a.qt||'')+'.';
+  const rs=new RegExp(r.w.source,'i');
+  const sents=(pool.match(/[^.]*\./g)||[]);
+  const scored=sents.map(x=>({x,n:(x.match(r.w)||[]).length})).sort((p,q)=>q.n-p.n);
+  return cut((scored[0]&&scored[0].n?scored[0].x:a.qt||'').trim(),158);
+};
+const ranked=r=>A.map(a=>({a,n:hits(a,r)})).filter(o=>o.n>0).sort((p,q)=>q.n-p.n);
+const roomsEl=document.getElementById('rooms');
+if(roomsEl){
+  roomsEl.innerHTML=ROOMS.map(r=>{
+    const rk=ranked(r);
+    const pool=rk.length?rk.map(o=>o.a):A;
+    const ppl=pool.slice(0,2), n=pool.length;
+    return `<div class="room" data-k="${r.k}">
+      <div class="top"><div class="nm">${r.n}</div><div class="ct">${n} starred</div></div>
+      <div class="ln"></div>
+      <div class="msg them">${esc(r.q)}</div>
+      ${ppl.map(p=>`<div class="msg them">${esc(topical(p,r))}</div><div class="who">${esc(p.n)}</div>`).join('')}
+      <div class="mo" id="mo-${r.k}"></div>
+      <div class="actions" style="margin-top:14px"><button class="btn line" data-open="${r.k}" style="width:100%">Put a question in this room</button></div>
+    </div>`;
+  }).join('');
+  roomsEl.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.open, mount=document.getElementById('mo-'+k);
+    if(mount.dataset.on){ mount.innerHTML=''; delete mount.dataset.on; return; }
+    mount.dataset.on='1';
+    mount.innerHTML=`<form class="fpost" data-room="${k}">
+      <div class="row"><input name="email" type="email" required placeholder="you@company.com">
+      <input name="role" placeholder="Your role"></div>
+      <textarea name="q" required placeholder="The question, in one or two sentences."></textarea>
+      <select name="anon"><option value="nda">My name stays with GEA until an NDA is signed</option><option value="open">I am happy to be named in the room</option></select>
+      <button class="btn solid" type="submit" style="width:100%">Send to the room</button>
+      <div class="note"></div>
+    </form>`;
+    mount.querySelector('form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const f=e.target, btn=f.querySelector('button'), note=f.querySelector('.note');
+      btn.disabled=true; btn.textContent='Sending';
+      try{
+        const r=await fetch('/api/advisory/request',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({email:f.email.value,name:'',company:'',role:f.role.value,
+            note:[f.q.value,'room: '+f.dataset.room,'visibility: '+f.anon.value].join(' | '),kind:'forum'})});
+        const j=await r.json();
+        note.textContent = j.ok ? 'Received. The room is read the same day and one advisor will answer you directly.' : (j.error||'Could not send.');
+        note.style.color='var(--accent)';
+        if(j.ok){ btn.textContent='Sent'; } else { btn.disabled=false; btn.textContent='Send to the room'; }
+      }catch(err){ note.textContent='Network problem. Email kevin@lycpartners.com.'; btn.disabled=false; btn.textContent='Send to the room'; }
+    });
+  });
+}
+/* ---------- fit band + strength shape (no numbers, ever) ---------- */
+function fitScore(a){
+  let s=0;
+  if((a.tags||[]).length>=3) s++;
+  if(/\d+%/.test(a.did||'')) s++;
+  if(/china|hong kong|greater china/i.test((a.ctx||'')+(a.prob||''))) s++;
+  if((a.did||'').length>600) s++;
+  return s;
+}
+function fitBand(a){
+  const s=fitScore(a);
+  const label = s>=2?'Strong':s===1?'Developing':'To build';
+  return `<span class="band"><i></i>${label} on China fit</span>`;
+}
+function strengthShape(a){
+  const tags=a.tags||[], did=a.did||'', ctx=a.ctx||'';
+  const v=[
+    /china|hong kong|greater china/i.test(ctx+did)?3:1,
+    /\d+%/.test(did)?3:(/\d/.test(did)?2:1),
+    tags.includes('governance')?3:tags.includes('leadership')?2:1,
+    tags.includes('team')?3:1,
+    (tags.includes('technical')||tags.includes('career'))?3:2
+  ];
+  const mx=Math.max(...v);
+  return `<span class="sa" aria-hidden="true">${v.map(x=>`<s class="${x>=mx?'on':''}" style="height:${6+x*3}px"></s>`).join('')}</span>`;
+}
 function renderList(){
   const rows=A.filter(matches);
-  count.textContent = rows.length+' of '+A.length+' records';
+  count.textContent = rows.length+' of '+A.length+' advisors';
   list.innerHTML = rows.map(a=>`
     <a class="ac" href="#a/${a.id}" data-id="${a.id}">
       ${avatar(a)}
       <div class="bd">
         <div class="nm">${esc(a.n)}</div>
         <div class="sub">${esc(a.s)}</div>
+        <div class="fit">${fitBand(a)}${strengthShape(a)}</div>
         <div class="sit">${esc(a.ctx)}</div>
         <div class="ft"><span class="tag">${rarest(a)}</span>
-          <span class="open">Read the record <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="open">Open the case <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </div></a>`).join('') || `<p class="cap">No record matches that. Try a broader word — China, integration, board.</p>`;
   list.querySelectorAll('.ac').forEach(el=>el.onclick=e=>{e.preventDefault(); openSheet(el.dataset.id);});
@@ -892,22 +1046,38 @@ document.getElementById('q').addEventListener('input',e=>{query=e.target.value; 
 const sheet=document.getElementById('sheet'), body=document.getElementById('sheet-body');
 function openSheet(id){
   const a=A.find(x=>String(x.id)===String(id)); if(!a) return;
+  const mm = a.t?Math.floor(a.t/60)+':'+String(a.t%60).padStart(2,'0'):'';
+  const numMatch = (a.did||'').match(/[^.]*\d+(?:[.,]\d+)?%[^.]*\./) || (a.did||'').match(/[^.]*\d[^.]*\./);
+  const number = numMatch ? numMatch[0].trim() : '';
   body.innerHTML=`
     <div class="who">
       ${a.p&&a.p!=='photos/'?`<img src="${a.p}" alt="">`:`<div class="mg">${initial(a.n)}</div>`}
       <div><div class="t">${esc(a.n)}</div><div class="s">${esc(a.s)}</div></div>
     </div>
-    <span class="label">The situation</span>
+    <div class="fit" style="margin:12px 0 4px">${fitBand(a)}${strengthShape(a)}<span class="star"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.6 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.9l6-.7z"/></svg>starred</span></div>
+    <span class="label" style="display:block;margin-top:18px">The China challenge</span>
     <p style="margin-top:6px">${esc(a.ctx)}</p>
     <div class="blk"><span class="label">The problem</span><p>${esc(a.prob)}</p></div>
     <div class="blk did"><span class="label">What they did</span><p>${esc(a.did)}</p></div>
-    <div class="quote"><q>${esc(a.qt||'')}</q><span class="at">${esc(a.n)} · Leaders in Motion, ep. ${a.ep}</span></div>
+    ${number?`<div class="res"><div class="big">${esc((number.match(/\d+(?:[.,]\d+)?%/)||[''])[0]||'—')}</div><div><span class="label">What it moved</span><p style="margin-top:5px">${esc(number)}</p></div></div>`:''}
+    <div class="thr">
+      <div class="hd"><span>Confidential thread · NDA signed</span><b>example</b></div>
+      <div class="bd">
+        <div class="msg you">${esc('I need a view on: '+(a.ctx||''))}</div>
+        <div class="msg them">${esc((a.did||'').split(';')[0]||'')}.</div>
+        <div class="msg them">${esc(a.ask||'')}</div>
+      </div>
+      <div class="ft"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.7"><path d="M12 3.5l7 2.5v6c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5V6z"/></svg>Your name is released to this advisor only, after both sides sign.</div>
+    </div>
+    <div class="quote"><q>${esc(a.qt||'')}</q><span class="at">${esc(a.n)} · testimony, Leaders in Motion ep. ${a.ep}</span></div>
+    ${a.mp3?`<div class="aud"><div class="hd"><span>Their voice · the interview</span><span>${mm}</span></div>
+      <audio controls preload="metadata" src="${a.mp3}"></audio></div>`:''}
     <div class="blk"><span class="label">Ask them</span><p>${esc(a.ask)}</p></div>
     <div class="actions">
-      <a class="btn solid" href="#apply" onclick="document.getElementById('sheet').classList.remove('on')">Ask about a decision like this</a>
-      <a class="btn line" href="${a.link||'#'}" target="_blank" rel="noopener">Listen to the interview</a>
+      <a class="btn solid" href="#match" onclick="document.getElementById('sheet').classList.remove('on')">Match my need to this advisor</a>
+      <a class="btn line" href="${a.link||'#'}" target="_blank" rel="noopener">Open the interview</a>
     </div>
-    <p class="note" style="margin-top:18px">Record drawn from a recorded interview. Published with the advisor’s approval; the name appears here because you opened the record.</p>`;
+    <p class="note" style="margin-top:18px">Case drawn from a recorded interview, published with the advisor’s approval. The name appears here because you opened the case.</p>`;
   sheet.classList.add('on'); sheet.scrollTop=0; history.pushState({sheet:1},'','#a/'+a.id);
 }
 document.getElementById('back').onclick=()=>history.back();
@@ -940,8 +1110,8 @@ function bubbleMap(charts, sigFns){
   cols.forEach((fn, i) => {
     g += `<text x="${(padL + colW * (i + .5)).toFixed(1)}" y="${padT + cities.length * rowH + 16}" font-size="8.5" letter-spacing=".06em" text-anchor="middle" fill="${on(fn) ? 'var(--accent)' : '#8A8880'}" font-family="-apple-system,Segoe UI,Roboto,sans-serif">${FS[fn].toUpperCase()}</text>`;
   });
-  return `<div class="bub"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Operators on call by city and function">${g}</svg>
-    <p class="bubcap"><i></i>the function you signalled<u></u>the rest of the bench · circle size = number of operators in that city and function</p></div>`;
+  return `<div class="bub"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Advisors by city and function">${g}</svg>
+    <p class="bubcap"><i></i>the function you signalled<u></u>the rest of the roster · circle size = number of operators in that city and function</p></div>`;
 }
 
 function sigTags(s){
@@ -964,7 +1134,7 @@ function councilCard(c){
       <div class="hits">${(c.matched || []).map(m => `<span class="hit">${esc(m)}</span>`).join('')}</div>
       <div class="why">${esc(c.why)}</div>
       <div class="ft"><span class="tag">${esc((c.ctx || '').split('·')[0].trim())}</span>
-        <span class="open">Read the record <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <span class="open">Open the case <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </div></div>`;
 }
 
@@ -973,7 +1143,7 @@ function benchRow(b){
     <div class="ph lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
     <div class="bd">
       <div class="nm">${esc(b.role)}</div>
-      <div class="sub">${esc(b.city)} · ${b.count} on call</div>
+      <div class="sub">${esc(b.city)} · ${b.count} advisors</div>
       <div class="why" style="font-size:14.5px;color:var(--ink2)">${esc(b.why)}</div>
       <div class="ft"><span class="lo">Names on introduction</span><span class="open">Ask</span></div>
     </div></div>`;
@@ -990,20 +1160,20 @@ function renderMatch(d){
         <div class="cov"><span class="b ${d.coverage.band}">${esc(d.coverage.label)}</span><p>${esc(d.coverage.text)}</p></div>
       </div>
       <div class="msec">
-        <span class="mini">On record — the Council</span>
-        ${c.length ? c.map(councilCard).join('') : '<p class="cap">No Council record matches this. That is worth knowing before you buy advisory time.</p>'}
+        <span class="mini">Starred advisors — matched to the need</span>
+        ${c.length ? c.map(councilCard).join('') : '<p class="cap">No starred case matches this yet. We will say so rather than send you someone adjacent.</p>'}
       </div>
     </div>
     <div class="mcol">
       <div class="msec">
-        <span class="mini">Where the bench sits</span>
+        <span class="mini">Where the advisors sit</span>
         ${bubbleMap(d.charts, d.signals.functions)}
       </div>
-      ${b.length ? `<div class="msec"><span class="mini">On call — the bench</span>${b.map(benchRow).join('')}
+      ${b.length ? `<div class="msec"><span class="mini">More advisors — by city and function</span>${b.map(benchRow).join('')}
         <p class="note">Roles and cities from the LYC roster. No name is shown until an introduction is agreed, and only to you.</p></div>` : ''}
     </div>
     <div class="req">
-      <span class="mini">Next step</span>
+      <span class="mini">Make the introduction</span>
       <p style="font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink2);margin-bottom:12px">Ask for one introduction. We come back within two working days with the advisor's name, their record, and a time. An NDA is signed before any name is released.</p>
       <div class="f"><label for="re">Where to reach you</label><input id="re" type="email" placeholder="you@company.com"></div>
       <button class="btn solid" id="rgo" type="button">Ask for an introduction</button>
@@ -1050,7 +1220,7 @@ mform.addEventListener('submit', async e => {
   }catch(err){
     mout.innerHTML = '<p class="cap">We could not reach the matcher. Check your connection and try again.</p>';
   }
-  mgo.textContent = 'Match me to the bench'; mgo.removeAttribute('disabled');
+  mgo.textContent = 'Match me to an advisor'; mgo.removeAttribute('disabled');
 });
 
 /* prefill from the scenarios on the home page */
@@ -1064,7 +1234,7 @@ mform.addEventListener('submit', async e => {
   }
 })();
 
-/* ---------- issue ---------- */
+/* ---------- cases ---------- */
 (function issue(){
   const REGIONS=[['Greater China',/china|shanghai|qingdao|hong kong|taiwan|greater china/i],
     ['Europe',/europe|germany|france|denmark|italy|switzerland|portugal|spain|netherlands|london|paris|belgium|uk\b|britain|sweden|poland/i],
@@ -1127,7 +1297,7 @@ function renderRoster(){
       <div class="ph lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
       <div class="bd">
         <div class="nm">${x.r}</div>
-        <div class="sub">${x.c} · ${x.n} on call</div>
+        <div class="sub">${x.c} · ${x.n} advisors</div>
         <div class="ft"><span class="lo">Names on introduction</span>
           <a class="open" href="#apply">Ask</a></div>
       </div>
@@ -1144,14 +1314,14 @@ const seg=document.getElementById('seg');
 seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
   seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   const roster = b.dataset.s==='roster';
-  document.getElementById('pane-council').style.display = roster?'none':'block';
+  document.getElementById('pane-starred').style.display = roster?'none':'block';
   document.getElementById('pane-roster').style.display = roster?'block':'none';
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
 document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=R.length.toLocaleString('en-US'));
 /* ---------- router ---------- */
-const views=['home','match','advisors','issue','apply'];
+const views=['home','advisors','cases','match','forum','apply'];
 function route(){
   const h=(location.hash||'#home').replace('#','');
   const top=h.split('/')[0];
