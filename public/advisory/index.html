@@ -618,6 +618,46 @@ footer b{color:var(--ink);font-weight:600}
 .btns .assure{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
   margin:12px 0 0;text-align:center;line-height:1.6}
 @media(max-width:679px){.btns .assure{text-align:left;margin-top:10px}}
+
+/* lockup: GEA + fuchsia stop */
+.lock{display:inline-flex;align-items:baseline;gap:3px}
+.gword{font-family:var(--serif);font-size:20px;letter-spacing:.20em;color:var(--ink);line-height:1;margin-left:1px;margin-right:-.18em}
+.gdot{display:block;width:5px;height:5px;border-radius:50%;background:var(--mark);margin-bottom:3px;flex:0 0 5px}
+.rail .gword{font-size:18px;letter-spacing:.24em}
+.rail .gdot{width:4.5px;height:4.5px;margin-bottom:2.5px}
+
+/* bench exhibits */
+#pane-bench{padding-top:4px}
+.exh{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:26px}
+.exh .k{padding:12px 14px 13px;border-right:1px solid var(--line)}
+.exh .k:last-child{border-right:0}
+.exh .k span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);line-height:1.3}
+.exh .k b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:-.02em;margin-top:6px;font-weight:400}
+.exh .k i{display:block;font-family:var(--sans);font-size:10.5px;color:var(--mut);font-style:normal;margin-top:4px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fig{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 16px 12px;min-width:0}
+.fig header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.fig h3{font-family:var(--sans);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0}
+.fig .no{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:#B7B2A6}
+.fig .ttl{font-family:var(--serif);font-size:17px;line-height:1.25;margin:2px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .fcap{font-family:var(--sans);font-size:10.5px;line-height:1.45;color:var(--mut);margin:8px 0 0}
+.fig .key{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-family:var(--sans);font-size:10px;color:var(--mut)}
+.fig .key b{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+@media(max-width:999px){.figs{grid-template-columns:1fr}.exh{grid-template-columns:1fr 1fr}.exh .k:nth-child(2){border-right:0}}
+@media(max-width:679px){.exh .k b{font-size:24px}}
+
+.fnl{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.fnl svg{display:block;width:100%;height:auto}
+
+.cov .b{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.cov .b:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:7px;vertical-align:1px}
+.fnl .fcap{font-family:var(--sans);font-size:10.5px;line-height:1.45;color:var(--mut);margin:6px 0 0}
+@media(max-width:679px){
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{flex:1 1 auto;padding:0 12px;font-size:11.5px;letter-spacing:.10em}
+  .lock{gap:2px}
+}
 </style>
 </head>
 <body>
@@ -625,10 +665,7 @@ footer b{color:var(--ink);font-weight:600}
 <div class="app">
 <aside class="rail">
   <a class="brand" href="#home" aria-label="GEA">
-    <span class="gmark" aria-hidden="true">
-      <i class="gl">G</i><b class="gd"></b>
-    </span>
-    <span class="gword">GEA</span>
+    <span class="lock"><span class="gword">GEA</span><b class="gdot" aria-hidden="true"></b></span>
   </a>
   <div class="rsub">Global Executive Advisors</div>
   <nav class="rnav">
@@ -652,10 +689,7 @@ footer b{color:var(--ink);font-weight:600}
 <header class="top">
   <div class="bar">
     <a class="brand" href="#home" aria-label="GEA — Global Executive Advisors">
-      <span class="gmark" aria-hidden="true">
-        <i class="gl">G</i><b class="gd"></b>
-      </span>
-      <span class="gword">GEA</span>
+      <span class="lock"><span class="gword">GEA</span><b class="gdot" aria-hidden="true"></b></span>
     </a>
     <label class="gsearch">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16.2 16.2l4.6 4.6"/></svg>
@@ -797,6 +831,7 @@ footer b{color:var(--ink);font-weight:600}
       <div class="seg" id="seg">
         <button data-s="starred" class="on">Starred <b>27</b></button>
         <button data-s="roster">All advisors <b data-cnt></b></button>
+        <button data-s="bench">Bench <b>analysis</b></button>
       </div>
     </div>
     <div class="pane" id="pane-starred">
@@ -826,6 +861,11 @@ footer b{color:var(--ink);font-weight:600}
       <p class="note">Roles and cities come from the LYC roster. No name is shown until an introduction is agreed, and only to you.</p>
     </div>
   </div>
+    <div class="pane" id="pane-bench" style="display:none">
+      <div class="exh" id="exh"></div>
+      <div class="figs" id="figs"></div>
+      <p class="note">Source: the LYC roster — 2,093 senior operators in Greater China, function read from each title — and 27 starred records with a published China case. A record can carry more than one function, so shares do not sum to 100.</p>
+    </div>
 </main>
 
 <!-- MATCH -->
@@ -1354,6 +1394,7 @@ function renderMatch(d){
       <div class="msec">
         ${d.signals.readback ? `<p class="readback">${esc(shorten(d.signals.readback))}</p>` : ''}
         <div class="sigrow">${sigTags(d.signals)}</div>
+        ${(window.GEA_funnel ? window.GEA_funnel(d) : '')}
         <div class="cov"><span class="b ${d.coverage.band}">${esc(d.coverage.label)}</span><p>${esc(d.coverage.text)}</p></div>
       </div>
       <div class="msec">
@@ -1553,6 +1594,208 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
   }catch(err){ done.textContent='Network problem. Email kevin@lycpartners.com and it will be read.'; }
   done.classList.add('on'); btn.textContent='Sent'; btn.disabled=false;
 });
+</script>
+
+<script>
+(function(){
+  const A = (window.LYC && window.LYC.advisors) || [];
+  const R = window.LYC_ROSTER || [];
+  const SANS = "-apple-system,'DM Sans',Segoe UI,Roboto,sans-serif";
+  const INK='#0F1115', MUT='#8A8880', GRID='rgba(15,17,21,.075)', TEAL='#0E8C86', FUCH='#C108AB', TRACK='#EDE9E1';
+  const FNS = [
+    ['ceo','C-suite / GM',['chief executive','ceo','managing director','general manager','country manager','president','chairman','board member','founder','owner','managing partner']],
+    ['fin','Finance',['cfo','finance','financial','controller','treasury','audit','investment','investor','private equity','merger','m&a']],
+    ['com','Commercial',['sales','commercial','marketing','business development','account director','revenue','brand','retail','category','customer','growth','partnership']],
+    ['ops','Operations',['operations','supply chain','manufacturing','plant','factory','procurement','logistics','quality','production','site director']],
+    ['ppl','People',['human resources','hr ','hr director','talent','people','recruit','learning','culture']],
+    ['tech','Technology / R&D',['r&d','research','engineering','cto','technology','digital','information technology','data','software','product','innovation','technical','architect','scientist']],
+    ['gen','Other / not stated',[]]
+  ];
+  const CLASSED = FNS.slice(0,6);
+  const FNLAB = {}; FNS.forEach(([k,l])=>FNLAB[k]=l);
+  function fnOf(txt){
+    const t=' '+String(txt||'').toLowerCase()+' ';
+    for(const [k,,ws] of CLASSED){ for(const w of ws){ if(t.indexOf(w)>-1) return k; } }
+    return 'gen';
+  }
+  // roster counts
+  const benchFn = {}, benchCity = {}, cell = {};
+  R.forEach(x=>{
+    const f = fnOf(x.r), c = x.c || 'Elsewhere in China';
+    benchFn[f]=(benchFn[f]||0)+1;
+    benchCity[c]=(benchCity[c]||0)+1;
+    const key = c+'|'+f; cell[key]=(cell[key]||0)+1;
+  });
+  const cityList = Object.keys(benchCity).sort((a,b)=>benchCity[b]-benchCity[a]).slice(0,6);
+  // starred counts
+  const starFn = {}; A.forEach(a=>{ const f=fnOf(a.s+' '+(a.ctx||'')); starFn[f]=(starFn[f]||0)+1; });
+  // tag counts
+  const tagCount = {}; A.forEach(a=>(a.tags||[]).forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+  const tags = Object.keys(tagCount).sort((a,b)=>tagCount[b]-tagCount[a]);
+  const f = n => Number(n).toLocaleString('en-US');
+  const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  function exhibit(){
+    const deep = Object.values(benchCity).filter(n=>n>=150).length;
+    const kpi = [
+      ['Operators on the bench', f(R.length), 'senior titles, Greater China'],
+      ['Starred records', '27', 'case + testimony + audio'],
+      ['Titles that name a function', Math.round((R.length-(benchFn.gen||0))/R.length*100)+'%', 'the rest are unclassified'],
+      ['Cities with real depth', String(deep), '150 operators or more']
+    ];
+    return kpi.map(([t,v,s])=>`<div class="k"><span>${t}</span><b>${v}</b><i>${s}</i></div>`).join('');
+  }
+
+  /* FIG 1 — coverage matrix, bubbles */
+  function figCoverage(){
+    const W=430, padL=86, padT=8, rowH=29, colW=(W-padL-6)/FNS.length, H=padT+cityList.length*rowH+40;
+    let g='';
+    cityList.forEach((c,j)=>{
+      const y=padT+rowH*(j+.5);
+      g+=`<line x1="${padL}" y1="${y}" x2="${W-6}" y2="${y}" stroke="${GRID}" stroke-width="1"/>`;
+      const lab = c.replace('Elsewhere in China','Other China');
+      g+=`<text x="0" y="${y+3.4}" font-size="9.2" fill="${MUT}" font-family="${SANS}">${esc(lab)} <tspan fill="#B7B2A6">${benchCity[c]}</tspan></text>`;
+      FNS.forEach(([k],i)=>{
+        const n=cell[c+'|'+k]||0; if(!n) return;
+        const r=Math.max(2.4, Math.min(15.4, Math.sqrt(n)*.66));
+        g+=`<circle cx="${(padL+colW*(i+.5)).toFixed(1)}" cy="${y}" r="${r.toFixed(1)}" fill="${INK}" fill-opacity=".86"/>`;
+        if(n>=40 && r>=9.5) g+=`<text x="${(padL+colW*(i+.5)).toFixed(1)}" y="${(y+3).toFixed(1)}" font-size="8" text-anchor="middle" fill="#fff" font-family="${SANS}">${n}</text>`;
+      });
+    });
+    FNS.forEach(([k,l],i)=>{
+      const short={ceo:'C-SUITE',fin:'FINANCE',com:'COMMERCE',ops:'OPS',ppl:'PEOPLE',tech:'R&D / TECH',gen:'OTHER'}[k];
+      g+=`<text x="${(padL+colW*(i+.5)).toFixed(1)}" y="${padT+cityList.length*rowH+16}" font-size="7.6" letter-spacing=".06em" text-anchor="middle" fill="${MUT}" font-family="${SANS}">${short}</text>`;
+    });
+    return fig(1,'Where the bench actually sits','Operators by city and function — circle area is headcount',
+      `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
+      'Deep in Shanghai commercial and R&D. Thin in Beijing finance.');
+  }
+
+  /* FIG 2 — decision mix bars */
+  function figMix(){
+    const W=430, padL=86, rowH=30, H=tags.length*rowH+16, max=Math.max(...tags.map(t=>tagCount[t]));
+    let g='';
+    tags.forEach((t,j)=>{
+      const y=16+rowH*j, w=(W-padL-58)*(tagCount[t]/max);
+      g+=`<text x="0" y="${y+10}" font-size="9.6" fill="${INK}" font-family="${SANS}">${esc(t.replace(/^./,c=>c.toUpperCase()))}</text>`;
+      g+=`<rect x="${padL}" y="${y+4}" width="${W-padL-58}" height="9" fill="${TRACK}" rx="0"/>`;
+      g+=`<rect x="${padL}" y="${y+4}" width="${w.toFixed(1)}" height="9" fill="${INK}" rx="0"/>`;
+      g+=`<text x="${W-6}" y="${y+12}" font-size="10.5" text-anchor="end" fill="${INK}" font-family="Georgia,serif">${tagCount[t]}<tspan fill="#B7B2A6" font-size="8.5"> /27</tspan></text>`;
+    });
+    return fig(2,'What the 27 records are about','Starred records by decision type — a record can carry more than one',
+      `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
+      'Tagged by the decision, not the industry.');
+  }
+
+  /* FIG 3 — depth vs vetting, dumbbell */
+  function figGap(){
+    const W=430, padL=98, rowH=34, H=FNS.length*rowH+34;
+    const benchShare = k => (benchFn[k]||0)/R.length*100;
+    const starShare  = k => (starFn[k]||0)/A.length*100;
+    const all = FNS.map(([k])=>Math.max(benchShare(k),starShare(k)));
+    const maxv = Math.max(10, Math.ceil(Math.max(...all)/10)*10);
+    const spanX = W-padL-56;
+    const x = v => padL + spanX*(Math.min(v,maxv)/maxv);
+    let g='';
+    const ticks=5;
+    for(let i=0;i<=ticks;i++){
+      const v=maxv*i/ticks;
+      g+=`<line x1="${x(v).toFixed(1)}" y1="10" x2="${x(v).toFixed(1)}" y2="${H-24}" stroke="${GRID}"/>`;
+      g+=`<text x="${x(v).toFixed(1)}" y="${H-8}" font-size="8.2" text-anchor="middle" fill="#B7B2A6" font-family="${SANS}">${Math.round(v)}%</text>`;
+    }
+    FNS.forEach(([k,l],j)=>{
+      const y=20+rowH*j, b=benchShare(k), s2=starShare(k), d=s2-b;
+      g+=`<text x="0" y="${y+3.4}" font-size="9.4" fill="${INK}" font-family="${SANS}">${l}</text>`;
+      g+=`<line x1="${x(Math.min(b,s2)).toFixed(1)}" y1="${y}" x2="${x(Math.max(b,s2)).toFixed(1)}" y2="${y}" stroke="rgba(15,17,21,.28)" stroke-width="1"/>`;
+      g+=`<circle cx="${x(b).toFixed(1)}" cy="${y}" r="3.4" fill="#C9C3B6"/>`;
+      g+=`<circle cx="${x(s2).toFixed(1)}" cy="${y}" r="4.2" fill="${FUCH}"/>`;
+      g+=`<text x="${W-4}" y="${y+3.4}" font-size="8.6" text-anchor="end" fill="${d>=0?INK:'#B7B2A6'}" font-family="${SANS}">${d>=0?'+':''}${d.toFixed(1)}</text>`;
+    });
+    return fig(3,'Depth against vetting','Share of the bench against share of the starred records',
+      `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
+      'A wide gap means people are there but nobody has read their case.',
+      `<div class="key"><span><b style="background:#C9C3B6"></b>bench share</span><span><b style="background:${FUCH}"></b>starred share</span><span>right: gap in points</span></div>`);
+  }
+
+  /* FIG 4 — routing tree */
+  function figRoute(){
+    const W=430, H=232, rootX=0, rootW=96, midX=126, leafX=176;
+    const groups = tags.slice(0,5);
+    const step = (H-20)/groups.length;
+    let g='';
+    g+=`<rect x="${rootX}" y="${H/2-30}" width="${rootW}" height="60" fill="none" stroke="${INK}" rx="9"/>`;
+    g+=`<text x="${rootX+10}" y="${H/2-6}" font-size="9.6" fill="${INK}" font-family="${SANS}">A China</text>`;
+    g+=`<text x="${rootX+10}" y="${H/2+8}" font-size="9.6" fill="${INK}" font-family="${SANS}">decision</text>`;
+    g+=`<text x="${rootX+10}" y="${H/2+21}" font-size="8.2" fill="${MUT}" font-family="${SANS}">you are facing</text>`;
+    groups.forEach((t,j)=>{
+      const y=10+step*(j+.5);
+      const mid = `${midX + 2}`;
+      g+=`<path d="M${rootX+rootW} ${H/2} H${midX-14} V${y} H${leafX-8}" fill="none" stroke="rgba(15,17,21,.22)"/>`;
+      g+=`<circle cx="${midX-14}" cy="${y}" r="2" fill="${TEAL}"/>`;
+      g+=`<text x="${leafX}" y="${y+3.4}" font-size="10" fill="${INK}" font-family="${SANS}">${t.replace(/^./,c=>c.toUpperCase())}</text>`;
+      g+=`<text x="${leafX}" y="${y+15}" font-size="8.4" fill="${MUT}" font-family="${SANS}">${tagCount[t]} of 27 records carry it</text>`;
+    });
+    return fig(4,'How a need is routed','One decision, five doors, a named record behind each',
+      `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`,
+      'Name the decision; the tree returns somebody who took it.');
+  }
+
+  function fig(no,title,sub,svg,cap,extra){
+    return `<figure class="fig"><header><h3>Exhibit ${no}</h3><span class="no">GEA / bench</span></header>
+      <div class="ttl">${title}</div>${svg}<p class="fcap">${sub.replace(/\.?$/,'.')}${cap?' '+cap:''}</p>${extra||''}</figure>`;
+  }
+
+  window.GEA_funnel = function(d){
+    const fns = (d.signals && d.signals.functions) || [];
+    const cities = (d.charts && d.charts.cities) || {};
+    let inFn = 0;
+    Object.keys(cities).forEach(c=>{ fns.forEach(k=>{ inFn += (cities[c][k]||0); }); });
+    const total = R.length || 2093;
+    const matched = (d.council||[]).length;
+    const steps = [
+      ['Operators on the bench', total, ''],
+      ['In the functions you named', inFn, fns.length?fns.length+' functions':'' ],
+      ['Starred records that match', matched, 'read and named'],
+      ['Introduction', 1, 'under NDA']
+    ];
+    const W=430, rowH=48, H=steps.length*rowH+6, trackW=W-6;
+    const maxN = steps[0][1] || 1;
+    let g='';
+    steps.forEach(([lab,n,note],j)=>{
+      const y=6+rowH*j;
+      const w = Math.max(2.5, trackW*Math.pow(n/maxN, .42));
+      const keep = j? (n/steps[j-1][1]*100) : 100;
+      const keepTxt = j===0 ? '100%' : (keep<1 ? keep.toFixed(1) : Math.round(keep))+'%';
+      const fill = j===steps.length-1 ? FUCH : (j===0?'#0F1115':(j===1?'#7C7970':'#B0AA9C'));
+      g+=`<text x="0" y="${y+8}" font-size="9.4" letter-spacing=".04em" fill="${MUT}" font-family="${SANS}">${esc(lab.toUpperCase())}${note?' · '+esc(note).toUpperCase():''}</text>`;
+      g+=`<text x="${W-2}" y="${y+9}" font-size="13" text-anchor="end" fill="${INK}" font-family="Georgia,serif">${n.toLocaleString('en-US')}</text>`;
+      g+=`<rect x="0" y="${y+16}" width="${trackW}" height="7" fill="${TRACK}"/>`;
+      g+=`<rect x="0" y="${y+16}" width="${w.toFixed(1)}" height="7" fill="${fill}"/>`;
+      g+=`<text x="${W-2}" y="${y+35}" font-size="8.4" text-anchor="end" fill="#B7B2A6" font-family="${SANS}">${keepTxt} carried forward</text>`;
+    });
+    return `<div class="fnl"><svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>
+      <p class="fcap">Bar length on a log scale, so a small number stays visible. “Carried forward” is the share of the row above.</p></div>`;
+  };
+
+  let built=false;
+  function buildBench(){
+    if(built) return; built=true;
+    document.getElementById('exh').innerHTML = exhibit();
+    document.getElementById('figs').innerHTML = figCoverage()+figMix()+figGap()+figRoute();
+  }
+
+  // three-way segment
+  const seg=document.getElementById('seg');
+  const panes={starred:'pane-starred',roster:'pane-roster',bench:'pane-bench'};
+  seg.querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      Object.keys(panes).forEach(k=>{ document.getElementById(panes[k]).style.display = (k===b.dataset.s)?'block':'none'; });
+      if(b.dataset.s==='bench') buildBench();
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+  });
+})();
 </script>
 </body>
 </html>
