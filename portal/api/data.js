@@ -203,7 +203,14 @@ function briefOf(m) {
   // superseded draft at the bottom. A client must never see any of that. Strip the Markdown,
   // keep only the sections a client may read, and drop the annotation lines by name.
   const stripMd = (t) => String(t || "").replace(/[*_`]/g, "").replace(/^#{1,6}\s*/, "").replace(/\s+/g, " ").trim();
-  const INTERNAL = /(candidate-facing|dex_role_content|must not be sent|do not send|not a figure the client has published|lyc.s recommendation|archived|jd gap|draft for|signature fields are blank|no standalone client jd|reconstructed from|not verbatim approved|internal only|\[confirm|^status\s*:|^band\s*:|^level\s*:|^client\s*:|^location\s*:|^languages?\s*:|^company\s*:|^reports? to\s*:|^dotted line\s*:|^delegates\s*:|^industry\s*:|^department\s*:|^fee\s*:)/i;
+  // A label pasted in front of a line ("Knowledge/Experience/Key Skills Minimum of 10 years…") is
+  // a table header that survived the PDF, not part of the sentence. Drop it, and the stray ";".
+  const tidy = (t) => stripMd(t)
+    .replace(/^[A-Z][\w&\- ]{2,60}(\/[A-Z][\w&\- ]{2,40})+\s+(?=\S)/, "")
+    .replace(/^(skills?|key skills|main duties|duties|responsibilities|requirements|qualifications|experience|knowledge|about the role|the role|benefits|package)\b[\s/:-]+(?=[A-Z0-9])/i, "")
+    .replace(/[;；]\s*$/, "")
+    .trim();
+  const INTERNAL = /(candidate-facing|dex_role_content|must not be sent|do not send|not a figure the client has published|lyc.s recommendation|archived|jd gap|draft for|signature fields are blank|no standalone client jd|reconstructed from|not verbatim approved|internal only|\[confirm|^status\s*:|^band\s*:|^level\s*:|^client\s*:|^(base\s+)?location\s*:|^languages?\s*:|^company\s*:|^(reports? to|reporting to|line manager)\s*:|^title\s*:|^business unit\s*:|^position\s*:|^job\s*:|^grade\s*:|^start date\s*:|^dotted line\s*:|^delegates\s*:|^industry\s*:|^department\s*:|^fee\s*:)/i;
   const KEEP = /(why this seat exists|opening line|the job|what they need|requirements|must have|what good looks like|responsibilities|about the role|the brief)/i;
   const sections = [];
   let cur = null;
@@ -220,7 +227,7 @@ function briefOf(m) {
     if (!cur) return;
     const bullet = /^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/.test(line);
     const num = (line.match(/^(\d{1,2})[.)]\s+/) || [])[1] || "";
-    const text = stripMd(line.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, ""));
+    const text = tidy(line.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, ""));
     if (!text || INTERNAL.test(text)) return;
     cur.items.push({ bullet, num, text });
   });
@@ -230,17 +237,19 @@ function briefOf(m) {
   if (!sections.length) {
     const one = { title: "Responsibilities", items: [] };
     let buf = "";
-    const flush = () => { if (buf) { one.items.push({ bullet: false, num: "", text: buf }); buf = ""; } };
+    const flush = () => { const t = tidy(buf); if (t) one.items.push({ bullet: false, num: "", text: t }); buf = ""; };
     jdRaw.split("\n").forEach((raw) => {
       const line = raw.trim();
       if (!line || /^#{1,6}\s/.test(line)) { flush(); return; }
       const bullet = /^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/.test(line);
-      const text = stripMd(line.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, ""));
+      const text = tidy(line.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, ""));
       if (!text || INTERNAL.test(text)) return;
       if (bullet) { flush(); one.items.push({ bullet: true, num: "", text }); return; }
-      // A PDF breaks a sentence across lines. Glue them back until the sentence closes.
-      buf = buf ? buf + (/[-\u2013]$/.test(buf) ? "" : " ") + text : text;
-      if (/[.:;!?\u3002\uff1a\uff1b\uff01\uff1f]$/.test(buf) || buf.length > 700) flush();
+      // A PDF breaks a sentence across lines. Glue them back until it closes — judged on the
+      // line as it arrived, before the stray ";" is tidied away.
+      const closes = /[.:;!?\u3002\uff1a\uff1b\uff01\uff1f]$/.test(line);
+      buf = buf ? buf + (/-\u2013$/.test(buf) ? "" : " ") + text : text;
+      if (closes || buf.length > 700) flush();
     });
     flush();
     if (one.items.length) sections.push(one);
@@ -260,9 +269,17 @@ function briefOf(m) {
     ? flagged(/what they need|requirements|must have/i)
     : flagged(/the job|responsibilities/i))
     .filter((x) => x.length >= 24 && x.length <= 320);
+  // Some briefs list skills as plain lines, one per line, with no bullet character. Then a short
+  // line is a requirement too — otherwise the card would show no "Must have" at all.
+  const NEED = /(\d+\s*(\+)?\s*years|minimum of|experience|skills|knowledge|proven|ability to|track record|degree|fluent|bilingual|familiar with)/i;
+  const loose = !bullets.length
+    ? sections.flatMap((sec) => sec.items.filter((it) => !it.bullet).map((it) => it.text))
+      .filter((x) => x.length >= 24 && x.length <= 200)
+      .sort((a, b2) => (NEED.test(b2) ? 1 : 0) - (NEED.test(a) ? 1 : 0)).slice(0, 6)
+    : [];
   const where = String(req.location || m.location || "").slice(0, 200);
   let must = list(req.must_have || req.must_haves || req.requirements).map(stripMd).filter((x) => x && !INTERNAL.test(x)).slice(0, 10);
-  if (!must.length) must = bullets.slice(0, 6);
+  if (!must.length) must = (bullets.length ? bullets : loose).slice(0, 6);
   const cut = (t, n) => {
     const x = String(t || "").replace(/\s+/g, " ").trim();
     if (x.length <= n) return x;
