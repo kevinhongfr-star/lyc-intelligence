@@ -2768,12 +2768,12 @@ function renderAdvisor(){
   <div class="pts">
     <div class="b"><div class="n">${L.points}</div><div class="l">points recorded</div></div>
     <div class="b"><div class="n">${chairs.length}</div><div class="l">${chairs.length===1?'board you advise':'boards you advise'}</div></div>
-    <div class="b"><div class="n">${esc((chairs[0]&&chairs[0].renewal)||'—')}</div><div class="l">renewal term</div></div>
+    <div class="b"><div class="n">${esc((chairs[0]&&chairs[0].renewal)||'—')}</div><div class="l">appointment term</div></div>
   </div>
 
   <div class="fig"><div class="ft"><h4>Where your points came from</h4><div class="r">ledger</div></div>
     <div class="bars">
-      ${[['Appointed to a board',L.seat,40],['Advice given',L.advice,12],['Mentee objectives met',L.milestone,60],['Term served',L.tenure,25]]
+      ${[['Appointed to a board',L.seat,40],['Advice given',L.advice,12],['Mentee objectives',L.milestone,60],['Term served',L.tenure,25]]
         .map(([lb,v,w])=>`<div class="row"><span>${lb}</span><div class="tk"><div class="fl" style="width:${Math.min(100,(v/Math.max(L.points,1))*100).toFixed(0)}%"></div></div><div class="v">${v}</div></div>`).join('')}
     </div>
     <p class="cap">Weights: appointment 40, advice 12, objective 60, term 25. A convener cannot record points on your behalf for something that did not happen; each entry is written after the event.</p></div>
