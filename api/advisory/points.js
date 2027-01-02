@@ -39,14 +39,27 @@ export default async function handler(req, res) {
   if (!s) { res.status(401).json({ ok: false, error: 'sign in first' }); return; }
 
   const b = body(req);
-  const ep = clean(b.advisor, 6).replace(/[^0-9]/g, '');
-  const kind = ['seat', 'advice', 'milestone', 'tenure6', 'renew'].includes(b.kind) ? b.kind : 'advice';
+  const self = s.role === 'advisor' && s.ep;
+  // an advisor may only write to their own ledger, and only for what they gave
+  const ep = self ? String(s.ep) : clean(b.advisor, 6).replace(/[^0-9]/g, '');
+  let kind = ['seat', 'advice', 'milestone', 'tenure6', 'renew'].includes(b.kind) ? b.kind : 'advice';
+  if (self && kind !== 'advice' && kind !== 'milestone') kind = 'advice';
   if (!ep) { res.status(400).json({ ok: false, error: 'which advisor' }); return; }
+
+  const note = clean(b.note, 240);
+  if (self && note.length < 4) {
+    res.status(400).json({ ok: false, error: 'One line on what you actually gave, so the ledger means something.' });
+    return;
+  }
 
   const delta = POINTS[kind] || 0;
   await writeNote('gea_point', advisorId(ep), 'GEA ledger', {
-    advisor: ep, kind, delta, chair: s.n, note: clean(b.note, 200), at: new Date().toISOString(),
-  }, { kind, advisor: ep });
+    advisor: ep, kind, delta,
+    by: self ? 'advisor' : 'chair',
+    chair: self ? null : s.n,
+    note,
+    at: new Date().toISOString(),
+  }, { kind, advisor: ep, by: self ? 'advisor' : 'chair' });
 
-  res.status(200).json({ ok: true, advisor: ep, kind, delta });
+  res.status(200).json({ ok: true, advisor: ep, kind, delta, by: self ? 'advisor' : 'chair' });
 }

@@ -40,6 +40,35 @@ export default async function handler(req, res) {
   if (typeof b.renewal === 'string' && RENEWAL.includes(b.renewal)) next.renewal = b.renewal;
   if (typeof b.anonLeader === 'boolean') next.anonLeader = b.anonLeader;
   if (typeof b.anonAdvisors === 'boolean') next.anonAdvisors = b.anonAdvisors;
+  // the sitting: a date, an agenda, one line on what was decided, then the points
+  if (b.sitting && typeof b.sitting === 'object') {
+    const st = b.sitting;
+    next.sitting = {
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(st.date || '')) ? String(st.date) : null,
+      agenda: Array.isArray(st.agenda) ? st.agenda.map((x) => clean(x, 160)).slice(0, 6) : [],
+      note: clean(st.note, 800),
+      opened: (current.sitting && current.sitting.opened) || new Date().toISOString(),
+      closedAt: null,
+    };
+  }
+
+  const awards = [];
+  if (b.closeSitting) {
+    const st = next.sitting || { date: null, agenda: [], note: '' };
+    const when = st.date || new Date().toISOString().slice(0, 10);
+    for (const ep of next.seats) {
+      await writeNote('gea_point', advisorId(ep), 'GEA ledger', {
+        advisor: ep, kind: 'advice', delta: POINTS.advice, by: 'chair', chair: s.n,
+        note: 'Sitting of ' + when + (st.note ? ' — ' + st.note.slice(0, 120) : ''),
+        at: new Date().toISOString(),
+      }, { kind: 'advice', advisor: ep, by: 'chair' });
+      awards.push({ ep, kind: 'advice', delta: POINTS.advice });
+    }
+    next.history = [{ date: when, agenda: st.agenda, note: st.note, awards: awards.length, closedAt: new Date().toISOString() }]
+      .concat(Array.isArray(current.history) ? current.history : []).slice(0, 6);
+    next.sitting = { date: null, agenda: [], note: '', opened: null, closedAt: new Date().toISOString() };
+  }
+
   next.updated = new Date().toISOString();
 
   await writeNote('gea_board', s.m, s.n, next, { cadence: next.cadence, renewal: next.renewal, seats: next.seats.length });
@@ -55,5 +84,5 @@ export default async function handler(req, res) {
     awarded.push({ ep, delta: POINTS.seat });
   }
 
-  res.status(200).json({ ok: true, board: next, awarded, points: POINTS });
+  res.status(200).json({ ok: true, board: next, awarded: awarded.concat(awards), points: POINTS });
 }
