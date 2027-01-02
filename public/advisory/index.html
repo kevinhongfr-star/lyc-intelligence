@@ -2763,7 +2763,7 @@ function renderAdvisor(){
     <div><span class="label">Your board work</span><h1>${chairs.length?`${chairs.length===1?'One board has appointed you.':chairs.length+' boards have appointed you.'}`:'No board has appointed you yet.'}</h1></div>
     <div class="tiny">${esc(ME.name)} · advisor · <a href="#" data-out style="border-bottom:1px solid var(--mark);text-decoration:none;color:var(--ink)">sign out</a></div>
   </div>
-  <p class="lede" style="max-width:720px;margin-top:10px">A board appoints you when its convener is buying a decision you have already taken. Points are recorded here when something happens: an appointment, a piece of advice, a mentee reaching an objective.</p>
+  <p class="lede" style="max-width:720px;margin-top:10px">A board appoints you when the leader is buying a decision you have already taken. Points are recorded here when something happens: an appointment, a piece of advice, a mentee reaching an objective.</p>
 
   <div class="pts">
     <div class="b"><div class="n">${L.points}</div><div class="l">points recorded</div></div>
@@ -2776,7 +2776,7 @@ function renderAdvisor(){
       ${[['Appointed to a board',L.seat,40],['Advice given',L.advice,12],['Mentee objectives',L.milestone,60],['Term served',L.tenure,25]]
         .map(([lb,v,w])=>`<div class="row"><span>${lb}</span><div class="tk"><div class="fl" style="width:${Math.min(100,(v/Math.max(L.points,1))*100).toFixed(0)}%"></div></div><div class="v">${v}</div></div>`).join('')}
     </div>
-    <p class="cap">Weights: appointment 40, advice 12, objective 60, term 25. A convener cannot record points on your behalf for something that did not happen; each entry is written after the event.</p></div>
+    <p class="cap">Weights: appointment 40, advice 12, objective 60, term 25. The leader cannot record points in your name for something that did not happen; each entry is written after the event.</p></div>
 
   <div class="fig"><div class="ft"><h4>The boards you advise</h4><div class="r">${chairs.length} open</div></div>
     ${chairs.length?`<div class="ptalk" style="flex-direction:column;align-items:stretch;gap:8px">${chairs.map(c=>`
@@ -2784,7 +2784,7 @@ function renderAdvisor(){
         <div style="min-width:0"><b style="font-family:var(--sans);font-size:12.5px;color:var(--ink)">${esc(c.chair)}</b>
         <div style="font-family:var(--sans);font-size:10.5px;color:var(--mut)">topic ${c.seat_no} · meets ${esc(c.cadence.toLowerCase())} · term ends in ${esc(c.renewal)}</div></div>
         <div style="margin-left:auto;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">${c.named?'named':'held quietly'}</div>
-      </div>`).join('')}</div>`:'<p class="cap" style="margin-top:8px">When a convener appoints you, the appointment appears here with the meeting rhythm and the term you are serving.</p>'}
+      </div>`).join('')}</div>`:'<p class="cap" style="margin-top:8px">When a leader appoints you, the appointment appears here with the meeting rhythm and the term you are serving.</p>'}
   </div>
 
   <div class="fig" id="logbox">
@@ -2795,7 +2795,7 @@ function renderAdvisor(){
     </div>
     <input class="din" id="logNote" placeholder="One line: what you gave, and to whom" style="margin-top:10px;font-size:13px;letter-spacing:0">
     <div class="drow"><button class="dbtn solid" data-log>Write it to my ledger</button><span class="dmsg" data-logmsg></span></div>
-    <p class="cap" style="margin-top:10px">Advice records 12, an objective records 60. The convener can record it for you as well; both entries go to the same ledger, and neither can be back-dated.</p>
+    <p class="cap" style="margin-top:10px">Advice records 12, an objective records 60. The leader can record it for you as well; both entries go to the same ledger, and neither can be back-dated.</p>
   </div>
 
   <div class="fig"><div class="ft"><h4>What the network is asking</h4><div class="r">open</div></div>
