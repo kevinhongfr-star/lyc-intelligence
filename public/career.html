@@ -520,9 +520,9 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .clip{padding-bottom:34px}
 
 /* ---- advisory practice: institutional bar, image band, perspectives, portals ---- */
-.bar{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:24px;padding-top:15px;border-top:1px solid var(--line)}
-.bar span{font-family:var(--mono);font-size:8.2px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);position:relative;padding-left:13px}
-.bar span:before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;border-radius:50%;background:var(--teal);transform:translateY(-50%)}
+.hero .bar{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:24px;padding-top:15px;border-top:1px solid var(--line)}
+.hero .bar span{font-family:var(--mono);font-size:8.2px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);position:relative;padding-left:13px}
+.hero .bar span:before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;border-radius:50%;background:var(--teal);transform:translateY(-50%)}
 .skyband{position:relative;margin-top:30px;border-radius:26px;overflow:hidden;background:var(--plum)}
 .skyband img{width:100%;height:380px;object-fit:cover;opacity:.78;display:block}
 .skyband .cap{position:absolute;left:24px;right:24px;bottom:20px;color:#fff;z-index:2}
@@ -559,8 +559,8 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .shead .k{display:block;font-family:var(--mono);font-size:8.4px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
 .shead h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1.08;letter-spacing:-.012em;margin:0 0 12px;max-width:22ch}
 .shead .sub{font-size:14px;line-height:1.62;color:var(--ink2);max-width:64ch}
-.qindex{display:grid;border-top:1px solid var(--line);margin:2px 0 30px}
-@media(min-width:760px){.qindex{grid-template-columns:1fr 1fr;column-gap:44px}}
+.qindex{display:grid;max-width:860px;border-top:1px solid var(--line);margin:2px 0 30px}
+@media(min-width:760px){.qindex{grid-template-columns:1fr}.qindex .q{padding:18px 0}}
 .qindex .q{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;text-align:left;color:inherit;font-family:var(--sans)}
 .qindex .q .n{display:block;flex:0 0 22px}
 .qindex .q .ic{flex:0 0 22px}
@@ -620,6 +620,47 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .addgrid .price i{display:block;margin-top:11px;font-size:9.6px;letter-spacing:.08em;color:var(--ink2)}
 .rside .tag{font-family:var(--mono);font-size:7.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:4px}
 .rside .leave li{padding:8px 0 8px 18px}
+
+/* ---- institute numbering and figures ---- */
+.pad>h2:after,.col>h2:after{background:var(--teal)}
+.sechead .lbl{counter-increment:sec}
+.sechead .lbl:before{content:counter(sec,decimal-leading-zero) "  ·  ";color:var(--ink);opacity:.55}
+main{counter-reset:sec}
+.figcap{margin:10px 0 0;font-family:var(--mono);font-size:8.2px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.figcap b{font-weight:400;color:var(--ink2)}
+.ninebar{display:flex;height:34px;border-radius:999px;overflow:hidden;margin-top:12px;background:var(--line)}
+.ninebar i{display:block;height:100%;position:relative}
+.ninebar i:nth-child(1){background:var(--ink);width:11%}
+.ninebar i:nth-child(2){background:#3A3F47;width:17%}
+.ninebar i:nth-child(3){background:#8A9098;width:72%}
+.ninebar i:nth-child(3):after{content:"";position:absolute;inset:0;border-left:3px solid var(--teal);border-right:3px solid var(--teal)}
+.ninelbl{display:grid;grid-template-columns:11fr 17fr 72fr;margin-top:9px}
+.ninelbl span{font-family:var(--mono);font-size:7.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-left:2px}
+.ninelbl span:nth-child(2){padding-left:10px}
+.ninelbl span:nth-child(3){padding-left:10px}
+
+/* ---- figures, specimen page, photo bands ---- */
+.figrow{display:grid;gap:26px;margin:6px 0 34px}
+@media(min-width:820px){.figrow{grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}}
+.figphoto{position:relative;border-radius:22px;overflow:hidden;background:var(--line)}
+.figphoto img{display:block;width:100%;height:auto}
+.figphoto:after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(20,22,26,.06)}
+.docmock{border:1px solid var(--line);border-radius:22px;background:#fff;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(20,22,26,.05)}
+.docmock .dmhead{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7.4px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.docmock .dmtitle{font-family:var(--serif);font-size:19px;line-height:1.2;margin:12px 0 12px;color:var(--ink)}
+.docmock .dmrow{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #F4F0EA}
+.docmock .dmrow b{font-family:var(--mono);font-size:7.6px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:400;padding-top:2px}
+.docmock .dmrow i{font-style:normal;font-size:11.6px;line-height:1.45;color:var(--ink2)}
+.docmock .dmlines{margin-top:12px}
+.docmock .dmlines span{display:block;height:5px;border-radius:99px;background:#F1ECE3;margin-bottom:6px}
+.docmock .dmlines span:nth-child(2){width:88%}
+.docmock .dmlines span:nth-child(3){width:94%}
+.docmock .dmlines span:nth-child(4){width:62%}
+.docmock .dmfoot{margin-top:10px;font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.photoband{position:relative;border-radius:22px;overflow:hidden;margin:6px 0 8px}
+.photoband img{display:block;width:100%;height:clamp(220px,30vw,380px);object-fit:cover}
+.photoband:after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(20,22,26,.06)}
+.photoband .cap{position:absolute;left:14px;bottom:12px;background:rgba(20,22,26,.72);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:7.4px;letter-spacing:.12em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -721,7 +762,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <div class="cols">
         <div class="col">
         <h2 style="margin-top:22px">Which question is yours?</h2>
-        <p class="muted" style="margin-top:6px;font-size:12.6px">Six questions we are asked in private, and the answer we give.</p>
+        <p class="muted" style="margin-top:6px;font-size:12.6px">Five questions we are asked in private, and the answer we give.</p>
 
         <div class="qs" id="questions"></div>
         </div>
@@ -743,6 +784,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           </div>
           <p class="src">Equilar, via Harvard Law School Forum on Corporate Governance. Departing chiefs: 11.2 years in 2021, 8.3 in 2024 — Spencer Stuart, CEO Transitions 2024.</p>
         </div>
+        <p class="figcap"><b>Figure 1</b> — the job is shorter than the search for it</p>
 
         <h2 style="margin-top:26px">More headquarters, less money</h2>
         <p class="muted" style="margin-top:6px;font-size:12.6px">Shanghai has more regional headquarters than ever. The money behind each one fell.</p>
@@ -765,6 +807,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           </div>
           <p class="src">Invest Shanghai / Shanghai Commission of Commerce; Shanghai Statistical Bulletin 2025.</p>
         </div>
+        <p class="figcap"><b>Figure 2</b> — more headquarters, thinner money</p>
 
         <p class="pull">Every seat is now compared with a local candidate who costs less and knows the market better.</p>
 
@@ -1049,16 +1092,36 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
       <div class="pad">
         <header class="shead">
           <span class="k">The read</span>
-          <h1>Six questions. One of them is yours.</h1>
+          <h1>Five questions. One of them is yours.</h1>
           <p class="sub">Pick the one you keep coming back to. It is answered against the market, not against how you feel this week, and it is written down before you leave.</p>
         </header>
 
         <div class="qindex" id="questions2"></div>
 
+        <div class="figrow">
+          <div>
+            <div class="figphoto"><img src="/img/scorecard-desk-light.jpg" alt="A one-page record on a desk, with the pen still beside it"></div>
+            <p class="figcap"><b>Figure 1</b> — the page, as it arrives</p>
+          </div>
+          <div>
+            <div class="docmock">
+              <div class="dmhead"><span>The read</span><span>Confidential</span></div>
+              <p class="dmtitle">Positioning, in one page</p>
+              <div class="dmrow"><b>Seat</b><i>Managing director, industrial · Shanghai</i></div>
+              <div class="dmrow"><b>Range</b><i>Floor, market, ceiling — in one currency</i></div>
+              <div class="dmrow"><b>Names</b><i>Ten companies tested; five will take a call</i></div>
+              <div class="dmrow"><b>Lines</b><i>The two to lead with, the three to retire</i></div>
+              <div class="dmlines"><span></span><span></span><span></span><span></span></div>
+              <p class="dmfoot">Specimen · the page you leave with</p>
+            </div>
+            <p class="figcap"><b>Figure 2</b> — what is in your hands two days later</p>
+          </div>
+        </div>
+
         <div class="rgrid">
           <div class="rmain">
             <p class="readWho" id="readWho">For the executive who runs the China business</p>
-            <h2 id="readQ">Six questions. One of them is yours.</h2>
+            <h2 id="readQ">Five questions. One of them is yours.</h2>
             <p class="lead" id="askText" style="max-width:62ch"></p>
             <p class="k2">What we do about it</p>
             <div class="spine" id="doList"></div>
@@ -1096,6 +1159,12 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           <div><i>M3</i><b>Your plan and your price</b><p>Ten companies, five recommenders, a date in the diary and a number to refuse below.</p></div>
         </div>
 
+        <div style="margin-top:22px">
+          <p class="figcap"><b>Figure 1</b> — the shape of one morning</p>
+          <div class="ninebar"><i></i><i></i><i></i></div>
+          <div class="ninelbl"><span>0–10 · your record</span><span>10–25 · the rules</span><span>25–90 · you write yours</span></div>
+        </div>
+
         <div class="days">
           <div class="day">
             <div class="top"><span class="d">Morning one</span><span class="h">Tue 5 Jan</span></div>
@@ -1125,6 +1194,12 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             </div>
           </div>
         </div>
+
+        <div class="photoband">
+          <img src="/img/briefing-room-light.jpg" alt="Two executives working through a role brief at a long table in daylight">
+          <span class="cap">The work happens on paper, not behind a screen</span>
+        </div>
+        <p class="figcap"><b>Figure 2</b> — a morning in Shanghai</p>
 
         <div class="cols">
         <div class="col">
@@ -1250,10 +1325,6 @@ var QS=[
   ask:'Applying is the last step. Doing it first is why a search takes a year. What is missing is a read of the market and a shortlist you have already tested.',
   do:['We start from ten companies, not from the CV. Each name tested: is there a seat, and would they take the call.','We give you the first seven days in order, and tell you what to ignore.','We review the CV last, when the target is clear: two pages, and the two lines to lead with.','We set the calendar: when to write, when to follow up, when to look again.'],
   res:['Ten companies, tested','A seven-day plan, in order','A CV rewritten around the target','A calendar measured in quarters']},
- {id:'price',t:'What is my price here, and what happens if I take too little?',
-  ask:'The price is set by the seat, the sector and the city, not by your last package. Take too little once and every later conversation starts from the lower number.',
-  do:['We give you the range for the seat you are going for, in Shanghai, in the sectors where you are credible.','We separate base, bonus, and what is negotiable here but not elsewhere.','We rehearse the money conversation once, so you are not improvising when it arrives.','We write the floor and the walk-away line, so the number does not move under pressure.'],
-  res:['A range, and the floor you refuse','What is negotiable in China','The money script, rehearsed','The walk-away line, written']}
 ];
 var SIT=[
  {id:'lead',t:'I run a business in China'},
@@ -1292,7 +1363,7 @@ function fillRead(){
       meta=document.querySelector('#read .meta');
   who.textContent=s?('For: '+s.t.toLowerCase()):'For the executive who runs the China business';
   if(!q){
-    document.getElementById('readQ').textContent='Six questions. One of them is yours.';
+    document.getElementById('readQ').textContent='Five questions. One of them is yours.';
     ask.textContent=''; ask.style.display='none';
     spine.innerHTML=''; spine.style.display='none';
     leave.style.display='none'; meta.style.display='none';
