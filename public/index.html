@@ -82,6 +82,32 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 td.tot{font-weight:600}
 
+
+/* evidence bars */
+.ev{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px 10px;margin-top:26px}
+.ev .lg,.ev .r{display:grid;grid-template-columns:minmax(140px,1.15fr) 2.4fr 62px;gap:18px;align-items:center}
+.ev .lg{font-size:9.2px;letter-spacing:.12em;text-transform:uppercase;color:#A9A39A;font-weight:700;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.ev .lg .sd{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;text-align:center}
+.ev .r{padding:13px 0;border-bottom:1px solid var(--line)}
+.ev .r:last-child{border-bottom:0;padding-bottom:14px}
+.ev .nm{font-size:13px;font-weight:600;line-height:1.3}
+.ev .nm span{display:block;font-weight:400;font-size:11.4px;color:var(--mute);margin-top:3px;line-height:1.4}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.bars b{display:block;height:10px;background:#EDE8E1;border-radius:2px;position:relative;overflow:hidden}
+.bars b i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:2px;display:block}
+.ev .tot{text-align:right;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.only-mobile{display:none}
+@media(max-width:640px){.only-mobile{display:block}}
+.ev .tot em{display:block;font-style:normal;font-size:9px;letter-spacing:.1em;color:#A9A39A;font-weight:700;margin-top:5px}
+@media(max-width:640px){
+  .ev{padding:16px 16px 8px}
+  .ev .lg{display:none}
+  .ev .r{grid-template-columns:1fr 52px;gap:12px;row-gap:9px}
+  .ev .r .nm{grid-row:1;grid-column:1}
+  .ev .r .tot{grid-row:1;grid-column:2;font-size:16px;align-self:start;padding-top:2px}
+  .ev .r .bars{grid-row:2;grid-column:1/-1}
+}
+
 /* quotes + video */
 .qcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 17px;display:flex;flex-direction:column;margin:0}
 .qcard blockquote{margin:0;font-family:Georgia,serif;font-size:15px;line-height:1.45;flex:1}
@@ -319,16 +345,33 @@ input:focus,select:focus{outline:2px solid var(--fuchsia);outline-offset:1px}
         <p class="small">Each test out of five. The last column measures the appointment, not the satisfaction of the hiring manager.</p>
       </div>
     </div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Approach</th><th class="num">Role</th><th class="num">Market</th><th class="num">Pay</th><th class="num">Decision</th><th class="num">Held 18m</th><th class="num">Of 25</th></tr></thead>
-        <tbody>
-          <tr><td>Internal promotion, no process</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num tot">12</td></tr>
-          <tr><td>Agency shortlist only</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num tot">15</td></tr>
-          <tr><td>Advertised search, in-house</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num tot">17</td></tr>
-          <tr><td>Structured five-stage search</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num tot">23</td></tr>
-        </tbody>
-      </table>
+    <div class="ev">
+      <div class="lg">
+        <div>Approach</div>
+        <div class="sd"><span>Role</span><span>Market</span><span>Pay</span><span>Decision</span><span>Held 18m</span></div>
+        <div style="text-align:right">Of 25</div>
+      </div>
+      <div class="r">
+        <div class="nm">Internal promotion, no process<span>Someone known internally, no market and no range</span></div>
+        <div class="bars"><b><i style="width:40%"></i></b><b><i style="width:40%"></i></b><b><i style="width:40%"></i></b><b><i style="width:60%"></i></b><b><i style="width:60%"></i></b></div>
+        <div class="tot">12</div>
+      </div>
+      <div class="r">
+        <div class="nm">Agency shortlist only<span>Three names from a supplier, no role defined</span></div>
+        <div class="bars"><b><i style="width:60%"></i></b><b><i style="width:40%"></i></b><b><i style="width:60%"></i></b><b><i style="width:60%"></i></b><b><i style="width:80%"></i></b></div>
+        <div class="tot">15</div>
+      </div>
+      <div class="r">
+        <div class="nm">Advertised search, in-house<span>A written brief, sourced from the applications</span></div>
+        <div class="bars"><b><i style="width:80%"></i></b><b><i style="width:60%"></i></b><b><i style="width:60%"></i></b><b><i style="width:60%"></i></b><b><i style="width:80%"></i></b></div>
+        <div class="tot">17</div>
+      </div>
+      <div class="r">
+        <div class="nm">Structured five-stage search<span>Brief, map, range, decision sequence, protected start</span></div>
+        <div class="bars"><b><i style="width:100%"></i></b><b><i style="width:100%"></i></b><b><i style="width:80%"></i></b><b><i style="width:80%"></i></b><b><i style="width:100%"></i></b></div>
+        <div class="tot">23</div>
+      </div>
+    <p class="small only-mobile" style="margin:12px 0 0">Left to right: how well the role was defined, how much of the market was covered, whether the pay was evidenced, whether the decision was managed, whether the person was still there at eighteen months.</p>
     </div>
     <p class="small" style="margin-top:12px;max-width:80ch">The gap between the third and fourth row is the part no platform performs: a market built from named people rather than applications, a pay range defended with evidence, and a decision sequence agreed before the first interview.</p>
   </section>
@@ -429,7 +472,7 @@ input:focus,select:focus{outline:2px solid var(--fuchsia);outline-offset:1px}
   <div class="foot">
     <img src="/brand/lyc-lockup.png" alt="LYC Partners">
     <p style="max-width:80ch">LYC Partners is an executive search partnership: 47 markets, founded 2009, headquarters in Shanghai with practice points in London, Hong Kong and Singapore. The Academy is the teaching arm of the practice.</p>
-    <div class="row"><b>contact@lyc-partners.ai</b><span>lyc-partners.ai</span><span>founded 2009</span><span>© 2027 LYC Partners</span><span>build 143</span></div>
+    <div class="row"><b>contact@lyc-partners.ai</b><span>lyc-partners.ai</span><span>founded 2009</span><span>© 2027 LYC Partners</span><span>build 144</span></div>
   </div>
 </div>
 
