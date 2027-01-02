@@ -197,19 +197,72 @@ function briefOf(m) {
   const req = m.requirements && typeof m.requirements === "object" ? m.requirements : {};
   const ideal = m.ideal_profile && typeof m.ideal_profile === "object" ? m.ideal_profile : {};
   const list = (v) => (Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean) : (typeof v === "string" && v.trim() ? [v.trim()] : []));
-  const jd = String(m.jd_text || m.jd_description || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  const jdRaw = String(m.jd_text || m.jd_description || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
 
-  // Most mandates arrived here as a PDF turned into text, with no structured fields. Read the
-  // bullets and the Location line out of the document so the brief is never an empty card.
-  const lines = jd.split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
-  const bullets = lines
-    .filter((x) => /^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/.test(x))
-    .map((x) => x.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, "").trim())
-    .filter((x) => x.length >= 18 && x.length <= 220);
-  const locLine = lines.find((x) => /^location\b/i.test(x)) || "";
-  const where = String(req.location || m.location || (locLine ? locLine.replace(/^location[:\s]*/i, "") : "")).slice(0, 200);
-  let must = list(req.must_have || req.must_haves || req.requirements).slice(0, 10);
-  if (!must.length) must = bullets.slice(0, 8);
+  // The JD in the database is the internal working document: Markdown, staff annotations, a
+  // superseded draft at the bottom. A client must never see any of that. Strip the Markdown,
+  // keep only the sections a client may read, and drop the annotation lines by name.
+  const stripMd = (t) => String(t || "").replace(/[*_`]/g, "").replace(/^#{1,6}\s*/, "").replace(/\s+/g, " ").trim();
+  const INTERNAL = /(candidate-facing|dex_role_content|must not be sent|do not send|not a figure the client has published|lyc.s recommendation|archived|jd gap|draft for|signature fields are blank|no standalone client jd|reconstructed from|not verbatim approved|internal only|\[confirm|^status\s*:|^band\s*:|^level\s*:|^client\s*:|^location\s*:|^languages?\s*:|^company\s*:|^reports? to\s*:|^dotted line\s*:|^delegates\s*:|^industry\s*:|^department\s*:|^fee\s*:)/i;
+  const KEEP = /(why this seat exists|opening line|the job|what they need|requirements|must have|what good looks like|responsibilities|about the role|the brief)/i;
+  const sections = [];
+  let cur = null;
+  jdRaw.split("\n").forEach((raw) => {
+    const line = raw.trim();
+    if (!line) return;
+    const head = line.match(/^#{1,6}\s+(.*)$/);
+    if (head) {
+      const title = stripMd(head[1]);
+      cur = KEEP.test(title) ? { title, items: [] } : null;
+      if (cur) sections.push(cur);
+      return;
+    }
+    if (!cur) return;
+    const bullet = /^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/.test(line);
+    const num = (line.match(/^(\d{1,2})[.)]\s+/) || [])[1] || "";
+    const text = stripMd(line.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, ""));
+    if (!text || INTERNAL.test(text)) return;
+    cur.items.push({ bullet, num, text });
+  });
+
+  // A PDF turned into text has no headings at all. Then the whole document is the brief, and the
+  // same line-level filter still keeps the staff notes out.
+  if (!sections.length) {
+    const one = { title: "Responsibilities", items: [] };
+    let buf = "";
+    const flush = () => { if (buf) { one.items.push({ bullet: false, num: "", text: buf }); buf = ""; } };
+    jdRaw.split("\n").forEach((raw) => {
+      const line = raw.trim();
+      if (!line || /^#{1,6}\s/.test(line)) { flush(); return; }
+      const bullet = /^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/.test(line);
+      const text = stripMd(line.replace(/^([-\u2022*\u00b7]|\d{1,2}[.)])\s+/, ""));
+      if (!text || INTERNAL.test(text)) return;
+      if (bullet) { flush(); one.items.push({ bullet: true, num: "", text }); return; }
+      // A PDF breaks a sentence across lines. Glue them back until the sentence closes.
+      buf = buf ? buf + (/[-\u2013]$/.test(buf) ? "" : " ") + text : text;
+      if (/[.:;!?\u3002\uff1a\uff1b\uff01\uff1f]$/.test(buf) || buf.length > 700) flush();
+    });
+    flush();
+    if (one.items.length) sections.push(one);
+  }
+
+  const jd = sections
+    .map((sec) => (sec.title ? sec.title + "\n" : "") + sec.items.map((it) => (it.num ? it.num + ". " : it.bullet ? "- " : "") + it.text).join("\n"))
+    .join("\n\n")
+    .slice(0, 9000);
+
+  const lines = sections.flatMap((sec) => sec.items.map((it) => it.text));
+  const pick = (re) => sections.filter((sec) => re.test(sec.title)).flatMap((sec) => sec.items.map((it) => it.text));
+  // "What they need" is the must-have list. "The job" describes the seat and belongs in the body,
+  // not in the checklist — only fall back to it when there is no requirements section at all.
+  const flagged = (re) => sections.filter((sec) => re.test(sec.title)).flatMap((sec) => sec.items.filter((it) => it.bullet).map((it) => it.text));
+  const bullets = (flagged(/what they need|requirements|must have/i).length
+    ? flagged(/what they need|requirements|must have/i)
+    : flagged(/the job|responsibilities/i))
+    .filter((x) => x.length >= 24 && x.length <= 320);
+  const where = String(req.location || m.location || "").slice(0, 200);
+  let must = list(req.must_have || req.must_haves || req.requirements).map(stripMd).filter((x) => x && !INTERNAL.test(x)).slice(0, 10);
+  if (!must.length) must = bullets.slice(0, 6);
   const cut = (t, n) => {
     const x = String(t || "").replace(/\s+/g, " ").trim();
     if (x.length <= n) return x;
@@ -217,8 +270,12 @@ function briefOf(m) {
     const stop = Math.max(piece.lastIndexOf(". "), piece.lastIndexOf("; "));
     return stop > 60 ? piece.slice(0, stop + 1) : piece.replace(/\s+\S*$/, "") + "…";
   };
-  const note = cut(m.client_summary, 300) || cut(lines.find((x) => x.length > 90 && !/page \d/i.test(x)), 220);
-  const idealText = String(ideal.ideal || ideal.summary || ideal.profile || "").slice(0, 700);
+  const note = cut(stripMd(m.client_summary), 300)
+    || cut(sections.filter((sec) => /why this seat exists|about the role|the brief/i.test(sec.title))
+      .flatMap((sec) => sec.items.filter((it) => !it.bullet).map((it) => it.text))
+      .sort((a, b2) => b2.length - a.length)[0], 360)
+    || cut(lines.find((x) => x.length > 90 && !/page \d/i.test(x)), 220);
+  const idealText = stripMd(String(ideal.ideal || ideal.summary || ideal.profile || "")).slice(0, 700);
 
   // The words this search is actually about. Used to explain why a profile is on the list.
   const stop = {
@@ -245,13 +302,13 @@ function briefOf(m) {
   return {
     jd: jd.slice(0, 9000),
     must: must.slice(0, 10),
-    nice: list(req.nice_to_have || req.nice).slice(0, 6),
-    reject: typeof ideal.reject === "string" ? ideal.reject.slice(0, 600) : list(ideal.reject).join("; ").slice(0, 600),
+    nice: list(req.nice_to_have || req.nice).map(stripMd).filter((x) => x && !INTERNAL.test(x)).slice(0, 6),
+    reject: (typeof ideal.reject === "string" ? stripMd(ideal.reject) : list(ideal.reject).map(stripMd).join("; ")).slice(0, 600),
     ideal: idealText,
     where,
     when: String(req.timeline || "").slice(0, 200),
     comp: String(m.compensation_range || "").slice(0, 200),
-    targets: list(m.target_companies).slice(0, 10),
+    targets: list(m.target_companies).map(stripMd).slice(0, 10),
     note,
     mustText: must.join(" "),
     kw
