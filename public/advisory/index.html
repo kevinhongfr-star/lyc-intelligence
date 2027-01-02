@@ -1024,6 +1024,24 @@ footer b{color:var(--ink);font-weight:600}
 /* seat line: never let a blurb run away */
 .who2 .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 
+/* the sitting */
+.sitt .sitrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sitt input[type=date],.sitt input[type=text]{font-family:var(--sans);font-size:13px;padding:11px 12px;border-radius:12px;
+  border:1px solid rgba(15,17,21,.16);background:#fff;color:var(--ink);outline:none}
+.sitt input[type=date]{flex:0 0 165px}
+.sitt input[type=text]{flex:1 1 260px;min-width:0}
+.sitt input:focus{border-color:var(--ink)}
+.sitt .dmsg{font-family:var(--sans);font-size:12px;color:var(--mut);align-self:center}
+
+/* the sitting */
+.sitt .sitrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sitt input[type=date],.sitt input[type=text]{font-family:var(--sans);font-size:13px;padding:11px 12px;border-radius:12px;
+  border:1px solid rgba(15,17,21,.16);background:#fff;color:var(--ink);outline:none}
+.sitt input[type=date]{flex:0 0 165px}
+.sitt input[type=text]{flex:1 1 260px;min-width:0}
+.sitt input:focus{border-color:var(--ink)}
+.sitt .dmsg{font-family:var(--sans);font-size:12px;color:var(--mut);align-self:center}
+
 </style>
 </head>
 <body>
@@ -2615,6 +2633,12 @@ function renderDash(id){
 }
 
 /* ---------- render: board ---------- */
+const POINTS_UI={seat:40,advice:12,milestone:60,tenure6:25,renew:30};
+function nextSitting(){
+  const d=new Date(); const step=S.cadence==='Monthly'?30:S.cadence==='Every 6 months'?182:91;
+  d.setDate(d.getDate()+step);
+  return d.toISOString().slice(0,10);
+}
 function renderBoard(){
   if(SESSION.ok&&SESSION.role==='advisor'){ renderAdvisor(); return; }
   const seats=S.seats.map(id=>byEp(id)).filter(Boolean);
@@ -2640,6 +2664,20 @@ function renderBoard(){
       ${months.map(([lb,p,note])=>`<div class="mile"><b>${lb}</b><div class="p"><i data-w="${p}"></i></div><span>${note}</span></div>`).join('')}
     </div>
     <p class="cap">Each band is a checkpoint the board reviews together: what moved, what did not, and whether the seat still earns its place.</p>
+  </div>
+
+  <div class="fig sitt">
+    <div class="ft"><h4>The sitting</h4><div class="r">${S.sitting&&S.sitting.date?esc(S.sitting.date):'not set'}</div></div>
+    <div class="sitrow">
+      <input type="date" id="sitDate" value="${esc((S.sitting&&S.sitting.date)||nextSitting())}">
+      <input type="text" id="sitAgenda" placeholder="What this sitting has to settle" value="${esc((S.sitting&&S.sitting.agenda&&S.sitting.agenda[0])||'')}">
+    </div>
+    <p class="cap" style="margin-top:10px">Closing a sitting writes one entry per seat — 12 points each, into their ledger, not yours. The date, the agenda and the note are kept as the record of what the board actually did.</p>
+    <div class="drow" style="margin-top:12px">
+      <button class="dbtn solid" data-close>Close the sitting</button>
+      <span class="dmsg" data-sitmsg></span>
+    </div>
+    ${(S.history&&S.history.length)?`<ul class="watch" style="border-left-color:var(--accent);margin-top:12px">${S.history.slice(0,3).map(h=>`<li>${esc(h.date||'')} — ${esc(h.note||'no note')} · ${h.awards} seats credited</li>`).join('')}</ul>`:''}
   </div>
 
   <div class="seatgrid" style="margin-top:22px" id="seats">
@@ -2699,6 +2737,19 @@ function renderBoard(){
   requestAnimationFrame(()=>{host.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');});
   const out=host.querySelector('[data-out]'); if(out) out.onclick=e=>{e.preventDefault(); signOut();};
   const inn=host.querySelector('[data-in]'); if(inn) inn.onclick=e=>{e.preventDefault(); openDoor();};
+  const closeBtn=host.querySelector('[data-close]');
+  if(closeBtn) closeBtn.onclick=async()=>{
+    const msg=host.querySelector('[data-sitmsg]');
+    const date=(host.querySelector('#sitDate')||{}).value||null;
+    const ag=(host.querySelector('#sitAgenda')||{}).value||'';
+    if(!S.seats.length){ if(msg) msg.textContent='No seats to credit yet.'; return; }
+    closeBtn.disabled=true; if(msg) msg.textContent='Writing…';
+    const r=await geaFetch('/api/advisory/board',{method:'POST',body:JSON.stringify({
+      seats:S.seats,cadence:S.cadence,renewal:S.renewal,anonLeader:S.anonLeader,anonAdvisors:S.anonAdvisors,
+      sitting:{date,agenda:ag?[ag]:[],note:ag},closeSitting:true})});
+    if(r&&r.ok){ S={...S,...r.board}; save(); geaPoints(); renderBoard(); }
+    else { closeBtn.disabled=false; if(msg) msg.textContent=(r&&r.error)||'Could not write the sitting.'; }
+  };
 }
 
 
@@ -2737,11 +2788,39 @@ function renderAdvisor(){
       </div>`).join('')}</div>`:'<p class="cap" style="margin-top:8px">When a leader adds you to a committee, it appears here — with the rhythm they chose and the term you are serving.</p>'}
   </div>
 
+  <div class="fig" id="logbox">
+    <div class="ft"><h4>Log what you gave</h4><div class="r">your ledger</div></div>
+    <div class="chips2" data-kind>
+      <button class="chip2 on" data-k="advice">Advice given</button>
+      <button class="chip2" data-k="milestone">A mentee hit a milestone</button>
+    </div>
+    <input class="din" id="logNote" placeholder="One line: what you gave, and to whom" style="margin-top:10px;font-size:13px;letter-spacing:0">
+    <div class="drow"><button class="dbtn solid" data-log>Write it to my ledger</button><span class="dmsg" data-logmsg></span></div>
+    <p class="cap" style="margin-top:10px">Advice is 12, a milestone is 60. The chair can log for you too — both doors write to the same ledger, and neither can be back-dated.</p>
+  </div>
+
   <div class="fig"><div class="ft"><h4>What the network is asking</h4><div class="r">open</div></div>
     ${(ME.requests||[]).length?`<ul class="watch" style="border-left-color:var(--accent)">${ME.requests.map(r=>`<li>${esc(r.topic)}</li>`).join('')}</ul>`:'<p class="cap" style="margin-top:8px">Nothing open right now. Requests from leaders land here first, without names attached.</p>'}
   </div>`;
 
   const out=host.querySelector('[data-out]'); if(out) out.onclick=e=>{e.preventDefault(); signOut();};
+
+  let kind='advice';
+  host.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>{
+    kind=el.dataset.k;
+    host.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===el));
+  });
+  const logBtn=host.querySelector('[data-log]');
+  if(logBtn) logBtn.onclick=async()=>{
+    const msg=host.querySelector('[data-logmsg]');
+    const note=((host.querySelector('#logNote')||{}).value||'').trim();
+    if(note.length<4){ if(msg) msg.textContent='One line, so the ledger means something.'; return; }
+    logBtn.disabled=true; if(msg) msg.textContent='Writing…';
+    const r=await geaFetch('/api/advisory/points',{method:'POST',body:JSON.stringify({kind,note})});
+    logBtn.disabled=false;
+    if(r&&r.ok){ ME=null; loadMe(); if(msg) msg.textContent='+'+r.delta+' written.'; }
+    else if(msg) msg.textContent=(r&&r.error)||'Could not write it.';
+  };
 }
 
 /* ---------- render: feed ---------- */
