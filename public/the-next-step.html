@@ -553,6 +553,73 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .tn:after{content:"\2192";position:absolute;right:18px;bottom:16px;color:rgba(255,255,255,.45)}
 .tn:hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.persp .ps,.tn{transition:none}}
+
+/* ---- inner screens: read + programme ---- */
+.shead{margin:2px 0 22px}
+.shead .k{display:block;font-family:var(--mono);font-size:8.4px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.shead h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1.08;letter-spacing:-.012em;margin:0 0 12px;max-width:22ch}
+.shead .sub{font-size:14px;line-height:1.62;color:var(--ink2);max-width:64ch}
+.qindex{display:grid;border-top:1px solid var(--line);margin:2px 0 30px}
+@media(min-width:760px){.qindex{grid-template-columns:1fr 1fr;column-gap:44px}}
+.qindex .q{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;text-align:left;color:inherit;font-family:var(--sans)}
+.qindex .q .n{display:block;flex:0 0 22px}
+.qindex .q .ic{flex:0 0 22px}
+.qindex .q .t{flex:1 1 auto;min-width:0}
+.qindex .q .a{flex:0 0 14px}
+.qindex .q .n{font-family:var(--mono);font-size:8.6px;color:var(--ink2);letter-spacing:.04em}
+.qindex .q .ic{display:flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--teal)}
+.qindex .q .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.qindex .q .t{font-family:var(--serif);font-size:17px;line-height:1.32;color:var(--ink)}
+.qindex .q .a{width:14px;height:14px;fill:none;stroke:var(--faint);stroke-width:1.8;stroke-linecap:round}
+.qindex .q:hover .t{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
+.qindex .q.picked .t{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
+.qindex .q.picked .n{color:var(--ink)}
+.rgrid{display:grid;gap:28px}
+@media(min-width:900px){.rgrid{grid-template-columns:1.6fr .9fr;align-items:start;gap:52px}}
+.rmain h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.5vw,32px);line-height:1.16;margin:2px 0 14px;letter-spacing:-.01em;max-width:24ch}
+.rmain .lead{font-size:14.4px;line-height:1.66;color:var(--ink2)}
+.k2{font-family:var(--mono);font-size:8.2px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:26px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.spine{margin-top:0}
+.spine .step{padding-left:38px;padding-bottom:18px}
+.spine .step:before{width:24px;height:24px;background:none;border:1px solid var(--line);color:var(--ink2);font-size:8.4px;border-radius:50%}
+.spine .step:after{left:12px;border-left-color:var(--line)}
+.spine .step p{font-size:13.4px;line-height:1.62;color:var(--ink2)}
+.rside .card{border-radius:20px}
+.rside .leave{margin-top:0}
+.rside .leave li{font-size:13px;line-height:1.45}
+.darkpanel{margin-top:10px;background:var(--ink);color:#fff;border-radius:20px;padding:18px 18px 20px}
+.darkpanel .k3{display:block;font-family:var(--mono);font-size:7.8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:9px}
+.darkpanel p{margin:0;font-size:12px;line-height:1.55;color:rgba(255,255,255,.7)}
+.rside .meta{margin-top:16px;font-size:8.4px;line-height:1.8}
+.factline{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.factline span{font-family:var(--mono);font-size:8.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);position:relative;padding-left:12px}
+.factline span:before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;border-radius:50%;background:var(--teal);transform:translateY(-50%)}
+.rail3{display:grid;gap:0;background:var(--ink);border-radius:22px;padding:4px;overflow:hidden;margin:4px 0 6px}
+.rail3>div{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.13)}
+.rail3>div:last-child{border-bottom:0}
+.rail3 i{display:block;font-family:var(--mono);font-style:normal;font-size:8.2px;letter-spacing:.14em;color:rgba(255,255,255,.42);margin-bottom:8px}
+.rail3 b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.24;color:#fff;margin-bottom:5px}
+.rail3 p{margin:0;font-size:11.6px;line-height:1.5;color:rgba(255,255,255,.62)}
+@media(min-width:700px){.rail3{grid-template-columns:repeat(3,1fr)}.rail3>div{border-bottom:0;border-right:1px solid rgba(255,255,255,.13)}.rail3>div:last-child{border-right:0}}
+.days{display:grid;gap:10px;margin-top:22px}
+@media(min-width:900px){.days{grid-template-columns:repeat(3,1fr)}}
+.day{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px 18px 16px;box-shadow:none}
+.day:nth-child(2),.day:nth-child(3){margin-left:0}
+.day .d{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.day .h{font-family:var(--mono);font-size:8.2px;letter-spacing:.1em;color:var(--mut)}
+.day h3{font-family:var(--serif);font-weight:400;font-size:17.5px;line-height:1.24;margin:10px 0 4px;letter-spacing:-.01em}
+.ag .r{gap:12px;padding:10px 0;border-bottom:1px solid #F4F0EA}
+.ag .tm{flex:0 0 58px;font-size:7.8px;letter-spacing:.02em;color:var(--mut)}
+.ag .tx b{font-family:var(--sans);font-size:12.2px;font-weight:600}
+.addgrid{display:grid;gap:8px;margin-top:4px}
+@media(min-width:700px){.addgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.addgrid{grid-template-columns:repeat(3,1fr)}}
+.addgrid .price{display:block;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px 16px 14px;align-items:stretch}
+.addgrid .price b{font-family:var(--serif);font-weight:400;font-size:15.5px;line-height:1.25;letter-spacing:-.01em}
+.addgrid .price span{font-size:11.4px;line-height:1.5;color:var(--ink2);margin-top:5px}
+.addgrid .price i{display:block;margin-top:11px;font-size:9.6px;letter-spacing:.08em;color:var(--ink2)}
+.rside .tag{font-family:var(--mono);font-size:7.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:4px}
+.rside .leave li{padding:8px 0 8px 18px}
 </style>
 </head>
 <body>
@@ -980,43 +1047,54 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
     <!-- READ -->
     <section class="screen" id="read">
       <div class="pad">
-        <p class="eyebrow">Your read</p>
+        <header class="shead">
+          <span class="k">The read</span>
+          <h1>Six questions. One of them is yours.</h1>
+          <p class="sub">Pick the one you keep coming back to. It is answered against the market, not against how you feel this week, and it is written down before you leave.</p>
+        </header>
+
+        <div class="qindex" id="questions2"></div>
+
         <div class="rgrid">
           <div class="rmain">
             <p class="readWho" id="readWho">For the executive who runs the China business</p>
-            <h1 id="readQ">Six questions. One of them is yours.</h1>
-            <p class="lead" id="askText" style="max-width:60ch"></p>
+            <h2 id="readQ">Six questions. One of them is yours.</h2>
+            <p class="lead" id="askText" style="max-width:62ch"></p>
+            <p class="k2">What we do about it</p>
             <div class="spine" id="doList"></div>
           </div>
-          <div class="rside">
+          <aside class="rside">
             <div class="leave card">
               <span class="tag">What you leave with</span>
               <ul id="resList"></ul>
             </div>
-            <p class="meta">Shanghai, 5–7 January · twelve a morning · ninety minutes · English · HK$3,600 with the five AI packs</p>
-          </div>
+            <div class="darkpanel">
+              <span class="k3">In writing</span>
+              <p>One page, in your hands two days later. Nothing recorded, nothing forwarded, nothing stored on you.</p>
+            </div>
+            <p class="meta">Ninety minutes. One morning. Written down before you leave.</p>
+          </aside>
         </div>
 
-        <h2 style="margin-top:20px">Another question, another read</h2>
-        <div class="qs" id="questions2"></div>
-
-        <div class="strip">
-          <div><b>5–7 January</b><span>Three mornings, Shanghai</span></div>
-          <div><b>Twelve a morning</b><span>Thirty-six places in all</span></div>
-          <div><b>HK$3,600</b><span>The morning, in Hong Kong dollars</span></div>
-          <div><b>Five AI packs</b><span>Positioning, market map, outreach, interview, transition</span></div>
-        </div>
-        <div class="stripcta"><a class="pill" href="#book" data-go="book">Book a place</a><span>Seven days to cancel, full refund.</span></div>
+        <div class="factline"><span>Shanghai</span><span>5–7 January</span><span>09:00–10:30</span><span>English</span><span>HK$3,600 with the five AI packs</span></div>
+        <div class="stripcta"><a class="pill" href="#book" data-go="book">Enquire</a><span>Seven days to cancel, full refund.</span></div>
       </div>
     </section>
 
     <!-- PROGRAMME -->
     <section class="screen" id="programme">
       <div class="pad">
-        <p class="eyebrow">The programme</p>
-        <h1>Three mornings in Shanghai. A career plan you can defend.</h1>
-        <div class="tl"><div><b>M1</b><span>Where you stand</span></div><div><b>M2</b><span>What the market pays</span></div><div><b>M3</b><span>Your plan and your price</span></div></div>
-        <p class="pos" style="margin-top:12px">One date, ninety minutes, twelve people. The agenda is the same every morning. HK$3,600, your page in writing two days later, and five AI packs to keep working with.</p>
+        <header class="shead">
+          <span class="k">The programme</span>
+          <h1>Three mornings. One page you can defend.</h1>
+          <p class="sub">The agenda is the same each morning, and the diagnosis is not. You bring one record and one decision; the practice brings the market, the price and the room to say it out loud.</p>
+        </header>
+
+        <div class="rail3">
+          <div><i>M1</i><b>Where you stand</b><p>Your record read twice: as a Shanghai chairman hears it, and as head office does.</p></div>
+          <div><i>M2</i><b>What the market pays</b><p>The rules of a senior seat here, the firms that hold those seats, the money behind them.</p></div>
+          <div><i>M3</i><b>Your plan and your price</b><p>Ten companies, five recommenders, a date in the diary and a number to refuse below.</p></div>
+        </div>
 
         <div class="days">
           <div class="day">
@@ -1072,24 +1150,29 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         </div>
         </div>
 
-        <h2 style="margin-top:22px">Add what you need</h2>
-        <div class="card">
-          <div class="price"><div><b>CV and record review</b><span>Two pages rewritten for the seats you want, and the two lines to lead with</span></div><i>1,800</i></div>
-          <div class="price"><div><b>Interview preparation</b><span>Ninety minutes, five C-suite stories, the money script</span></div><i>2,400</i></div>
-          <div class="price"><div><b>Networking and market plan</b><span>Fifty companies, five recommenders, a twelve-week search calendar</span></div><i>1,600</i></div>
-          <div class="price"><div><b>The internal move</b><span>Sponsor map, a one-page case for the promotion, the conversation rehearsed</span></div><i>2,800</i></div>
-          <div class="price"><div><b>Mapping sprint</b><span>Ten companies, three levels of decision-maker, ten days</span></div><i>2,800</i></div>
-          <div class="price"><div><b>The ninety-day review</b><span>One call and a written readout, if you are not already on a package</span></div><i>1,600</i></div>
+        <h2 style="margin-top:30px">Add what you need</h2>
+        <div class="addgrid">
+          <div class="price"><div><b>CV and record review</b><span>Two pages rewritten for the seats you want, and the two lines to lead with</span></div><i>HK$1,800</i></div>
+          <div class="price"><div><b>Interview preparation</b><span>Ninety minutes, five C-suite stories, the money script</span></div><i>HK$2,400</i></div>
+          <div class="price"><div><b>Networking and market plan</b><span>Fifty companies, five recommenders, a twelve-week search calendar</span></div><i>HK$1,600</i></div>
+          <div class="price"><div><b>The internal move</b><span>Sponsor map, a one-page case for the promotion, the conversation rehearsed</span></div><i>HK$2,800</i></div>
+          <div class="price"><div><b>Mapping sprint</b><span>Ten companies, three levels of decision-maker, ten days</span></div><i>HK$2,800</i></div>
+          <div class="price"><div><b>The ninety-day review</b><span>One call and a written readout, if you are not already on a package</span></div><i>HK$1,600</i></div>
         </div>
+
+        <div class="factline"><span>Shanghai</span><span>5–7 January</span><span>09:00–10:30</span><span>English</span><span>Twelve to a morning</span></div>
+        <div class="stripcta"><a class="pill" href="#book" data-go="book">Enquire</a><span>Seven days to cancel, full refund.</span></div>
       </div>
     </section>
 
     <!-- BOOK -->
     <section class="screen" id="book">
       <div class="pad">
-        <p class="eyebrow">Book</p>
-        <h1>Twelve people a morning, thirty-six places in all.</h1>
-        <p class="pos" style="margin-top:12px">Five lines is all we ask. A partner replies within two working days, even when the answer is that this date is wrong for you.</p>
+        <header class="shead">
+          <span class="k">Enquire</span>
+          <h1>Twelve to a morning. One of them is yours.</h1>
+          <p class="sub">Five lines is all we ask. A partner replies within two working days, including when the answer is that the date is wrong for you.</p>
+        </header>
 
         <div class="dates" id="dates">
           <button class="dt on" data-d="Tuesday 5 January · 09:00–10:30"><b>05</b><i>January</i><span>Tuesday</span></button>
@@ -1192,6 +1275,7 @@ function renderQuestions(el){
   el.innerHTML=QS.map(function(q){
     var i=QS.indexOf(q), ic=IC[i%IC.length];
     return '<button class="q'+(state.q===q.id?' picked':'')+'" data-q="'+q.id+'">'+
+      '<span class="n">'+('0'+(i+1))+'</span>'+
       '<span class="ic '+ic[0]+'"><svg viewBox="0 0 24 24">'+ic[1]+'</svg></span>'+
       '<span class="t">'+q.t+'</span>'+
       '<svg class="a" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
