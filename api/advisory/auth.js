@@ -10,7 +10,7 @@ const TRIES = new Map();
 function allow(ip) {
   const now = Date.now();
   const hits = (TRIES.get(ip) || []).filter((t) => now - t < 600_000);
-  if (hits.length >= 12) return false;
+  if (hits.length >= 40) return false;
   hits.push(now);
   TRIES.set(ip, hits);
   return true;
@@ -48,7 +48,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') { res.status(405).json({ ok: false, error: 'POST only' }); return; }
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (!allow(ip)) { res.status(429).json({ ok: false, error: 'Too many attempts from this connection. Wait ten minutes.' }); return; }
+  if (!allow(ip)) { res.status(429).json({ ok: false, error: 'Too many attempts from this connection. Try again in ten minutes.' }); return; }
 
   const b = body(req);
   const code = clean(b.code, 48).toUpperCase();
