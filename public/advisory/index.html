@@ -979,7 +979,7 @@ footer b{color:var(--ink);font-weight:600}
 .dquote .cont::after{content:''}
 .fig .ft .r{max-width:46%;min-width:0}
 .radar svg{max-width:340px;margin:0 auto}
-.fig .ft .r{white-space:normal}
+.fig .ft .r{white-space:nowrap}
 .aud2{margin:18px 0 0}
 .dquote .cont{font-size:17px;line-height:1.6;color:var(--ink);opacity:.82}
 .fig{overflow:hidden}
@@ -2607,14 +2607,14 @@ function renderBoard(){
   </div>
 
   <div class="fig" style="margin-top:22px">
-    <div class="ft"><h4>Objectives the board is holding</h4><div class="r">reviewed each sitting</div></div>
+    <div class="ft"><h4>Objectives the board is holding</h4><div class="r">each sitting</div></div>
     ${S.objectives.map((o,i)=>`<div class="bars" style="margin-top:10px"><div class="row"><span>${esc(o.t)}</span>
       <div class="tk"><div class="fl" data-w="${o.p}"></div></div><div class="v">${o.p}%</div></div></div>`).join('')}
   </div>
 
   <div class="hr2"></div>
   <div class="fig">
-    <div class="ft"><h4>Points and standing</h4><div class="r">what the room earned</div></div>
+    <div class="ft"><h4>Points and standing</h4><div class="r">what it earned</div></div>
     <div class="pts" style="margin-top:6px">
       <div class="b"><div class="n">${S.points}</div><div class="l">your points</div></div>
       <div class="b"><div class="n">${seats.length*120}</div><div class="l">committee points</div></div>
@@ -2679,7 +2679,7 @@ function renderFeed(role){
   </div>
 
   <div class="fig" style="margin-top:22px">
-    <div class="ft"><h4>${role==='leader'?'Your achievements':'What earns points'}</h4><div class="r">keep it honest</div></div>
+    <div class="ft"><h4>${role==='leader'?'Your achievements':'What earns points'}</h4><div class="r">kept honest</div></div>
     <div class="ach">
       ${(role==='leader'
         ? [['First sitting',seats.length>0],['Board assembled',seats.length>=3],['Milestone moved',true],['Term completed',false]]
@@ -2692,7 +2692,7 @@ function renderFeed(role){
   </div>
 
   <div class="fig">
-    <div class="ft"><h4>Objectives your committee set</h4><div class="r">reviewed each sitting</div></div>
+    <div class="ft"><h4>Objectives your committee set</h4><div class="r">each sitting</div></div>
     ${S.objectives.map(o=>`<div class="row"><span>${esc(o.t)}</span><div class="tk"><div class="fl" data-w="${o.p}"></div></div><div class="v">${o.p}%</div></div>`).join('')}
   </div>`;
   host.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>renderFeed(b.dataset.role));
