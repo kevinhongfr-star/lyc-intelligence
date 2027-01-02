@@ -1049,6 +1049,16 @@ function marketPanel(cs, m) {
 
 // The brief: what the client is actually hiring for. Kept factual — role, must-haves, what
 // rules someone out, and the full JD on demand.
+// Whatever the record holds, a client reads plain sentences: no Markdown, no staff notes.
+function mdplain(t) {
+  return String(t || "")
+    .split("\n")
+    .map((x) => x.replace(/\*\*|__|`|^#{1,6}\s*/g, "").replace(/\s+/g, " ").trim())
+    .filter((x) => x === "" || !/(^status\s*:|^band\s*:|^level\s*:|^client\s*:|^languages?\s*:|candidate-facing|not a figure the client has published|must not be sent|archived)/i.test(x))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
 function briefPanel(m) {
   const b = m && m.brief;
   if (!b) return "";
@@ -1065,12 +1075,12 @@ function briefPanel(m) {
       <span class="tag">Requirements</span>
     </div>
     ${meta.length ? `<div class="brow">${meta.map(([k, v]) => `<div class="bcell"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
-    ${b.note ? `<div class="bnote">${esc(b.note)}</div>` : ""}
-    ${must.length ? `<div style="margin-top:12px"><div class="cv-h">Must have</div><ul>${must.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-    ${b.ideal ? `<div style="margin-top:12px"><div class="cv-h">What good looks like</div><div style="font-size:12.5px;color:var(--ink-2)">${esc(b.ideal)}</div></div>` : ""}
-    ${b.reject ? `<div style="margin-top:12px"><div class="cv-h">What rules them out</div><div style="font-size:12.5px;color:#6B4A11">${esc(b.reject)}</div></div>` : ""}
-    ${targets.length ? `<div style="margin-top:12px"><div class="cv-h">Target companies</div><div class="cv-chips">${targets.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>` : ""}
-    ${b.jd ? `<details><summary>Full job description</summary><pre>${esc(b.jd)}</pre></details>` : ""}
+    ${b.note ? `<div class="bnote">${esc(mdplain(b.note))}</div>` : ""}
+    ${must.length ? `<div style="margin-top:12px"><div class="cv-h">Must have</div><ul>${must.map((x) => `<li>${esc(mdplain(x))}</li>`).join("")}</ul></div>` : ""}
+    ${b.ideal ? `<div style="margin-top:12px"><div class="cv-h">What good looks like</div><div style="font-size:12.5px;color:var(--ink-2)">${esc(mdplain(b.ideal))}</div></div>` : ""}
+    ${b.reject ? `<div style="margin-top:12px"><div class="cv-h">What rules them out</div><div style="font-size:12.5px;color:#6B4A11">${esc(mdplain(b.reject))}</div></div>` : ""}
+    ${targets.length ? `<div style="margin-top:12px"><div class="cv-h">Target companies</div><div class="cv-chips">${targets.map((t) => `<span class="chip">${esc(mdplain(t))}</span>`).join("")}</div></div>` : ""}
+    ${b.jd ? `<details><summary>Full job description</summary><pre>${esc(mdplain(b.jd))}</pre></details>` : ""}
   </div>`;
 }
 
