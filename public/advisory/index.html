@@ -2510,8 +2510,7 @@ async function geaBoot(){
     if(!Array.isArray(S.seats)) S.seats=[];
     try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   }
-  const p=await geaFetch('/api/advisory/points');
-  if(p&&p.ok&&Array.isArray(p.table)) p.table.forEach(t=>{LEDGER[t.ep]=t.points;});
+  geaPoints();
 }
 function pushBoard(){
   if(!SESSION.ok) return;
@@ -2519,9 +2518,17 @@ function pushBoard(){
   pushTimer=setTimeout(()=>{geaFetch('/api/advisory/board',{method:'POST',body:JSON.stringify({
     seats:S.seats,cadence:S.cadence,renewal:S.renewal,anonLeader:S.anonLeader,anonAdvisors:S.anonAdvisors})});},500);
 }
+async function geaPoints(){
+  const p=await geaFetch('/api/advisory/points');
+  if(!p||!p.ok||!Array.isArray(p.table)) return;
+  p.table.forEach(t=>{LEDGER[t.ep]=t.points;});
+  const h=location.hash||'';
+  if(h.indexOf('board')>-1) renderBoard();
+  else if(h.indexOf('#d/')===0) renderDash(h.split('/')[1]);
+}
 async function signIn(code){
   const r=await geaFetch('/api/advisory/auth',{method:'POST',body:JSON.stringify({code})});
-  if(r&&r.ok){await geaBoot(); routeExtra(); return r;}
+  if(r&&r.ok){await geaBoot(); routeExtra(); geaPoints(); return r;}
   return r||{ok:false,error:'Could not reach the door.'};
 }
 async function signOut(){ await geaFetch('/api/advisory/auth',{method:'DELETE'}); SESSION.ok=false;SESSION.name=null;location.reload(); }
@@ -2773,7 +2780,7 @@ function openDoor(){
   const go=async()=>{
     const code=(inp.value||'').trim().toUpperCase();
     if(!code){msg.textContent='A code is needed to open your board.';return;}
-    msg.textContent='Checking…';
+    msg.textContent='Opening…';
     const r=await signIn(code);
     if(r&&r.ok){close(); location.hash='#board'; routeExtra();}
     else msg.textContent=(r&&r.error)||'That code does not open anything here.';
