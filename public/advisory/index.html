@@ -2447,8 +2447,9 @@ function adjacent(a){
 const SPOTIFY='https://open.spotify.com/show/0t3lyHNdIo52EftPdlTgVL';
 const KLAB={china:'China depth',hq:'HQ navigation',talent:'Talent',comm:'Commercial',tech:'Technical',gov:'Governance'};
 function shortRole(a){
-  const s=(a.s||'').split(/[—–]|·/)[0].trim();
-  return s.replace(/\s+/g,' ').slice(0,64);
+  let s=(a.s||'').split(/[—–]|·/)[0].trim().replace(/\s+/g,' ');
+  if(s.length>34){ const head=s.split(',')[0].trim(); s=head.length>8?head:s; }
+  return s.slice(0,44);
 }
 function longQuote(a){
   const base=(a.qt||'').trim();
