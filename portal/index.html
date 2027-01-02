@@ -352,6 +352,83 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .ib p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
 .ib.watch p{color:#6B4A11}
 @media(max-width:720px){.ib{grid-template-columns:1fr;gap:4px}}
+
+/* ============================================================
+   Concept skin v3 (Jan 2027) — the app adopts the product UI
+   language of the five concept screens: rounded cards, pill
+   controls, sunk icon circles, row chevrons, one ink accent.
+   Teal #0E9E97 and fuchsia #C108AB stay marks only.
+   ============================================================ */
+:root{
+  --blue:#33363C; --blue-soft:#F2F0EB;
+  --shadow:none; --shadow-lift:0 2px 8px rgba(15,17,21,.07);
+  --r-lg:26px; --r-md:18px; --r-sm:12px;
+  --teal:#0E9E97;
+}
+.lockimg-top{height:22px;width:auto;display:block}
+.topbar{background:rgba(251,250,248,.94)}
+.gate{background:var(--bg)}
+.gate-card{border-radius:26px;padding:30px 28px;box-shadow:none}
+.gate .brandrow img{height:26px}
+.gate h1{font-size:28px}
+.cta{border-radius:999px;padding:13px}
+.field input{border-radius:14px;padding:12px 14px}
+.field input:focus{border-color:var(--ink);box-shadow:none}
+@media(min-width:900px){
+  .rail{padding:14px 10px}
+  .rail button{border-radius:14px;padding:10px 12px}
+  .rail button.active{background:var(--surface-2);color:var(--ink)}
+}
+.card,.kpi,.cand,.hero,.seg{border-radius:22px}
+.card{box-shadow:none}
+.card:hover{border-color:var(--line-2)}
+.kpi{padding:16px;box-shadow:none}
+.kpi .ico{width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--ink)}
+.ico.pink,.ico.blue,.ico.green,.ico.amber{background:var(--surface-2);color:var(--ink)}
+.kpi .num{font-size:30px}
+.hero{border-radius:26px;background:#0F1115;padding:26px}
+.hero::after{display:none}
+.hero .kicker{color:#B8B4AC}
+.hero .meta{color:#C9C5BE}
+.hero-pill{border-radius:999px;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)}
+.pill{border-radius:999px}
+.pill.blue{background:var(--surface-2);color:var(--ink-2)}
+.badge{border-radius:999px;background:var(--surface-2);color:var(--ink-2);letter-spacing:.14em}
+.btn{border-radius:999px;padding:9px 15px}
+.btn.primary{background:var(--ink);border-color:var(--ink)}
+.seg{border-radius:999px;padding:4px}
+.seg button,.seg b{border-radius:999px}
+.cand{padding:16px;border-radius:20px}
+.cand:hover{box-shadow:none;border-color:var(--line-2)}
+.cand.thin{border-radius:16px;padding:12px 14px}
+.cand.thin::after{content:"\203A";font-size:19px;line-height:1;color:var(--faint);margin-left:4px;flex:0 0 auto}
+.dim .bar,.bar-wide,.fbar{border-radius:999px;background:var(--surface-2)}
+.dim .bar>i,.bar-wide>i,.fbar>i{background:var(--ink);border-radius:999px}
+.bottomnav{left:12px;right:12px;bottom:10px;border-radius:999px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,17,21,.08)}
+.bottomnav button{border-radius:999px;min-width:52px}
+.bottomnav button.active{color:var(--ink);background:var(--surface-2)}
+.logo-tile,.logo-tile.mono{border-radius:9px}
+.cv-mast .lockimg{height:14px}
+
+/* client cards as rows, monogram tiles in ink, pill select */
+.clientcard{padding:16px 18px;border-radius:20px;gap:11px}
+.clientcard .ttl{gap:13px;align-items:flex-start}
+.clientcard .ttl-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.clientcard .ttl b{font-size:15px;line-height:1.25;letter-spacing:-.005em}
+.clientcard .ttl em{font-style:normal;font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clientcard .chev{margin-left:auto;font-size:20px;line-height:1;color:var(--faint);flex:0 0 auto}
+.clientcard .mini{gap:6px;flex-wrap:wrap;align-items:center;font-size:11px}
+.clientcard .mini span{background:var(--surface-2);border-radius:999px;padding:4px 11px;color:var(--ink-2)}
+.clientcard .mini b{font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--ink)}
+.clientcard .mini-prog{flex:1;min-width:70px;background:transparent!important;padding:0!important}
+.mini-prog{display:block;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.mini-prog i{display:block;height:100%;border-radius:999px;background:var(--ink);width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.logo-tile{border:none;background:var(--surface-2);border-radius:12px;max-width:112px;overflow:hidden}
+.logo-tile img{max-height:30px;max-width:104px;object-fit:contain}
+.logo-tile.mono{background:var(--surface-2);color:var(--ink)}
+select.ctx,#top-right select{appearance:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:7px 14px;font-size:12.5px;color:var(--ink);height:34px}
+.tag{border-radius:999px;border-color:var(--line);color:var(--ink-2)}
+.discovery .pill-link{border-radius:999px;border-color:var(--line)}
 </style>
 <style>
 .cand-grid{align-items:start}
@@ -536,6 +613,27 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 .cv-sec.internal{margin-top:22px;padding-top:15px;border-top:1px dashed var(--line)}
 .tl li.brk .tl-role{color:var(--muted)}
 @media(max-width:720px){.cv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-p3{grid-template-columns:1fr}}
+
+/* ---- concept skin, final layer (2 Jan 2027) ----
+   Rounded controls everywhere, official lockup in the masthead, no blue. */
+.seg{border-radius:999px;padding:3px}
+.seg button{border-radius:999px}
+.seg b{border-radius:999px}
+.msw button{border-radius:999px}
+.msw b{border-radius:999px}
+.wfoot .ghostbtn{border-radius:999px}
+.wrow{border-radius:16px}
+.brandchip{border-radius:999px}
+.photo{border-radius:14px}
+.photo.lg{border-radius:16px}
+.cv-mast .lockimg{height:16px}
+.cv-mast .divl{height:14px}
+.client-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.client-grid{grid-template-columns:1fr 1fr}}
+.empty{border-radius:18px}
+.drawer{border-left:1px solid var(--line)}
+.sc select,#sc-note,#dec-mins,#dec-format{border-radius:12px}
+.fb-slot input,.fb-slot select{border-radius:12px}
 </style>
 </head>
 <body>
@@ -543,8 +641,7 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
 <div id="s-login" class="gate">
   <div class="gate-card">
     <div class="brandrow">
-      <img class="markimg" src="assets/lyc-mark.png" alt="LYC Partners" />
-      <span class="wordmark">LYC Partners</span>
+      <img class="lockimg-top" src="assets/lyc-lockup.png" alt="LYC Partners" />
     </div>
     <h1>Client portal</h1>
     <p class="lede">Your live searches, in one place.</p>
@@ -562,8 +659,7 @@ a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
   <div class="topbar">
     <div class="topbar-in">
       <div class="lockup" id="home-link">
-        <img class="markimg" src="assets/lyc-mark.png" alt="LYC Partners" />
-        <span class="wordmark">LYC Partners</span>
+        <img class="lockimg-top" src="assets/lyc-lockup.png" alt="LYC Partners" />
       </div>
       <div class="top-right" id="top-right"></div>
     </div>
@@ -903,9 +999,8 @@ function picker(title, hint) {
   const cs = (S.clients || []).map((c) => {
     const ms = mandates().filter((m) => m.client_id === c.id);
     return `<article class="clientcard card reveal" data-client="${esc(c.id)}">
-      <div class="ttl">${clientLogo(c.id, 34)}<b>${esc(c.name)}</b></div>
+      <div class="ttl">${clientLogo(c.id, 40)}<span class="ttl-t"><b>${esc(c.name)}</b><em>${esc(ms.map((m) => m.title).join(" · ") || "No live mandate")}</em></span><span class="chev" aria-hidden="true">&#8250;</span></div>
       <div class="mini"><span><b>${ms.length}</b> live</span><span><b>${ms.reduce((a, m) => a + ((m.counts || {}).presented || 0), 0)}</b> presented</span></div>
-      <div class="recap" style="font-size:11.5px;color:var(--muted)">${esc(ms.map((m) => m.title).join(" · ") || "No live mandate")}</div>
     </article>`;
   }).join("");
   return `<div class="section-head" style="margin-top:4px"><h3>${esc(title)}</h3><span class="hint">${esc(hint)}</span></div>
@@ -918,10 +1013,8 @@ function viewPortfolio() {
     const short = ms.reduce((a, m) => a + ((m.counts || {}).presented || 0), 0);
     const avg = ms.length ? Math.round(ms.reduce((a, m) => a + (Number(m.progress) || 0), 0) / ms.length) : 0;
     return `<article class="clientcard card reveal" data-client="${esc(c.id)}">
-      <div class="ttl">${clientLogo(c.id, 34)}<b>${esc(c.name)}</b></div>
-      <div class="mini"><span><b>${ms.length}</b> live</span><span><b>${short}</b> presented</span></div>
-      <div class="recap" style="font-size:11.5px;color:var(--muted)">${esc(ms.map((m) => m.title).join(" · ") || "No live mandate")}</div>
-      <div class="bar-wide"><i data-w="${avg}"></i></div>
+      <div class="ttl">${clientLogo(c.id, 40)}<span class="ttl-t"><b>${esc(c.name)}</b><em>${esc(ms.map((m) => m.title).join(" · ") || "No live mandate")}</em></span><span class="chev" aria-hidden="true">&#8250;</span></div>
+      <div class="mini"><span><b>${ms.length}</b> live</span><span><b>${short}</b> presented</span><span class="mini-prog"><i data-w="${avg}"></i></span></div>
     </article>`;
   }).join("");
   return `<div class="section-head" style="margin-top:4px"><h3>Clients</h3><span class="hint">${(S.clients || []).length} accounts · ${mandates().length} mandates</span></div>
@@ -1436,7 +1529,7 @@ function cvDocument(c) {
 
   return `<div class="cv">
     <div class="cv-mast">
-      <div class="cv-mast-l"><img src="assets/lyc-wordmark.png" class="lockimg" alt="LYC Partners" decoding="async"><span class="divl"></span><span>Candidate profile</span></div>
+      <div class="cv-mast-l"><img src="assets/lyc-lockup.png" class="lockimg" alt="LYC Partners" decoding="async"><span class="divl"></span><span>Candidate profile</span></div>
       <div class="cv-mast-r"><i>Confidential</i><span>${esc(today)}</span><span>${esc(surname.toUpperCase())}</span></div>
     </div>
 
