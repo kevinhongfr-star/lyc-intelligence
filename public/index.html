@@ -111,6 +111,25 @@ input:focus,select:focus{outline:2px solid var(--fuchsia);outline-offset:1px}
 .foot .row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
 .foot .row b{color:var(--ink);font-weight:600}
 
+
+/* chain of five documents */
+.chain{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;margin-top:26px}
+.chain .track{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+.node{position:relative;padding:44px 16px 0 0}
+.node:last-child{padding-right:0}
+.node .dot{position:absolute;top:0;left:0;z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--ink);display:grid;place-items:center;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.node.last .dot{border-color:var(--fuchsia)}
+.node:not(.last)::after{content:"";position:absolute;top:14px;left:15px;right:-15px;height:2px;background:var(--teal);opacity:.45;z-index:0}
+.node .dn{font-size:13.2px;font-weight:600;line-height:1.3;margin:0}
+.node .dd{font-size:11.6px;color:var(--mute);line-height:1.45;margin:4px 0 0}
+.node .dm{font-size:9.2px;letter-spacing:.12em;text-transform:uppercase;color:#A9A39A;margin:8px 0 0}
+.chain .note{font-size:12px;color:var(--mute);line-height:1.55;border-top:1px solid var(--line);margin:18px 0 0;padding-top:14px}
+.chain .note b{color:var(--ink);font-weight:600}
+@media(max-width:760px){
+  .chain .track{grid-template-columns:1fr;gap:20px}
+  .node{padding:0 0 0 46px;min-height:30px}
+  .node:not(.last)::after{top:30px;bottom:-20px;left:14px;right:auto;width:2px;height:auto}
+}
 .sheet{position:fixed;inset:0;z-index:80;background:rgba(15,17,21,.36);display:none}
 .sheet.on{display:block}
 .sheet .p{position:absolute;right:0;top:0;bottom:0;width:min(310px,86vw);background:var(--canvas);border-left:1px solid var(--line);padding:20px;overflow:auto}
@@ -172,25 +191,25 @@ input:focus,select:focus{outline:2px solid var(--fuchsia);outline-offset:1px}
         <div class="hd"><i></i><span class="no">01</span>The commodity<span class="dt">fine, and finished</span></div>
         <p class="q">Post it, and the applications arrive.</p>
         <p class="t">True, and it is now true for everyone at once. A model will produce a plausible list of names from a paragraph, and so will the company down the road.</p>
-        <p class="l"><b>Where it lands:</b> a list stops being evidence of work. Hiring managers stop believing the shortlist means anything.</p>
+        <p class="l">You defend a shortlist you did not build, in front of a hiring manager who has stopped believing it.</p>
       </div>
       <div class="card">
         <div class="hd"><i></i><span class="no">02</span>The senior hire<span class="dt">not a commodity</span></div>
         <p class="q">The people you need are looking at job boards.</p>
         <p class="t">They are employed, informed, and rarely looking. They arrive through a named list built before the vacancy opened, or they do not arrive.</p>
-        <p class="l"><b>Where it lands:</b> a team that only sources from applications can fill a manager role and cannot fill a country head.</p>
+        <p class="l">You can fill a manager role this month and still cannot fill a country head this year.</p>
       </div>
       <div class="card">
         <div class="hd"><i></i><span class="no">03</span>China<span class="dt">a second layer</span></div>
         <p class="q">A title means the same job here as anywhere.</p>
         <p class="t">A finance director inside a local group and one inside a multinational's China entity hold different decision rights, report to different people and are paid differently.</p>
-        <p class="l"><b>Where it lands:</b> a brief written on the org chart hires the wrong person, correctly.</p>
+        <p class="l">You brief the org chart, and hire the wrong person correctly.</p>
       </div>
       <div class="card">
         <div class="hd"><i></i><span class="no">04</span>The team<span class="dt">thinner, wider</span></div>
         <p class="q">Restructuring is behind us.</p>
         <p class="t">Each round leaves fewer senior roles carrying more scope. A wrong hire now lands on the profit line rather than on spare capacity.</p>
-        <p class="l"><b>Where it lands:</b> the cost of learning on the job is no longer absorbable, and the eighteen-month review becomes the real test.</p>
+        <p class="l">You carry the cost of someone learning on the job inside the same year they were hired.</p>
       </div>
     </div>
   </section>
@@ -206,42 +225,34 @@ input:focus,select:focus{outline:2px solid var(--fuchsia);outline-offset:1px}
         <p class="small">Last Wednesday of the month, 09:00 Hong Kong time, ninety minutes, cameras on. English. Fifteen companies a session, three people each.</p>
       </div>
     </div>
+    <div class="chain">
+      <div class="track">
+        <div class="node"><span class="dot">01</span><p class="dn">The brief</p><p class="dd">What the job decides alone, and what changes in twelve months.</p><p class="dm">24 Feb 2027</p></div>
+        <div class="node"><span class="dot">02</span><p class="dn">The map</p><p class="dd">Who could do it now, with a route to each one.</p><p class="dm">31 Mar 2027</p></div>
+        <div class="node"><span class="dot">03</span><p class="dn">The range</p><p class="dd">Net and gross, sourced, with the comparisons that fail named.</p><p class="dm">28 Apr 2027</p></div>
+        <div class="node"><span class="dot">04</span><p class="dn">The decision</p><p class="dd">Who signs, who blocks, and the order they meet the candidate.</p><p class="dm">26 May 2027</p></div>
+        <div class="node last"><span class="dot">05</span><p class="dn">The offer</p><p class="dd">Built with the candidate, with the first ninety days inside it.</p><p class="dm">30 Jun 2027</p></div>
+      </div>
+      <p class="note"><b>Each document is the input to the next.</b> You cannot write a pay range before the map exists, and you cannot defend the range without it. Five sessions, five documents, one chain.</p>
+    </div>
     <div class="grid three">
       <div class="card">
-        <div class="hd"><i></i><span class="no">01</span>The role<span class="dt">24 Feb 2027</span></div>
-        <p class="q">Define the role before anyone is approached.</p>
-        <p class="t">Accountabilities, decision rights, what it is measured on, what will be different in twelve months, and the scorecard the hiring manager signs.</p>
-        <p class="l"><b>Document:</b> the role brief, one page, signed.</p>
+        <div class="hd"><i></i><span class="no">A session</span>90 minutes<span class="dt">cameras on</span></div>
+        <p class="q">Fifteen companies, three people each, one live role on screen.</p>
+        <p class="t">The document is written during the session, not after it, and three of them are read aloud and argued with before the hour closes.</p>
+        <p class="l">You leave with a document, not a set of notes.</p>
       </div>
       <div class="card">
-        <div class="hd"><i></i><span class="no">02</span>The market<span class="dt">31 Mar 2027</span></div>
-        <p class="q">Map who could do the job now.</p>
-        <p class="t">Companies, titles, reporting lines, reachability, bench depth by employer type, and the twelve careers worth reading in full rather than skimming.</p>
-        <p class="l"><b>Document:</b> the market map, 40 to 80 named people.</p>
+        <div class="hd"><i></i><span class="no">A module</span>5 sessions<span class="dt">one document each</span></div>
+        <p class="q">Five sessions, one advisory call, five AI packs.</p>
+        <p class="t">The advisory call is used on a live search, when a document has to be defended in front of a hiring manager who has not read it.</p>
+        <p class="l">You get the module's document set, filled in for your own roles.</p>
       </div>
       <div class="card">
-        <div class="hd"><i></i><span class="no">03</span>The pay range<span class="dt">28 Apr 2027</span></div>
-        <p class="q">Agree a range that survives comparison.</p>
-        <p class="t">Net and gross across the markets involved, named sources, the comparisons that fail, and the four things that decide whether an offer is accepted.</p>
-        <p class="l"><b>Document:</b> the pay range, with its evidence.</p>
-      </div>
-      <div class="card">
-        <div class="hd"><i></i><span class="no">04</span>The decision<span class="dt">26 May 2027</span></div>
-        <p class="q">Map the decision before the first interview.</p>
-        <p class="t">Who signs, who can block, who influences without signing, the order each is brought in, and the minute that binds the outcome.</p>
-        <p class="l"><b>Document:</b> the decision map and the interview sequence.</p>
-      </div>
-      <div class="card">
-        <div class="hd"><i></i><span class="no">05</span>The start<span class="dt">30 Jun 2027</span></div>
-        <p class="q">Close it, then protect the first ninety days.</p>
-        <p class="t">The offer built with the candidate rather than against them, the counter-offer anticipated in advance, the first ninety days agreed before signature.</p>
-        <p class="l"><b>Document:</b> the offer paper and the ninety-day plan.</p>
-      </div>
-      <div class="card">
-        <div class="hd"><i></i><span class="no">+</span>Repeats<span class="dt">Feb 2028</span></div>
-        <p class="q">The sequence runs again from February 2028.</p>
-        <p class="t">A company joining late still meets every module, and the second cycle is priced the same as the first.</p>
-        <p class="l"><b>Document:</b> five, on completion of all modules.</p>
+        <div class="hd"><i></i><span class="no">Entry</span>any module<span class="dt">repeats Feb 2028</span></div>
+        <p class="q">A company can enter at any module.</p>
+        <p class="t">Join at module three and the earlier documents are taught inside the first session, so the chain still closes. The sequence runs again from February 2028 at the same price.</p>
+        <p class="l">You never buy a year to reach the module you needed this quarter.</p>
       </div>
     </div>
   </section>
@@ -418,7 +429,7 @@ input:focus,select:focus{outline:2px solid var(--fuchsia);outline-offset:1px}
   <div class="foot">
     <img src="/brand/lyc-lockup.png" alt="LYC Partners">
     <p style="max-width:80ch">LYC Partners is an executive search partnership: 47 markets, founded 2009, headquarters in Shanghai with practice points in London, Hong Kong and Singapore. The Academy is the teaching arm of the practice.</p>
-    <div class="row"><b>contact@lyc-partners.ai</b><span>lyc-partners.ai</span><span>founded 2009</span><span>© 2027 LYC Partners</span><span>build 142</span></div>
+    <div class="row"><b>contact@lyc-partners.ai</b><span>lyc-partners.ai</span><span>founded 2009</span><span>© 2027 LYC Partners</span><span>build 143</span></div>
   </div>
 </div>
 
