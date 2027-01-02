@@ -462,7 +462,8 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 /* portraits + audio */
 .vq figcaption{border-top:0;padding-top:0}
 .vq .head{display:flex;align-items:center;gap:10px;margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
-.vq .av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#EFEAE1;flex:0 0 42px;filter:grayscale(.12)}
+.vq .av{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 40%;background:#EFEAE1;flex:0 0 58px}
+@media(max-width:420px){.vq .av{width:50px;height:50px;flex:0 0 50px}}
 .vq .head b{display:block;font-size:12.4px;font-weight:600;color:var(--ink);line-height:1.3}
 .vq .head span{display:block;font-size:10.8px;color:var(--mut);margin-top:2px;line-height:1.35}
 .au{display:flex;align-items:center;gap:9px;margin-top:12px}
@@ -480,7 +481,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .au a{font-family:var(--mono);font-size:8.4px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none}
 .au a:hover{color:var(--teal)}
 .clip{cursor:pointer}
-.clip .cav{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-bottom:12px;filter:grayscale(.15)}
+.clip .cav{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff;margin-bottom:12px}
 .clip .pl{position:absolute;right:18px;top:18px;margin:0;width:32px;height:32px}
 .clip .pl svg{width:11px;height:11px}
 .clip .pl .i-pause{display:none;margin:0}
@@ -727,7 +728,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 
         <div class="sechead"><span class="lbl">On the record</span>
           <h2>Eight leaders already said it out loud.</h2>
-          <p class="sub">Their words and their voices, from the conversations behind this morning. Tap play and hear the sentence in the room it was said.</p>
+          <p class="sub">Two minutes each, cut from the conversations behind this morning. Play it and hear the sentence in the room it was said.</p>
         </div>
 
         <div class="voices">
@@ -736,7 +737,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>The problem is not that Chinese teams resist change. The problem is that leaders arrive with a fixed model of what leadership looks like, and mistake cultural difference for underperformance.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/jie.jpg" alt="Jie Hong"><div><b>Jie Hong</b><span>Executive coach, China cross-cultural leadership</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/WqeD9tkGLE0w.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">43:32</span><span class="prog"><i></i></span><a href="https://podcast.ausha.co/leaders-in-motion/29-the-integration-gap-why-cross-border-placements-fail-on-culture-not-skill-with-jie-hong" target="_blank" rel="noopener">Listen</a></div>
+              <div class="au"><button data-audio="/audio/jie.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a href="https://podcast.ausha.co/leaders-in-motion/29-the-integration-gap-why-cross-border-placements-fail-on-culture-not-skill-with-jie-hong" target="_blank" rel="noopener">Listen</a></div>
             </figcaption>
           </figure>
 
@@ -745,7 +746,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>You can integrate spreadsheets, but you cannot integrate people.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/catarina.jpg" alt="Catarina Reis Rivotti"><div><b>Catarina Reis Rivotti</b><span>VP Finance, M&amp;A and Strategy, Rexroth China</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/A8kxqfLJYApp.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">42:36</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/39-from-portugal-to-china-m-a-integration-cross-cultural-leadership-and-the-evolving-cfo-with-catarina-reis-rivotti" data-video="-EaMErnj2hk">Watch</a></div>
+              <div class="au"><button data-audio="/audio/catarina.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/39-from-portugal-to-china-m-a-integration-cross-cultural-leadership-and-the-evolving-cfo-with-catarina-reis-rivotti" data-video="-EaMErnj2hk">Watch</a></div>
             </figcaption>
           </figure>
 
@@ -754,7 +755,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>There is no way you can micromanage anyone in China, and certainly not from ten thousand kilometres away.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/cedric.jpg" alt="Cedric Delzenne"><div><b>Cedric Delzenne</b><span>Tech and AI Executive Director, APAC</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/zrzK1SEwgPjV.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">41:56</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/30-scaling-apac-why-china-ai-and-regional-leadership-cannot-be-managed-from-10-000-km-away-with-cedric-delzenne" data-video="pcMPZbt7euY">Watch</a></div>
+              <div class="au"><button data-audio="/audio/cedric.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/30-scaling-apac-why-china-ai-and-regional-leadership-cannot-be-managed-from-10-000-km-away-with-cedric-delzenne" data-video="pcMPZbt7euY">Watch</a></div>
             </figcaption>
           </figure>
 
@@ -763,7 +764,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>You build relationships when you least need them.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/aseem.jpg" alt="Aseem Goyal"><div><b>Aseem Goyal</b><span>Leadership advisor, author of Bridging Borders</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/pZwA2t82pXzV.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">34:36</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/36-from-toronto-to-asia-building-trust-leading-across-borders-and-reinventing-a-career-with-aseem-goyal" data-video="VDRNh2pJ-zk">Watch</a></div>
+              <div class="au"><button data-audio="/audio/aseem.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/36-from-toronto-to-asia-building-trust-leading-across-borders-and-reinventing-a-career-with-aseem-goyal" data-video="VDRNh2pJ-zk">Watch</a></div>
             </figcaption>
           </figure>
 
@@ -772,7 +773,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>Execution is where most change programmes die.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/yvan.jpg" alt="Yvan Gilliard"><div><b>Yvan Gilliard</b><span>Executive advisor, strategy and transformation</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/9GMm3i8PanxZ.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">41:27</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/21-from-belgium-to-apac-s-operations-frontline-scaling-execution-pmo-transformation-and-payments-fraud-with-yvan" data-video="PdylD2sGP0s">Watch</a></div>
+              <div class="au"><button data-audio="/audio/yvan.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/21-from-belgium-to-apac-s-operations-frontline-scaling-execution-pmo-transformation-and-payments-fraud-with-yvan" data-video="PdylD2sGP0s">Watch</a></div>
             </figcaption>
           </figure>
 
@@ -781,7 +782,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>You need to be on the play field.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/george.jpg" alt="George (Zhaoyang) Sun"><div><b>George (Zhaoyang) Sun</b><span>Digital transformation board advisor, Marelli, PwC</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/wN7KmtJAjkRq.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">31:22</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/35-from-consulting-to-the-driving-seat-turnarounds-china-s-ev-rise-and-better-judgment-with-george-sun" data-video="bDjolpzg8ww">Watch</a></div>
+              <div class="au"><button data-audio="/audio/george.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/35-from-consulting-to-the-driving-seat-turnarounds-china-s-ev-rise-and-better-judgment-with-george-sun" data-video="bDjolpzg8ww">Watch</a></div>
             </figcaption>
           </figure>
 
@@ -790,7 +791,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>Be curious before you are certain.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/alexis.jpg" alt="Alexis Lago"><div><b>Alexis Lago</b><span>APAC Sales Director, Ficosa</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/40QROfKOOO4g.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">42:09</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/38-from-barcelona-to-china-s-automotive-transformation-innovation-global-partnerships-and-leading-across-borders" data-video="TlAzEmVLOG4">Watch</a></div>
+              <div class="au"><button data-audio="/audio/alexis.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/38-from-barcelona-to-china-s-automotive-transformation-innovation-global-partnerships-and-leading-across-borders" data-video="TlAzEmVLOG4">Watch</a></div>
             </figcaption>
           </figure>
 
@@ -799,7 +800,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <blockquote>Autonomy is not independence. You earn freedom by serving the brand.</blockquote>
             <figcaption>
               <div class="head"><img class="av" src="/img/voices/guilhem.jpg" alt="Guilhem Souche"><div><b>Guilhem Souche</b><span>C-level luxury beauty, ex Coty, L&rsquo;Or&eacute;al, LVMH</span></div></div>
-              <div class="au"><button data-audio="https://audio.ausha.co/zrzK1SEaWarG.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">38:34</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/7-guilhem" data-video="L4f2lZkTfok">Watch</a></div>
+              <div class="au"><button data-audio="/audio/guilhem.mp3" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button><span class="t">2:00</span><span class="prog"><i></i></span><a class="watch" href="https://podcast.ausha.co/leaders-in-motion/7-guilhem" data-video="L4f2lZkTfok">Watch</a></div>
             </figcaption>
           </figure>
         </div>
@@ -1257,11 +1258,17 @@ document.getElementById('again').addEventListener('click',function(){
     el.addEventListener('click',function(e){ e.preventDefault(); start(el); });
     el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); start(el); } });
   });
+  function fmt(t){ var m=Math.floor(t/60), sec=Math.floor(t%60); return m+':'+(sec<10?'0':'')+sec; }
   au.addEventListener('timeupdate',function(){
     var on=document.querySelector('[data-audio].on'); if(!on||!au.duration) return;
     var bar=on.querySelector('.prog i'); if(bar) bar.style.width=(au.currentTime/au.duration*100)+'%';
+    var t=on.parentNode.querySelector('.t'); if(t) t.textContent=fmt(au.currentTime);
   });
-  au.addEventListener('ended',function(){ clear(); });
+  au.addEventListener('ended',function(){
+    var on=document.querySelector('[data-audio].on');
+    if(on){ var t=on.parentNode.querySelector('.t'); if(t) t.textContent='2:00'; var b=on.querySelector('.prog i'); if(b) b.style.width='0%'; }
+    clear();
+  });
   au.addEventListener('pause',function(){ var on=document.querySelector('[data-audio].on'); if(on&&on.classList.contains('vq')) return; });
 })();
 
