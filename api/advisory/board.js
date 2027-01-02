@@ -5,7 +5,7 @@ import {
   read, readNote, writeNote, body, noStore, clean, POINTS, advisorId, uuid5,
 } from './_lib.js';
 
-const EMPTY = { seats: [], cadence: 'Quarterly', renewal: '6 months', anonLeader: false, anonAdvisors: true, updated: null };
+const EMPTY = { seats: [], cadence: 'Quarterly', renewal: '6 months', anonLeader: false, anonAdvisors: true, checkpoints: [], updated: null };
 
 const CADENCE = ['Monthly', 'Quarterly', 'Every 6 months'];
 const RENEWAL = ['3 months', '6 months', '9 months', '12 months'];
@@ -40,6 +40,19 @@ export default async function handler(req, res) {
   if (typeof b.renewal === 'string' && RENEWAL.includes(b.renewal)) next.renewal = b.renewal;
   if (typeof b.anonLeader === 'boolean') next.anonLeader = b.anonLeader;
   if (typeof b.anonAdvisors === 'boolean') next.anonAdvisors = b.anonAdvisors;
+  // six checkpoints on the term, each recorded by the leader, none inferred
+  if (Array.isArray(b.checkpoints)) {
+    const BANDS = ['3 months', '6 months', '9 months', '12 months', '2 years', '5 years'];
+    const STATES = ['none', 'off', 'on', 'met'];
+    const seen = {};
+    next.checkpoints = b.checkpoints
+      .filter((c) => c && BANDS.includes(c.band) && STATES.includes(c.state) && !seen[c.band])
+      .map((c) => {
+        seen[c.band] = true;
+        return { band: c.band, state: c.state, note: clean(c.note, 200), at: new Date().toISOString() };
+      })
+      .sort((x, y) => BANDS.indexOf(x.band) - BANDS.indexOf(y.band));
+  }
   // the sitting: a date, an agenda, one line on what was decided, then the points
   if (b.sitting && typeof b.sitting === 'object') {
     const st = b.sitting;

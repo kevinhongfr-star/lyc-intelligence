@@ -1041,6 +1041,17 @@ footer b{color:var(--ink);font-weight:600}
 .sitt input[type=text]{flex:1 1 260px;min-width:0}
 .sitt input:focus{border-color:var(--ink)}
 .sitt .dmsg{font-family:var(--sans);font-size:12px;color:var(--mut);align-self:center}
+/* checkpoints, recorded by the leader */
+.mile.cp{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.mile.cp:hover{border-color:rgba(15,17,21,.35)}
+.mile .st{letter-spacing:.02em}
+.mile .st{display:flex;align-items:center;gap:5px}
+.mile .st::before{content:'';width:4px;height:4px;border-radius:50%;flex:0 0 4px;background:transparent}
+.mile .s-off::before{background:var(--fuchsia)}
+.mile .s-on::before{background:var(--ink)}
+.mile .s-met::before{background:var(--teal)}
+.mile .s-none::before{background:rgba(15,17,21,.22)}
+.mile .s-met{font-weight:500}
 
 </style>
 </head>
@@ -2507,7 +2518,8 @@ const ic=k=>`<svg viewBox="0 0 24 24">${ICON[k]||ICON.decide}</svg>`;
 /* ---------- board state ---------- */
 const KEY='gea.board.v1';
 const DEFAULT={seats:['38','12','19'],cadence:'Quarterly',renewal:'6 months',anonLeader:false,anonAdvisors:true,points:260,
-  objectives:[{t:'Land the China operating model',p:45},{t:'Build a successor bench of two',p:30},{t:'Hold the first board meeting',p:15}]};
+  objectives:[{t:'Land the China operating model',p:45},{t:'Build a successor bench of two',p:30},{t:'Hold the first board meeting',p:15}],
+  checkpoints:[]};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||DEFAULT;}catch(e){S=DEFAULT;}
 if(!S||!S.seats) S=DEFAULT;
@@ -2536,7 +2548,7 @@ function pushBoard(){
   if(!SESSION.ok) return;
   clearTimeout(pushTimer);
   pushTimer=setTimeout(()=>{geaFetch('/api/advisory/board',{method:'POST',body:JSON.stringify({
-    seats:S.seats,cadence:S.cadence,renewal:S.renewal,anonLeader:S.anonLeader,anonAdvisors:S.anonAdvisors})});},500);
+    seats:S.seats,cadence:S.cadence,renewal:S.renewal,anonLeader:S.anonLeader,anonAdvisors:S.anonAdvisors,checkpoints:S.checkpoints||[]})});},500);
 }
 async function loadMe(){
   const r=await geaFetch('/api/advisory/me');
@@ -2642,7 +2654,11 @@ function renderBoard(){
   if(SESSION.ok&&SESSION.role==='advisor'){ renderAdvisor(); return; }
   const seats=S.seats.map(id=>byEp(id)).filter(Boolean);
   const open=Math.max(0,5-seats.length);
-  const months=[['3 months',18,'first read'],['6 months',34,'course correction'],['9 months',52,'decision point'],['12 months',68,'renewal'],['2 years',82,'second term'],['5 years',94,'legacy check']];
+  const BANDS=['3 months','6 months','9 months','12 months','2 years','5 years'];
+  const FILL={none:0,off:32,on:66,met:100};
+  const CP={none:'not recorded',off:'off track',on:'on track',met:'met'};
+  const rcp=S.checkpoints||[];
+  const months=BANDS.map(b=>{const c=rcp.find(x=>x.band===b)||{band:b,state:'none'};return [b,FILL[c.state],CP[c.state],c.state];});
   const host=$('#board-body');
   host.innerHTML=`
   <div class="bhr">
@@ -2660,9 +2676,9 @@ function renderBoard(){
   <div class="fig" style="margin-top:22px">
     <div class="ft"><h4>Six checkpoints</h4><div class="r">milestones</div></div>
     <div class="miles">
-      ${months.map(([lb,p,note])=>`<div class="mile"><b>${lb}</b><div class="p"><i data-w="${p}"></i></div><span>${note}</span></div>`).join('')}
+      ${months.map(([lb,p,note,state])=>`<div class="mile cp" data-cp="${lb}" title="Tap to record"><b>${lb}</b><div class="p"><i data-w="${p}"></i></div><span class="st s-${state}">${note}</span></div>`).join('')}
     </div>
-    <p class="cap">At each checkpoint the board reviews three things: what moved, what did not, and whether the appointment should continue.</p>
+    <p class="cap">Six checkpoints. Tap one to record where it stands: not recorded, off track, on track, met. Nothing is filled in for you, and the bars only move when you record.</p>
   </div>
 
   <div class="fig sitt">
@@ -2727,6 +2743,17 @@ function renderBoard(){
     <p class="cap">A leader records points for meetings held, objectives met and terms completed. An advisor records points for advice given, for an appointment, and for a mentee who moves.</p>
   </div>`;
   // add seat: jump to advisors
+  host.querySelectorAll('[data-cp]').forEach(el=>el.onclick=()=>{
+    const band=el.dataset.cp;
+    const order=['none','off','on','met'];
+    const cur=(S.checkpoints||[]).find(x=>x.band===band)||{band,state:'none'};
+    const nxt=order[(order.indexOf(cur.state)+1)%4];
+    S.checkpoints=BANDS.map(b=>{
+      const c=(S.checkpoints||[]).find(x=>x.band===b)||{band:b,state:'none',note:'',at:null};
+      return b===band?{...c,state:nxt,at:new Date().toISOString()}:c;
+    });
+    save(); renderBoard(); pushBoard();
+  });
   host.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{location.hash='#advisors';});
   host.querySelectorAll('[data-drop]').forEach(el=>el.onclick=()=>{S.seats=S.seats.filter(x=>x!==el.dataset.drop);save();renderBoard();});
   host.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{S.cadence=el.dataset.c;save();pushBoard();renderBoard();});
