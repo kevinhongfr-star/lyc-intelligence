@@ -589,7 +589,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .msesr .r .nt2{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
 .msesr .r .nd{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
 
-/* build 134 · the argument */
+/* build 135 · the argument */
 .whyh{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.2vw,43px);line-height:1.1;letter-spacing:-.025em;margin-top:12px;max-width:23ch}
 .args{margin-top:26px;border-top:1px solid var(--line2)}
 .arg{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:22px 0 20px;border-bottom:1px solid var(--line)}
@@ -597,11 +597,23 @@ details[open] > summary .cv{transform:rotate(90deg)}
 .arg .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);padding-top:8px;margin:0}
 .arg h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.5vw,27px);line-height:1.22;letter-spacing:-.015em;margin:0}
 .arg p{margin:9px 0 0;font-size:15px;line-height:1.62;color:var(--ink2);max-width:62ch}
+.conds{display:grid;gap:12px;margin-top:20px}
+@media(min-width:900px){.conds{grid-template-columns:1fr 1fr;gap:16px}}
+.cond{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+.cond .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.cond h4{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.24;letter-spacing:-.012em;margin:0 0 7px}
+.cond p{font-size:13.8px;line-height:1.6;color:var(--ink2);margin:0}
+.meth{margin-top:16px;border-top:1px solid var(--line2)}
+.step2{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.step2{grid-template-columns:44px 1fr;gap:20px}}
+.step2 .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);padding-top:6px;margin:0}
+.step2 h4{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.012em;margin:0 0 5px}
+.step2 p{font-size:14.2px;line-height:1.6;color:var(--ink2);margin:0;max-width:64ch}
 .whysay{margin-top:24px;padding:22px 20px;background:var(--card2);border:1px solid var(--line2);border-top:2px solid var(--teal);border-radius:12px}
 .whysay p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.1vw,22px);line-height:1.42;letter-spacing:-.012em;max-width:40ch}
 .whysay p.sm{margin-top:12px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:58ch}
 
-/* build 134 · packs wait behind registration */
+/* build 135 · packs wait behind registration */
 .lock{display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
   font:500 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
 .lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
@@ -713,7 +725,7 @@ details[open] > summary .cv{transform:rotate(90deg)}
     <a href="#/fees" data-r="fees">Fees</a>
   </nav>
   <div class="searchbox"><svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg><input id="qsearch" placeholder="Search" aria-label="Search the programme"></div>
-  <span class="buildchip">build 134</span>
+  <span class="buildchip">build 135</span>
   <button class="menubtn" onclick="openSheet()" aria-label="Menu"><span></span>&nbsp;&nbsp;Menu</button>
 </div>
 <div class="prog"><i id="progbar"></i></div>
@@ -881,44 +893,89 @@ details[open] > summary .cv{transform:rotate(90deg)}
 
 <!-- ── THE ARGUMENT ────────────────────────────────────── -->
 <section class="screen" id="s-why">
-  <p class="kick">Before the programme</p>
+  <p class="kick">The problem</p>
   <h2 class="whyh">Recruitment in China became a commodity.<br>The senior seat did not.</h2>
-  <p class="lede">Platforms made the front of hiring cheap, fast and countable. The back of it — the seat that carries a market, a plant or a P&amp;L — is still settled by five people who each want something different, and by teams that were never taught how to move them.</p>
+  <p class="lede">The first half of hiring — advertising a role, collecting applications, filtering them — has been industrialised. Platforms, and now language models, do that work at near-zero marginal cost and do it better each year. The second half has not been industrialised at all: deciding what a senior seat is for, establishing who in a market could hold it, agreeing what it should cost, and moving a committee and a candidate to the same conclusion. That is the part companies are now least equipped to do.</p>
 
   <div class="args">
     <div class="arg">
       <p class="n">01</p>
       <div>
         <h3>A CV in, a CV out, and everyone called it hiring.</h3>
-        <p>Job boards, then platforms, then AI screening turned the first half of recruitment into a transaction: post, filter, forward, repeat. It got faster every year. It also taught a generation of hiring teams that the work ends when the list of names arrives.</p>
+        <p>The transaction is easy to describe: a role is posted, a population applies, a filter ranks them, three names go forward. Because the transaction can be counted — time to fill, cost per hire, applications per role — it became the way the function was managed, and eventually the way the function understood itself.</p>
+        <p>What the transaction cannot contain is the decision underneath it: whether the role was defined correctly, whether the population that applied is the population that could do the job, and who else would have to agree before an offer survives its first month.</p>
       </div>
     </div>
     <div class="arg">
       <p class="n">02</p>
       <div>
         <h3>The number the team was judged on was speed.</h3>
-        <p>Days to fill. Cost per hire. Applications per role. Nothing in that arithmetic pays a person for reading a market, pricing a seat across two tax systems, or telling a board its list is wrong. So the skill that actually decides a senior hire stopped being taught, and stopped being paid.</p>
+        <p>Measurement shapes behaviour more reliably than instruction. Where days to fill is the headline, the fastest route is taken: reuse the last specification, work the inbound pipeline, leave the band where it was. Those choices are rational inside the metric and expensive outside it.</p>
+        <p>The cost appears later and elsewhere — a seat filled at the wrong scope, a band that could not attract the person the role required, a committee that approved a candidate it did not believe in — and it is absorbed by the business rather than by the hiring function. That is why the metric survives.</p>
       </div>
     </div>
     <div class="arg">
       <p class="n">03</p>
       <div>
         <h3>So the people who knew the work left.</h3>
-        <p>Recruiters who could map a bench, argue a band and hold a committee together were pushed into volume roles, or out of the market. The function kept the headcount and lost the ability. What is left in most companies can fill an easy job quickly, and cannot fill a hard one at all.</p>
+        <p>Search is learned by doing it beside someone who can already do it. When the function reorganised around volume, that apprenticeship ended: mapping a market, reading a career by scope, constructing a band and holding a committee stopped being lines in a job description, and therefore stopped being a career path.</p>
+        <p>The people who could do it moved to consultancies, into broader in-house roles, or out of the industry. What remains inside most companies is a team able to fill a defined job quickly, and unable to define, price or defend a difficult one.</p>
       </div>
     </div>
     <div class="arg">
       <p class="n">04</p>
       <div>
         <h3>A senior hire is not a longer list. It is a decision in five parts.</h3>
-        <p>Someone has to define the seat before it is described, establish who in the market could actually do it, put a defensible price on it, find the two people who can stop it, and move the candidate and the committee at the same time. That is influence work, across functions and across countries. It is not sourcing, and it is not a CV.</p>
+        <p>In practice the appointment moves through five stages, each with an output that can be examined: a definition of the seat and its decision rights; a map of the population that could hold it; a defensible price; a map of who can approve, influence or stop the hire; and a close that still holds a year after signature.</p>
+        <p>None of these is sourcing, and none of them is a CV. They are the ordinary work of an adviser sitting between a business and a market — judgement applied to incomplete information, under time pressure, across functions, and increasingly across borders.</p>
       </div>
     </div>
   </div>
 
+  <p class="kick" style="margin-top:40px">Why now</p>
+  <h2 style="font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.02em;margin-top:10px;max-width:28ch">Four conditions have made this a requirement rather than an advantage.</h2>
+  <div class="conds">
+    <div class="cond">
+      <p class="n">i</p>
+      <h4>Screening is free. Judgement is not.</h4>
+      <p>A language model will now produce a plausible longlist from a paragraph, and every competitor has the same model. When a list costs nothing, a list stops being evidence of work. The difference moves upstream, to the definition of the seat and the reading of the market — the two things a model cannot do for a company, because both depend on what that company is trying to become.</p>
+    </div>
+    <div class="cond">
+      <p class="n">ii</p>
+      <h4>Organisations are thinner, so the seats carry more.</h4>
+      <p>Restructuring, consolidation and repeated rounds of reduction leave fewer senior seats holding wider scope. A mis-hire that slack would once have absorbed is now absorbed by the profit line, and the eighteen-month tenure problem stops being a recruitment problem and becomes a business one. Our searches are held to that test: 92% of the people we place are still in the seat at eighteen months.</p>
+    </div>
+    <div class="cond">
+      <p class="n">iii</p>
+      <h4>The competition is for proven operators, not applicants.</h4>
+      <p>Companies are not short of applications. They are short of people who have run a comparable scope in a comparable market, and those people are employed, informed and rarely looking. Reaching them requires a named population built before the role opens, a price that survives comparison with the package they already hold, and an approach written by someone who understands the job. Advertising does none of this.</p>
+    </div>
+    <div class="cond">
+      <p class="n">iv</p>
+      <h4>China adds a second layer to each of the above.</h4>
+      <p>The same title covers two different jobs here — one inside a large local organisation, one inside a multinational's China entity — with different decision rights, reporting lines and pay construction. Cross-border hiring adds tax, package, family and timing to the same decision. The method has to work in both directions: a Chinese company hiring abroad, and a foreign company hiring here.</p>
+    </div>
+  </div>
+
+  <p class="kick" style="margin-top:40px">The method</p>
+  <h2 style="font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.02em;margin-top:10px;max-width:28ch">Five instruments, worked in the order a search actually runs.</h2>
+  <p class="lede" style="font-size:15px">Each module takes one instrument and works it on a live seat from one of the companies on the programme. The order is deliberate: a market map built on an undefined role is just a list of names, and a price agreed before the committee is mapped cannot be defended.</p>
+  <div class="meth">
+    <div class="step2"><p class="n">1</p><div><h4>The definition</h4><p>Before anything is sourced: what the seat owns, decides and is measured on, what changes in the next twelve months, and what the last holder did that should not repeat. The output is one page, signed by the hiring manager before the search opens.</p></div></div>
+    <div class="step2"><p class="n">2</p><div><h4>The market</h4><p>A named population rather than an applicant pool: employer types, bench depth, who is reachable and what a move would cost them, and the twelve careers worth reading by scope instead of by title.</p></div></div>
+    <div class="step2"><p class="n">3</p><div><h4>The price</h4><p>A band built net and gross across jurisdictions, with named sources, the comparisons it fails, and the beliefs that decide acceptance — title, equity, security, schooling, timing.</p></div></div>
+    <div class="step2"><p class="n">4</p><div><h4>The committee</h4><p>Who signs, who can stop it, who influences without signing, and the minute that binds the decision before the first interview is held.</p></div></div>
+    <div class="step2"><p class="n">5</p><div><h4>The close</h4><p>Engagement opened early, the parties moved together, the offer constructed, the arrival protected — because the decision is not finished until the person is in the seat.</p></div></div>
+  </div>
+
+  <p class="kick" style="margin-top:40px">Who it is for</p>
+  <h2 style="font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.02em;margin-top:10px;max-width:28ch">Written for people who are already inside the decision.</h2>
+  <p class="lede" style="font-size:15px">The programme assumes you have run searches and have felt where they fail. It is not an introduction to recruitment and it does not teach sourcing. It is for CHROs, HR business partners and in-house recruitment leads in China, and for those of them who hire across borders, who have concluded that the transaction is not the work: that the function has to move from supplying candidates to shaping the decision, and be able to defend that decision in front of a board.</p>
+  <p class="lede" style="font-size:15px">The test of fit is simple. If the four statements above read as a description of your week, this is the right programme. If they read as news, it is probably a year early.</p>
+
   <div class="whysay">
-    <p>The companies that hire well are not the ones with the best tools. They are the ones where somebody inside can run the search themselves.</p>
-    <p class="sm">That is what this teaches: CHROs, HRBPs and in-house recruitment leads who can define the seat, read the market, price it, carry the committee and close — in China, and across the borders their companies hire over. Twenty-five sessions. One instrument each.</p>
+    <p>What changes is not a technique. It is what the function is for.</p>
+    <p class="sm">A team that leaves with a definition, a map, a band, a committee and a close has stopped being a support function that supplies names. It becomes the function the business asks before it decides — on scope, on price, on sequence — and it can show its reasoning. That is the change this programme is built to produce: six documents per person, twenty-five sessions, one instrument at a time.</p>
   </div>
 </section>
 
