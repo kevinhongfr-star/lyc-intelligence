@@ -1007,6 +1007,20 @@ footer b{color:var(--ink);font-weight:600}
 .aud2 audio::-webkit-media-controls-panel{background:#fff}
 
 
+/* ---------- the door ---------- */
+.door{position:fixed;inset:0;z-index:120;background:rgba(15,17,21,.32);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:22px}
+.doorcard{background:var(--paper);border-radius:26px;max-width:440px;width:100%;padding:26px 26px 22px;
+  box-shadow:0 30px 80px rgba(15,17,21,.22);border:1px solid var(--line)}
+.doorcard .label{font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.doorcard h3{font-family:var(--serif);font-size:27px;line-height:1.1;margin:8px 0 0;color:var(--ink)}
+.doorcard .dsub{font-size:13.5px;line-height:1.55;color:var(--ink2);margin:10px 0 16px}
+.din{width:100%;font-family:var(--sans);font-size:14px;letter-spacing:.08em;padding:13px 14px;border-radius:14px;
+  border:1px solid rgba(15,17,21,.16);background:#fff;color:var(--ink);outline:none}
+.din:focus{border-color:var(--ink)}
+.drow{display:flex;gap:10px;margin-top:12px}
+.dmsg{font-family:var(--sans);font-size:12px;color:var(--mut);margin-top:10px;min-height:16px}
+
 </style>
 </head>
 <body>
@@ -2247,7 +2261,7 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
 })();
 </script>
 <script>
-window.GEA_MAP={"w": 400, "h": 340, "path": "M239.0,335.4L233.4,340.0L228.1,337.0L227.9,328.7L231.1,324.3L238.2,321.6L242.0,321.9L243.4,325.6L240.6,329.8L239.0,335.4ZM352.0,35.7L363.3,38.7L371.0,45.6L373.7,54.7L383.6,54.7L389.2,50.9L400.0,48.0L396.6,56.7L394.0,60.2L391.8,70.8L387.4,80.2L379.5,78.5L373.9,81.9L375.6,90.1L374.7,101.5L371.4,101.8L371.4,106.7L367.2,101.0L364.6,106.4L354.5,110.5L355.5,115.6L349.9,115.3L346.8,112.3L342.3,119.1L335.2,124.3L329.8,130.5L320.7,133.3L315.9,137.8L308.9,140.4L312.4,135.9L311.0,132.2L316.2,125.7L312.7,120.6L307.0,124.1L299.7,130.8L295.7,137.0L289.3,137.4L285.9,141.9L289.4,148.5L294.7,150.0L294.9,154.4L300.1,157.2L307.4,150.3L313.2,154.1L317.4,154.3L318.5,159.4L309.2,162.1L306.2,167.3L299.8,172.1L296.5,178.9L303.5,184.2L306.1,193.6L310.0,202.5L314.5,209.9L314.4,217.0L310.3,219.7L311.8,224.8L315.7,227.8L313.0,243.3L309.4,244.2L299.3,267.3L293.3,278.8L275.2,295.8L267.9,296.9L263.9,301.2L261.7,298.0L258.0,302.8L248.9,307.7L242.0,309.1L239.7,319.3L236.1,319.9L234.4,312.9L235.9,309.2L227.2,306.1L224.1,307.7L217.6,305.2L214.5,301.2L215.5,295.7L209.5,293.9L206.4,290.3L200.8,295.4L194.5,296.6L189.3,296.5L182.4,300.3L183.4,311.3L179.9,311.0L179.1,304.8L174.3,307.6L166.7,302.2L168.6,294.2L164.5,292.3L162.9,283.4L156.0,285.0L156.8,273.6L163.0,265.6L163.0,250.2L160.2,247.9L158.0,242.2L154.2,243.0L147.2,241.5L149.4,237.5L146.3,231.5L141.7,235.5L136.2,233.2L128.7,239.3L122.8,246.5L117.5,247.7L114.6,245.1L111.2,244.9L106.5,242.6L103.0,245.1L98.7,252.2L98.2,244.6L94.2,246.7L86.6,245.7L79.2,243.5L73.9,239.3L68.8,237.4L66.7,232.8L63.0,231.4L56.4,225.1L51.2,222.1L48.5,224.4L39.4,217.7L33.0,211.6L31.2,201.0L35.9,202.2L36.1,197.3L33.5,192.4L34.1,184.5L27.1,173.2L16.4,169.3L14.5,161.9L9.7,157.4L8.5,154.7L7.5,149.2L7.8,145.4L3.8,143.2L1.7,144.2L0.0,135.3L1.9,133.1L1.0,130.8L7.2,126.2L11.7,124.4L18.6,125.6L21.1,119.5L29.4,118.3L31.7,114.5L42.0,109.3L42.9,107.1L42.4,101.6L46.9,99.1L41.0,82.4L53.9,78.5L57.3,76.4L62.0,59.1L74.9,62.3L78.5,57.9L78.8,48.2L84.3,47.3L89.2,40.9L91.8,40.1L93.5,46.9L99.0,52.0L108.3,55.6L112.8,63.4L110.3,74.6L112.6,78.8L129.1,81.8L137.0,87.8L141.0,88.9L144.0,97.8L147.8,103.5L155.0,103.3L168.5,105.4L177.1,104.1L183.6,105.5L193.2,111.4L201.1,111.4L204.0,114.4L211.6,109.2L222.1,105.8L231.9,105.5L239.5,102.1L244.2,96.9L248.8,93.7L245.6,86.8L249.0,80.6L259.4,83.4L265.9,78.3L275.9,74.6L280.6,68.2L285.2,65.4L294.7,64.2L299.8,65.2L300.5,61.8L294.6,55.1L289.4,52.0L284.4,55.6L278.0,54.0L274.3,55.3L272.6,51.3L280.4,34.4L288.2,38.1L297.4,32.0L297.3,27.7L303.2,17.5L306.8,14.4L306.8,9.1L303.2,6.8L308.6,2.0L316.7,0.3L325.3,0.0L335.1,2.9L340.8,6.4L349.5,26.2L352.0,35.7Z", "lon0": 73.675379, "lon1": 135.026311, "lat0": 18.197701, "lat1": 53.458804};
+window.GEA_MAP={"w": 400, "h": 340, "path": "M239.0,335.4 L233.4,340.0 L228.1,337.0 L227.9,328.7 L231.1,324.3 L238.2,321.6 L242.0,321.9 L243.4,325.6 L240.6,329.8 Z M352.0,35.7 L363.3,38.7 L371.0,45.6 L373.7,54.7 L383.6,54.7 L389.2,50.9 L400.0,48.0 L396.6,56.7 L394.0,60.2 L391.8,70.8 L387.4,80.2 L379.5,78.5 L373.9,81.9 L375.6,90.1 L374.7,101.5 L371.4,101.8 L371.4,106.7 L367.2,101.0 L364.6,106.4 L354.5,110.5 L355.5,115.6 L349.9,115.3 L346.8,112.3 L342.3,119.1 L335.2,124.3 L329.8,130.5 L320.7,133.3 L315.9,137.8 L308.9,140.4 L312.4,135.9 L311.0,132.2 L316.2,125.7 L312.7,120.6 L307.0,124.1 L299.7,130.8 L295.7,137.0 L289.3,137.4 L285.9,141.9 L289.4,148.5 L294.7,150.0 L294.9,154.4 L300.1,157.2 L307.4,150.3 L313.2,154.1 L317.4,154.3 L318.5,159.4 L309.2,162.1 L306.2,167.3 L299.8,172.1 L296.5,178.9 L303.5,184.2 L306.1,193.6 L310.0,202.5 L314.5,209.9 L314.4,217.0 L310.3,219.7 L311.8,224.8 L315.7,227.8 L313.0,243.3 L309.4,244.2 L299.3,267.3 L293.3,278.8 L275.2,295.8 L267.9,296.9 L263.9,301.2 L261.7,298.0 L258.0,302.8 L248.9,307.7 L242.0,309.1 L239.7,319.3 L236.1,319.9 L234.4,312.9 L235.9,309.2 L227.2,306.1 L224.1,307.7 L217.6,305.2 L214.5,301.2 L215.5,295.7 L209.5,293.9 L206.4,290.3 L200.8,295.4 L194.5,296.6 L189.3,296.5 L185.8,298.9 L182.4,300.3 L183.4,311.3 L179.9,311.0 L179.1,304.8 L174.3,307.6 L166.7,302.2 L168.6,294.2 L164.5,292.3 L162.9,283.4 L156.0,285.0 L156.8,273.6 L163.0,265.6 L163.0,250.2 L160.2,247.9 L158.0,242.2 L154.2,243.0 L147.2,241.5 L149.4,237.5 L146.3,231.5 L141.7,235.5 L136.2,233.2 L128.7,239.3 L122.8,246.5 L117.5,247.7 L114.6,245.1 L111.2,244.9 L106.5,242.6 L103.0,245.1 L98.7,252.2 L98.2,244.6 L94.2,246.7 L86.6,245.7 L79.2,243.5 L73.9,239.3 L68.8,237.4 L66.7,232.8 L63.0,231.4 L56.4,225.1 L51.2,222.1 L48.5,224.4 L39.4,217.7 L33.0,211.6 L31.2,201.0 L35.9,202.2 L36.1,197.3 L33.5,192.4 L34.1,184.5 L27.1,173.2 L16.4,169.3 L14.5,161.9 L9.7,157.4 L8.5,154.7 L7.5,149.2 L7.8,145.4 L3.8,143.2 L1.7,144.2 L0.0,135.3 L1.9,133.1 L1.0,130.8 L7.2,126.2 L11.7,124.4 L18.6,125.6 L21.1,119.5 L29.4,118.3 L31.7,114.5 L42.0,109.3 L42.9,107.1 L42.4,101.6 L46.9,99.1 L41.0,82.4 L53.9,78.5 L57.3,76.4 L62.0,59.1 L74.9,62.3 L78.5,57.9 L78.8,48.2 L84.3,47.3 L89.2,40.9 L91.8,40.1 L93.5,46.9 L99.0,52.0 L108.3,55.6 L112.8,63.4 L110.3,74.6 L112.6,78.8 L129.1,81.8 L137.0,87.8 L141.0,88.9 L144.0,97.8 L147.8,103.5 L155.0,103.3 L168.5,105.4 L177.1,104.1 L183.6,105.5 L193.2,111.4 L201.1,111.4 L204.0,114.4 L211.6,109.2 L222.1,105.8 L231.9,105.5 L239.5,102.1 L244.2,96.9 L248.8,93.7 L247.7,90.5 L245.6,86.8 L249.0,80.6 L259.4,83.4 L265.9,78.3 L275.9,74.6 L280.6,68.2 L285.2,65.4 L294.7,64.2 L299.8,65.2 L300.5,61.8 L294.6,55.1 L289.4,52.0 L284.4,55.6 L278.0,54.0 L274.3,55.3 L272.6,51.3 L280.4,34.4 L288.2,38.1 L297.4,32.0 L297.3,27.7 L303.2,17.5 L306.8,14.4 L306.8,9.1 L303.2,6.8 L308.6,2.0 L316.7,0.3 L325.3,0.0 L335.1,2.9 L340.8,6.4 L349.5,26.2 Z", "lon0": 73.675379, "lon1": 135.026311, "lat0": 18.197701, "lat1": 53.458804};
 /* ===== GEA · dashboards, board and feed ===== */
 (function(){
 const A = (window.LYC && window.LYC.advisors) || [];
@@ -2478,6 +2492,40 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||DEFAULT;}catch(e){S=DEFAULT;}
 if(!S||!S.seats) S=DEFAULT;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+/* ---------- the server side of the board ---------- */
+const SESSION={ok:false,name:null,role:null};
+const LEDGER={};           // ep -> points, from /api/advisory/points
+let pushTimer=null;
+async function geaFetch(path,opts){
+  const r=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});
+  try{return await r.json();}catch{return {ok:false};}
+}
+async function geaBoot(){
+  const who=await geaFetch('/api/advisory/auth');
+  if(!who||!who.ok) return;
+  SESSION.ok=true; SESSION.name=who.name; SESSION.role=who.role;
+  const b=await geaFetch('/api/advisory/board');
+  if(b&&b.ok&&b.board){
+    S={...S,...b.board};
+    if(!Array.isArray(S.seats)) S.seats=[];
+    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }
+  const p=await geaFetch('/api/advisory/points');
+  if(p&&p.ok&&Array.isArray(p.table)) p.table.forEach(t=>{LEDGER[t.ep]=t.points;});
+}
+function pushBoard(){
+  if(!SESSION.ok) return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(()=>{geaFetch('/api/advisory/board',{method:'POST',body:JSON.stringify({
+    seats:S.seats,cadence:S.cadence,renewal:S.renewal,anonLeader:S.anonLeader,anonAdvisors:S.anonAdvisors})});},500);
+}
+async function signIn(code){
+  const r=await geaFetch('/api/advisory/auth',{method:'POST',body:JSON.stringify({code})});
+  if(r&&r.ok){await geaBoot(); routeExtra(); return r;}
+  return r||{ok:false,error:'Could not reach the door.'};
+}
+async function signOut(){ await geaFetch('/api/advisory/auth',{method:'DELETE'}); SESSION.ok=false;SESSION.name=null;location.reload(); }
+
 
 /* ---------- render: advisor dashboard ---------- */
 function renderDash(id){
@@ -2492,7 +2540,7 @@ function renderDash(id){
         <div>
           <h1>${esc(a.n)}</h1>
           <div class="role">${esc(a.s)}</div>
-          <div class="meta"><span>${esc(orgOf(a))}</span><i></i><span>${esc(cities[0])}</span><i></i><span>ep. ${a.ep}</span></div>
+          <div class="meta"><span>${esc(orgOf(a))}</span><i></i><span>${esc(cities[0])}</span><i></i><span>ep. ${a.ep}</span>${LEDGER[a.ep]?`<i></i><span>${LEDGER[a.ep]} pts earned</span>`:''}</div>
         </div>
       </div>`,
 
@@ -2545,7 +2593,7 @@ function renderDash(id){
   host.querySelector('[data-seat]').onclick=e=>{
     const id=String(a.id);
     S.seats=S.seats.includes(id)?S.seats.filter(x=>x!==id):[...S.seats,id].slice(0,5);
-    save(); renderDash(id);
+    save(); pushBoard(); renderDash(id);
   };
   host.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>el.classList.toggle('done'));
   // animate rings
@@ -2561,7 +2609,7 @@ function renderBoard(){
   host.innerHTML=`
   <div class="bhr">
     <div><span class="label">Your board</span><h1>Five seats, one chair.</h1></div>
-    <div class="tiny">Sample board — seats you add are kept on this device.</div>
+    <div class="tiny" data-who>${SESSION.ok?`Signed in as ${esc(SESSION.name)} · <a href="#" data-out style="border-bottom:1px solid var(--mark);text-decoration:none;color:var(--ink)">sign out</a>`:'Not signed in · <a href="#" data-in style="border-bottom:1px solid var(--mark);text-decoration:none;color:var(--ink)">open your board</a>'}</div>
   </div>
   <p class="lede" style="max-width:720px;margin-top:10px">You are the chair. Advisors sit for a stated term, own a topic, and rotate. You decide whether you are named in the room or not — the seats do not depend on it.</p>
 
@@ -2585,7 +2633,7 @@ function renderBoard(){
       const own=Object.entries({China:m.china,HQ:m.hq,Talent:m.talent,Commercial:m.comm,Technical:m.tech,Governance:m.gov}).sort((x,y)=>y[1]-x[1])[0][0];
       return `<div class="seat">
         <button class="x" data-drop="${a.id}" aria-label="Remove ${esc(a.n)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="who2"><img src="${a.p}" alt=""><div><b>${S.anonAdvisors?'Seat '+(seats.indexOf(a)+1):esc(a.n)}</b><div class="sub">${S.anonAdvisors?'name held by the chair':esc(orgOf(a))}</div></div></div>
+        <div class="who2"><img src="${a.p}" alt=""><div><b>${S.anonAdvisors?'Seat '+(seats.indexOf(a)+1):esc(a.n)}</b><div class="sub">${S.anonAdvisors?'name held by the chair':esc(orgOf(a))}${LEDGER[a.ep]?' · '+LEDGER[a.ep]+' pts':''}</div></div></div>
         <div class="own">owns ${own}</div>
         <div class="ren">term renews in ${S.renewal}</div>
         <a class="tiny" href="#d/${a.id}" style="margin-top:2px;color:var(--ink2)">Open the read</a>
@@ -2629,11 +2677,13 @@ function renderBoard(){
   // add seat: jump to advisors
   host.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{location.hash='#advisors';});
   host.querySelectorAll('[data-drop]').forEach(el=>el.onclick=()=>{S.seats=S.seats.filter(x=>x!==el.dataset.drop);save();renderBoard();});
-  host.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{S.cadence=el.dataset.c;save();renderBoard();});
-  host.querySelectorAll('[data-r]').forEach(el=>el.onclick=()=>{S.renewal=el.dataset.r;save();renderBoard();});
+  host.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{S.cadence=el.dataset.c;save();pushBoard();renderBoard();});
+  host.querySelectorAll('[data-r]').forEach(el=>el.onclick=()=>{S.renewal=el.dataset.r;save();pushBoard();renderBoard();});
   host.querySelectorAll('[data-a]').forEach(el=>el.onclick=()=>{
-    if(el.dataset.a==='leader') S.anonLeader=!S.anonLeader; else S.anonAdvisors=!S.anonAdvisors; save(); renderBoard();});
+    if(el.dataset.a==='leader') S.anonLeader=!S.anonLeader; else S.anonAdvisors=!S.anonAdvisors; save(); pushBoard(); renderBoard();});
   requestAnimationFrame(()=>{host.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');});
+  const out=host.querySelector('[data-out]'); if(out) out.onclick=e=>{e.preventDefault(); signOut();};
+  const inn=host.querySelector('[data-in]'); if(inn) inn.onclick=e=>{e.preventDefault(); openDoor();};
 }
 
 /* ---------- render: feed ---------- */
@@ -2699,6 +2749,40 @@ function renderFeed(role){
   requestAnimationFrame(()=>{host.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');});
 }
 
+
+/* ---------- the door ---------- */
+function openDoor(){
+  const old=document.querySelector('.door'); if(old) old.remove();
+  const wrap=document.createElement('div');
+  wrap.className='door';
+  wrap.innerHTML=`<div class="doorcard" role="dialog" aria-label="Open your board">
+      <div class="dh2"><span class="label">Your code</span><h3>One code, no password.</h3></div>
+      <p class="dsub">Kevin gives you a code. It opens your board and nothing else — no password to remember, no account to create.</p>
+      <input id="geaCode" class="din" placeholder="GEA-K" autocomplete="off" spellcheck="false">
+      <div class="drow">
+        <button class="dbtn solid" id="geaGo">Open</button>
+        <button class="dbtn ghost" id="geaX">Not now</button>
+      </div>
+      <div class="dmsg" id="geaMsg"></div>
+    </div>`;
+  document.body.appendChild(wrap);
+  const inp=wrap.querySelector('#geaCode'), msg=wrap.querySelector('#geaMsg');
+  const close=()=>wrap.remove();
+  wrap.querySelector('#geaX').onclick=close;
+  wrap.onclick=(e)=>{if(e.target===wrap) close();};
+  const go=async()=>{
+    const code=(inp.value||'').trim().toUpperCase();
+    if(!code){msg.textContent='A code is needed to open your board.';return;}
+    msg.textContent='Checking…';
+    const r=await signIn(code);
+    if(r&&r.ok){close(); location.hash='#board'; routeExtra();}
+    else msg.textContent=(r&&r.error)||'That code does not open anything here.';
+  };
+  wrap.querySelector('#geaGo').onclick=go;
+  inp.onkeydown=(e)=>{if(e.key==='Enter') go();};
+  setTimeout(()=>inp.focus(),60);
+}
+
 /* ---------- router hook ---------- */
 const views=['home','advisors','cases','match','forum','apply','dash','board','feed','listen'];
 function routeExtra(){
@@ -2714,6 +2798,7 @@ function routeExtra(){
 window.addEventListener('hashchange',routeExtra);
 document.addEventListener('DOMContentLoaded',()=>{});
 setTimeout(routeExtra,60);
+geaBoot().then(()=>{routeExtra();});
 window.GEA_routeExtra=routeExtra;
 })();
 
