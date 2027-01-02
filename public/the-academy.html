@@ -2,1938 +2,456 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LYC Academy — from recruiter to strategic partner</title>
-<meta name="description" content="LYC Academy is the training institution of LYC Partners for HR leaders and recruiters in China. Twenty-five live sessions on how a C-suite appointment is actually decided, taught on the vacancy on your desk.">
-<meta name="theme-color" content="#FBFAF8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LYC Academy — how a senior hire is actually decided</title>
+<meta name="description" content="Twenty-five live sessions for CHROs, HR business partners and in-house recruitment leads in China: how to define a senior role, map the market, set the pay range, manage the decision and close.">
 <link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <style>
-@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'IBM Plex Mono';src:url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Crimson;src:url(/fonts/CrimsonPro-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Crimson;src:url(/fonts/CrimsonPro-Italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/DMSans-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/DMSans-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/DMSans-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/IBMPlexMono-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/IBMPlexMono-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+
 :root{
-  --bg:#FBFAF8; --card:#FFFFFF; --card2:#F6F2F0; --line:#E6E1DE; --line2:#D2CBC7;
-  --ink:#0F1115; --ink2:#3A3D44; --muted:#6A6D75; --faint:#9598A0;
-  --mag:#C108AB; --mag2:#A50C8E; --teal:#0E9E97; --teal2:#116665;
-  --sans:'DM Sans',ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-  --serif:Georgia,'Times New Roman',serif;
+  --bg:#FBFAF8; --panel:#FFFFFF; --panel2:#F4F1ED; --line:#E4E0DA; --line2:#CFC8C0;
+  --ink:#111417; --ink2:#3C4046; --muted:#6C6F73; --faint:#96999E;
+  --accent:#0E7F7A; --mark:#C108AB;
+  --serif:Crimson,Georgia,serif; --sans:DM,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:Plex,ui-monospace,monospace;
+  --wrap:1080px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45}
-img{display:block;max-width:100%}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-::selection{background:#E6E1DE}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,table{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 26px}
+@media(max-width:420px){.wrap{padding:0 18px}}
 
-/* shell */
-.topbar{border-bottom:1px solid var(--line);border-top:3px solid var(--teal);background:var(--bg)}
-.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.logo{flex:none}.desknav{flex:1;justify-content:center}.buildchip,.menubtn{flex:none}
-.logo{display:flex;align-items:center;flex:1;min-width:0}
-.wordmark{display:flex;align-items:baseline;white-space:nowrap;position:relative;padding-top:9px}
-.wordmark .sup{position:absolute;left:1px;top:0;font-family:var(--serif);font-style:italic;font-size:10.5px;letter-spacing:.16em;color:var(--ink2);line-height:1;transform:translateY(0)}
-.wordmark .ac{font-size:23px;font-weight:700;letter-spacing:-.035em;line-height:1}
-.wordmark .dot{width:5px;height:5px;border-radius:50%;background:var(--mag);display:inline-block;margin:0 9px 4px}
-.wordmark .by{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink2);line-height:1;letter-spacing:.005em}
-@media(min-width:760px){
-  .wordmark{padding-top:12px}
-  .wordmark .sup{font-size:13px;letter-spacing:.18em}
-  .wordmark .ac{font-size:31px}
-  .wordmark .dot{width:6px;height:6px;margin:0 12px 5px}
-  .wordmark .by{font-size:18px}
-}
-.desknav{display:none;gap:15px;font-size:13px;color:var(--ink2);flex:none}
-.desknav a{padding:6px 0;border-bottom:1px solid transparent}
-.desknav a.on{border-color:var(--ink);color:var(--ink)}
-.menubtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;padding:8px 13px;font-size:12.5px;font-weight:600;border-radius:var(--rp)}
-.menubtn span{display:block;width:13px;height:1px;background:var(--ink);box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)}
-@media(min-width:760px){.menubtn{display:none}}
+.kicker{font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:16px;height:2px;background:var(--accent);flex:none}
+h1{font:400 clamp(28px,4vw,44px)/1.12 var(--serif);letter-spacing:-.02em;margin:14px 0 0;max-width:23ch}
+h2{font:400 clamp(21px,2.7vw,30px)/1.18 var(--serif);letter-spacing:-.018em;margin:12px 0 0;max-width:27ch}
+.lede{font-size:15.5px;line-height:1.6;color:var(--ink2);max-width:580px;margin-top:12px}
+p.body{font-size:14.8px;line-height:1.64;color:var(--ink2);margin-top:12px;max-width:620px}
+.cn{font-size:12.5px;line-height:1.5;color:var(--faint)}
 
-.fab{position:fixed;right:16px;bottom:18px;z-index:75;width:52px;height:52px;background:var(--ink);border:1px solid var(--ink);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 6px 18px rgba(15,17,21,.22)}
-.fab span{display:block;width:17px;height:1.5px;background:#FBF9FB}
-@media(min-width:760px){.fab{display:none}}
-main{max-width:1240px;margin:0 auto;padding:0 0 90px}
-.screen{display:block;padding:22px 16px 8px;scroll-margin-top:78px}
-.screen+.screen{border-top:1px solid var(--line);padding-top:34px;margin-top:26px}
-.screen.on{display:block}
-.rv{opacity:0;transform:translateY(10px)}
-.rv.in{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
-.st .bar i{transition:width .7s cubic-bezier(.2,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(min-width:760px){.screen{padding:38px 24px 40px}}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(251,250,248,.94);backdrop-filter:blur(12px);border-top:3px solid var(--accent);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.wordmark{display:flex;align-items:baseline;gap:7px;flex:none}
+.wordmark b{font:600 18px/1 var(--sans);letter-spacing:-.03em}
+.wordmark i{width:5px;height:5px;border-radius:50%;background:var(--mark);display:block;transform:translateY(-7px)}
+.wordmark span{font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav.menu{display:none;gap:20px;font-size:13px;color:var(--ink2);margin-left:auto}
+nav.menu a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#FCFBFA;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:40px;font:600 13.5px/1 var(--sans);white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.sm{height:33px;padding:0 14px;font-size:12.5px}
+.prog{height:2px}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+@media(min-width:800px){nav.menu{display:flex;gap:16px;font-size:12.5px}}
 
-/* type */
-.kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
-.kick:before{content:"";flex:none;width:18px;height:2px;background:var(--teal);border-radius:2px}
-h1{font-size:clamp(36px,8vw,62px);line-height:1.0;letter-spacing:-.04em;font-weight:600;margin:14px 0 0}
-h2{font-size:clamp(27px,5vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:10px 0 0;max-width:22ch}
-h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
-.lede{font-size:16px;line-height:1.55;color:var(--ink2);margin-top:14px;max-width:62ch}
-.mut{color:var(--muted)}
-.sm{font-size:13px;line-height:1.5;color:var(--muted)}
-.mono{font-family:var(--mono)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+@media(min-width:900px){section{padding:60px 0}}
+.hero{border-top:0;padding-top:38px}
+.hero .grid{display:grid;gap:24px}
+@media(min-width:780px){.hero .grid{grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}}
+@media(min-width:1100px){.hero .grid{gap:48px}}
+.hero figure{margin:0}
+.hero figure img{border:1px solid var(--line);border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;max-height:330px}
+.hero figcaption{margin-top:8px;font-size:12px;color:var(--muted)}
+.proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.proof b{color:var(--ink);font-family:var(--mono);font-size:12.5px;font-weight:500}
 
-/* blocks */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--ink);color:#FBF9FB;border:1px solid var(--ink);padding:14px 22px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;min-height:48px;border-radius:var(--rp)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
-.btn.full{width:100%}
-.btn:active{transform:translateY(1px)}
-.cta{display:grid;gap:10px;margin-top:22px}
-@media(min-width:640px){.cta{display:flex;flex-wrap:wrap}}
-.card{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:var(--r)}
-.rule{height:1px;background:var(--line);border:0}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.chip{border:1px solid var(--line2);background:#fff;padding:6px 11px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono);color:var(--ink2);border-radius:var(--rp)}
-.grid{display:grid;gap:10px;margin-top:20px}
-@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
-.sechead{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{background:var(--panel);padding:14px 14px 12px}
+.stats b{display:block;font:400 22px/1 var(--serif);letter-spacing:-.02em}
+.stats span{display:block;margin-top:5px;font-size:11.5px;line-height:1.42;color:var(--muted)}
 
-/* hero */
-.hero-head{margin-bottom:22px}
-.hero-head h1{max-width:25ch;font-size:clamp(34px,7.4vw,58px)}
-.hero-media{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
-.hero-media img{width:100%;height:clamp(210px,52vw,340px);object-fit:cover}
-.hero-media .cap{padding:12px 14px;background:#fff;border-top:1px solid var(--line)}
-.proof{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.why{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:20px}
+@media(min-width:760px){.why{grid-template-columns:1fr 1fr}}
+.why div{background:var(--panel);padding:15px 17px}
+.why svg{width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why h4{font:600 14px/1.35 var(--sans);margin-top:9px}
+.why p{font-size:12.8px;line-height:1.52;color:var(--muted);margin-top:5px}
 
-/* challenge ticker cards */
-.tick{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%;font-size:14.5px;line-height:1.4;color:var(--ink2);transition:border-color .2s,background .2s}
-.tick .box{flex:0 0 auto;width:19px;height:19px;border:1px solid var(--line2);border-radius:6px;margin-top:1px;position:relative;background:#fff}
-.tick.on{border-color:var(--ink);background:#fff}
-.tick.on .box{background:var(--ink);border-color:var(--ink)}
-.tick.on .box:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
-.tickcount{position:sticky;bottom:74px;margin-top:16px;background:var(--ink);color:#FBF9FB;border-radius:12px;padding:13px 16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:var(--rp)}
-
-/* before/after rows */
-.ba{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
-.ba .t{font-weight:600;font-size:15.5px}
-.ba .b{font-size:13.5px;color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
-.ba .a{font-size:14.5px;color:var(--ink)}
-.ba .arw{display:none}
-.ba .a:before{content:"→ ";font-family:var(--mono);font-size:12px;color:var(--muted)}
-
-/* steps */
-.step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.step .n{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:3px;min-width:26px}
-.timeline{margin-top:16px;border:1px solid var(--line);background:#fff}
-.timeline .row{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}
-.timeline .row:last-child{border-bottom:0}
-.timeline .row b{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:52px}
-
-/* modules accordion */
-.mod{border:1px solid var(--line);background:#fff;margin-top:10px}
-.mod summary{padding:15px;font-weight:600;font-size:15.5px;list-style:none;display:flex;gap:12px;align-items:baseline;cursor:pointer}
-.mod summary::-webkit-details-marker{display:none}
-.mod summary .n{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
-.mod .body{padding:0 15px 15px}
-.mod .ses{padding:11px 0;border-top:1px solid var(--line)}
-.mod .ses b{display:block;font-size:14px}
-.mod .ses span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
-
-/* dates */
-.date{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;padding:14px;margin-top:8px}
-.date .d{font-weight:600;font-size:15.5px}
-.date .m{font-size:12.5px;color:var(--muted);margin-top:2px}
-.date .pl{font-family:var(--sans);font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:5px;max-width:34ch}
-.date .seat{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--faint);margin-top:4px}
-.date .go{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 12px;font-size:12.5px;font-weight:600;min-width:84px}
-
-/* fees */
-.fee{padding:16px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px;border-radius:var(--rl)}
-.fee.hi{border-color:var(--line2);background:#fff;box-shadow:0 0 0 1px var(--ink) inset,0 2px 8px rgba(15,17,21,.05)}
-.fee .p{font-size:27px;font-weight:600;letter-spacing:-.02em}
-.fee ul{list-style:none;display:grid;gap:7px;font-size:13.5px;color:var(--ink2);margin:4px 0 6px}
-.fee li:before{content:"— ";color:var(--faint)}
-
-/* tabs */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:rgba(251,250,248,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font-size:10.5px;letter-spacing:.01em;color:var(--faint)}
-.tab.on{color:var(--ink)}
-.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-@media(min-width:760px){
-  .tabbar{display:none}
-  .desknav{display:flex}
-  .btn.full{width:auto;min-width:210px}
-  h1{font-size:50px;line-height:1.02}
-  h2{font-size:36px;max-width:26ch}
-  .slogan p{font-size:34px;max-width:34ch}
-  .hero-top{display:grid;grid-template-columns:1.03fr .97fr;gap:44px;align-items:start}
-  .hero-head h1{font-size:56px;max-width:26ch}
-  .hero-top .hero-media{margin-top:6px}
-  .hero-media img{height:376px}
-  .proof{margin-top:20px}
+.spine{display:grid;margin-top:22px;border-top:1px solid var(--line2);padding-top:20px}
+.step{position:relative;padding:0 0 18px 28px;border-left:1px solid var(--line2)}
+.step:last-child{border-left:0;padding-bottom:0}
+.step .n{position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--accent)}
+.step h4{font:400 16.5px/1.28 var(--serif);letter-spacing:-.01em}
+.step p{font-size:12.8px;line-height:1.52;color:var(--ink2);margin-top:5px}
+.step .out{display:block;margin-top:7px;font:400 10px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+@media(min-width:900px){
+  .spine{grid-template-columns:repeat(5,1fr);gap:20px;padding-top:24px}
+  .step{padding:18px 0 0;border-left:0;border-top:1px solid var(--line2);padding-bottom:0}
+  .step .n{left:0;top:-5px}
 }
 
-/* sheet */
-.sheet{position:fixed;inset:0;z-index:80;background:rgba(15,17,21,.4);opacity:0;pointer-events:none;transition:opacity .22s}
-.sheet.on{opacity:1;pointer-events:auto}
-.sheet .panel{position:absolute;right:0;top:0;bottom:0;width:min(350px,88vw);background:var(--bg);padding:18px;overflow:auto;transform:translateX(14px);transition:transform .22s;border-radius:12px 0 0 12px;box-shadow:-8px 0 30px rgba(15,17,21,.12)}
-.sheet.on .panel{transform:none}
-.sheet a{display:block;color:inherit}
-.sheet a.btn{color:#FBF9FB;text-align:center}
-.chapters{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.chapters a{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;background:var(--bg);padding:11px 10px}
-.chapters i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--faint);letter-spacing:.08em}
-.chapters b{display:block;font-size:14.5px;font-weight:600}
-.chapters em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
-.sheet .x{float:right;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);padding:4px 8px}
-
-form label{display:block;font-size:12px;letter-spacing:.02em;color:var(--muted);margin:12px 0 5px}
-form input,form select{width:100%;background:#FBFAF9;border:1px solid var(--line);padding:12px;font-size:15px;font-family:var(--sans);color:var(--ink)}
-#regerr{display:none;color:#C0392B;font-size:13px;margin-top:10px}
-#ok{display:none}
-.faq{border-top:1px solid var(--line);padding:15px 2px}
-.faq summary{list-style:none;font-weight:600;font-size:15.5px;cursor:pointer;display:flex;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:before{content:"+";font-family:var(--mono);color:var(--muted)}
-.faq[open] summary:before{content:"–"}
-.faq p{margin-top:9px;font-size:14px;color:var(--ink2);padding-left:24px}
-.tagline{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink2);margin-top:18px;padding-left:14px;border-left:2px solid var(--teal)}
-
-/* instruments — HR figures */
-.fig{margin-top:24px;border:1px solid var(--line);background:#fff;border-radius:var(--rl);overflow:hidden}
-.fig .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
-.fig .hd b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:400;font-size:16.5px;letter-spacing:-.01em}
-.fig .hd b:before{content:"";flex:none;width:3px;height:13px;background:var(--teal);border-radius:2px}
-.fig .hd b{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink2)}
-.fig .bd{padding:16px 14px 18px}
-.funnel{display:grid;gap:8px}
-.st{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px}
-.st .i{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em}
-.st .bar{height:26px;background:#F8F5F3;position:relative;overflow:hidden}
-.st .bar i{position:absolute;left:0;top:0;bottom:0;background:#E7DFDA;border-right:1px solid #D8CEC8}
-.st .bar span{position:relative;display:flex;align-items:center;height:100%;padding:0 9px;font-size:12.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
-.st .n{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
-.st.last .bar i{background:#1A1418}
-.st.last .bar span{color:#fff;font-weight:600}
-.st.last .n{color:var(--ink);font-weight:600}
+.tl{margin-top:20px}
+.tl .bar{display:grid;grid-template-columns:repeat(5,1fr);height:32px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tl .bar span{background:var(--panel);border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 10.5px/1 var(--mono);color:var(--muted)}
+.tl .bar span:last-child{border-right:0}
+.tl .bar span.hi{background:var(--panel2);color:var(--ink)}
+.tl .lab{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px}
+.tl .lab p{font-size:11px;line-height:1.42;color:var(--muted);padding-right:8px}
+.tl .lab b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px;font-size:11.5px}
+.tl .lab i{display:none}
 @media(max-width:640px){
-  .st{grid-template-columns:1fr;gap:4px}
-  .st .i{display:none}
-  .st .bar{height:auto;min-height:36px}
-  .st .bar span{padding:8px 9px;white-space:normal;line-height:1.25;font-size:12.5px}
-  .st .n{padding-left:1px}
-}
-.fignote{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
-
-.room{display:grid;gap:8px;margin-top:14px}
-@media(min-width:700px){.room{grid-template-columns:1fr 1fr}}
-.person{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:var(--r)}
-.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
-.person b{display:block;font-size:13.5px;font-weight:600}
-.person p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-
-.notes{display:grid;gap:10px;margin-top:16px}
-@media(min-width:760px){.notes{grid-template-columns:repeat(3,1fr)}}
-.note{border:1px solid var(--line);background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px;border-radius:var(--r)}
-.note .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.note h4{font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
-.note p{font-size:12.5px;color:var(--muted);line-height:1.5}
-.note .go{margin-top:auto;font-size:11.5px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:9px}
-
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px;border-radius:var(--r);overflow:hidden}
-@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:#fff;padding:14px}
-.stat .v{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1}
-.stat .l{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
-
-.foot{border-top:1px solid var(--line);margin-top:34px;padding:26px 16px 34px;max-width:1240px;margin-left:auto;margin-right:auto}
-.foot img{height:22px;width:auto;opacity:.9}
-@media(max-width:899px){.foot{padding-bottom:104px}}
-.foot .row{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:space-between;align-items:flex-start}
-.foot p{font-size:11.5px;color:var(--faint);line-height:1.6;max-width:44ch}
-.foot .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
-
-/* ── evidence: charts ── */
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
-.tab{width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px}
-.tab th{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:bottom}
-.tab td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-.tab td.d{font-weight:500;color:var(--ink);width:26%}
-.tab td.n{text-align:center;font-family:var(--mono);font-size:12.5px;width:11%}
-.tab tr.tot td{border-top:1px solid var(--line2);border-bottom:0;font-weight:600}
-.tab tr.tot td.n{font-weight:600}
-.v1{background:#F6F2F0;color:#ABA49F}
-.v2{background:#D3E8E6;color:#3F5E5C}
-.v3{background:#9ED2CD;color:#123C3A}
-.v4{background:#4FB5AE;color:#fff}
-.v5{background:#0E9E97;color:#fff}
-.tab td.raci{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);width:9%}
-.tab td.raci.a{color:var(--ink);font-weight:600;background:#F2ECEA}
-.tab td.raci.d{color:var(--ink);font-weight:500}
-.chart{width:100%;height:auto;display:block;min-width:440px}
-.ax{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;fill:#9598A0;text-transform:uppercase}
-.bub{fill:#F7F3F1;stroke:var(--teal);stroke-width:1.5}
-.bubt{font-size:10.5px;fill:#3A3D44}
-.bubs{font-size:9.5px;fill:#6A6D75}
-.strip{display:grid;gap:0;margin-top:6px;border-left:1px solid var(--line2)}
-.stg{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0 11px 0;border-bottom:1px solid var(--line)}
-.stg:last-child{border-bottom:0}
-.stg .w{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--faint);padding-left:12px;position:relative}
-.stg .w:before{content:"";position:absolute;left:-5px;top:4px;width:6px;height:6px;background:var(--teal);border-radius:50%}
-.stg b{font-size:13.5px;font-weight:600}
-.stg p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
-.six{display:grid;gap:10px;margin-top:14px}
-@media(min-width:760px){.six{grid-template-columns:1fr 1fr}}
-.six .it{border-left:2px solid var(--line2);padding:2px 0 2px 12px}
-.six .it b{font-size:13.5px}
-.six .it p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
-
-
-/* ── more instruments ── */
-.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);min-width:520px;border-radius:var(--r);overflow:hidden}
-.nine div{background:#fff;padding:11px 12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
-.nine .n{font-size:23px;font-weight:600;letter-spacing:-.03em;line-height:1}
-.nine .l{font-size:11px;color:var(--muted);line-height:1.35}
-.nine .b1{background:#F9F7F5}.nine .b2{background:#F0EAE5}.nine .b3{background:#DCD2CB}
-.nine .b4{background:#B3A79F}.nine .b4 .l,.nine .b4 .n{color:#fff}
-.nine .b5{background:#1A1418}.nine .b5 .l,.nine .b5 .n{color:#fff}
-.nine .edge{outline:2px solid var(--teal);outline-offset:-2px}
-.axl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
-.bar2{display:flex;height:32px;border:1px solid var(--line);background:#fff;min-width:0;border-radius:8px;overflow:hidden}
-.bar2 i{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9.5px;color:#fff;font-style:normal;white-space:nowrap;overflow:hidden}
-.bar2 i.d{background:#1A1418}.bar2 i.e{background:#5C5459}.bar2 i.f{background:#9A8F94}
-.bar2 i.g{background:#C6BAB5;color:#2A2226}.bar2 i.h{background:#E6DCD7;color:#5C5459}
-.mrow{display:grid;grid-template-columns:190px 1fr 54px;gap:10px;align-items:center;margin-top:9px}
-.mrow .lab{font-size:12px;color:var(--ink2);line-height:1.3}
-.mrow .tk{height:14px;background:#F8F5F3;border:1px solid #E6E1DE;position:relative;border-radius:7px;overflow:hidden}
-.mrow .tk i{position:absolute;left:0;top:0;bottom:0;background:#1A1418}
-.mrow .tk i.warn{background:#B3A79F}
-.mrow .val{font-family:var(--mono);font-size:11px;color:var(--ink2);text-align:right}
-.gap{display:grid;gap:11px;margin-top:6px}
-.gap .g{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
-.gap .g span{font-size:11.5px;color:var(--ink2);line-height:1.3}
-.gap .g .pair{display:grid;gap:3px}
-.gap .g .pair i{display:block;height:9px;background:#1A1418;border-radius:5px}
-.gap .g .pair i.now{background:#C6BAB5}
-
-
-.lf{display:inline}
-.sf{display:none}
-@media(max-width:640px){
-  .lf{display:none}
-  .sf{display:inline}
-  .tab{min-width:0;font-size:11.5px}
-  .tab td.d{width:34%}
-  .tab td.n{width:16%;font-size:12px}
-  .tab th{padding:7px 4px;font-size:8px;letter-spacing:.06em}
-  .tab td{padding:8px 4px}
-}
-.swipe{display:none;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin:-2px 0 8px}
-@media(max-width:640px){
-  .swipe{display:block}
-  .scroll{position:relative}
-  .scroll:after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none}
+  .tl .bar{display:none}
+  .tl .lab{grid-template-columns:1fr;margin-top:0;border-top:1px solid var(--line)}
+  .tl .lab p{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;padding-right:0}
+  .tl .lab i{display:block;font:500 10.5px/1.5 var(--mono);color:var(--faint);font-style:normal;letter-spacing:.06em}
+  .tl .lab b{font-size:12.5px;margin-bottom:1px}
 }
 
+.mx{margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font:500 10px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--panel2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.tot{font-weight:600;color:var(--ink)}
+.bar-cell{display:inline-block;height:6px;background:var(--accent);border-radius:1px;vertical-align:middle;margin-right:8px}
 
-/* ── china ── */
-.manif{margin-top:22px;border-top:1px solid var(--ink);padding-top:20px}
-.manif .m1{font-family:var(--serif);font-size:clamp(21px,3.4vw,30px);line-height:1.22;letter-spacing:-.01em;color:var(--ink);max-width:36ch}
-.manif .row2{display:grid;gap:14px;margin-top:20px}
-@media(min-width:760px){.manif .row2{grid-template-columns:1fr 1fr;gap:34px}}
-.manif .m2{font-family:var(--serif);font-style:italic;font-size:17.5px;line-height:1.4;color:var(--ink2);padding-left:13px;border-left:2px solid var(--teal)}
-.ladder{display:grid;gap:0;border-left:1px solid var(--line2)}
-.rung{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:14px 0 14px 0;border-bottom:1px solid var(--line)}
-.rung:last-child{border-bottom:0}
-.rung .n{font-family:var(--mono);font-size:11px;color:var(--faint);padding-left:10px;position:relative}
-.rung .n:before{content:"";position:absolute;left:-5px;top:2px;width:8px;height:8px;background:var(--teal);border-radius:50%}
-.rung b{font-size:14.5px;font-weight:600;display:block}
-.rung p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.prog-t{margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.prog-t table{font-size:13.2px}
+.prog-t td{padding:11px 13px;vertical-align:top}
+.prog-t td:first-child{font-family:var(--mono);font-size:10.5px;color:var(--faint);width:34px}
+.prog-t td b{display:block;font-weight:600;font-size:13.8px}
+.prog-t td em{font-style:normal;color:var(--muted);font-size:12.4px;line-height:1.45;display:block;margin-top:2px}
+.prog-t td.d{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;width:104px;text-align:right}
 
+.fees{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:20px}
+@media(min-width:700px){.fees{grid-template-columns:repeat(3,1fr)}}
+.fees div{background:var(--panel);padding:15px 17px}
+.fees .l{font:500 10px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.fees b{display:block;font:400 25px/1 var(--serif);letter-spacing:-.02em;margin:8px 0 6px}
+.fees p{font-size:12.4px;line-height:1.5;color:var(--muted)}
+.fees div.pick{background:var(--panel2)}
 
-/* ── geometry: rounded, not square ── */
-:root{--r:14px;--r2:10px;--r3:6px;--rpill:999px}
-.card,.fig,.note,.person,.fee,.chapters,.hero-media,.manif,.ladder .rung,.sheet .panel{  
-  border-radius:var(--r);
-}
-.card,.fig,.note,.person,.fee,.hero-media{overflow:hidden}
-.btn,.menubtn,.chip,.fab,.fee .p,.seat{border-radius:var(--rpill)}
-.btn{border-radius:var(--rpill)}
-.menubtn{border-radius:var(--rpill)}
-.fab{border-radius:50%}
-.chip{border-radius:var(--rpill)}
-.nine{border-radius:var(--r2);overflow:hidden}
-.bar2,.mrow .tk,.st .bar,.gap .g .pair i,.tab{overflow:hidden}
-.bar2{border-radius:var(--r3)}
-.mrow .tk{border-radius:var(--r3)}
-.st .bar{border-radius:var(--r3)}
-.st .bar i{border-radius:var(--r3) 0 0 var(--r3)}
-.gap .g .pair i{border-radius:var(--rpill)}
-.hero-media img{border-radius:var(--r) var(--r) 0 0}
-.fig .hd{border-radius:var(--r) var(--r) 0 0}
-.sheet .panel{border-radius:var(--r) 0 0 var(--r)}
-.chapters{border-radius:var(--r2);overflow:hidden}
-.chapters a:first-child{border-radius:var(--r2) var(--r2) 0 0}
-.chapters a:last-child{border-radius:0 0 var(--r2) var(--r2)}
-.faq{border-radius:0}
-.date{
-  border-radius:var(--r2)}
-.mod{border-radius:var(--r2)}
-.six .it{border-left:2px solid var(--line2);border-radius:0 var(--r3) var(--r3) 0}
-.tagline{border-radius:0 var(--r3) var(--r3) 0}
-.manif .m2{border-radius:0 var(--r3) var(--r3) 0}
-input,select{border-radius:var(--r3)}
+.qs{display:grid;gap:14px;margin-top:20px}
+@media(min-width:800px){.qs{grid-template-columns:repeat(3,1fr)}}
+.q{margin:0;padding:15px 15px 13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column}
+.q blockquote{margin:0;font:400 14px/1.5 var(--serif);color:var(--ink);flex:1}
+.q figcaption{display:flex;gap:9px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.q img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line2)}
+.q b{display:block;font-size:12.2px;font-weight:600}
+.q em{display:block;font-style:normal;font-size:11.2px;color:var(--muted);line-height:1.38}
 
+.vs{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.vs{grid-template-columns:repeat(3,1fr)}}
+.v{display:block;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.v .ph{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--panel2);aspect-ratio:16/9}
+.v .ph img{width:100%;height:100%;object-fit:cover}
+.v .pl{position:absolute;left:9px;bottom:9px;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--ink);display:grid;place-items:center}
+.v .pl::after{content:"";width:0;height:0;border-left:7px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.v b{display:block;margin-top:7px;font-size:12.6px;font-weight:600;line-height:1.34}
 
-/* ── slogan bands ── */
-.slogan{margin:26px 0 6px;padding:22px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.slogan p{font-family:var(--serif);font-size:clamp(24px,4.6vw,40px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);max-width:26ch}
-.slogan p em{font-style:italic;color:var(--ink)}
-.slogan .thin{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.reg{display:grid;gap:22px;margin-top:20px}
+@media(min-width:900px){.reg{grid-template-columns:1fr .8fr;gap:40px}}
+form{display:grid;gap:9px;max-width:430px}
+label{font:500 10px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+input,select{height:42px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);padding:0 11px;font:inherit;font-size:14px;color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{display:grid;gap:5px}
+.note{font-size:12px;color:var(--muted)}
 
+footer{border-top:1px solid var(--line);padding:32px 0 50px;background:var(--panel)}
+footer .wrap{display:grid;gap:16px}
+footer img{width:170px;opacity:.92}
+footer p{font-size:12.4px;color:var(--muted);max-width:62ch}
+footer .row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.4px;color:var(--muted)}
+footer .row b{color:var(--ink);font-weight:600}
 
-/* ── mission ── */
-.mission{margin-top:26px;border-top:1.5px solid var(--ink);padding-top:16px}
-.mission .lbl{font-size:9.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
-.mission .q{font-family:var(--serif);font-size:clamp(20px,3.2vw,27px);line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
-.mission .pos{font-size:12.5px;color:var(--ink2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.mission .pos b{color:var(--ink)}
-
-/* ── concept board ── */
-.arch{margin-top:26px;border:1px solid var(--line);background:var(--card2);border-radius:var(--rl);padding:26px 18px 22px}
-.arch .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:4px}
-.arch .orn span{flex:1;max-width:88px;height:1px;background:var(--line2)}
-.arch .orn i{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-style:normal;white-space:nowrap}
-.arch .orn dot{width:5px;height:5px;background:var(--mag);border-radius:50%}
-.arch h3{font-family:var(--serif);font-size:clamp(20px,3vw,27px);line-height:1.1;letter-spacing:-.02em;text-align:center;margin:8px 0 2px;font-weight:400}
-.arch .sub{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:22px}
-.agrid{display:grid;gap:14px}
-.core{order:-1}
-.acol{gap:14px}
-@media(min-width:760px){
-  .agrid{grid-template-columns:1fr 1.12fr 1fr;gap:12px 46px;align-items:center}
-  .core{order:0}
-  .acol{gap:12px}
-  .acol.left .mod:after,.acol.right .mod:after{display:block;content:"";position:absolute;top:38px;height:0;border-top:1.5px dashed var(--line2)}
-  .acol.left .mod:after{right:-62px;width:62px}
-  .acol.right .mod:after{left:-62px;width:62px}
-}
-.acol{display:flex;flex-direction:column;gap:12px}
-.mod{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px 12px}
-.mod .mtab{position:absolute;left:13px;top:-9px;background:var(--ink);color:#FBF9FA;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;border-radius:var(--rp)}
-.mod h4{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:-.01em;margin:6px 0 2px;padding-bottom:7px;border-bottom:1.5px solid var(--teal);display:inline-block}
-.mod .mtab{display:inline-block}
-.mod .lv{position:absolute;right:11px;top:11px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line2);border-radius:var(--rp);padding:2px 6px}
-.mod .ix{display:flex;gap:14px;margin-top:9px}
-.mod .ix .i{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
-.mod .ix svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.mod .ix em{font-style:normal;font-size:8.5px;letter-spacing:.02em;color:var(--muted);text-align:center;line-height:1.25}
-.mod:after{display:none}
-.core{position:relative;z-index:3;background:var(--ink);color:#FBF9FA;border-radius:14px;padding:26px 20px 20px;text-align:center;position:relative}
-.core .tab2{position:absolute;left:50%;transform:translateX(-50%);top:-10px;background:#1A1D22;border:1px solid #4A4D54;color:#FBF9FA;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:var(--rp)}
-.core h4{font-family:var(--serif);font-size:clamp(24px,4vw,36px);font-weight:400;letter-spacing:-.02em;margin:4px 0 0}
-.core .bar{width:34px;height:2px;background:var(--mag);margin:8px auto 12px}
-.core .three{display:flex;justify-content:center;gap:16px;margin-top:6px}
-.core .three .t{display:flex;flex-direction:column;align-items:center;gap:4px}
-.core .three svg{width:16px;height:16px;stroke:#C9C7CC;fill:none;stroke-width:1.5}
-.core .three em{font-style:normal;font-size:8.5px;color:#B9B7BC;text-align:center;line-height:1.25}
-.aleG{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line2)}
-.aleG .l{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink2)}
-.aleG .l i{width:7px;height:7px;border-radius:50%;flex:none}
-.aleG .l b{font-family:var(--mono);font-size:9px;letter-spacing:.08em}
-.aleG .l{white-space:nowrap}
-
-
-/* ── ui: chrome, status, feature row ── */
-.prog{height:2px;background:transparent;position:relative}
-.prog i{display:block;height:2px;width:0;background:var(--teal);transition:width .1s linear}
-.status{display:grid;gap:10px;margin-top:22px}
-@media(min-width:560px){.status{grid-template-columns:1fr 1fr;gap:12px}}
-.sc{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 17px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
-.sc .lbl2{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.sc h5{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:-.015em;margin:7px 0 3px}
-.sc .sm{font-size:12px;color:var(--muted);line-height:1.4;max-width:26ch}
-.sc .pill2{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:var(--rp);padding:5px 11px;font-size:11px;font-weight:600;color:var(--ink)}
-.sc .pill2 b{font-weight:400;color:var(--teal)}
-.sc.dark{background:var(--ink);border-color:var(--ink);color:#FBF9FA}
-.sc.dark .lbl2{color:#9B99A0}
-.sc.dark .sm{color:#B9B7BC}
-.sc .pill3{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:#FBF9FA;color:var(--ink);border-radius:var(--rp);padding:7px 13px;font-size:11.5px;font-weight:600}
-.sc .pill3 b{font-weight:400;color:var(--teal)}
-.sc .spark{position:absolute;right:16px;top:14px;width:9px;height:9px;background:var(--mag);border-radius:2px;transform:rotate(45deg)}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-@media(min-width:760px){.feat{grid-template-columns:repeat(4,1fr);gap:16px}}
-.feat .f{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.feat svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.feat em{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.35}
-.feat em b{display:block;font-size:11.5px;color:var(--ink);font-weight:600;margin-bottom:1px}
-.btn:not(.ghost):after{content:"→";margin-left:2px;font-weight:400}
-.card,.fee,.note{box-shadow:0 1px 2px rgba(15,17,21,.04)}
-.card{border-radius:12px;padding:18px}
-
-
-/* ── price strip ── */
-.price{display:grid;gap:1px;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
-@media(min-width:700px){.price{grid-template-columns:repeat(3,1fr);gap:1px}}
-.pr{background:#fff;padding:14px 16px}
-.pr .lbl2{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.pr .amt{font-family:var(--serif);font-size:24px;letter-spacing:-.02em;margin:6px 0 3px}
-.pr .sm{font-size:11.5px;color:var(--muted);line-height:1.4}
-.mod .lv{font-family:var(--mono);font-size:8px;letter-spacing:.04em}
-
-
-.mfact{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
-.mod .ses b{font-weight:600}
-
-/* ── ask card (Portal) ── */
-.ask{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(15,17,21,.04);margin-top:18px}
-.askrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line2);border-radius:12px;padding:10px 10px 10px 14px}
-.askrow svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.6;flex:none}
-.askrow input{border:0;outline:0;flex:1;font-size:14px;font-family:var(--sans);color:var(--ink);background:transparent;min-width:0}
-.askrow input::placeholder{color:var(--faint)}
-.askgo{flex:none;width:38px;height:34px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
-.askgo svg{stroke:#fff;width:15px;height:15px}
-.exline{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.exline .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.chip2{border:1px solid var(--line);background:var(--card2);border-radius:var(--rpill);padding:6px 11px;font-size:12px;color:var(--ink2);cursor:pointer;font-family:var(--sans)}
-.chip2:hover{border-color:var(--line2)}
-
-/* ── staircase (Nova) ── */
-.stairs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:18px}
-@media(min-width:640px){.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;margin-top:20px}}
-.stp{background:#fff;border:1px solid var(--line);border-radius:14px 14px 8px 8px;padding:10px 9px;box-shadow:0 2px 6px rgba(15,17,21,.05)}
-.stp b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.stp .nm{display:block;font-family:var(--serif);font-size:14.5px;line-height:1.2;margin:5px 0 4px;letter-spacing:-.01em}
-.stp .mt{display:block;font-size:10px;color:var(--faint)}
-.stp{min-height:0}
-.stp:nth-child(1){margin-left:0}.stp:nth-child(2){margin-left:7px}.stp:nth-child(3){margin-left:14px}.stp:nth-child(4){margin-left:21px}.stp:nth-child(5){margin-left:28px}
-@media(min-width:640px){
-.stp{margin-left:0!important}
-.stp:nth-child(1){min-height:86px}.stp:nth-child(2){min-height:108px}.stp:nth-child(3){min-height:130px}.stp:nth-child(4){min-height:152px}.stp:nth-child(5){min-height:174px}
-.stp:nth-child(5){background:var(--ink);border-color:var(--ink)}
-.stp:nth-child(5) b{color:#B9BCC4}.stp:nth-child(5) .nm{color:#fff}.stp:nth-child(5) .mt{color:#8E9199}
-}
-.stairnote{margin-top:8px}
-
-/* ── module rows (Portal list) ── */
-.modrow{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.modrow .tile{width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
-.modrow .tile svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.5}
-.modrow .ttl{display:block;font-weight:600;font-size:15px}
-.modrow .sub2{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}
-.modrow .cv{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.8;transition:transform .2s}
-details[open] > summary .cv{transform:rotate(90deg)}
-
-/* ── side panel (Connect) ── */
-.split{display:grid;gap:16px;margin-top:18px}
-@media(min-width:900px){.split{grid-template-columns:1.55fr 1fr;align-items:start}}
-.panel{border:1px solid var(--line);background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
-.phead{display:flex;gap:11px;align-items:center}
-.phead .av2{width:42px;height:42px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
-.phead .nm2{font-weight:600;font-size:15px;line-height:1.2}
-.phead .rl2{font-size:11.5px;color:var(--muted);margin-top:2px}
-.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
-.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:var(--rpill);border:1px solid var(--line);color:var(--ink2)}
-.tag.t1{border-color:#BFE3E1;background:#F1FAF9}
-.panel .pt{margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.na{display:flex;gap:9px;align-items:flex-start;margin-top:9px;cursor:pointer}
-.na .bx{width:15px;height:15px;border:1.4px solid var(--line2);border-radius:5px;flex:none;margin-top:2px;display:grid;place-items:center}
-.na.on .bx{background:var(--ink);border-color:var(--ink)}
-.na .bx svg{width:9px;height:9px;stroke:#fff;stroke-width:2.4;fill:none;opacity:0}
-.na.on .bx svg{opacity:1}
-.na .nt{font-size:12.5px;line-height:1.4;color:var(--ink2)}
-.na.on .nt{color:var(--faint);text-decoration:line-through}
-.gapline{display:grid;gap:8px;margin-top:14px}
-@media(min-width:700px){.gapline{grid-template-columns:repeat(2,1fr)}}
-.gap{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px}
-.gap .gt{font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:5px}
-.gap .gb{font-size:12px;color:var(--muted);line-height:1.45}
-.gap .ga{font-size:12px;color:var(--ink);line-height:1.45;margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
-.metric{display:grid;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
-@media(min-width:700px){.metric{grid-template-columns:repeat(4,1fr)}}
-.metric .m{background:#fff;padding:13px 14px}
-.metric .ml{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.metric .mv{font-family:var(--serif);font-size:16px;margin-top:5px;letter-spacing:-.01em}
-.mod summary{padding:0;align-items:center}
-.mod .body{padding:6px 0 2px}
-.mod .ttl{letter-spacing:-.01em}
-
-/* ── app build stamp ── */
-.buildchip{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:var(--rpill);padding:5px 9px}
-
-/* ── segmented control ── */
-.seg{display:inline-flex;gap:3px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rpill);padding:3px;margin-top:14px;max-width:100%;overflow-x:auto}
-.seg button{border:0;background:transparent;font-family:var(--sans);font-size:12.5px;color:var(--ink2);padding:7px 13px;border-radius:var(--rpill);white-space:nowrap;cursor:pointer}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,17,21,.08);font-weight:600}
-[hidden]{display:none!important}
-
-/* ── programme two-pane ── */
-.mods2{display:grid;gap:12px;margin-top:16px}
-@media(min-width:900px){.mods2{grid-template-columns:330px 1fr;align-items:start}}
-.mlist{display:grid;gap:7px}
-.mrow{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;cursor:pointer;width:100%;transition:border-color .15s,box-shadow .15s}
-.mrow:hover{border-color:var(--line2)}
-.mrow.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
-.mrow .tile{width:36px;height:36px;border-radius:12px;background:var(--card2);display:grid;place-items:center}
-.mrow .tile svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5}
-.mrow .tt{display:block;font-weight:600;font-size:14px;letter-spacing:-.01em}
-.mrow .st2{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:2px}
-.mrow .ar2{color:var(--muted);font-size:13px}
-.mpane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
-.mpane .pk2{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.mpane h3{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.02em;margin:7px 0 4px}
-.mpane .pprice{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
-.mpane .pprice span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:var(--rpill);padding:4px 8px;color:var(--ink2)}
-.mpane .pbody{font-size:13.5px;color:var(--ink2);line-height:1.5}
-.msesr{display:grid;gap:0;margin-top:12px}
-.msesr .r{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.msesr .r b{font-family:var(--mono);font-size:10px;color:var(--faint);font-weight:500;padding-top:2px}
-.msesr .r .nt2{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
-.msesr .r .nd{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
-
-/* build 135 · the argument */
-.whyh{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.2vw,43px);line-height:1.1;letter-spacing:-.025em;margin-top:12px;max-width:23ch}
-.args{margin-top:26px;border-top:1px solid var(--line2)}
-.arg{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:22px 0 20px;border-bottom:1px solid var(--line)}
-@media(min-width:820px){.arg{grid-template-columns:44px 1fr;gap:20px;padding:26px 0 24px}}
-.arg .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);padding-top:8px;margin:0}
-.arg h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.5vw,27px);line-height:1.22;letter-spacing:-.015em;margin:0}
-.arg p{margin:9px 0 0;font-size:15px;line-height:1.62;color:var(--ink2);max-width:62ch}
-.conds{display:grid;gap:12px;margin-top:20px}
-@media(min-width:900px){.conds{grid-template-columns:1fr 1fr;gap:16px}}
-.cond{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
-.cond .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
-.cond h4{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.24;letter-spacing:-.012em;margin:0 0 7px}
-.cond p{font-size:13.8px;line-height:1.6;color:var(--ink2);margin:0}
-.meth{margin-top:16px;border-top:1px solid var(--line2)}
-.step2{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-@media(min-width:820px){.step2{grid-template-columns:44px 1fr;gap:20px}}
-.step2 .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);padding-top:6px;margin:0}
-.step2 h4{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.012em;margin:0 0 5px}
-.step2 p{font-size:14.2px;line-height:1.6;color:var(--ink2);margin:0;max-width:64ch}
-.whysay{margin-top:24px;padding:22px 20px;background:var(--card2);border:1px solid var(--line2);border-top:2px solid var(--teal);border-radius:12px}
-.whysay p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.1vw,22px);line-height:1.42;letter-spacing:-.012em;max-width:40ch}
-.whysay p.sm{margin-top:12px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:58ch}
-
-/* build 135 · packs wait behind registration */
-.lock{display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
-  font:500 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
-.lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
-
-/* ══ build 131: tighter geometry, one dark surface, app shell ══ */
-:root{--r:10px;--r2:8px;--r3:5px;--rl:12px}
-@media(min-width:1280px){
-  .topbar .in{max-width:1440px}
-  main{max-width:1440px;padding-left:212px}
-}
-.rail{display:none;position:fixed;top:74px;left:max(12px,calc((100vw - 1440px)/2));width:188px;height:calc(100vh - 92px);overflow:auto;padding:14px 0 20px;border-right:1px solid var(--line)}
-.rail .rh{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding:0 12px 8px}
-.rail a{display:grid;grid-template-columns:14px 1fr;gap:9px;align-items:center;padding:7px 12px;border-radius:8px;font-size:13px;color:var(--ink2);line-height:1.25}
-.rail a i{width:6px;height:6px;border-radius:2px;border:1px solid var(--line2);display:block}
-.rail a:hover{background:#fff}
-.rail a.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
-.rail a.on i{background:var(--teal);border-color:var(--teal)}
-.rail .rm{margin-top:14px;padding:10px 12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);line-height:1.6}
-@media(min-width:1280px){.rail{display:block}}
-@media(min-width:760px){.rail{top:86px}}
-
-/* geometry: nothing rounder than 12 */
-.card,.fig,.note,.panel,.mpane,.price,.metric,.ask,.mod,.gap,.person,.sheet .panel,.manif,.hero-media,.raci,.ladder .rung,.seg,.mrow,.sc,.pr,.metric .m,.tick,.stp,.modrow,.mfact,.cta .btn{--x:0}
-.card,.fig,.note,.panel,.mpane,.price,.metric,.ask,.mod,.gap,.person,.manif,.hero-media,.rader,.tick,.sc,.pr,.mrow,.metric .m,.stp{border-radius:12px}
-.price,.metric{border-radius:12px;overflow:hidden}
-.ask{border-radius:12px}
-.askrow{border-radius:8px}
-.askgo{border-radius:7px}
-.stp{border-radius:10px 10px 6px 6px}
-.fee{border-radius:12px}
-.mrow .tile{border-radius:8px}
-.modrow .tile{border-radius:8px}
-.pr{border-radius:0}
-.btn,.menubtn,.chip,.fab,.pill2,.pill3,.chip2,.tag,.buildchip,.seg,.seg button,.tickcount{border-radius:999px}
-
-/* one dark surface only: the buttons. dark cards become light */
-.sc.dark{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.sc.dark .lbl2{color:var(--teal)}
-.sc.dark h5{color:var(--ink)}
-.sc.dark .sm{color:var(--muted)}
-.sc.dark .spark{background:var(--mag);border-radius:1px}
-.sc.dark .pill3{background:var(--ink);color:#fff;border-color:var(--ink)}
-.stp:nth-child(5){background:#fff;border-color:var(--line);box-shadow:inset 0 2px 0 var(--teal),0 2px 6px rgba(15,17,21,.05)}
-.stp:nth-child(5) b{color:var(--muted)}
-.stp:nth-child(5) .nm{color:var(--ink)}
-.stp:nth-child(5) .mt{color:var(--faint)}
-.tickcount{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--teal)}
-.tickcount a{color:var(--ink)!important}
-
-/* top bar search */
-.searchbox{display:none;flex:none;width:178px;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px}
-.searchbox svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.7}
-.searchbox input{border:0;outline:0;background:transparent;font:inherit;font-size:12.5px;color:var(--ink);width:100%}
-.searchbox input::placeholder{color:var(--faint)}
-@media(min-width:1180px){.searchbox{display:flex;margin-left:auto}}
-/* ── voices ── */
-.quotegrid{display:grid;gap:14px;margin-top:22px}
-@media(min-width:820px){.quotegrid{grid-template-columns:1fr 1fr}}
-.qq{margin:0;padding:22px 22px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
-.qq .qk{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
-.qq blockquote{margin:0;font-family:var(--serif,Georgia,serif);font-size:17.5px;line-height:1.5;color:var(--ink);flex:1}
-.qq figcaption{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
-.qq .mono{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink)}
-.qq figcaption b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
-.qq figcaption em{display:block;font-style:normal;font-size:12px;color:var(--muted);line-height:1.45}
-.qq.wide{background:var(--card2);border-color:var(--line2)}
-@media(min-width:820px){.qq.wide,.qq:last-child{grid-column:1/-1}}
-.qq.wide blockquote{font-size:20px}
-
-/* build 131 · last two dark surfaces -> light */
-.core{background:var(--card2);color:var(--ink);border:1px solid var(--line2);border-top:2px solid var(--teal);border-radius:14px}
-.core h4,.core .sm,.core p{color:var(--ink)}
-.fab{background:#FFF;border:1px solid var(--ink);box-shadow:0 4px 14px rgba(15,17,21,.10)}
-.fab span{background:var(--ink);display:block;width:15px;height:1.5px}
-/* portrait avatars in quotes */
-.qq .mono.ph{padding:0;overflow:hidden;border-color:var(--line2);background:var(--card2)}
-.qq .mono.ph img{width:100%;height:100%;object-fit:cover;display:block}
-
-/* video row */
-.vrow{display:grid;gap:14px;margin-top:18px}
-@media(min-width:760px){.vrow{grid-template-columns:repeat(3,1fr)}}
-.vcard{display:block;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
-.vcard .vph{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
-.vcard .vph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.vcard:hover .vph img{transform:scale(1.03)}
-.vcard .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#FFF;border:1px solid var(--ink);display:grid;place-items:center}
-.vcard .vp::after{content:"";width:0;height:0;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
-.vcard b{display:block;margin-top:11px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
-.vcard em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.45}
-.vph iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(17,20,23,.34);display:none}
+.sheet.on{display:block}
+.sheet .p{position:absolute;right:0;top:0;bottom:0;width:min(310px,86vw);background:var(--bg);border-left:1px solid var(--line);padding:18px;overflow:auto}
+.sheet a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sheet .x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:22px;line-height:1;color:var(--muted)}
+.menubtn{display:inline-flex;align-items:center;background:none;border:1px solid var(--line2);border-radius:999px;height:33px;padding:0 12px;font:500 12.5px/1 var(--sans);color:var(--ink)}
+@media(min-width:800px){.menubtn{display:none}}
 </style>
 </head>
 <body>
 
-<div class="topbar"><div class="in">
-  <a class="logo" href="#s-start" aria-label="LYC Academy, by LYC Partners">
-    <span class="wordmark"><span class="sup">LYC</span><span class="ac">Academy</span><span class="dot"></span></span>
-  </a>
-  <nav class="desknav">
-    <a href="#/why" data-r="why">Why</a>
-    <a href="#/china" data-r="china">China</a>
-    <a href="#/week" data-r="week">Your week</a>
-    <a href="#/change" data-r="change">What changes</a>
-    <a href="#/evidence" data-r="evidence">Evidence</a>
-    <a href="#/how" data-r="how">How it works</a>
-    <a href="#/programme" data-r="programme">Programme</a>
-    <a href="#/dates" data-r="dates">Dates</a>
-    <a href="#/fees" data-r="fees">Fees</a>
-  </nav>
-  <div class="searchbox"><svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg><input id="qsearch" placeholder="Search" aria-label="Search the programme"></div>
-  <span class="buildchip">build 135</span>
-  <button class="menubtn" onclick="openSheet()" aria-label="Menu"><span></span>&nbsp;&nbsp;Menu</button>
-</div>
-<div class="prog"><i id="progbar"></i></div>
+<div class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="LYC Academy"><span>LYC</span><b>Academy</b><i></i></a>
+    <nav class="menu">
+      <a href="#why">Why it exists</a>
+      <a href="#method">The method</a>
+      <a href="#session">A session</a>
+      <a href="#programme">Programme</a>
+      <a href="#dates">Dates and fees</a>
+    </nav>
+    <button class="menubtn" onclick="openSheet()">Menu</button>
+    <a class="btn sm" href="#register" style="margin-left:auto">Register</a>
+  </div>
+  <div class="prog"><i id="pb"></i></div>
 </div>
 
-<aside class="rail" aria-label="Chapters">
-  <p class="rh">Academy</p>
-  <a href="#/start" data-r="start"><i></i>Overview</a>
-  <a href="#/why" data-r="why"><i></i>The argument</a>
-  <a href="#/china" data-r="china"><i></i>China reality</a>
-  <a href="#/week" data-r="week"><i></i>Your week</a>
-  <a href="#/change" data-r="change"><i></i>What changes</a>
-  <a href="#/evidence" data-r="evidence"><i></i>Evidence</a>
-  <a href="#/how" data-r="how"><i></i>How it runs</a>
-  <a href="#/voices" data-r="voices"><i></i>In their words</a>
-  <a href="#/programme" data-r="programme"><i></i>Programme</a>
-  <a href="#/dates" data-r="dates"><i></i>Dates</a>
-  <a href="#/fees" data-r="fees"><i></i>Fees</a>
-  <a href="#/enrol" data-r="enrol"><i></i>Enrol</a>
-  <a href="#/faq" data-r="faq"><i></i>Questions</a>
-  <p class="rm">25 sessions · 12 dates<br>HKD 18,000 a session</p>
-</aside>
+<main id="top">
 
-<main>
-
-<!-- ── START ───────────────────────────────────────────── -->
-<section class="screen" id="s-start">
-  <div class="hero-head">
-  <p class="kick">A working method for CHROs, HRBPs and in-house recruitment</p>
-  <h1>One appointment.<br>Six parts of the work.</h1>
-  </div>
-  <div class="hero-top">
-  <div class="hero-copy">
-  <p class="lede">Twenty-five live sessions on the five instruments of a senior search in China: the role brief, the market map, the compensation band, the decision map and the close. Taught by the partners who run those searches. Each session is worked on a seat your team has open. One session is HKD 18,000, with its AI pack.</p>
-  <div class="cta">
-    <a class="btn full" href="#/week">Start with your week</a>
-    <a class="btn ghost full" href="#/dates">See the twelve dates</a>
-  </div>
-  <div class="proof"><span>25 live sessions</span><span>90 minutes</span><span>15 companies</span><span>HKD 18,000 a session</span></div>
-
-  <div class="mission">
-    <p class="mono lbl">Mission</p>
-    <p class="q">The file a CHRO needs when a VP seat is open: the role, the market, the band, the vetoes, the close.</p>
-    <p class="pos"><b>How we teach.</b> The same method our search team uses, applied to the job you are hiring for now.</p>
-  </div>
-  </div>
-
-  <div class="hero-media">
-    <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing search notes in a daylight office">
-    <div class="cap"><span class="kick">Taught from the searches we run</span><p class="sm" style="margin-top:5px">A live search, reviewed with the person who owns the job.</p></div>
-  </div>
-  </div>
-
-  <div class="status">
-    <div class="sc">
-      <p class="lbl2">You are here</p>
-      <h5>The appointment</h5>
-      <p class="sm">Module 1 of 5. First session 24 February 2027. HKD 18,000 a session, AI pack included.</p>
-      <a class="pill2" href="#/week">Preview the week <b>→</b></a>
-    </div>
-    <div class="sc dark">
-      <span class="spark"></span>
-      <p class="lbl2">Next step</p>
-      <h5>Reserve a seat</h5>
-      <p class="sm">Fifteen companies a session. Three people each.</p>
-      <a class="pill3" href="#/enrol">Request a seat <b>→</b></a>
-    </div>
-  </div>
-
-  <div class="price">
-    <div class="pr"><p class="lbl2">One session</p><p class="amt">HKD 18,000</p><p class="sm">Ninety minutes. AI pack included.</p></div>
-    <div class="pr"><p class="lbl2">One module</p><p class="amt">HKD 68,000</p><p class="sm">Five sessions. Three people from your team. AI packs included.</p></div>
-    <div class="pr"><p class="lbl2">The full year</p><p class="amt">HKD 240,000</p><p class="sm">All twenty-five sessions, up to five people. AI packs included.</p></div>
-  </div>
-
-  <div class="grid g3">
-    <div class="card"><p class="kick">Who it is for</p><h3 style="margin-top:6px">CHROs and HR directors</h3><p class="sm" style="margin-top:6px">Who own the appointment and answer for it in committee.</p></div>
-    <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">Talent and recruitment leads</h3><p class="sm" style="margin-top:6px">Who are handed a C-suite role and a deadline, with no method.</p></div>
-    <div class="card"><p class="kick">And</p><h3 style="margin-top:6px">The hiring manager</h3><p class="sm" style="margin-top:6px">Who has to defend the choice long after the search is closed.</p></div>
-  </div>
-
-  <div class="feat">
-    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em><b>Live searches</b>every case is one we ran</em></span>
-    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em><b>Your vacancy</b>not a case study</em></span>
-    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em><b>One page out</b>written before you leave</em></span>
-    <span class="f"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em><b>Committee-ready</b>a decision you can defend</em></span>
-  </div>
-  <div class="arch">
-    <div class="orn"><span></span><dot></dot><i>Concept</i><dot></dot><span></span></div>
-    <h3>One appointment. Six parts of the work.</h3>
-    <p class="sub">Five modules, five sessions each, plus the page you write in every session. Every session comes with its AI pack.</p>
-    <div class="agrid">
-      <div class="acol left"><div class="mod"><span class="mtab">Module 1</span><span class="lv">5 sessions</span><h4>The job</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>what it owns</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>what it decides</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>what changes in a year</em></span></div></div><div class="mod"><span class="mtab">Module 2</span><span class="lv">5 sessions</span><h4>The market</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="12,5.8 10.2,10.2 5.8,12 7.6,7.6 12,5.8"/></svg><em>map the bench</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>read the career</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>count the twelve</em></span></div></div><div class="mod"><span class="mtab">Module 3</span><span class="lv">5 sessions</span><h4>The price</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="3" y1="15" x2="3" y2="10"/><line x1="8" y1="15" x2="8" y2="4"/><line x1="13" y1="15" x2="13" y2="7"/></svg><em>build the band</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 3.4v7.2L9 16l-6-3.4V5.4z"/><polyline points="3,5.4 9,8.8 15,5.4"/><line x1="9" y1="8.8" x2="9" y2="16"/></svg><em>net and gross</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.4"/><path d="M4.5 15c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4"/><circle cx="3.6" cy="8.4" r="1.7"/><circle cx="14.4" cy="8.4" r="1.7"/></svg><em>what they believe</em></span></div></div></div>
-      <div class="core">
-        <span class="tab2">The centre</span>
-        <h4>The appointment</h4>
-        <div class="bar"></div>
-        <div class="three">
-          <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5" r="2.6"/><path d="M4.2 15c0-2.7 2.1-4.6 4.8-4.6s4.8 1.9 4.8 4.6"/></svg><em>who<br>decides</em></span>
-          <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="2.5,4.5 9,2 15.5,4.5 15.5,13.5 9,16 2.5,13.5 2.5,4.5"/><polyline points="2.5,4.5 9,7 15.5,4.5"/><line x1="9" y1="7" x2="9" y2="16"/></svg><em>what it<br>costs</em></span>
-          <span class="t"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><polyline points="5.8,9.2 8.2,11.6 12.4,6.8"/></svg><em>who<br>says yes</em></span>
+<section class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kicker">LYC Partners · Executive search · Shanghai</p>
+        <h1>Twenty-five sessions on how a senior hire is actually decided.</h1>
+        <p class="lede">A working programme for CHROs, HR business partners and in-house recruitment leads in China. Five documents, one per module, each written on a role your company has open now.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <a class="btn" href="#dates">Dates and fees</a>
+          <a class="btn line" href="#method">The method</a>
         </div>
       </div>
-      <div class="acol right"><div class="mod"><span class="mtab">Module 4</span><span class="lv">5 sessions</span><h4>The committee</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.4"/><circle cx="13" cy="6.6" r="2"/><path d="M2.6 14.6c0-2.3 1.8-4 3.9-4s3.9 1.7 3.9 4"/><path d="M11 10.9c2 .2 3.4 1.6 3.4 3.7"/></svg><em>who signs</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l6 2.1v4.7c0 3.7-2.6 5.9-6 7.2-3.4-1.3-6-3.5-6-7.2V4.1z"/><polyline points="6.4,8.8 8.4,10.8 11.8,7.2"/></svg><em>who can stop it</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>the minute that binds</em></span></div></div><div class="mod"><span class="mtab">Module 5</span><span class="lv">5 sessions</span><h4>The yes</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="1,9 4,9 6,3 9,14 11,9 16,9"/></svg><em>engage early</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="2.5" y1="9" x2="14.5" y2="9"/><polyline points="11,5 15,9 11,13"/></svg><em>move them together</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><circle cx="9" cy="9" r="2.2"/></svg><em>close it</em></span></div></div><div class="mod"><span class="mtab">The page</span><span class="lv">one page</span><h4>Your vacancy</h4><div class="ix"><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.2" width="11.6" height="14" rx="2"/><line x1="6.2" y1="6.4" x2="11.8" y2="6.4"/><line x1="6.2" y1="9.4" x2="11.8" y2="9.4"/><line x1="6.2" y1="12.4" x2="9.6" y2="12.4"/></svg><em>your own role</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="9,2 15.4,5.6 9,9.2 2.6,5.6 9,2"/><polyline points="2.6,9.6 9,13.2 15.4,9.6"/><polyline points="2.6,12.6 9,16.2 15.4,12.6"/></svg><em>written before you leave</em></span><span class="i"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5h4.2A2.3 2.3 0 0 1 9 5.8v9.7A2.3 2.3 0 0 0 6.7 13.2H2.5z"/><path d="M15.5 3.5h-4.2A2.3 2.3 0 0 0 9 5.8v9.7a2.3 2.3 0 0 1 2.3-2.3h4.2z"/></svg><em>read by another company</em></span></div></div></div>
+      <figure>
+        <img src="/img/briefing-room-light.jpg" alt="Two executives reviewing a role brief in daylight">
+        <figcaption>Every session is worked on a live role. Nothing is taught in the abstract.</figcaption>
+      </figure>
     </div>
-    <div class="aleG">
-      <span class="l"><i style="background:#0E9E97"></i><b>25</b> sessions, 90 minutes each</span>
-      <span class="l"><i style="background:#0F1115"></i><b>5</b> modules, five sessions each</span>
-      <span class="l"><i style="background:#6A6D75"></i><b>6</b> AI packs, one per instrument</span>
-      <span class="l"><i style="background:#C108AB"></i><b>1</b> page written every session</span>
+    <div class="proof">
+      <span><b>47</b> markets</span>
+      <span>founded <b>2009</b></span>
+      <span><b>92%</b> in the role at 18 months</span>
+      <span><b>40+</b> regional presidents placed</span>
+      <span><b>HKD 18,000</b> a session</span>
     </div>
-  </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>The search, counted</b><span class="sm mono">figure 1</span></div>
-    <div class="bd">
-      <div class="funnel">
-        <div class="st"><span class="i">01</span><span class="bar"><i style="width:100%"></i><span>The market is mapped before a single approach</span></span><span class="n">count: companies</span></div>
-        <div class="st"><span class="i">02</span><span class="bar"><i style="width:88%"></i><span>Every name is assessed against the same six questions</span></span><span class="n">count: candidates</span></div>
-        <div class="st"><span class="i">03</span><span class="bar"><i style="width:74%"></i><span>Three are put forward, with the reasoning attached</span></span><span class="n">count: evidence</span></div>
-        <div class="st"><span class="i">04</span><span class="bar"><i style="width:58%"></i><span>The committee decides, and can stop it</span></span><span class="n">count: objections</span></div>
-        <div class="st last"><span class="i">05</span><span class="bar"><i style="width:100%;background:#1A1418"></i><span>The person is still there eighteen months later</span></span><span class="n">92%</span></div>
-      </div>
-      <p class="fignote">Most searches are argued about at step three and lost at step four. The only number that settles the argument is the last one — and it is counted after the fee is paid, not before. This is the figure the five modules are built around.</p>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><div class="v">25</div><div class="l">Live sessions, 90 minutes each</div></div>
-    <div class="stat"><div class="v">15</div><div class="l">Companies per session, no more</div></div>
-    <div class="stat"><div class="v">92<span style="font-size:16px">%</span></div><div class="l">Placed executives still in post at 18 months</div></div>
-    <div class="stat"><div class="v">47</div><div class="l">Markets LYC Partners has searched in since 2009</div></div>
-  </div>
-
-  <div class="slogan">
-    <p class="thin">What you are buying</p>
-    <p>25 sessions · 5 modules · 12 dates<br>HKD 18,000 a session</p>
-  </div>
-
-  <div class="sechead" style="margin-top:30px">
-    <p class="kick">Who decides</p>
-    <h3 style="margin-top:6px">The six people who decide a senior appointment — and the ones you have to move</h3>
-  </div>
-  <div class="room">
-    <div class="person"><span class="av">CH</span><div><b>The CHRO</b><p>Owns the appointment and answers for it in committee. Wants a defensible reason, not a shortlist.</p></div></div>
-    <div class="person"><span class="av">HR</span><div><b>HR director, China</b><p>Holds the local reality: package, permits, notice periods, the internal candidate who is not ready.</p></div></div>
-    <div class="person"><span class="av">TA</span><div><b>Talent acquisition lead</b><p>Handed the role and the deadline. Measures activity; is measured on the outcome.</p></div></div>
-    <div class="person"><span class="av">HM</span><div><b>The hiring manager</b><p>Has to work with the person every day after the search is closed. Vetoes quietly.</p></div></div>
-    <div class="person"><span class="av">RW</span><div><b>Reward and comp</b><p>Decides whether the number you agreed is the number that gets approved.</p></div></div>
-    <div class="person"><span class="av">BD</span><div><b>The board or the regional president</b><p>Signs. Rarely in the interviews. Often the reason a search restarts.</p></div></div>
-  </div>
-
-  <div class="sechead" style="margin-top:30px">
-    <p class="kick">Field notes</p>
-    <h3 style="margin-top:6px">What we are arguing with, in writing</h3>
-  </div>
-  <div class="notes">
-    <a class="note" href="#/programme"><span class="cat">Compensation</span><h4>Why the band and the budget disagree</h4><p>The number in the policy and the number a candidate will accept are two different documents.</p><span class="go">Module 3 · what it costs to fill</span></a>
-    <a class="note" href="#/programme"><span class="cat">Assessment</span><h4>Reading a career for scope, not for title</h4><p>Two people, same title, twelve years apart in what they have actually been responsible for.</p><span class="go">Module 2 · who in China can do the work</span></a>
-    <a class="note" href="#/programme"><span class="cat">Governance</span><h4>The committee that says no in month four</h4><p>Most appointments do not fail at offer. They fail in a meeting you were not invited to.</p><span class="go">Module 4 · who decides, and who can stop it</span></a>
   </div>
 </section>
 
-
-<!-- ── THE ARGUMENT ────────────────────────────────────── -->
-<section class="screen" id="s-why">
-  <p class="kick">The problem</p>
-  <h2 class="whyh">Recruitment in China became a commodity.<br>The senior seat did not.</h2>
-  <p class="lede">The first half of hiring — advertising a role, collecting applications, filtering them — has been industrialised. Platforms, and now language models, do that work at near-zero marginal cost and do it better each year. The second half has not been industrialised at all: deciding what a senior seat is for, establishing who in a market could hold it, agreeing what it should cost, and moving a committee and a candidate to the same conclusion. That is the part companies are now least equipped to do.</p>
-
-  <div class="args">
-    <div class="arg">
-      <p class="n">01</p>
-      <div>
-        <h3>A CV in, a CV out, and everyone called it hiring.</h3>
-        <p>The transaction is easy to describe: a role is posted, a population applies, a filter ranks them, three names go forward. Because the transaction can be counted — time to fill, cost per hire, applications per role — it became the way the function was managed, and eventually the way the function understood itself.</p>
-        <p>What the transaction cannot contain is the decision underneath it: whether the role was defined correctly, whether the population that applied is the population that could do the job, and who else would have to agree before an offer survives its first month.</p>
-      </div>
+<section id="why">
+  <div class="wrap">
+    <p class="kicker">01 — Why the Academy exists</p>
+    <h2>Recruitment became a commodity. Hiring a senior executive did not.</h2>
+    <p class="body">Advertising a vacancy, collecting applications and screening them is now cheap and fast. Job platforms and AI screening tools do that work at close to zero cost, and they improve every year. The part that decides whether a company gets the right person — defining the role properly, establishing who in the market could actually do it, agreeing a pay range that will hold, and bringing a group of senior people to one decision — has not become cheaper, faster or easier.</p>
+    <p class="body">Most companies in China now have a hiring team that can fill a straightforward vacancy quickly, and cannot run a search for a general manager, a finance director or a country head. That knowledge left with the recruiters who were measured only on speed to fill and cost per hire. The programme teaches it back, in five documents the team keeps and reuses.</p>
+    <div class="stats">
+      <div><b>92%</b><span>of the people we place are still in the role at eighteen months</span></div>
+      <div><b>40+</b><span>regional presidents placed across 47 markets</span></div>
+      <div><b>5</b><span>documents a company leaves with, one per module</span></div>
+      <div><b>25</b><span>live sessions a year, ninety minutes each</span></div>
     </div>
-    <div class="arg">
-      <p class="n">02</p>
-      <div>
-        <h3>The number the team was judged on was speed.</h3>
-        <p>Measurement shapes behaviour more reliably than instruction. Where days to fill is the headline, the fastest route is taken: reuse the last specification, work the inbound pipeline, leave the band where it was. Those choices are rational inside the metric and expensive outside it.</p>
-        <p>The cost appears later and elsewhere — a seat filled at the wrong scope, a band that could not attract the person the role required, a committee that approved a candidate it did not believe in — and it is absorbed by the business rather than by the hiring function. That is why the metric survives.</p>
-      </div>
-    </div>
-    <div class="arg">
-      <p class="n">03</p>
-      <div>
-        <h3>So the people who knew the work left.</h3>
-        <p>Search is learned by doing it beside someone who can already do it. When the function reorganised around volume, that apprenticeship ended: mapping a market, reading a career by scope, constructing a band and holding a committee stopped being lines in a job description, and therefore stopped being a career path.</p>
-        <p>The people who could do it moved to consultancies, into broader in-house roles, or out of the industry. What remains inside most companies is a team able to fill a defined job quickly, and unable to define, price or defend a difficult one.</p>
-      </div>
-    </div>
-    <div class="arg">
-      <p class="n">04</p>
-      <div>
-        <h3>A senior hire is not a longer list. It is a decision in five parts.</h3>
-        <p>In practice the appointment moves through five stages, each with an output that can be examined: a definition of the seat and its decision rights; a map of the population that could hold it; a defensible price; a map of who can approve, influence or stop the hire; and a close that still holds a year after signature.</p>
-        <p>None of these is sourcing, and none of them is a CV. They are the ordinary work of an adviser sitting between a business and a market — judgement applied to incomplete information, under time pressure, across functions, and increasingly across borders.</p>
-      </div>
-    </div>
-  </div>
-
-  <p class="kick" style="margin-top:40px">Why now</p>
-  <h2 style="font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.02em;margin-top:10px;max-width:28ch">Four conditions have made this a requirement rather than an advantage.</h2>
-  <div class="conds">
-    <div class="cond">
-      <p class="n">i</p>
-      <h4>Screening is free. Judgement is not.</h4>
-      <p>A language model will now produce a plausible longlist from a paragraph, and every competitor has the same model. When a list costs nothing, a list stops being evidence of work. The difference moves upstream, to the definition of the seat and the reading of the market — the two things a model cannot do for a company, because both depend on what that company is trying to become.</p>
-    </div>
-    <div class="cond">
-      <p class="n">ii</p>
-      <h4>Organisations are thinner, so the seats carry more.</h4>
-      <p>Restructuring, consolidation and repeated rounds of reduction leave fewer senior seats holding wider scope. A mis-hire that slack would once have absorbed is now absorbed by the profit line, and the eighteen-month tenure problem stops being a recruitment problem and becomes a business one. Our searches are held to that test: 92% of the people we place are still in the seat at eighteen months.</p>
-    </div>
-    <div class="cond">
-      <p class="n">iii</p>
-      <h4>The competition is for proven operators, not applicants.</h4>
-      <p>Companies are not short of applications. They are short of people who have run a comparable scope in a comparable market, and those people are employed, informed and rarely looking. Reaching them requires a named population built before the role opens, a price that survives comparison with the package they already hold, and an approach written by someone who understands the job. Advertising does none of this.</p>
-    </div>
-    <div class="cond">
-      <p class="n">iv</p>
-      <h4>China adds a second layer to each of the above.</h4>
-      <p>The same title covers two different jobs here — one inside a large local organisation, one inside a multinational's China entity — with different decision rights, reporting lines and pay construction. Cross-border hiring adds tax, package, family and timing to the same decision. The method has to work in both directions: a Chinese company hiring abroad, and a foreign company hiring here.</p>
-    </div>
-  </div>
-
-  <p class="kick" style="margin-top:40px">The method</p>
-  <h2 style="font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.02em;margin-top:10px;max-width:28ch">Five instruments, worked in the order a search actually runs.</h2>
-  <p class="lede" style="font-size:15px">Each module takes one instrument and works it on a live seat from one of the companies on the programme. The order is deliberate: a market map built on an undefined role is just a list of names, and a price agreed before the committee is mapped cannot be defended.</p>
-  <div class="meth">
-    <div class="step2"><p class="n">1</p><div><h4>The definition</h4><p>Before anything is sourced: what the seat owns, decides and is measured on, what changes in the next twelve months, and what the last holder did that should not repeat. The output is one page, signed by the hiring manager before the search opens.</p></div></div>
-    <div class="step2"><p class="n">2</p><div><h4>The market</h4><p>A named population rather than an applicant pool: employer types, bench depth, who is reachable and what a move would cost them, and the twelve careers worth reading by scope instead of by title.</p></div></div>
-    <div class="step2"><p class="n">3</p><div><h4>The price</h4><p>A band built net and gross across jurisdictions, with named sources, the comparisons it fails, and the beliefs that decide acceptance — title, equity, security, schooling, timing.</p></div></div>
-    <div class="step2"><p class="n">4</p><div><h4>The committee</h4><p>Who signs, who can stop it, who influences without signing, and the minute that binds the decision before the first interview is held.</p></div></div>
-    <div class="step2"><p class="n">5</p><div><h4>The close</h4><p>Engagement opened early, the parties moved together, the offer constructed, the arrival protected — because the decision is not finished until the person is in the seat.</p></div></div>
-  </div>
-
-  <p class="kick" style="margin-top:40px">Who it is for</p>
-  <h2 style="font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.02em;margin-top:10px;max-width:28ch">Written for people who are already inside the decision.</h2>
-  <p class="lede" style="font-size:15px">The programme assumes you have run searches and have felt where they fail. It is not an introduction to recruitment and it does not teach sourcing. It is for CHROs, HR business partners and in-house recruitment leads in China, and for those of them who hire across borders, who have concluded that the transaction is not the work: that the function has to move from supplying candidates to shaping the decision, and be able to defend that decision in front of a board.</p>
-  <p class="lede" style="font-size:15px">The test of fit is simple. If the four statements above read as a description of your week, this is the right programme. If they read as news, it is probably a year early.</p>
-
-  <div class="whysay">
-    <p>What changes is not a technique. It is what the function is for.</p>
-    <p class="sm">A team that leaves with a definition, a map, a band, a committee and a close has stopped being a support function that supplies names. It becomes the function the business asks before it decides — on scope, on price, on sequence — and it can show its reasoning. That is the change this programme is built to produce: six documents per person, twenty-five sessions, one instrument at a time.</p>
   </div>
 </section>
 
-
-<!-- ── CHINA ───────────────────────────────────────────── -->
-<section class="screen" id="s-china">
-  <p class="kick">The China reality</p>
-  <h2>In China, the same job title can mean two different jobs.</h2>
-  <div class="seg" id="cseg">
-    <button class="on" data-cn="0">Two markets</button>
-    <button data-cn="1">The four rungs</button>
-    <button data-cn="2">Where it fails</button>
-  </div>
-
-  <div class="manif">
-    <p class="m1">The same title covers the whole company in Shanghai and one plant in Suzhou. The CV arrives identical. The job is not.</p>
-    <div class="row2">
-      <p class="m2">China has plenty of executives. Very few of them can be introduced to a board.</p>
-      <p class="m2">AI made a CV cheap to produce. Judgement is still the expensive part.</p>
+<section>
+  <div class="wrap">
+    <p class="kicker">02 — Four changes that make this necessary now</p>
+    <h2>The work got harder at the same moment the team got smaller.</h2>
+    <div class="why">
+      <div>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 9h7M7 13h4M3 20h18"/></svg>
+        <h4>AI made the shortlist free.</h4>
+        <p>A model now produces a plausible list of names from a paragraph, and every competitor has the same model. When a list costs nothing, a list stops being evidence of work.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg>
+        <h4>Companies are thinner, the roles are wider.</h4>
+        <p>Fewer senior roles now carry more scope after successive rounds of restructuring. A wrong hire lands on the profit line, not on spare capacity.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
+        <h4>The people you need are not applying.</h4>
+        <p>They are employed, informed and rarely looking. Reaching them takes a named list built before the vacancy opens, and a pay range that survives comparison with what they already earn.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg>
+        <h4>China adds a second layer.</h4>
+        <p>The same title covers two different jobs — one in a local group, one in a multinational's China entity — with different decision rights and different pay construction. Cross-border hires add tax, relocation, schooling and timing.</p>
+      </div>
     </div>
-    <div class="slogan" style="margin-top:24px">
-      <p>Two jobs share one title<br>mass hiring and executive search</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <p class="kicker">03 — The method, in the order a search runs</p>
+    <h2>Five stages. Each one produces a document you can defend.</h2>
+    <p class="body">The order is not a preference. A market map built on an undefined role is a list of names. A pay range agreed before the decision-makers are identified cannot be defended. Each module takes one stage and works it on a role from one of the companies on the programme.</p>
+    <div class="spine">
+      <div class="step"><span class="n"></span><h4>Define the role</h4><p>What it is accountable for, what it decides alone, what it is measured on, and what will be different in twelve months. Written before anyone is approached.</p><span class="out">Output · role brief, signed by the hiring manager</span></div>
+      <div class="step"><span class="n"></span><h4>Map the market</h4><p>Who in China, or in the target country, could do this job now: companies, titles, reporting lines, reachability, and the twelve careers worth reading in full.</p><span class="out">Output · named market map, 40–80 people</span></div>
+      <div class="step"><span class="n"></span><h4>Set the pay range</h4><p>A net and gross comparison across the markets involved, with named sources, the comparisons that fail, and the four things that decide acceptance.</p><span class="out">Output · pay range with evidence</span></div>
+      <div class="step"><span class="n"></span><h4>Map the decision</h4><p>Who signs, who can block, who influences without signing, and in what order each must be brought in. Agreed before the first interview is scheduled.</p><span class="out">Output · decision map, interview sequence</span></div>
+      <div class="step"><span class="n"></span><h4>Make the offer, protect the start</h4><p>The offer built with the candidate, the counter-offer anticipated, and the first ninety days agreed before signature.</p><span class="out">Output · offer paper, ninety-day plan</span></div>
     </div>
   </div>
+</section>
 
-  <div class="fig">
-    <div class="hd"><b>Two markets, one job title</b><span class="sm mono">figure 2</span></div>
-    <div class="bd">
-      <div class="scroll">
-      <table class="tab">
-        <tr><th><span class="lf">What is different</span><span class="sf">Test</span></th><th><span class="lf">Mass hiring in China</span><span class="sf">Mass hiring</span></th><th><span class="lf">Executive search in China</span><span class="sf">Executive search</span></th></tr>
-        <tr><td class="d"><span class="lf">The unit of work</span><span class="sf">Unit</span></td><td>The role, and the queue of people who applied</td><td>The market, and the twelve people who did not apply</td></tr>
-        <tr><td class="d"><span class="lf">What is being bought</span><span class="sf">Bought</span></td><td>Throughput at a defensible cost per hire</td><td>A decision a board will still defend in two years</td></tr>
-        <tr><td class="d"><span class="lf">Who signs</span><span class="sf">Signs</span></td><td>The hiring manager, inside one budget</td><td>The committee, over four budgets and two legal entities</td></tr>
-        <tr><td class="d"><span class="lf">The sensitive part</span><span class="sf">Sensitivity</span></td><td>Volume, speed, cost, employer brand</td><td>Face, sponsor, non-compete, state ownership, permits, the internal candidate who is told no</td></tr>
-        <tr><td class="d"><span class="lf">What AI changes</span><span class="sf">AI</span></td><td>Sourcing, screening, scheduling, almost all of it</td><td>Sourcing and preparation, and nothing about trust</td></tr>
-        <tr><td class="d"><span class="lf">How it fails</span><span class="sf">Fails</span></td><td>Slow queue, no-shows, offer turned down on pay</td><td>A shortlist that is not a map, and a committee that says no in month four</td></tr>
+<section id="session">
+  <div class="wrap">
+    <p class="kicker">04 — What ninety minutes look like</p>
+    <h2>One role on screen. One document written. Cameras on.</h2>
+    <div class="tl">
+      <div class="bar"><span>00:00</span><span>00:10</span><span class="hi">00:35</span><span>01:10</span><span>01:25</span></div>
+      <div class="lab">
+        <p><i>00:00</i><span><b>The live role</b>A company presents the vacancy it is working on.</span></p>
+        <p><i>00:10</i><span><b>The stage, taught</b>The partner takes the stage and shows the document.</span></p>
+        <p><i>00:35</i><span><b>You write yours</b>Every company works its own role, on the page.</span></p>
+        <p><i>01:10</i><span><b>Critique</b>Three documents read aloud and argued with.</span></p>
+        <p><i>01:25</i><span><b>Handover</b>Issued with its AI pack, filed by the function.</span></p>
+      </div>
+    </div>
+    <p class="cn" style="margin-top:14px">Fifteen companies a session, three people each. Zoom, camera on, English, ninety minutes, last Wednesday of the month, 09:00 Hong Kong time.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">05 — Why the method is worth paying for</p>
+    <h2>Four ways to fill a senior role, scored on five tests.</h2>
+    <p class="body">Scored by the partners who ran the searches, on the same rubric: how well the role was defined before sourcing, how much of the market was covered, whether the pay decision was evidenced, whether the decision-makers were managed, and whether the person was still in the role at eighteen months.</p>
+    <div class="mx">
+      <table>
+        <thead>
+          <tr><th>Approach</th><th class="num">Role</th><th class="num">Market</th><th class="num">Pay</th><th class="num">Decision</th><th class="num">Held 18m</th><th class="num">Of 25</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Internal promotion, no process</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num tot">12</td></tr>
+          <tr><td>Agency shortlist only</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num tot">15</td></tr>
+          <tr><td>Advertised search, in-house</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num tot">17</td></tr>
+          <tr><td>Structured five-stage search</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num tot">23</td></tr>
+        </tbody>
       </table>
-      </div>
-      <p class="swipe">Swipe the table →</p>
-      <p class="fignote">These two jobs get paid differently, staffed differently, and fail differently — and in most HR careers in China the first one is where all the training went. The programme is about the second, in this market, in this decade.</p>
     </div>
+    <p class="cn" style="margin-top:10px">Each test scored out of five. The last column measures whether the person was still in the role at eighteen months, not whether the company was satisfied.</p>
   </div>
-
-  <div class="fig">
-    <div class="hd"><b>Local, regional, global — the four rungs</b><span class="sm mono">figure 3</span></div>
-    <div class="bd">
-      <div class="ladder">
-        <div class="rung"><span class="n">1</span><div><b>Runs a function, in one city</b><p>Brief: deliver a service. Decides: within a budget. Stakeholders: your own boss. Fails on: the next city.</p></div></div>
-        <div class="rung"><span class="n">2</span><div><b>Runs a P&amp;L, across China</b><p>Brief: a number rather than a service. Decides: hiring, pricing, and which provinces to abandon. The first time you carry a result you cannot blame on the market.</p></div></div>
-        <div class="rung"><span class="n">3</span><div><b>Runs China for a global group</b><p>Two reporting lines, two languages, one headcount. The work is translation: explaining China upward, and the group downward, without losing either.</p></div></div>
-        <div class="rung"><span class="n">4</span><div><b>Runs a global line from China</b><p>The rung most people never plan for. Your peers are in Munich and Atlanta, your team is in Shenzhen, and the assumption of where the centre is has flipped.</p></div></div>
-      </div>
-      <p class="fignote">A career in China used to stop at rung two. People are now placed at rung three and four, which is why a search in this market cannot be run on Western assumptions, and why module 4 spends its time on sponsors rather than job descriptions.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Where a China search actually dies</b><span class="sm mono">figure 4</span></div>
-    <div class="bd">
-      <div class="mrow"><div class="lab">Role written for a title, not a scope</div><div class="tk"><i style="width:100%"></i></div><div class="val">30%</div></div>
-      <div class="mrow"><div class="lab">Market mapped to the wrong segment</div><div class="tk"><i style="width:73%"></i></div><div class="val">22%</div></div>
-      <div class="mrow"><div class="lab">No sponsor above the hiring manager</div><div class="tk"><i style="width:60%"></i></div><div class="val">18%</div></div>
-      <div class="mrow"><div class="lab">Band set before the market was read</div><div class="tk"><i class="warn" style="width:53%"></i></div><div class="val">16%</div></div>
-      <div class="mrow"><div class="lab">Candidate never engaged before the offer</div><div class="tk"><i class="warn" style="width:47%"></i></div><div class="val">14%</div></div>
-      <p class="fignote">Our own reading of the searches we have lost or rescued, not an industry survey. The top line is the part you can fix on a Monday. Write the scope; the title can wait.</p>
-    </div>
-  </div>
-
-  <div class="cta"><a class="btn full" href="#s-week">Where you recognise yourself</a><a class="btn ghost full" href="#s-evidence">The evidence</a></div>
 </section>
 
-<!-- ── YOUR WEEK ───────────────────────────────────────── -->
-<section class="screen" id="s-week">
-  <p class="kick">Start here</p>
-  <h2>Eight questions your hiring manager brings. Each one has a document behind it.</h2>
-  <p class="lede">These are the questions an HRBP, an in-house recruiter or a CHRO brings to a cross-border search in China. Tick the ones you have been asked in the last month. There is no scoring here. The year is built around these eight.</p>
-
-  <div class="ask">
-    <div class="askrow">
-      <svg viewBox="0 0 18 18"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 15.5 15.5"/></svg>
-      <input id="askbox" placeholder="Your hiring question this week" aria-label="Your hiring question">
-      <div class="askgo"><svg viewBox="0 0 18 18"><path d="M2.5 9h12M10 4.5 14.5 9 10 13.5"/></svg></div>
-    </div>
-    <div class="exline"><span class="lbl">Asked by CHROs, HRBPs and recruiters</span>
-      <button class="chip2" data-q="0">A seat open for eight months</button>
-      <button class="chip2" data-q="2">Net and gross pay across two tax systems</button>
-      <button class="chip2" data-q="7">Who on the committee can stop it</button>
-    </div>
-  </div>
-  <div class="grid" id="ticks"></div>
-  <div class="tickcount" id="tickbar"><span id="ticktxt">Nothing ticked yet</span><a href="#/change" style="color:#fff;font-weight:600;white-space:nowrap">What changes →</a></div>
-  <div class="cta"><a class="btn full" href="#/change">Show me what changes</a></div>
-</section>
-
-<!-- ── WHAT CHANGES ────────────────────────────────────── -->
-<section class="screen" id="s-change">
-  <p class="kick">What you leave with</p>
-  <h2>Six documents your team leaves with.</h2>
-  <p class="lede">One instrument per session, written on your own seat, kept by the team. Each one has a fixed format, so two people in the function produce the same file.</p>
-
-  <div class="grid" id="changeList"></div>
-
-  <div style="margin-top:26px">
-    <p class="kick">Pain points, in the language of the function</p>
-    <h3 style="font-size:19px;margin-top:6px">Four items on the CHRO agenda we are asked to fix</h3>
-    <div class="gapline">
-      <div class="gap"><p class="gt">The workforce plan and the hiring plan are different documents</p><p class="gb">Job architecture sets headcount; the TA team is measured on time-to-fill. When a VP role opens there is no success profile, no approved comp band and no internal mobility option in one place, so the search starts from zero.</p><p class="ga">The fix: one role brief the CHRO and the CFO both sign.</p></div>
-      <div class="gap"><p class="gt">Bench strength above director level is a guess</p><p class="gb">Succession maps stop at director. For VP and above the team has no market map and no competitor org chart, so the shortlist is whatever the search firm sends that week.</p><p class="ga">The fix: a talent market map the function owns.</p></div>
-      <div class="gap"><p class="gt">Quality of hire is not on the dashboard</p><p class="gb">The metrics that get reported are time-to-fill, cost-per-hire and offer acceptance. No report carries the retention rate at eighteen months or the hiring manager's rating at six, and those are the two numbers the board asks for.</p><p class="ga">The fix: define quality of hire, then track it.</p></div>
-      <div class="gap"><p class="gt">Total rewards cannot price a cross-border package</p><p class="gb">Local-plus, tax equalisation, equity vesting across two jurisdictions. Reward builds the number; TA has to defend it to a candidate comparing it with a Shanghai offer and a Singapore one.</p><p class="ga">The fix: band net and gross, with the gaps named.</p></div>
-    </div>
-  </div>
-
-  <div style="margin-top:24px">
-    <p class="kick">Objective and result, agreed in writing</p>
-    <div class="metric">
-      <div class="m"><p class="ml">Objective</p><p class="mv">A shortlist regional HQ signs off</p></div>
-      <div class="m"><p class="ml">Metric we review</p><p class="mv">Time-to-fill, brief to signed offer</p></div>
-      <div class="m"><p class="ml">Metric we review</p><p class="mv">Offer acceptance, first attempt</p></div>
-      <div class="m"><p class="ml">Metric we review</p><p class="mv">Quality of hire at eighteen months</p></div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:16px">
-    <p class="kick">The firm behind it</p>
-    <p class="lede" style="margin-top:8px;font-size:15px">LYC Partners has run cross-border executive searches since 2009 — 47 markets, a Shanghai head office, practice points in London and Singapore. The sessions are taught by the people who run those searches.</p>
-    <div class="proof" style="margin-top:12px"><span>92% retained at 18 months</span><span>47 markets</span><span>40+ regional presidents placed</span></div>
-  </div>
-
-  <div class="cta"><a class="btn full" href="#/how">How it is taught</a><a class="btn ghost full" href="#/dates">See the dates</a></div>
-</section>
-
-
-<!-- ── EVIDENCE ────────────────────────────────────────── -->
-<section class="screen" id="s-evidence">
-  <p class="kick">Evidence</p>
-  <h2>Four ways to fill a job, scored on five tests.</h2>
-  <p class="lede">Scored by us, one to five, on the five things a CHRO gets asked in committee. It is the same scoring we use when we run an executive search for a client. We are the last column, so read the numbers as an argument you can challenge — not as a survey.</p>
-  <div class="slogan" style="margin-top:20px">
-    <p class="thin">Why this page exists</p>
-    <p>18,000 a session · 68,000 a module<br>240,000 for the full year</p>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Four approaches, five tests</b><span class="sm mono">figure 5</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the table →</p>
-      <div class="scroll">
-      <table class="tab">
-        <tr><th><span class="lf">What is being tested</span><span class="sf">Test</span></th><th style="text-align:center"><span class="lf">Traditional recruitment</span><span class="sf">Recruit</span></th><th style="text-align:center"><span class="lf">Recruitment + AI</span><span class="sf">+ AI</span></th><th style="text-align:center"><span class="lf">Executive search</span><span class="sf">Search</span></th><th style="text-align:center"><span class="lf">Executive search + AI</span><span class="sf">Search + AI</span></th></tr>
-        <tr><td class="d"><span class="lf">Business partnership — can you sit with the CEO and argue a judgement, not a pipeline</span><span class="sf">Partnership with the business</span></td><td class="n v1">1</td><td class="n v2">2</td><td class="n v4">4</td><td class="n v5">5</td></tr>
-        <tr><td class="d"><span class="lf">Scale — how many roles a month, at what cost per hire</span><span class="sf">Scale</span></td><td class="n v5">5</td><td class="n v5">5</td><td class="n v1">2</td><td class="n v4">4</td></tr>
-        <tr><td class="d"><span class="lf">Speed — days from brief to three defensible names</span><span class="sf">Speed</span></td><td class="n v3">3</td><td class="n v4">4</td><td class="n v1">2</td><td class="n v4">4</td></tr>
-        <tr><td class="d"><span class="lf">Mapping — how much of the market you can actually see</span><span class="sf">Mapping</span></td><td class="n v1">1</td><td class="n v2">2</td><td class="n v5">5</td><td class="n v5">5</td></tr>
-        <tr><td class="d"><span class="lf">Business results — the hire, and the two years after</span><span class="sf">Business results</span></td><td class="n v2">2</td><td class="n v2">2</td><td class="n v4">4</td><td class="n v5">5</td></tr>
-        <tr class="tot"><td class="d">Total</td><td class="n">12</td><td class="n">15</td><td class="n">17</td><td class="n">23</td></tr>
+<section id="programme">
+  <div class="wrap">
+    <p class="kicker">06 — The programme</p>
+    <h2>Five modules, five sessions each, one document per module.</h2>
+    <p class="body">A company can enter at any module. Five sessions take a team from an undefined vacancy to a signed offer, using its own roles throughout.</p>
+    <div class="prog-t">
+      <table>
+        <tbody>
+          <tr><td>01</td><td><b>The role and the brief</b><em>Accountabilities, decision rights, the twelve-month change, the scorecard the hiring manager signs</em></td><td class="d">5 sessions<br>24 Feb 2027</td></tr>
+          <tr><td>02</td><td><b>The market and the map</b><em>Who could do the job now, employer types, bench depth, reachability, the careers worth reading</em></td><td class="d">5 sessions<br>31 Mar 2027</td></tr>
+          <tr><td>03</td><td><b>The pay range</b><em>Net and gross across jurisdictions, named sources, the comparisons that fail, what decides acceptance</em></td><td class="d">5 sessions<br>28 Apr 2027</td></tr>
+          <tr><td>04</td><td><b>The decision</b><em>Who signs, who can block, who influences without signing, the sequence, the minute that binds it</em></td><td class="d">5 sessions<br>26 May 2027</td></tr>
+          <tr><td>05</td><td><b>The offer and the start</b><em>Offer construction, counter-offer, the first ninety days, the review at eighteen months</em></td><td class="d">5 sessions<br>30 Jun 2027</td></tr>
+        </tbody>
       </table>
+    </div>
+    <p class="cn" style="margin-top:10px">The sequence repeats from February 2028, so a company joining late still meets every module.</p>
+
+    <div class="fees" id="dates">
+      <div><p class="l">One session</p><b>HKD 18,000</b><p>Ninety minutes, three people from one company. The document and its AI pack.</p></div>
+      <div class="pick"><p class="l">One module</p><b>HKD 68,000</b><p>Five sessions, three people, five documents, one advisory call on a live role. AI packs included.</p></div>
+      <div><p class="l">The full year</p><b>HKD 240,000</b><p>All twenty-five sessions, up to five people, all five documents, two advisory calls a quarter. AI packs included.</p></div>
+    </div>
+    <p class="cn" style="margin-top:10px">Invoiced in Hong Kong dollars to the company, payable within thirty days. AI packs are issued to the companies registered on a module.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">07 — The practice behind it</p>
+    <h2>Three people who have made these decisions, and what they say about the work.</h2>
+    <div class="qs">
+      <figure class="q">
+        <blockquote>“You can integrate spreadsheets, but you cannot integrate people. People need time. They have an identity.”</blockquote>
+        <figcaption><img src="/advisory/photos/ep38.jpg" alt=""><span><b>Catarina Reis Rivotti</b><em>VP Finance, M&amp;A and Strategy, Rexroth China, a Bosch company</em></span></figcaption>
+      </figure>
+      <figure class="q">
+        <blockquote>“I wanted the result from someone who owns it. Someone who owns it and someone who does it is a totally different result.”</blockquote>
+        <figcaption><img src="/advisory/photos/ep33.jpg" alt=""><span><b>Nance Tan</b><em>Beauty and fragrance leadership in Asia, Estée Lauder Companies and Shiseido</em></span></figcaption>
+      </figure>
+      <figure class="q">
+        <blockquote>“If you have fifteen people cut from the same cloth, you get a one-channel business that will most likely not be able to challenge each other.”</blockquote>
+        <figcaption><img src="/advisory/photos/ep31.jpg" alt=""><span><b>Anne Line Hansen</b><em>Founding Partner, ALH Advisory</em></span></figcaption>
+      </figure>
+    </div>
+    <div class="vs">
+      <button class="v" data-yt="j4LqdN91Tfc"><span class="ph"><img src="/video/j4LqdN91Tfc.jpg" alt=""><span class="pl"></span></span><b>Building trust in global leadership</b></button>
+      <button class="v" data-yt="ExpdaQ0vPWY"><span class="ph"><img src="/video/ExpdaQ0vPWY.jpg" alt=""><span class="pl"></span></span><b>Hiring and coaching high achievers</b></button>
+      <button class="v" data-yt="NL-0faV0cR8"><span class="ph"><img src="/video/NL-0faV0cR8.jpg" alt=""><span class="pl"></span></span><b>AI, leadership and intuition</b></button>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap">
+    <p class="kicker">08 — Register</p>
+    <h2>Fifteen companies a session. The date closes when it fills.</h2>
+    <div class="reg">
+      <form onsubmit="return sendInquiry(event)">
+        <div class="field"><label for="nm">Name</label><input id="nm" required placeholder="Family name, given name"></div>
+        <div class="field"><label for="co">Company</label><input id="co" required placeholder="Company and country"></div>
+        <div class="field"><label for="em">Work email</label><input id="em" type="email" required placeholder="name@company.com"></div>
+        <div class="field"><label for="md">Module and date</label>
+          <select id="md">
+            <option>01 — The role and the brief · 24 Feb 2027</option>
+            <option>02 — The market and the map · 31 Mar 2027</option>
+            <option>03 — The pay range · 28 Apr 2027</option>
+            <option>04 — The decision · 26 May 2027</option>
+            <option>05 — The offer and the start · 30 Jun 2027</option>
+          </select>
+        </div>
+        <button class="btn" type="submit" style="justify-content:center">Request a place</button>
+        <p class="note">Opens a message to contact@lyc-partners.ai. A partner replies within one working day.</p>
+      </form>
+      <div>
+        <p class="body" style="margin-top:0">If you are not sure which module fits, write one line about the role you have open. We will tell you where to enter, and whether the programme fits your team at all.</p>
+        <p class="body">For three or more people, or a private session on one live search, ask for the in-house format.</p>
+        <div style="margin-top:16px"><a class="btn line" href="mailto:contact@lyc-partners.ai">contact@lyc-partners.ai</a></div>
       </div>
-      <div class="legend"><span><i style="background:#0E9E97"></i>5 · this is what it is for</span><span><i style="background:#4FB5AE"></i>4 · strong</span><span><i style="background:#9ED2CD"></i>3 · adequate</span><span><i style="background:#D3E8E6"></i>2 · weak</span><span><i style="background:#F6F2F0;border:1px solid #E6E1DE"></i>1 · not the job</span></div>
-      <p class="fignote">Read it down the columns, not across the rows. Volume work scores five on scale and one on partnership, and no amount of software changes that — AI raises the speed and the reach of a recruitment desk, it does not turn it into a search. What it does do, in the last column, is give an executive search its speed back without giving up the map.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Who decides, at which stage</b><span class="sm mono">figure 6</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the table →</p>
-      <div class="scroll">
-      <table class="tab">
-        <tr><th>Who</th><th style="text-align:center">Shape</th><th style="text-align:center">Map</th><th style="text-align:center">Assess</th><th style="text-align:center">Approach</th><th style="text-align:center">Decide</th><th style="text-align:center">Close</th><th style="text-align:center">Land</th></tr>
-        <tr><td class="d">Board / regional president</td><td class="raci">I</td><td class="raci">I</td><td class="raci">C</td><td class="raci">I</td><td class="raci a">A</td><td class="raci">C</td><td class="raci">I</td></tr>
-        <tr><td class="d">CHRO</td><td class="raci d">D</td><td class="raci">C</td><td class="raci d">D</td><td class="raci">C</td><td class="raci a">A</td><td class="raci d">D</td><td class="raci d">D</td></tr>
-        <tr><td class="d">HR director, China</td><td class="raci">C</td><td class="raci">C</td><td class="raci">C</td><td class="raci d">D</td><td class="raci">C</td><td class="raci a">A</td><td class="raci a">A</td></tr>
-        <tr><td class="d">Talent acquisition lead</td><td class="raci">C</td><td class="raci a">A</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci">I</td><td class="raci">C</td><td class="raci">C</td></tr>
-        <tr><td class="d">Hiring manager</td><td class="raci">C</td><td class="raci">C</td><td class="raci d">D</td><td class="raci">C</td><td class="raci">C</td><td class="raci">C</td><td class="raci a">A</td></tr>
-        <tr><td class="d">Reward and comp</td><td class="raci">I</td><td class="raci">I</td><td class="raci">I</td><td class="raci">C</td><td class="raci">C</td><td class="raci a">A</td><td class="raci">I</td></tr>
-        <tr><td class="d">Search partner</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci d">D</td><td class="raci">R</td><td class="raci">R</td><td class="raci">C</td></tr>
-      </table>
-      </div>
-      <p class="fignote">A approves, D does the work, C is consulted and can stop it, I is told afterwards. The middle three columns are where searches die: a role with no agreed Shape gets mapped twice, and an appointment with no Consultation in week six is refused in week nine.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Fourteen weeks, six approvals</b><span class="sm mono">figure 7</span></div>
-    <div class="bd">
-      <div class="strip">
-        <div class="stg"><span class="w">W1–2</span><div><b>Shape</b><p>What the job owns, and the three things the person must have done before. Signed by the hiring manager and the CHRO.</p></div></div>
-        <div class="stg"><span class="w">W2–4</span><div><b>Map</b><p>Every company that could hold the person, and every person in those companies. This is the part most people never see, and everything depends on it.</p></div></div>
-        <div class="stg"><span class="w">W4–6</span><div><b>Assess</b><p>Six questions, same six for everyone. The reasons are written down, so two assessors can disagree in writing.</p></div></div>
-        <div class="stg"><span class="w">W5–9</span><div><b>Approach</b><p>Trust is built before the first call. Who is spoken to, by whom, and what they were told about the role.</p></div></div>
-        <div class="stg"><span class="w">W9</span><div><b>Decide</b><p>The committee. Three names, each with the case against them written next to the case for.</p></div></div>
-        <div class="stg"><span class="w">W10–12</span><div><b>Close</b><p>Package, permits, notice, counter-offer. Reward owns the number; the search owns the expectation.</p></div></div>
-        <div class="stg"><span class="w">W12–14</span><div><b>Land</b><p>First ninety days. The appointment is not finished when the offer is signed; it is finished when the person is still there at eighteen months.</p></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>The market, once it has been mapped</b><span class="sm mono">figure 8</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Bubble map of the China executive market">
-        <line x1="58" y1="18" x2="58" y2="318" stroke="#E6E1DE"/>
-        <line x1="58" y1="318" x2="626" y2="318" stroke="#E6E1DE"/>
-        <line x1="58" y1="168" x2="626" y2="168" stroke="#EFEAE7" stroke-dasharray="3 4"/>
-        <line x1="342" y1="18" x2="342" y2="318" stroke="#EFEAE7" stroke-dasharray="3 4"/>
-        <text class="ax" x="58" y="12">Scope of P&amp;L actually run</text>
-        <text class="ax" x="626" y="352" text-anchor="end">Readiness to move within 12 months</text>
-        <text class="ax" x="52" y="172" text-anchor="end">NARROW</text>
-        <text class="ax" x="52" y="30" text-anchor="end">WIDE</text>
-        <text class="ax" x="58" y="332">COLD</text>
-        <text class="ax" x="626" y="332" text-anchor="end">WARM</text>
-        <circle class="bub" cx="184" cy="92" r="44"/><text class="bubt" x="184" y="90" text-anchor="middle">MNC China</text><text class="bubt" x="184" y="103" text-anchor="middle">heads</text>
-        <circle class="bub" cx="320" cy="138" r="36"/><text class="bubt" x="320" y="136" text-anchor="middle">Platform</text><text class="bubt" x="320" y="149" text-anchor="middle">operators</text>
-        <circle class="bub" cx="143" cy="158" r="46"/><text class="bubt" x="143" y="155" text-anchor="middle">State-owned</text><text class="bubt" x="143" y="168" text-anchor="middle">leaders</text>
-        <circle class="bub" cx="496" cy="115" r="20"/>
-        <text class="bubs" x="520" y="112">Founder-</text><text class="bubs" x="520" y="124">operators</text>
-        <circle class="bub" cx="434" cy="202" r="28"/><text class="bubs" x="468" y="205">Returned</text><text class="bubs" x="468" y="217">overseas</text>
-        <circle class="bub" cx="226" cy="231" r="34"/><text class="bubt" x="226" y="229" text-anchor="middle">Functional</text><text class="bubt" x="226" y="242" text-anchor="middle">specialists</text>
-      </svg></div>
-      <p class="fignote">Bubble size shows how deep the pool is in China. It says nothing about quality. The top-left is the trap: the widest scope sits in the coldest part of the market, so a role written without naming the segment gets mapped to the wrong quadrant and then blamed on the market.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Title against scope</b><span class="sm mono">figure 9</span></div>
-    <div class="bd">
-      <div class="legend" style="margin:0 0 4px"><span><i style="background:#9598A0"></i>what the title says</span><span><i style="background:#1A1418"></i>what they have actually run</span></div>
-      <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart comparing title progression with actual scope held">
-        <line x1="54" y1="20" x2="54" y2="260" stroke="#E6E1DE"/>
-        <line x1="54" y1="260" x2="620" y2="260" stroke="#E6E1DE"/>
-        <text class="ax" x="54" y="14">Judged on the CV</text>
-        <text class="ax" x="620" y="278" text-anchor="end">Years into a career</text>
-        <polygon points="194,186 278,140 362,108 446,85 446,122 362,159 278,196 194,223" fill="#F3E3ED"/>
-        <polyline points="110,237 194,186 278,140 362,108 446,85 558,71" fill="none" stroke="#9598A0" stroke-width="2"/>
-        <polyline points="110,246 194,223 278,196 362,159 446,122 558,76" fill="none" stroke="#1A1418" stroke-width="2"/>
-        <circle cx="194" cy="223" r="3" fill="#1A1418"/><circle cx="362" cy="159" r="3" fill="#1A1418"/>
-        <text class="bubs" x="392" y="112">the gap you are paid to close</text>
-      </svg></div>
-      <p class="fignote">Two candidates, same title, twelve years apart in responsibility. The shaded band is the whole job of assessment: reading a career for what someone has actually been accountable for, not for the rung the title suggests.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>The six questions, and what each is worth</b><span class="sm mono">figure 10</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 240" role="img" aria-label="Bar chart of assessment weights">
-        <g class="ax" font-size="9.5">
-        <text x="0" y="26">Scope actually run</text>
-        <text x="0" y="62">Decisions owned alone</text>
-        <text x="0" y="98">P&amp;L held, for how long</text>
-        <text x="0" y="134">Cross-border record</text>
-        <text x="0" y="170">Team built and kept</text>
-        <text x="0" y="206">Why they would move</text>
-        </g>
-        <g fill="#1A1418">
-        <rect x="150" y="14" width="360" height="16"/>
-        <rect x="150" y="50" width="288" height="16"/>
-        <rect x="150" y="86" width="259" height="16"/>
-        <rect x="150" y="122" width="216" height="16"/>
-        <rect x="150" y="158" width="173" height="16"/>
-        <rect x="150" y="194" width="144" height="16"/>
-        </g>
-        <g font-size="11" font-family="'IBM Plex Mono',monospace" fill="#3A3D44">
-        <text x="522" y="27">25</text>
-        <text x="450" y="63">20</text>
-        <text x="421" y="99">18</text>
-        <text x="378" y="135">15</text>
-        <text x="335" y="171">12</text>
-        <text x="306" y="207">10</text>
-        </g>
-      </svg></div>
-      <p class="fignote">One hundred points, six questions, the same six for every candidate in the search. A score is only worth the argument underneath it, which is why the reasoning is written down in the session and kept.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>The function you are actually selling into</b><span class="sm mono">figure 11</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Organisation chart of a China HR function">
-        <g font-size="10.5" font-family="'DM Sans',sans-serif" fill="#0F1115" text-anchor="middle">
-        <rect x="252" y="8" width="136" height="34" fill="#1A1418"/>
-        <text x="320" y="29" fill="#fff">CHRO</text>
-        <line x1="320" y1="42" x2="320" y2="62" stroke="#D2CBC7"/>
-        <line x1="86" y1="62" x2="554" y2="62" stroke="#D2CBC7"/>
-        <line x1="86" y1="62" x2="86" y2="78" stroke="#D2CBC7"/>
-        <line x1="236" y1="62" x2="236" y2="78" stroke="#D2CBC7"/>
-        <line x1="404" y1="62" x2="404" y2="78" stroke="#D2CBC7"/>
-        <line x1="554" y1="62" x2="554" y2="78" stroke="#D2CBC7"/>
-        <rect x="26" y="78" width="120" height="34" fill="#fff" stroke="#D2CBC7"/><text x="86" y="99">Talent acquisition</text>
-        <rect x="176" y="78" width="120" height="34" fill="#fff" stroke="#D2CBC7"/><text x="236" y="99">HR business partnering</text>
-        <rect x="344" y="78" width="120" height="34" fill="#fff" stroke="#D2CBC7"/><text x="404" y="99">Reward and comp</text>
-        <rect x="486" y="78" width="136" height="34" fill="#fff" stroke="#D2CBC7"/><text x="554" y="99">Learning and OD</text>
-        <line x1="236" y1="112" x2="236" y2="130" stroke="#D2CBC7"/>
-        <line x1="126" y1="130" x2="346" y2="130" stroke="#D2CBC7"/>
-        <line x1="126" y1="130" x2="126" y2="148" stroke="#D2CBC7"/>
-        <line x1="346" y1="130" x2="346" y2="148" stroke="#D2CBC7"/>
-        <rect x="46" y="148" width="160" height="34" fill="#F6F2F0" stroke="#D2CBC7"/><text x="126" y="169">HR director, China</text>
-        <rect x="266" y="148" width="160" height="34" fill="#F6F2F0" stroke="#D2CBC7"/><text x="346" y="169">HRBP, commercial</text>
-        <text x="126" y="206" font-size="10" fill="#6A6D75">owns the local reality</text>
-        <text x="346" y="206" font-size="10" fill="#6A6D75">owns the hiring manager</text>
-        <text x="404" y="206" font-size="10" fill="#6A6D75">owns the number</text>
-        <text x="86" y="206" font-size="10" fill="#6A6D75">owns the map</text>
-        </g>
-        <text class="ax" x="0" y="246">A senior appointment crosses four of these boxes and stops at a fifth.</text>
-        <text class="ax" x="0" y="264">Taught in module 4.</text>
-      </svg></div>
-    </div>
-  </div>
-
-
-  <div class="fig">
-    <div class="hd"><b>The nine boxes, with people in them</b><span class="sm mono">figure 12</span></div>
-    <div class="bd">
-      <div class="axl"><span>Performance, up the page</span><span>Potential, across →</span></div>
-      <div class="scroll"><div class="nine">
-        <div class="b3"><span class="n">3</span><span class="l">Solid, plateaued. Keep, do not stretch.</span></div>
-        <div class="b4"><span class="n">4</span><span class="l">Grow in place. A wider remit, same level.</span></div>
-        <div class="b5"><span class="n">5</span><span class="l">The next seat. Protect, and say so out loud.</span></div>
-        <div class="b2"><span class="n">2</span><span class="l">Watch. The reason is not yet visible.</span></div>
-        <div class="b3"><span class="n">6</span><span class="l">Develop. One real project, then reassess.</span></div>
-        <div class="b4"><span class="n">3</span><span class="l">Stretch. Ready before the role exists.</span></div>
-        <div class="b1 edge"><span class="n">4</span><span class="l">Act now. Exit or reassign; do not wait a year.</span></div>
-        <div class="b2"><span class="n">2</span><span class="l">Reposition. Right person, wrong scope.</span></div>
-        <div class="b3"><span class="n">1</span><span class="l">Newly promoted. Protect the first six months.</span></div>
-      </div></div>
-      <p class="fignote">Thirty people in one review, drawn as a nine-box. The only box with a decision attached to it is the bottom-left: four people, one year of drift, and the cost lands on somebody else's budget. Internal mobility is where most China appointments are actually won or lost, and it is the part of the map most people skip.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Where the week actually goes</b><span class="sm mono">figure 13</span></div>
-    <div class="bd">
-      <p class="sm" style="margin-bottom:6px">Recruitment desk</p>
-      <div class="bar2"><i class="h" style="width:10%"></i><i class="d" style="width:45%">screening CVs 45</i><i class="f" style="width:15%"></i><i class="e" style="width:5%"></i><i class="g" style="width:25%">admin 25</i></div>
-      <p class="sm" style="margin:14px 0 6px">Search partner</p>
-      <div class="bar2"><i class="d" style="width:30%">mapping 30</i><i class="g" style="width:15%"></i><i class="f" style="width:15%"></i><i class="e" style="width:25%">alignment 25</i><i class="h" style="width:15%"></i></div>
-      <div class="legend" style="margin-top:12px"><span><i style="background:#1A1418"></i>mapping and screening</span><span><i style="background:#5C5459"></i>interviewing</span><span><i style="background:#9A8F94"></i>stakeholder alignment</span><span><i style="background:#C6BAB5"></i>admin and reporting</span></div>
-      <div class="legend" style="margin-top:4px"><span>Recruitment desk: 10 / 45 / 15 / 5 / 25</span><span>Search partner: 30 / 15 / 15 / 25 / 15</span></div>
-      <p class="fignote">Same week, two jobs. The move from one bar to the other is not a promotion, it is a change in what the hours are spent on: from processing a queue to moving seven people in the same direction. That shift is what the programme rehearses every fortnight.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>The arithmetic of getting it wrong</b><span class="sm mono">figure 14</span></div>
-    <div class="bd">
-      <div class="mrow"><div class="lab">Search fee, senior appointment</div><div class="tk"><i style="width:17%"></i></div><div class="val">0.3×</div></div>
-      <div class="mrow"><div class="lab">Six months of a vacant seat</div><div class="tk"><i class="warn" style="width:28%"></i></div><div class="val">0.5×</div></div>
-      <div class="mrow"><div class="lab">A hire who leaves inside eighteen months</div><div class="tk"><i style="width:100%"></i></div><div class="val">1.8×</div></div>
-      <p class="fignote">Multiples of the first-year package, our arithmetic rather than a survey. The fee is the smallest number on the page, which is why arguing about the fee is arguing about the wrong number. Every session is taught on that basis. The number you are protecting is the third line.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Support is front-loaded</b><span class="sm mono">figure 15</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 260" role="img" aria-label="Curve of teaching hours across a career">
-        <line x1="46" y1="16" x2="46" y2="212" stroke="#E6E1DE"/>
-        <line x1="46" y1="212" x2="620" y2="212" stroke="#E6E1DE"/>
-        <path d="M96,52 L216,86 L336,120 L456,164 L576,186 L576,212 L96,212 Z" fill="#F3E3ED"/>
-        <polyline points="96,52 216,86 336,120 456,164 576,186" fill="none" stroke="#1A1418" stroke-width="2"/>
-        <g fill="#1A1418"><circle cx="96" cy="52" r="3.5"/><circle cx="216" cy="86" r="3.5"/><circle cx="336" cy="120" r="3.5"/><circle cx="456" cy="164" r="3.5"/><circle cx="576" cy="186" r="3.5"/></g>
-        <g class="ax"><text x="96" y="234" text-anchor="middle">YEAR 1</text><text x="216" y="234" text-anchor="middle">YEAR 2</text><text x="336" y="234" text-anchor="middle">YEAR 3</text><text x="456" y="234" text-anchor="middle">YEAR 5</text><text x="576" y="234" text-anchor="middle">YEAR 8</text></g>
-        <g class="bubs"><text x="96" y="44" text-anchor="middle">120 hrs</text><text x="216" y="78" text-anchor="middle">90</text><text x="336" y="112" text-anchor="middle">60</text><text x="456" y="156" text-anchor="middle">30</text><text x="576" y="178" text-anchor="middle">15</text></g>
-        <text class="ax" x="46" y="10">Teaching hours you receive</text>
-      </svg></div>
-      <p class="fignote">This is how the five modules are built: the heaviest support in the first year, less each year after, because the point is a practice you can run without us. By year eight the graph has inverted — you are the one teaching, and the firm's own people are in the session.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>The gap, drawn honestly</b><span class="sm mono">figure 16</span></div>
-    <div class="bd">
-      <div class="gap">
-        <div class="g"><span>Holding a business argument with a CEO</span><div class="pair"><i class="now" style="width:40%"></i><i style="width:82%"></i></div></div>
-        <div class="g"><span>Mapping a market before approaching it</span><div class="pair"><i class="now" style="width:22%"></i><i style="width:80%"></i></div></div>
-        <div class="g"><span>Assessing scope instead of title</span><div class="pair"><i class="now" style="width:35%"></i><i style="width:96%"></i></div></div>
-        <div class="g"><span>Moving six stakeholders in one direction</span><div class="pair"><i class="now" style="width:20%"></i><i style="width:78%"></i></div></div>
-        <div class="g"><span>Closing an offer and landing the first ninety days</span><div class="pair"><i class="now" style="width:45%"></i><i style="width:84%"></i></div></div>
-      </div>
-      <div class="legend"><span><i style="background:#C6BAB5"></i>where most recruiters are</span><span><i style="background:#1A1418"></i>where a partner has to be</span></div>
-      <p class="fignote">The grey bar is not a criticism; it is the training most HR careers actually received. The distance between the two bars is the programme, and the widest gap — mapping, and moving stakeholders — is where the first and the fourth modules spend their time.</p>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="hd"><b>Where fourteen weeks go</b><span class="sm mono">figure 17</span></div>
-    <div class="bd">
-      <p class="swipe">Swipe the figure →</p><div class="scroll"><svg class="chart" viewBox="0 0 640 260" role="img" aria-label="Donut chart of the fourteen weeks of a search">
-        <g transform="translate(150,130)">
-          <circle r="72" fill="none" stroke="#F1EBE7" stroke-width="26"/>
-          <circle r="72" fill="none" stroke="#0E9E97" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="0" transform="rotate(-90)"/>
-          <circle r="72" fill="none" stroke="#5C5459" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="-97" transform="rotate(-90)"/>
-          <circle r="72" fill="none" stroke="#9A8F94" stroke-width="26" stroke-dasharray="97 452" stroke-dashoffset="-194" transform="rotate(-90)"/>
-          <circle r="72" fill="none" stroke="#C6BAB5" stroke-width="26" stroke-dasharray="32 452" stroke-dashoffset="-291" transform="rotate(-90)"/>
-          <circle r="72" fill="none" stroke="#B3A79F" stroke-width="26" stroke-dasharray="65 452" stroke-dashoffset="-323" transform="rotate(-90)"/>
-          <circle r="72" fill="none" stroke="#E6DCD7" stroke-width="26" stroke-dasharray="65 452" stroke-dashoffset="-388" transform="rotate(-90)"/>
-          <text x="0" y="-4" text-anchor="middle" font-size="26" font-weight="600" fill="#0F1115">14</text>
-          <text x="0" y="14" text-anchor="middle" class="ax">weeks</text>
-        </g>
-        <g font-size="11.5" fill="#3A3D44">
-          <rect x="300" y="34" width="11" height="11" fill="#1A1418"/><text x="320" y="44">Map · 3 weeks</text>
-          <rect x="300" y="66" width="11" height="11" fill="#5C5459"/><text x="320" y="76">Assess · 3 weeks</text>
-          <rect x="300" y="98" width="11" height="11" fill="#9A8F94"/><text x="320" y="108">Approach · 3 weeks</text>
-          <rect x="300" y="130" width="11" height="11" fill="#C6BAB5"/><text x="320" y="140">Decide · 1</text>
-          <rect x="300" y="162" width="11" height="11" fill="#B3A79F"/><text x="320" y="172">Close · 2</text>
-          <rect x="300" y="194" width="11" height="11" fill="#E6DCD7"/><text x="320" y="204">Land · 2</text>
-        </g>
-      </svg></div>
-      <p class="fignote">Two weeks of the fourteen are the signing. Nine are mapping, assessing and approaching, all of which happen before anything is announced to anybody — which is exactly the nine weeks a recruitment process does not have.</p>
-    </div>
-  </div>
-
-  <div class="sechead" style="margin-top:30px">
-    <p class="kick">A search is six jobs, not one</p>
-    <h3 style="margin-top:6px">Finding the person is the part everybody remembers and the smallest part of the work</h3>
-  </div>
-  <div class="six">
-    <div class="it"><b>Map</b><p>Know which companies can hold the role before you know who is in them.</p></div>
-    <div class="it"><b>Assess</b><p>Six questions, same six, written down, so two people can disagree in the open.</p></div>
-    <div class="it"><b>Engage</b><p>Trust is built before the first call. A candidate who has never heard of you answers a different question.</p></div>
-    <div class="it"><b>Align</b><p>Five to seven stakeholders, moved in the same direction, before the committee meets.</p></div>
-    <div class="it"><b>Land</b><p>Offer, permits, notice, first ninety days. The search ends at eighteen months, not at signature.</p></div>
-    <div class="it"><b>Evidence</b><p>Every decision keeps its reasoning, so the next search starts from a position instead of from memory.</p></div>
-  </div>
-
-  <div class="cta"><a class="btn full" href="#/how">How it is taught</a><a class="btn ghost full" href="#/programme">The five modules</a></div>
-</section>
-
-
-<!-- ── HOW ─────────────────────────────────────────────── -->
-<section class="screen" id="s-how">
-  <p class="kick">Modality</p>
-  <h2>Ninety minutes, camera on, one seat per company.</h2>
-  <p class="lede">Live on Zoom, in English. There is no lecture. Each session takes one step of the method, applies it to a live role, and ends with your team writing the document that step produces. Someone from another company reads it before the session ends.</p>
-
-
-  <div class="grid" id="steps"></div>
-
-  <div class="timeline">
-    <div class="row"><b>5 min</b><span>One question goes round the group: what is on your desk this week.</span></div>
-    <div class="row"><b>15 min</b><span>The method for the session, taught on a live search, not a case study.</span></div>
-    <div class="row"><b>30 min</b><span>You write one instrument for your own job: the brief, the market map, or the pay band.</span></div>
-    <div class="row"><b>25 min</b><span>Two other companies read it and say what does not hold.</span></div>
-    <div class="row"><b>13 min</b><span>You change one line, and only one.</span></div>
-    <div class="row"><b>2 min</b><span>What you do before the next date.</span></div>
-  </div>
-
-  <div class="card" style="margin-top:16px">
-    <p class="kick">What you need to bring</p>
-    <p class="lede" style="margin-top:8px;font-size:15px">One senior role, open or about to be. Its title, its city, how long it has been open, and who else in the company has an opinion about it. That is the whole prerequisite.</p>
-    <button class="btn ghost" style="margin-top:14px" onclick="dlInstruments()">Download the six blank instruments</button>
-  </div>
-
-  <div style="margin-top:34px">
-    <p class="kick">The register</p>
-    <h3 style="margin-top:8px">Three recorded conversations. Same camera, same ninety minutes, same way of arguing.</h3>
-    <p class="lede" style="margin-top:8px">Two of them are about hiring. The third is about the judgement a leader has to defend when the data stops helping.</p>
-    <div class="vrow">
-      <button class="vcard" data-yt="j4LqdN91Tfc" aria-label="Play Building Trust in Global Leadership">
-        <span class="vph"><img src="video/j4LqdN91Tfc.jpg" onerror="this.style.display='none'" alt="" loading="lazy"><span class="vp"></span></span>
-        <b>Building Trust in Global Leadership</b>
-        <em>A recorded conversation with an executive we work with</em>
-      </button>
-      <button class="vcard" data-yt="ExpdaQ0vPWY" aria-label="Play Hiring and Coaching High Achievers in Sales">
-        <span class="vph"><img src="video/ExpdaQ0vPWY.jpg" onerror="this.style.display='none'" alt="" loading="lazy"><span class="vp"></span></span>
-        <b>Hiring and coaching high achievers</b>
-        <em>What a hiring manager actually tests for</em>
-      </button>
-      <button class="vcard" data-yt="NL-0faV0cR8" aria-label="Play AI, leadership and intuition">
-        <span class="vph"><img src="video/NL-0faV0cR8.jpg" onerror="this.style.display='none'" alt="" loading="lazy"><span class="vp"></span></span>
-        <b>AI, leadership and intuition</b>
-        <em>Where judgement still has to sit, and why</em>
-      </button>
     </div>
   </div>
 </section>
-
-<!-- ── VOICES ─────────────────────────────────────────── -->
-<section class="screen" id="s-voices">
-  <p class="kick">In their words</p>
-  <h2>The sentence that tells you which instrument was missing.</h2>
-  <p class="lede">Every line below is quoted from a recorded conversation with a senior executive, about an appointment that was live at the time. Names, roles and companies are as they were then.</p>
-
-  <div class="quotegrid">
-    <figure class="qq">
-      <p class="qk">Module 1 · The job</p>
-      <blockquote>“We were hiring for capabilities, not already necessarily developed skills.”</blockquote>
-      <figcaption><span class="mono">JL</span><span><b>Jenny Lai</b><em>President &amp; CEO, Mainland China, Hong Kong and Macau</em><em>Bluebell Group</em></span></figcaption>
-    </figure>
-
-    <figure class="qq">
-      <p class="qk">Module 2 · The market</p>
-      <blockquote>“If you have what I call fifteen cut from the same cloth, you get a one-channel business vision that most likely will not be able to challenge each other.”</blockquote>
-      <figcaption><span class="mono ph"><img src="advisory/photos/ep31.jpg" alt="" loading="lazy"></span><span><b>Anne Line Hansen</b><em>Founding Partner</em><em>ALH Advisory</em></span></figcaption>
-    </figure>
-
-    <figure class="qq">
-      <p class="qk">Module 3 · The price</p>
-      <blockquote>“If they are really critical and you need to keep them for a longer period, money will not do the job. Money alone is not enough.”</blockquote>
-      <figcaption><span class="mono ph"><img src="advisory/photos/ep38.jpg" alt="" loading="lazy"></span><span><b>Catarina Reis Rivotti</b><em>VP Finance, M&amp;A and Strategy</em><em>Rexroth China, a Bosch company</em></span></figcaption>
-    </figure>
-
-    <figure class="qq">
-      <p class="qk">Module 4 · The committee</p>
-      <blockquote>“There is a time where I regret not fighting hard to get the board to understand what I had understood, which was about how Brioni should function in China.”</blockquote>
-      <figcaption><span class="mono">FP</span><span><b>Francesco Pesci</b><em>Luxury executive, thirty years across Italy, France, Denmark and Japan</em><em>Brioni</em></span></figcaption>
-    </figure>
-
-    <figure class="qq">
-      <p class="qk">Module 5 · The yes</p>
-      <blockquote>“I wanted the ownership. The result from someone who owns it, versus someone who does it, is a totally different result.”</blockquote>
-      <figcaption><span class="mono ph"><img src="advisory/photos/ep33.jpg" alt="" loading="lazy"></span><span><b>Nance Tan</b><em>Beauty and fragrance leadership across Asia</em><em>Estée Lauder Companies · Shiseido · Coty</em></span></figcaption>
-    </figure>
-
-  </div>
-</section>
-
-<!-- ── PROGRAMME ───────────────────────────────────────── -->
-<section class="screen" id="s-programme">
-  <p class="kick">The year</p>
-  <h2>Five modules, five sessions each, plus the page you write in every session.</h2>
-  <p class="lede">Every session produces one page of your own file, and every session comes with its AI pack. The sequence runs Feb 2027 to Jan 2028, then begins again, so a company joining late still meets every module.</p>
-
-
-  <div class="mods2">
-    <div class="mlist" id="mods"></div>
-    <div class="mpane" id="mpane"></div>
-  </div>
-
-  <div style="margin-top:26px">
-    <p class="kick">The AI packs</p>
-    <h2 style="font-size:22px;margin-top:8px">Six prompts. Released with the session, not published here.</h2>
-    <p class="lede" style="font-size:15px">Each pack does the work of its session on your own material, in Claude, ChatGPT or Doubao. A pack is released to the companies registered on that session, and updated while the module runs.</p>
-    <div class="grid g2" id="packs" style="margin-top:14px"></div>
-    <p class="sm" style="margin-top:14px">Registered on a module and the pack has not reached you? Write to <a href="mailto:contact@lyc-partners.ai" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">contact@lyc-partners.ai</a>.</p>
-  </div>
-</section>
-
-<!-- ── DATES ───────────────────────────────────────────── -->
-<section class="screen" id="s-dates">
-  <p class="kick">Calendar</p>
-  <h2>Twelve dates. The last Wednesday of every month.</h2>
-  <p class="lede">One module per date, in sequence. Fifteen companies a date; a date closes when it fills.</p>
-  <div id="cal"></div>
-  <div class="cta"><a class="btn full" href="#/enrol">Request a place</a></div>
-</section>
-
-<!-- ── FEES ────────────────────────────────────────────── -->
-<section class="screen" id="s-fees">
-  <p class="kick">Fees</p>
-  <h2>What it costs, and what you get.</h2>
-  <p class="lede">Training is charged to the company, invoiced in Hong Kong dollars, payable by bank transfer within thirty days. There is no placement fee and no commission, and you can send up to three people at no extra cost.</p>
-  <div class="grid g3">
-    <div class="fee">
-      <p class="kick">One session</p>
-      <p class="p">HKD 18,000</p>
-      <p class="sm">Any one of the twenty-five.</p>
-      <ul><li>Up to three people from your company</li><li>The AI pack for that session, with updates</li><li>The one page you write in the session</li><li>Recording and captions</li></ul>
-      <a class="btn full" href="#/enrol">Book one session</a>
-    </div>
-    <div class="fee hi">
-      <p class="kick">One module · most companies</p>
-      <p class="p">HKD 68,000</p>
-      <p class="sm">Five sessions on one part of the problem.</p>
-      <ul><li>Five sessions, five pages written</li><li>Every AI pack for the module, with updates</li><li>One advisory call on a live job</li></ul>
-      <a class="btn full" href="#/enrol">Book a module</a>
-    </div>
-    <div class="fee">
-      <p class="kick">All five modules</p>
-      <p class="p">HKD 240,000</p>
-      <p class="sm">The year.</p>
-      <ul><li>All twenty-five sessions, any date</li><li>All six AI packs, with updates</li><li>Up to five people from your company</li><li>Two advisory calls per quarter</li><li>A review of one live search per quarter</li></ul>
-      <a class="btn full" href="#/enrol">Book the year</a>
-    </div>
-  </div>
-  <p class="sm" style="margin-top:14px">Invoices are issued in HKD against the company, with a reference you can quote on the transfer. If a date is full, the next available date is offered before payment.</p>
-  <div class="slogan" style="margin-top:30px">
-    <p class="thin">What the money buys</p>
-    <p>Six instruments, one per session<br>kept by the function, not by us</p>
-  </div>
-</section>
-
-<!-- ── ENROL ───────────────────────────────────────────── -->
-<section class="screen" id="s-enrol">
-  <p class="kick">Enrolment</p>
-  <h2>Register your company for a date</h2>
-  <p class="lede">One person registers; the company pays. An invoice and the joining link follow within two working days.</p>
-  <div class="split">
-  <div class="card" style="margin-top:0">
-    <form id="reg">
-      <label for="i-org">Company</label><input id="i-org" name="org" required placeholder="Company name">
-      <label for="i-name">Your name</label><input id="i-name" name="name" required placeholder="Full name">
-      <label for="i-role">Your role</label>
-      <select id="i-role" name="role"><option>CHRO</option><option>HR director</option><option>Talent / recruitment lead</option><option>Hiring manager</option><option>Other</option></select>
-      <label for="i-email">Work email</label><input id="i-email" name="email" type="email" required placeholder="name@company.com">
-      <label for="i-date">Which date</label><select id="i-date" name="date_choice"></select>
-      <label for="i-enr">What you are buying</label>
-      <select id="i-enr" name="enrolment"><option>One session — HKD 18,000</option><option>One module — HKD 68,000</option><option>All five modules — HKD 240,000</option><option>Undecided</option></select>
-      <label for="i-vac">The vacancy you would work on</label><input id="i-vac" name="vacancy" placeholder="Title, city, how long it has been open">
-      <p id="regerr"></p>
-      <button class="btn full" type="submit" style="margin-top:16px">Send request</button>
-    </form>
-    <div id="ok">
-      <p class="kick">Request received</p>
-      <h3 style="margin-top:8px">Thank you — the request is in</h3>
-      <p class="sm" style="margin-top:8px">An invoice and the joining link follow within two working days. If the date is full, the next available date is offered.</p>
-      <p class="sm mono" data-ref style="margin-top:12px"></p>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="phead"><span class="av2">TA</span><div><p class="nm2">The team you are upskilling</p><p class="rl2">One function, three seats, one live search</p></div></div>
-    <div class="tags"><span class="tag t1">CHRO</span><span class="tag">HRBP</span><span class="tag">TA lead</span><span class="tag">Hiring manager</span><span class="tag">Executive search</span></div>
-    <p class="pt">Next actions after each session</p>
-    <div class="na on"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Rewrite the brief for one open C-suite role</span></div>
-    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Map the market with the AI pack, then read twelve careers by scope</span></div>
-    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Build the band net and gross with your reward team</span></div>
-    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Name every approver, and the objection each one holds</span></div>
-    <div class="na"><span class="bx"><svg viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span><span class="nt">Bring the page to the committee and defend it</span></div>
-    <p class="pt">Partnership terms</p>
-    <p class="sm" style="margin-top:6px">An annual agreement with the talent function: agreed objectives, a quarterly review against them, and one live search reviewed each quarter by the partner who runs it.</p>
-  </div>
-  </div>
-</section>
-
-<!-- ── FAQ ─────────────────────────────────────────────── -->
-<section class="screen" id="s-faq">
-  <p class="kick">Questions</p>
-  <h2>The questions people ask before joining</h2>
-  <div style="margin-top:14px">
-    <details class="faq"><summary>Is this a course?</summary><p>It is twenty-five live sessions on a fixed calendar, with a published standard. A company joins for a year instead of buying seats, and every session ends with one page written for a job of your own.</p></details>
-    <details class="faq"><summary>Who should attend from one company?</summary><p>The person who owns the vacancy, and the person who runs the process. Two or three is the usual number; five on the year tier. Cameras stay on.</p></details>
-    <details class="faq"><summary>Will competitors be in the same session?</summary><p>Fifteen companies, and no two from the same business. The searches discussed are anonymised and the client is never named.</p></details>
-    <details class="faq"><summary>Can we start with one session?</summary><p>Yes — HKD 18,000, any session, up to three people. Most companies take 24 February first, because it carries two modules.</p></details>
-    <details class="faq"><summary>Is the material in English?</summary><p>Sessions run in English. The documents you produce are in whichever language your board reads, and the AI packs work in both.</p></details>
-    <details class="faq"><summary>What happens to what we write?</summary><p>It belongs to your company. LYC keeps the recording for the companies that attended, and nothing else.</p></details>
-  </div>
-  <div class="card" style="margin-top:18px">
-    <p class="kick">Still deciding</p>
-    <p class="sm" style="margin-top:8px">Write to <a href="mailto:contact@lyc-partners.ai" style="border-bottom:1px solid var(--line2)">contact@lyc-partners.ai</a> and answer one question: the role you cannot fill. We will tell you which date it belongs on.</p>
-  </div>
-</section>
-
 </main>
 
-<footer class="foot">
-  <div class="row">
-    <div>
-      <p class="k">LYC Academy is the training institution of</p>
-      <img src="/brand/lyc-lockup.png" alt="LYC Partners">
-      <p style="margin-top:10px">Executive search since 2009 · headquarters Shanghai · practice points London and Singapore · 47 markets</p>
-    </div>
-    <div>
-      <p class="k">Enquiries</p>
-      <p><a href="mailto:contact@lyc-partners.ai" style="color:var(--ink2);border-bottom:1px solid var(--line2)">contact@lyc-partners.ai</a><br><a href="https://lyc-partners.ai" style="color:var(--ink2);border-bottom:1px solid var(--line2)">lyc-partners.ai</a></p>
-      <p style="margin-top:12px">© 2026 LYC Partners. LYC Academy is a programme of the firm.</p>
-    </div>
+<footer>
+  <div class="wrap">
+    <img src="/brand/lyc-lockup.png" alt="LYC Partners">
+    <p>LYC Partners is an executive search partnership: 47 markets, founded 2009, headquarters in Shanghai with practice points in London, Hong Kong and Singapore. The Academy is the teaching arm of the practice and carries no placement fee.</p>
+    <div class="row"><span><b>contact@lyc-partners.ai</b></span><span>lyc-partners.ai</span><span>© 2027 LYC Partners</span><span>build 140</span></div>
   </div>
 </footer>
 
-
-<button class="fab" onclick="openSheet()" aria-label="Open menu"><span></span><span></span><span></span></button>
-
 <div class="sheet" id="sheet" onclick="if(event.target.id==='sheet')closeSheet()">
-  <div class="panel">
+  <div class="p">
     <button class="x" onclick="closeSheet()" aria-label="Close">×</button>
-    <p class="kick" style="margin:8px 0 4px">LYC Academy</p>
-    <p class="sm" style="margin-bottom:14px">Thirteen chapters. Read in order, or jump to the one you need.</p>
-    <nav class="chapters">
-      <a href="#s-start"><i>01</i><span><b>The proposition</b><em>The file a CHRO signs</em></span></a>
-      <a href="#s-why"><i>02</i><span><b>The argument</b><em>A commodity, and a decision</em></span></a>
-      <a href="#s-china"><i>03</i><span><b>The China reality</b><em>Two markets, four rungs, where it dies</em></span></a>
-      <a href="#s-week"><i>04</i><span><b>Your week</b><em>Eight things you are being asked</em></span></a>
-      <a href="#s-change"><i>05</i><span><b>What changes</b><em>Six documents your team keeps</em></span></a>
-      <a href="#s-evidence"><i>06</i><span><b>The evidence</b><em>Charts, matrices, maps, money</em></span></a>
-      <a href="#s-how"><i>07</i><span><b>How it is taught</b><em>Ninety minutes, cameras on</em></span></a>
-      <a href="#s-voices"><i>08</i><span><b>In their words</b><em>Five people, five instruments</em></span></a>
-      <a href="#s-programme"><i>09</i><span><b>The programme</b><em>Five modules, five sessions each</em></span></a>
-      <a href="#s-dates"><i>10</i><span><b>The dates</b><em>Twelve sessions to January 2028</em></span></a>
-      <a href="#s-fees"><i>11</i><span><b>Fees</b><em>HKD 18,000 to 240,000</em></span></a>
-      <a href="#s-enrol"><i>12</i><span><b>Enrol</b><em>Register for a date</em></span></a>
-      <a href="#s-faq"><i>13</i><span><b>Questions</b><em>And how to reach us</em></span></a>
-    </nav>
-    <a class="btn full" href="#s-enrol" style="margin-top:16px">Reserve a seat</a>
-    <p class="sm" style="margin-top:14px">contact@lyc-partners.ai</p>
+    <p class="kicker" style="margin:16px 0 14px">Contents</p>
+    <a href="#why" onclick="closeSheet()">01 · Why it exists</a>
+    <a href="#method" onclick="closeSheet()">03 · The method</a>
+    <a href="#session" onclick="closeSheet()">04 · A session</a>
+    <a href="#programme" onclick="closeSheet()">06 · The programme</a>
+    <a href="#dates" onclick="closeSheet()">Dates and fees</a>
+    <a href="#register" onclick="closeSheet()">08 · Register</a>
   </div>
 </div>
 
 <script>
-const MODULES=[
-{n:1,t:"The job",s:"Job architecture for one senior role: decision rights, success profile, reporting line and the twelve-month scorecard your CHRO signs off before sourcing starts. Five sessions, one page per session.",ss:[
-["1.1","The appointment is defined before it is described","A description records the last holder's duties. A definition states what changes in twelve months, and what the person decides alone."],
-["1.2","What the last holder did, and why it does not repeat","Departures carry information. The successor who is hired to repeat the predecessor usually fails for the same reason the predecessor left."],
-["1.3","The three decisions the role owns","Authority is what a senior candidate reads first. Three named decisions are worth more than a page of responsibilities."],
-["1.4","Reporting line, and the authority that goes with it","Where the role sits, who it can overrule, and what the group will not delegate. Written, not implied."],
-["1.5","The first ninety days, written before the search begins","What the person is accountable for by the end of the first quarter, agreed before the first name is spoken."]]},
-{n:2,t:"The market",s:"Talent market mapping: bench strength by segment, internal mobility and succession options, competitor org charts, and how to read a career for scope rather than title.",ss:[
-["2.1","Where the population sits: five employer types","Multinationals, domestic champions, private-equity portfolios, family groups, and the returning cross-border executive. Each prices and decides differently."],
-["2.2","Reading a career for scope rather than title","A title states a rank. Scope states what the person controlled, at what revenue, with what authority, in what market."],
-["2.3","The bench behind each name","How many people sit one level below the target role in each organisation, and who is ready to move."],
-["2.4","Who has run a P&L, and who has only worked near one","The most common misread in cross-border hiring. Functional proximity is not accountability."],
-["2.5","Building the map: the named population","The instrument itself: every organisation, every plausible name, and the count that replaces the phrase 'there must be someone'."]]},
-{n:3,t:"The price",s:"Total rewards and pay positioning: the comp band built net and gross rather than looked up, local-plus packages and tax equalisation, retention risk, and what the employer brand says about you before you speak.",ss:[
-["3.1","Compensation bands across borders, net and gross","Two tax systems, two currencies, two ways of counting equity. The band is built on both sides of the border."],
-["3.2","The same title, five different prices","Function, employer type and ownership all move the number. A single survey figure is an average of unlike things."],
-["3.3","The value chain, and what it pays at each link","Where margin sits in your industry, and which roles therefore command a premium you cannot argue down."],
-["3.4","Pay discipline and the exception that resets the market","One settlement above the band becomes the reference for every later appointment. The exception rule is agreed in advance."],
-["3.5","What the market already believes about your company","Reputation sets the price before the first conversation. What candidates say about your process is part of the offer."]]},
-{n:4,t:"The committee",s:"Governance and stakeholder alignment: decision rights across the committee, veto mapping, talent review calibration, and the board pack that gets a senior appointment approved.",ss:[
-["4.1","The brief: one owner, one page","A search with three owners produces three hires. The brief names the decision and the person who makes it."],
-["4.2","The approving committee, and the vetoes inside it","Regional, group, family and function each hold a different objection. Mapping them is preparation, not politics."],
-["4.3","Organisation design against what the market can supply","A structure designed before the market is checked produces a role that cannot be filled this year."],
-["4.4","Confidentiality through the brief, the advertisement and the schedule","Where the vacancy leaks, and what an unnecessary advertisement costs in price and in trust."],
-["4.5","The internal case, written for the board","The one-page argument that gets a senior appointment approved: the gap, the population, the price, the risk of waiting."]]},
-{n:5,t:"The yes",s:"Offer, acceptance and landing: the EVP narrative, counter-offer defence, the ninety-day onboarding plan, and the quality-of-hire review at eighteen months.",ss:[
-["5.1","The first approach: one message, no pitch","The strongest candidate will consider one approach. What is written in the first message determines whether there is a second."],
-["5.2","The conversation that continues over weeks","Pacing, listening and the role story. Persuasion in these appointments is a sequence, not an event."],
-["5.3","Assessment: what an interview can and cannot establish","Structure, evidence and the questions that separate a good presenter from a person who has done the work."],
-["5.4","References, and the questions that produce a straight answer","Who to call, what to ask, and how to hear what is not being said."],
-["5.5","From acceptance to arrival, and the first ninety days","Counter-offers, notice periods, family logistics, and the retention work that begins on the day of acceptance."]]}
-];
-const CAL=[
-["24 Feb 2027","Modules 1 and 2","Opening date — the definition of the appointment, then the population"],
-["31 Mar 2027","Module 3","Price: the band constructed across borders"],
-["28 Apr 2027","Module 4","The brief and the vetoes"],
-["26 May 2027","Module 5","The approach and the arrival"],
-["30 Jun 2027","Module 1","Second cycle begins"],
-["28 Jul 2027","Module 2","The named population"],
-["25 Aug 2027","Module 3","Pay discipline"],
-["29 Sep 2027","Module 4","Confidentiality in practice"],
-["27 Oct 2027","Module 5","Assessment and references"],
-["24 Nov 2027","Module 1","The definition, again"],
-["29 Dec 2027","Module 2","The map, again"],
-["26 Jan 2028","Module 3","Price, again"]
-];
-const PACKS=[
-["01","Brief pack","Turns a job description into a one-page brief: what the person owns, decides and is measured on."],
-["02","Market map pack","Builds a named population from what you paste in: employer types, bench depth, and who is worth approaching."],
-["03","Compensation pack","Constructs a band across borders on a net and gross basis, with named sources and the gaps it cannot close."],
-["04","Executive CV pack","Reads a senior CV for scope rather than title, and prints the questions the document does not answer."],
-["05","First approach pack","Drafts the one message, in the candidate's language, with no pitch and one reason to reply."],
-["06","Interview scorecard pack","Produces a structured scorecard and a reference script, with the evidence each question must produce."]
-];
-
-/* ── search ── */
-(function(){
-  const q=document.getElementById('qsearch'); if(!q)return;
-  q.addEventListener('keydown',e=>{
-    if(e.key!=='Enter')return;
-    const t=q.value.trim().toLowerCase(); if(!t)return;
-    const hit=[...document.querySelectorAll('section.screen')].find(s=>s.textContent.toLowerCase().includes(t));
-    if(hit){location.hash='#/'+hit.id.replace('s-','');}
-  });
-})();
-
-/* ── routing ── */
-const SCREENS=['start','why','china','week','change','evidence','how','voices','programme','dates','fees','enrol','faq'];
-function route(){
-  const id=(location.hash.replace('#/','')||'start').split('?')[0];
-  const target=SCREENS.includes(id)?id:'start';
-  document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===target));
-  var el=document.getElementById('s-'+target); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); closeSheet();
-}
-window.addEventListener('hashchange',route);
-
-/* ── motion ── */
-function reveal(){
-  document.querySelectorAll('.card,.note,.person,.stats,.fig,.tagline,.nine').forEach((el,i)=>{
-    if(el.classList.contains('in'))return;
-    el.classList.add('rv');
-    setTimeout(()=>el.classList.add('in'),60+(i%14)*35);
-  });
-  document.querySelectorAll('.st .bar i').forEach(el=>{
-    if(!el.dataset.w)el.dataset.w=el.style.width||'100%';
-    el.style.width='0%';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=el.dataset.w}));
-  });
-}
-document.addEventListener('click',function(e){var a=e.target.closest('.chapters a');if(a)closeSheet()});
-var pb=document.getElementById('progbar');
-function tick(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=(h.scrollHeight-h.clientHeight)||1;if(pb)pb.style.width=(sc/mx*100).toFixed(2)+'%'}
-window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
 function openSheet(){document.getElementById('sheet').classList.add('on')}
 function closeSheet(){document.getElementById('sheet').classList.remove('on')}
+var pb=document.getElementById('pb');
+function tick(){var h=document.documentElement,s=h.scrollTop||document.body.scrollTop,m=(h.scrollHeight-h.clientHeight)||1;if(pb)pb.style.width=(s/m*100).toFixed(1)+'%'}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
 
-/* ── challenges ── */
-const TICKS=[
- "Why has this seat been open eight months when the last one took four?",
- "Who else in this market could do the job — not who applied, who could?",
- "What should we be paying, net and gross, when the candidate is taxed somewhere else?",
- "Is this shortlist the whole market, or just the people who answered an advert?",
- "Why did the last person we hired leave before eighteen months?",
- "Should we promote from inside, or is no one actually ready?",
- "Why does the one we want keep saying no at the offer stage?",
- "Who on that committee can stop this, and what do they want to hear?"
-];
-document.getElementById('ticks').innerHTML=TICKS.map((t,i)=>
- `<button class="tick" data-i="${i}"><span class="box"></span><span>${t}</span></button>`).join('');
-document.querySelectorAll('.chip2').forEach(c=>c.addEventListener('click',()=>{
-  const t=document.querySelectorAll('.tick')[+c.dataset.q]; if(!t)return;
-  if(!t.classList.contains('on'))t.click();
-  t.scrollIntoView({block:'center',behavior:'smooth'});
-}));
-document.getElementById('askbox').addEventListener('keydown',e=>{
-  if(e.key!=='Enter')return; e.preventDefault();
-  document.getElementById('ticks').scrollIntoView({block:'start',behavior:'smooth'});
-});
-document.querySelectorAll('.na').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('on')));
-document.getElementById('ticks').addEventListener('click',e=>{
-  const b=e.target.closest('.tick'); if(!b)return;
-  b.classList.toggle('on');
-  const n=document.querySelectorAll('.tick.on').length;
-  document.getElementById('ticktxt').textContent = n===0?"Nothing ticked yet":`You ticked ${n} of 8. ${n>=5?"The year is built for this.":"Most companies tick six."}`;
-});
-
-/* ── what changes ── */
-const CHANGES=[
- ["You can answer \u201chow many\u201d","I don't know how big this market is","A counted population: every employer, every plausible name, the bench behind each."],
- ["You can defend a band","A survey figure, one number, one currency","A band built net and gross across two tax systems, with the gaps named."],
- ["You can answer year one","A job description listing duties","What changes in twelve months, and what the person decides alone."],
- ["You can map a veto","\u201cLegal will have a look at it\u201d","Every approver and blocker named, with the objection each one holds."],
- ["You can close without lying","A counter-offer race you lose at the offer stage","The close designed around what the company cannot promise."],
- ["You can answer the board","\u201cThe market is tough\u201d","One page: the population, the price, the reason, the date it closes."]
-];
-document.getElementById('changeList').innerHTML=CHANGES.map(c=>
- `<div class="card"><div class="ba" style="border:0;padding:0"><p class="t">${c[0]}</p>
-  <p class="b">${c[1]}</p><p class="arw">→</p><p class="a">${c[2]}</p></div></div>`).join('');
-
-/* ── steps ── */
-const STEPS=[
- ["01","Bring a live vacancy","The role you are stuck on. Not a case study, not somebody else's hiring problem."],
- ["02","Ninety minutes, fifteen companies","Zoom, camera on, in English. No two companies from the same business."],
- ["03","Write the instrument in the session","Thirty minutes of writing, on your own role, with the method in front of you."],
- ["04","Two companies read it before you leave","They say what does not hold, and you change one line."]
-];
-document.getElementById('steps').innerHTML=STEPS.map(s=>
- `<div class="step"><span class="n">${s[0]}</span><div><h3>${s[1]}</h3><p class="sm" style="margin-top:5px">${s[2]}</p></div></div>`).join('');
-
-/* ── china tabs ── */
-(function(){
-  const figs=[...document.querySelectorAll('#s-china > .fig')];
-  if(!figs.length)return;
-  const show=k=>figs.forEach((f,i)=>{f.hidden = i!==k;});
-  show(0);
-  document.getElementById('cseg').addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b)return;
-    document.querySelectorAll('#cseg button').forEach(x=>x.classList.toggle('on',x===b));
-    show(+b.dataset.cn);
-  });
-})();
-
-/* ── modules ── */
-const MICO=[
- '<path d="M4 2.5h6.5L14 6v9.5H4z"/><path d="M10.5 2.5V6H14"/><path d="M6.4 9.6h5M6.4 12.2h3.2"/>',
- '<circle cx="9" cy="9" r="6.2"/><path d="M3 9h12M9 2.8c1.9 2 2.9 3.9 2.9 6.2S10.9 13.2 9 15.2c-1.9-2-2.9-3.9-2.9-6.2S7.1 4.8 9 2.8z"/>',
- '<path d="M9 2.6v14.8"/><path d="M9 4.2h5.2a1.4 1.4 0 0 1 1.4 1.4v3a1.4 1.4 0 0 1-1.4 1.4H9"/><path d="M9 4.2H3.8A1.4 1.4 0 0 0 2.4 5.6v3a1.4 1.4 0 0 0 1.4 1.4H9"/>',
- '<circle cx="6.4" cy="6.6" r="2.2"/><circle cx="12" cy="7.2" r="1.9"/><path d="M2.6 15c0-2.2 1.7-3.8 3.8-3.8s3.8 1.6 3.8 3.8"/><path d="M11 11.4c1.9.1 3.4 1.6 3.4 3.6"/>',
- '<path d="M2.6 9.4 9 3.8l6.4 5.6"/><path d="M4.6 10.8v4.4h8.8v-4.4"/><path d="M7.4 15.2v-2.6h3.2v2.6"/>'
-];
-const MTAG=["what it owns · what it decides · what changes in a year",
- "map the bench · read the career · count the employer types",
- "build the band · net and gross · what they believe about you",
- "who signs · who can stop it · the minute that binds",
- "engage early · move them together · close it · get them to arrive"];
-function renderMods(k){
-  document.getElementById('mods').innerHTML=MODULES.map((m,i)=>
-   `<button class="mrow${i===k?' on':''}" data-i="${i}"><span class="tile"><svg viewBox="0 0 18 18">${MICO[i]}</svg></span><span><span class="tt">${m.t}</span><span class="st2">${MTAG[i]}</span></span><span class="ar2">›</span></button>`).join('');
-  const m=MODULES[k];
-  document.getElementById('mpane').innerHTML=
-   `<p class="pk2">Module ${m.n} · ${MTAG[k]}</p><h3>${m.t}</h3>
-    <div class="pprice"><span>Five sessions</span><span>HKD 68,000</span><span>AI pack included</span><span>One page written</span></div>
-    <p class="pbody">${m.s}</p>
-    <div class="msesr">${m.ss.map(x=>`<div class="r"><b>${x[0]}</b><span><span class="nt2">${x[1]}</span><span class="nd">${x[2]}</span></span></div>`).join('')}</div>`;
-}
-renderMods(0);
-document.getElementById('mods').addEventListener('click',e=>{
-  const b=e.target.closest('.mrow'); if(!b)return; renderMods(+b.dataset.i);
-  if(window.innerWidth<900) document.getElementById('mpane').scrollIntoView({block:'start',behavior:'smooth'});
-});
-
-/* ── video ── */
-document.querySelectorAll('.vcard').forEach(b=>{
-  b.addEventListener('click',()=>{
-    const id=b.dataset.yt, ph=b.querySelector('.vph');
-    ph.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Recorded conversation"></iframe>';
+document.querySelectorAll('.v').forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.dataset.yt,ph=b.querySelector('.ph');
+    ph.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" title="Recorded conversation"></iframe>';
   },{once:true});
 });
 
-/* ── packs ── */
-document.getElementById('packs').innerHTML=PACKS.map(p=>
- `<div class="card"><p class="kick">Pack ${p[0]}</p><h3 style="margin-top:6px">${p[1]}</h3>
-  <p class="sm" style="margin-top:6px">${p[2]}</p>
-  <p class="lock"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.4 5.6V4.3a2.6 2.6 0 0 1 5.2 0v1.3"/><rect x="2.3" y="5.6" width="7.4" height="4.6" rx=".6"/></svg>Sealed until registration</p></div>`).join('');
-
-/* ── dates ── */
-let SEATS={};
-document.getElementById('cal').innerHTML=CAL.map((c,i)=>
- `<div class="date"><div><p class="d">${c[0]}</p><p class="m">${c[1]}</p><p class="pl" data-seat="${c[0]}">${c[2]}</p></div>
-  <button class="go" onclick="pickDate('${c[0]} — ${c[1]}')">Register</button></div>`).join('');
-
-function pickDate(v){
-  const sel=document.getElementById('i-date');
-  for(const o of sel.options){if(o.value===v){sel.value=v;break}}
-  location.hash='#/enrol';
-  setTimeout(()=>document.getElementById('i-org').focus(),260);
-}
-document.getElementById('i-date').innerHTML=CAL.map(c=>`<option>${c[0]} — ${c[1]}</option>`).join('')+
- `<option>Later in 2027</option><option>Undecided</option>`;
-
-fetch('/api/academy/seats').then(r=>r.ok?r.json():null).then(d=>{
-  if(!d||!d.seats)return;
-  SEATS=d.seats;
-  document.querySelectorAll('[data-seat]').forEach(el=>{
-    const s=SEATS[el.dataset.seat];
-    if(s!==undefined) el.textContent=`${15-s} of 15 places left`;
-  });
-}).catch(()=>{});
-
-/* ── instruments ── */
-function dlInstruments(){
-  const files={
-   '01-brief.txt':'THE BRIEF\n\nRole:\nCity:\nReports to:\n\nWhat changes in twelve months:\n\nThree decisions this person owns:\n1.\n2.\n3.\n\nWhat they are measured on:\n\nWhat the company will not delegate:\n',
-   '02-market-map.txt':'THE MARKET MAP\n\nEmployer type | Organisation | Names | Bench depth | Ready to move\n\n1.\n2.\n3.\n\nCount of plausible names:\n',
-   '03-band.txt':'THE BAND\n\nBase (local) | Base (home) | Variable | Equity | Net | Gross\n\nLow:\nMid:\nHigh:\n\nThe exception rule:\n',
-   '04-cv-reading.txt':'READING A CV FOR SCOPE\n\nWhat they controlled:\nRevenue:\nHeadcount:\nAuthority:\nMarket:\n\nWhat the document does not answer:\n1.\n2.\n3.\n',
-   '05-first-approach.txt':'THE FIRST APPROACH\n\nWhy this person, in one sentence:\n\nWhat we know about their situation:\n\nThe one reason to reply:\n\nWhat we do not promise:\n',
-   '06-scorecard.txt':'THE SCORECARD\n\nQuestion | What good evidence looks like | Red flag\n1.\n2.\n3.\n\nReference script:\n'
-  };
-  Object.entries(files).forEach(([n,t],i)=>{
-    setTimeout(()=>{
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));
-      a.download=n; a.click(); URL.revokeObjectURL(a.href);
-    },i*220);
-  });
-}
-
-/* ── register ── */
-document.getElementById('reg').addEventListener('submit',async e=>{
+function sendInquiry(e){
   e.preventDefault();
-  const form=e.target, fd=new FormData(form), body={source:'the-academy'};
-  fd.forEach((v,k)=>body[k]=v);
-  const err=document.getElementById('regerr');
-  try{
-    const r=await fetch('/api/academy/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const data=await r.json().catch(()=>({}));
-    if(!r.ok){err.textContent=(data&&data.error)||'That did not go through.';err.style.display='block';return}
-    form.style.display='none';
-    const ok=document.getElementById('ok'), ref=ok.querySelector('[data-ref]');
-    if(ref&&data&&data.reference) ref.textContent='Your reference is '+data.reference+'. Quote it on the transfer.';
-    ok.style.display='block';
-  }catch(x){err.textContent='That did not go through. Try again, or write to contact@lyc-partners.ai.';err.style.display='block'}
-});
-
-route();
-reveal();
+  var n=document.getElementById('nm').value, c=document.getElementById('co').value,
+      m=document.getElementById('em').value, d=document.getElementById('md').value;
+  var body='Name: '+n+'\nCompany: '+c+'\nEmail: '+m+'\nModule: '+d+'\n\nOne line about the role we have open: ';
+  location.href='mailto:contact@lyc-partners.ai?subject='+encodeURIComponent('Academy registration — '+c)+'&body='+encodeURIComponent(body);
+  return false;
+}
 </script>
 </body>
 </html>
