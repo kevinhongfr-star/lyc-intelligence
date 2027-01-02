@@ -2498,6 +2498,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 /* ---------- the server side of the board ---------- */
 const SESSION={ok:false,name:null,role:null};
 const LEDGER={};           // ep -> points, from /api/advisory/points
+let ME=null;              // the advisor's own view, from /api/advisory/me
 let pushTimer=null;
 async function geaFetch(path,opts){
   const r=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});
@@ -2519,6 +2520,10 @@ function pushBoard(){
   clearTimeout(pushTimer);
   pushTimer=setTimeout(()=>{geaFetch('/api/advisory/board',{method:'POST',body:JSON.stringify({
     seats:S.seats,cadence:S.cadence,renewal:S.renewal,anonLeader:S.anonLeader,anonAdvisors:S.anonAdvisors})});},500);
+}
+async function loadMe(){
+  const r=await geaFetch('/api/advisory/me');
+  if(r&&r.ok){ ME=r; const h=location.hash||''; if(h.indexOf('board')>-1) renderBoard(); }
 }
 async function geaPoints(){
   const p=await geaFetch('/api/advisory/points');
@@ -2611,6 +2616,7 @@ function renderDash(id){
 
 /* ---------- render: board ---------- */
 function renderBoard(){
+  if(SESSION.ok&&SESSION.role==='advisor'){ renderAdvisor(); return; }
   const seats=S.seats.map(id=>byEp(id)).filter(Boolean);
   const open=Math.max(0,5-seats.length);
   const months=[['3 months',18,'first read'],['6 months',34,'course correction'],['9 months',52,'decision point'],['12 months',68,'renewal'],['2 years',82,'second seat'],['5 years',94,'legacy check']];
@@ -2693,6 +2699,49 @@ function renderBoard(){
   requestAnimationFrame(()=>{host.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');});
   const out=host.querySelector('[data-out]'); if(out) out.onclick=e=>{e.preventDefault(); signOut();};
   const inn=host.querySelector('[data-in]'); if(inn) inn.onclick=e=>{e.preventDefault(); openDoor();};
+}
+
+
+/* ---------- render: the advisor's own side ---------- */
+function renderAdvisor(){
+  const host=$('#board-body');
+  if(!ME){ host.innerHTML=`<div class="bhr"><div><span class="label">Your seats</span><h1>Reading your board…</h1></div></div>`; loadMe(); return; }
+  const L=ME.ledger||{points:0,seat:0,advice:0,milestone:0,tenure:0};
+  const chairs=ME.chairs||[];
+  host.innerHTML=`
+  <div class="bhr">
+    <div><span class="label">Your seats</span><h1>${chairs.length?`${chairs.length===1?'One chair':chairs.length+' chairs'} asked for you.`:'No chair has called on you yet.'}</h1></div>
+    <div class="tiny">${esc(ME.name)} · advisor · <a href="#" data-out style="border-bottom:1px solid var(--mark);text-decoration:none;color:var(--ink)">sign out</a></div>
+  </div>
+  <p class="lede" style="max-width:720px;margin-top:10px">You are called when a leader is buying a decision you have already lived through. Your points are earned here, not given — being seated, advising, and a mentee reaching a milestone all count.</p>
+
+  <div class="pts">
+    <div class="b"><div class="n">${L.points}</div><div class="l">points earned</div></div>
+    <div class="b"><div class="n">${chairs.length}/5</div><div class="l">boards you sit on</div></div>
+    <div class="b"><div class="n">${esc((chairs[0]&&chairs[0].renewal)||'—')}</div><div class="l">renewal term</div></div>
+  </div>
+
+  <div class="fig"><div class="ft"><h4>Where your points came from</h4><div class="r">ledger</div></div>
+    <div class="bars">
+      ${[['Seated on a board',L.seat,40],['Advice given',L.advice,12],['Mentee milestones',L.milestone,60],['Tenure',L.tenure,25]]
+        .map(([lb,v,w])=>`<div class="row"><span>${lb}</span><div class="tk"><div class="fl" style="width:${Math.min(100,(v/Math.max(L.points,1))*100).toFixed(0)}%"></div></div><div class="v">${v}</div></div>`).join('')}
+    </div>
+    <p class="cap">Weights: seat 40, advice 12, milestone 60, tenure 25. A chair cannot buy points for you — every entry is written when something actually happens.</p></div>
+
+  <div class="fig"><div class="ft"><h4>The chairs you sit with</h4><div class="r">${chairs.length} open</div></div>
+    ${chairs.length?`<div class="ptalk" style="flex-direction:column;align-items:stretch;gap:8px">${chairs.map(c=>`
+      <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 14px">
+        <div style="min-width:0"><b style="font-family:var(--sans);font-size:12.5px;color:var(--ink)">${esc(c.chair)}</b>
+        <div style="font-family:var(--sans);font-size:10.5px;color:var(--mut)">seat ${c.seat_no} · meets ${esc(c.cadence.toLowerCase())} · renews in ${esc(c.renewal)}</div></div>
+        <div style="margin-left:auto;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">${c.named?'named':'held quietly'}</div>
+      </div>`).join('')}</div>`:'<p class="cap" style="margin-top:8px">When a leader adds you to a committee, it appears here — with the rhythm they chose and the term you are serving.</p>'}
+  </div>
+
+  <div class="fig"><div class="ft"><h4>What the network is asking</h4><div class="r">open requests</div></div>
+    ${(ME.requests||[]).length?`<ul class="watch" style="border-left-color:var(--accent)">${ME.requests.map(r=>`<li>${esc(r.topic)}</li>`).join('')}</ul>`:'<p class="cap" style="margin-top:8px">Nothing open right now. Requests from leaders land here first, without names attached.</p>'}
+  </div>`;
+
+  const out=host.querySelector('[data-out]'); if(out) out.onclick=e=>{e.preventDefault(); signOut();};
 }
 
 /* ---------- render: feed ---------- */
