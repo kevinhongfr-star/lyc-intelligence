@@ -17,7 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
 --ink:#14161A;--ink2:#3A3F47;--mut:#7A8189;--faint:#A8ADB4;--line:#E8E2D7;--paper:#F7F4EE;--card:#fff;
---mag:#2563EB;--mag2:#EAF1FF;--rose:#C108AB;--blue:#2563EB;--blue2:#EAF1FF;--teal:#12A594;--teal2:#E3F5F2;--plum:#16161C;--r:14px;--r2:22px;
+--mag:#0E9E97;--mag2:#E8F5F4;--rose:#C108AB;--blue:#0E9E97;--blue2:#E8F5F4;--teal:#0E9E97;--teal2:#E8F5F4;--plum:#16161C;--r:14px;--r2:22px;
 --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',monospace;--serif:'Crimson Pro',Georgia,serif;
 }
 html,body{margin:0;background:#EFEBE1;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -133,7 +133,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 /* chooser chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-size:12.4px;color:var(--ink2);cursor:pointer}
-.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px rgba(37,99,235,.18)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 12px rgba(20,22,26,.18)}
 
 /* read screen */
 .readhead{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
@@ -187,7 +187,7 @@ p{font-size:13.6px;line-height:1.62;color:var(--ink2)}
 .src{font-family:var(--mono);font-size:8.2px;letter-spacing:.02em;color:#9AA0A8;line-height:1.5;margin-top:10px}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .out{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px}
-.out svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:7px}
+.out svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:9px;display:block}
 .out b{display:block;font-size:12px;line-height:1.35}
 .out span{display:block;font-size:10.6px;color:var(--mut);margin-top:3px;line-height:1.4}
 .tl{display:flex;gap:6px;margin:12px 0 4px}
@@ -371,27 +371,39 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .sechead{text-align:center;margin:36px 0 0}
 .sechead .lbl{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .sechead .lbl:before,.sechead .lbl:after{content:"";height:1px;width:56px;background:var(--line)}
-.sechead h2{font-family:var(--serif);font-size:clamp(23px,3vw,33px);font-weight:400;line-height:1.14;text-align:center;margin:12px auto 0;max-width:24ch;color:var(--ink)}
+.sechead h2{text-wrap:balance;font-family:var(--serif);font-size:clamp(23px,3vw,33px);font-weight:400;line-height:1.14;text-align:center;margin:12px auto 0;max-width:24ch;color:var(--ink)}
 .sechead h2:after{display:none}
 .sechead .sub{margin:10px auto 0;max-width:58ch;text-align:center;font-size:12.6px;line-height:1.62;color:var(--ink2)}
 
 .problems{display:grid;gap:10px;margin-top:18px}
+.pcard .pi{width:20px;height:20px;display:block;margin-bottom:11px}
+.pcard .pi svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pcard i{position:absolute;right:16px;top:14px;font-style:normal;font-family:var(--mono);font-size:8.4px;letter-spacing:.14em;color:var(--faint)}
 .pcard{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:26px 17px 16px;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
 .pcard>.tag{position:absolute;left:16px;top:0;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:5px 11px 4px;font-family:var(--mono);font-size:7.2px;letter-spacing:.14em;text-transform:uppercase}
 .pcard b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;line-height:1.2;color:var(--ink)}
 .pcard p{margin:8px 0 0;font-size:11.8px;line-height:1.55;color:var(--ink2)}
 
-.levels{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
-.lv{display:grid;grid-template-columns:12px 1fr;gap:13px;padding:15px 17px;border-bottom:1px solid #F4F0EA}
+.levels{position:relative;margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 1px 2px rgba(20,22,26,.04),0 12px 28px rgba(20,22,26,.05)}
+.levels:before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:1px;background:var(--line)}
+.lv.stop{background:#FBFAF4}
+.lv.stop:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal)}
+.lv .stopn{font-family:var(--mono);font-size:7.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.lv{position:relative;display:grid;grid-template-columns:12px 1fr auto;gap:13px;padding:15px 17px;border-bottom:1px solid #F4F0EA}
 .lv:last-child{border:0}
-.lv .dot{width:8px;height:8px;border-radius:99px;margin-top:6px}
-.lv .dot.l0{background:#CFC8BC} .lv .dot.l1{background:var(--blue)} .lv .dot.l2{background:var(--teal)} .lv .dot.l3{background:var(--rose)}
+.lv .dot{width:9px;height:9px;border-radius:99px;margin-top:5px;position:relative;z-index:1;box-shadow:0 0 0 4px #fff}
+.lv .dot.l0{background:#CFC8BC} .lv .dot.l1{background:#B7B0A4} .lv .dot.l2{background:var(--teal)} .lv .dot.l3{background:var(--rose)}
 .lv b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .lv b em{font-style:normal;font-family:var(--serif);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);margin-left:6px}
 .lv p{margin:4px 0 0;font-size:11.6px;line-height:1.5;color:var(--ink2)}
 
-.method{display:grid;gap:10px;margin-top:18px}
-.mcard{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 17px}
+.method{display:grid;gap:0;margin-top:18px;background:var(--ink);border-radius:22px;padding:4px;overflow:hidden}
+.method .mcard{background:transparent;border:0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.13);padding:17px 15px}
+.method .mcard:last-child{border-bottom:0}
+.method .mcard b{color:#fff}
+.method .mcard p{color:rgba(255,255,255,.64)}
+.method .mcard i{color:rgba(255,255,255,.45)}
+.mcard{padding:16px 17px}
 .mcard i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--teal)}
 .mcard b{display:block;font-family:var(--serif);font-size:18px;font-weight:400;margin:7px 0 7px;color:var(--ink)}
 .mcard p{margin:0;font-size:11.8px;line-height:1.55;color:var(--ink2)}
@@ -406,12 +418,16 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .pcard2 p{margin:7px 0 0;font-size:11.6px;line-height:1.52;color:var(--ink2)}
 @media(min-width:700px){.problems{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.packgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:700px) and (max-width:999px){.method .mcard:nth-child(5),.packgrid .pcard2:nth-child(5){grid-column:1/-1}}
-@media(min-width:1000px){.method{grid-template-columns:repeat(5,1fr);gap:8px}.packgrid{grid-template-columns:repeat(5,1fr);gap:8px}}
+@media(min-width:1000px){.method{grid-template-columns:repeat(5,1fr)}.method .mcard{border-bottom:0;border-right:1px solid rgba(255,255,255,.13)}.method .mcard:last-child{border-right:0}.packgrid{grid-template-columns:repeat(5,1fr);gap:8px}.problems{grid-template-columns:repeat(3,1fr)}}
+.notsaid{background:var(--ink);border-radius:22px;padding:6px 20px;margin-top:14px}
+.notsaid p{margin:0;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.13);font-size:13px;line-height:1.5;color:rgba(255,255,255,.66)}
+.notsaid p:last-child{border-bottom:0}
+.notsaid p b{color:#fff;font-weight:600}
 
 .fullrow{margin-top:8px}
 .fullrow .sechead:first-child{margin-top:18px}
 @media(min-width:700px){.fullrow .outs{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.fullrow .outs{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.fullrow .outs{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:699px){.fullrow .outs{grid-template-columns:1fr 1fr}}
 .rgrid{display:block}
 @media(min-width:1000px){.rgrid{display:grid;grid-template-columns:1.32fr .88fr;gap:46px;align-items:start}.rside{position:sticky;top:86px}}
@@ -442,7 +458,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .vq figcaption a:hover{color:var(--teal)}
 .clips{display:grid;gap:10px;margin-top:18px}
 @media(min-width:700px){.clips{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.clips{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.clips{grid-template-columns:repeat(3,1fr)}}
 .clip{position:relative;display:flex;flex-direction:column;min-height:196px;background:var(--ink);color:#fff;border-radius:22px;padding:18px;text-decoration:none;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
 .clip:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,22,26,.18)}
 .clip:after{content:"";position:absolute;right:-46px;top:-46px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.055)}
@@ -553,25 +569,39 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 
         <div class="sechead"><span class="lbl">The problem</span>
           <h2>You are known inside the company. Outside, you are a CV.</h2>
-          <p class="sub">Three things changed. None of them are about how good you are.</p>
+          <p class="sub">Six things changed. None of them are about how good you are.</p>
         </div>
 
         <div class="problems">
-          <div class="pcard"><span class="tag">Career record</span>
-            <b>Fifteen years of results, in one company's language</b>
-            <p>Outside, the title does the talking and the committee guesses the rest. A guess gets priced at the layer below.</p>
+          <div class="pcard"><span class="tag">Career anxiety</span><i>01</i>
+            <span class="pi"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><circle cx="12" cy="15" r="4"/></svg></span>
+            <b>You cannot tell whether you are valued or only useful</b>
+            <p>The company pays you every month and never says what you are worth outside it. The question arrives at night, and nobody in the building can answer it.</p>
           </div>
-          <div class="pcard"><span class="tag">Cross-border</span>
-            <b>You can run a Chinese team and report to a European board</b>
-            <p>Neither side has a line item for that, so both discount it. The discount is not in the room. It is in the offer.</p>
+          <div class="pcard"><span class="tag">Leadership gap</span><i>02</i>
+            <span class="pi"><svg viewBox="0 0 24 24"><path d="M4 18h6v-5h6V9h4"/><path d="M4 6h3"/></svg></span>
+            <b>The next seat asks for evidence you have never produced</b>
+            <p>Chairmen here interview for judgement and for a market you can read. Your record shows delivery, so the panel spends the hour guessing at the rest.</p>
           </div>
-          <div class="pcard"><span class="tag">AI and upskilling</span>
-            <b>The analysis juniors did now takes an afternoon</b>
-            <p>Boards pay for judgement, market access and a P&amp;L you can defend. They ask for it in a form your CV does not use.</p>
+          <div class="pcard"><span class="tag">Professional transition</span><i>03</i>
+            <span class="pi"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 6l6 6-6 6"/><path d="M3 6v12"/></svg></span>
+            <b>Your record is built for one system and does not travel</b>
+            <p>The title needs translating, the results need a market, the network needs rebuilding. Most people find out what the move costs after they have resigned.</p>
           </div>
-          <div class="pcard"><span class="tag">Promotion</span>
-            <b>Head office removed the layer above you</b>
-            <p>They called it efficiency. Your ambition has no path inside now and no plan outside, and the year passes either way.</p>
+          <div class="pcard"><span class="tag">Promotion</span><i>04</i>
+            <span class="pi"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 19v-5h10v5"/><path d="M9 14V9h6v5"/></svg></span>
+            <b>The level above you was removed and the work stayed</b>
+            <p>You carry the scope without the title, and head office calls the arrangement efficiency. Another year passes with the same org chart.</p>
+          </div>
+          <div class="pcard"><span class="tag">Executive job search</span><i>05</i>
+            <span class="pi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span>
+            <b>The shortlist exists before the job does</b>
+            <p>At your level almost nothing is filled from an application. The seat is discussed in three conversations you were not in, and the name is written before the posting.</p>
+          </div>
+          <div class="pcard"><span class="tag">Job market</span><i>06</i>
+            <span class="pi"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9M11 20V5M16 20v-8M21 20v-4"/></svg></span>
+            <b>Every seat is compared with a local candidate who costs less</b>
+            <p>Shanghai has more regional headquarters than ever and less money behind each one. The comparison is made before you enter the room.</p>
           </div>
         </div>
 
@@ -641,13 +671,15 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <p class="src" style="margin-top:10px">130 Chinese companies in the Fortune Global 500, 2025 — four in 1996. They hire people who run a P&amp;L in Chinese and report to a board in English.</p>
 
         <div class="sechead"><span class="lbl">What is not said</span>
-          <h2>Four things your company will not say</h2>
+          <h2>Six things your company will not say</h2>
         </div>
-        <div class="card">
+        <div class="notsaid">
           <p><b>You run China.</b> You do not decide for China.</p>
           <p><b>Head office has already costed your replacement.</b> Someone local, thirty-four, at a third of your salary.</p>
-          <p><b>You have not applied for a job in fifteen years.</b> So your interview skills are out of date.</p>
+          <p><b>You have not applied for a job in fifteen years.</b> So the interview skills are fifteen years old.</p>
           <p><b>The level above you was removed.</b> It was not left empty.</p>
+          <p><b>Your bonus is a retention tool.</b> It is priced to keep you, not to price you.</p>
+          <p><b>Your successor is already in the building.</b> They are being trained while you are being thanked.</p>
         </div>
 
         <div class="sechead"><span class="lbl">Outcomes</span>
@@ -656,32 +688,42 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <div class="outs">
           <div class="out">
             <svg viewBox="0 0 24 24"><path d="M6 2h9l4 5v15H6z"/><path d="M9 12h7M9 16h7"/></svg>
-            <b>The number, in writing</b><span>What your work is worth here, as a range</span>
+            <b>The number, in writing</b><span>What your work is worth here, as a range with a floor</span>
+          </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+            <b>The page, in 48 hours</b><span>Positioning, target list and price, on one page you can hand over</span>
           </div>
           <div class="out">
             <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg>
-            <b>Ten companies</b><span>Named, ranked by whether they are hiring at your level</span>
+            <b>Ten companies</b><span>Named, ranked by whether they hire at your level</span>
           </div>
           <div class="out">
             <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6"/><path d="M18 20c0-2-1-3.5-2-4"/></svg>
             <b>Five people</b><span>Who would recommend you, and what you say to them</span>
           </div>
           <div class="out">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-            <b>The date you look again</b><span>Ninety days from now, with a review booked</span>
+            <svg viewBox="0 0 24 24"><path d="M4 19h16M6 19V7h12v12"/><path d="M9 11h6"/></svg>
+            <b>The five AI packs</b><span>Positioning, market map, outreach, interview, transition</span>
           </div>
+          <div class="out">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+            <b>The date you look again</b><span>Ninety days from now, with the review already booked</span>
+          </div>
+        </div>
+
         </div>
         </div>
 
         <div class="sechead"><span class="lbl">The gap</span>
-          <h2>Four levels. Most senior careers stop at level two.</h2>
+          <h2>Most senior careers stop at level two.</h2>
           <p class="sub">A title says where you sit. It does not say what you can convert. This is where we put you before the morning starts.</p>
         </div>
 
         <div class="levels">
           <div class="lv"><span class="dot l0"></span><div><b>L0<em>Foundation</em></b><p>A CV and a title. No market view, no target list, nothing written down about what you are worth.</p></div></div>
           <div class="lv"><span class="dot l1"></span><div><b>L1<em>Advanced</em></b><p>A positioning and a written record. The search stays reactive: you wait for the phone to ring.</p></div></div>
-          <div class="lv"><span class="dot l2"></span><div><b>L2<em>Collaborative</em></b><p>Ten tested companies, five people who would refer you, and a story that survives translation.</p></div></div>
+          <div class="lv stop"><span class="dot l2"></span><div><b>L2<em>Collaborative</em></b><p>Ten tested companies, five people who would refer you, and a story that survives translation.</p></div><span class="stopn">Most stop here</span></div>
           <div class="lv"><span class="dot l3"></span><div><b>L3<em>Strategic</em></b><p>A dated plan, a board-level network, and two offers to choose between.</p></div></div>
         </div>
 
@@ -718,7 +760,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
           </div>
           <div class="pcard2"><span class="tag">04 · Interview</span><span class="lvl">L2</span>
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span>
-            <b>Interview</b><p>C-suite questions, cross-cultural answers, four stories that carry evidence instead of adjectives.</p>
+            <b>Interview</b><p>C-suite questions, cross-cultural answers, three stories that carry evidence instead of adjectives.</p>
           </div>
           <div class="pcard2"><span class="tag">05 · Transition</span><span class="lvl">L3</span>
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></span>
@@ -806,7 +848,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         </div>
 
         <div class="sechead"><span class="lbl">Press play</span>
-          <h2>Four of them, on film.</h2>
+          <h2>Six of them, on film.</h2>
           <p class="sub">Thirty to forty minutes each, on the questions this morning settles. Tap a card and it plays here.</p>
         </div>
 
@@ -846,6 +888,23 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <b>Built before it is needed</b>
             <span class="who">Aseem Goyal &middot; Leadership advisor</span>
           </div>
+          <div class="clip" data-video="PdylD2sGP0s" role="button" tabindex="0">
+            <img class="cav" src="/img/voices/yvan.jpg" alt="Yvan Gilliard">
+            <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span class="dur">41:27</span>
+            <span class="k">Execution</span>
+            <b>Where change programmes die</b>
+            <span class="who">Yvan Gilliard &middot; Executive advisor</span>
+          </div>
+          <div class="clip" data-video="TlAzEmVLOG4" role="button" tabindex="0">
+            <img class="cav" src="/img/voices/alexis.jpg" alt="Alexis Lago">
+            <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span class="dur">42:09</span>
+            <span class="k">The market</span>
+            <b>Curious before certain</b>
+            <span class="who">Alexis Lago &middot; APAC Sales Director, Ficosa</span>
+          </div>
+        </div>
         </div>
 
         <div class="cols">
@@ -977,7 +1036,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
         <h2 style="margin-top:22px">Add what you need</h2>
         <div class="card">
           <div class="price"><div><b>CV and record review</b><span>Two pages rewritten for the seats you want, and the two lines to lead with</span></div><i>1,800</i></div>
-          <div class="price"><div><b>Interview preparation</b><span>Ninety minutes, four C-suite stories, the money script</span></div><i>2,400</i></div>
+          <div class="price"><div><b>Interview preparation</b><span>Ninety minutes, five C-suite stories, the money script</span></div><i>2,400</i></div>
           <div class="price"><div><b>Networking and market plan</b><span>Fifty companies, five recommenders, a twelve-week search calendar</span></div><i>1,600</i></div>
           <div class="price"><div><b>The internal move</b><span>Sponsor map, a one-page case for the promotion, the conversation rehearsed</span></div><i>2,800</i></div>
           <div class="price"><div><b>Mapping sprint</b><span>Ten companies, three levels of decision-maker, ten days</span></div><i>2,800</i></div>
@@ -991,7 +1050,7 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
       <div class="pad">
         <p class="eyebrow">Book</p>
         <h1>Twelve people a morning, thirty-six places in all.</h1>
-        <p class="pos" style="margin-top:12px">Four lines is all we ask. A partner replies within two working days, even when the answer is that this date is wrong for you.</p>
+        <p class="pos" style="margin-top:12px">Five lines is all we ask. A partner replies within two working days, even when the answer is that this date is wrong for you.</p>
 
         <div class="dates" id="dates">
           <button class="dt on" data-d="Tuesday 5 January · 09:00–10:30"><b>05</b><i>January</i><span>Tuesday</span></button>
@@ -1064,7 +1123,7 @@ var QS=[
  {id:'china',t:'How do I move into China without starting again?',
   ask:'A record built elsewhere does not travel by itself. A company here treats your background as a bridge worth paying for, or as a risk it would rather not take. That call is made in the first ten minutes.',
   do:['We write your record in the terms a Shanghai operator uses: what you can hold, what you can fix, what you can open.','We name the companies where the bridge is the job, not a nice thing to have.','We rehearse the two conversations that decide it: the chairman, and head office.','We mark what a local candidate will always have over you, and how you answer it without apologising.'],
-  res:['A China-specific line','Ten companies where the bridge is the role','Four stories for a China panel','The answer to the local-candidate question']},
+  res:['A China-specific line','Ten companies where the bridge is the role','Five stories for a China panel','The answer to the local-candidate question']},
  {id:'start',t:'I have not applied for a job in fifteen years. Where do I start?',
   ask:'Applying is the last step. Doing it first is why a search takes a year. What is missing is a read of the market and a shortlist you have already tested.',
   do:['We start from ten companies, not from the CV. Each name tested: is there a seat, and would they take the call.','We give you the first seven days in order, and tell you what to ignore.','We review the CV last, when the target is clear: two pages, and the two lines to lead with.','We set the calendar: when to write, when to follow up, when to look again.'],
