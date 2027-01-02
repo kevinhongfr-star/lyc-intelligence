@@ -425,6 +425,39 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
 .stripcta span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 @media(min-width:700px){.strip{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.strip{grid-template-columns:repeat(4,1fr)}}
+
+/* ---- voices, clips, motion ---- */
+.voices{display:grid;gap:10px;margin-top:22px}
+@media(min-width:700px){.voices{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.voices{grid-template-columns:repeat(4,1fr)}}
+.vq{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
+.vq:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,22,26,.08)}
+.vq .qm{display:block;font-family:var(--serif);font-size:40px;line-height:.6;color:var(--rose);height:22px}
+.vq blockquote{margin:10px 0 14px;font-family:var(--serif);font-size:15.4px;line-height:1.42;color:var(--ink);letter-spacing:-.005em}
+.vq figcaption{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.vq figcaption b{display:block;font-size:12.4px;font-weight:600;color:var(--ink)}
+.vq figcaption span{display:block;font-size:11.2px;color:var(--mut);margin-top:2px;line-height:1.4}
+.vq figcaption a{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-family:var(--mono);font-size:8.4px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none}
+.vq figcaption a svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vq figcaption a:hover{color:var(--teal)}
+.clips{display:grid;gap:10px;margin-top:18px}
+@media(min-width:700px){.clips{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.clips{grid-template-columns:repeat(4,1fr)}}
+.clip{position:relative;display:flex;flex-direction:column;min-height:196px;background:var(--ink);color:#fff;border-radius:22px;padding:18px;text-decoration:none;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.clip:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,22,26,.18)}
+.clip:after{content:"";position:absolute;right:-46px;top:-46px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.055)}
+.clip .pl{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:pl 3.4s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.34)}55%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.clip .pl svg{width:13px;height:13px;fill:var(--ink);stroke:none;margin-left:2px}
+.clip .k{font-family:var(--mono);font-size:8.4px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.clip b{display:block;margin-top:8px;font-family:var(--serif);font-size:16.6px;font-weight:400;line-height:1.26;color:#fff}
+.clip .who{margin-top:auto;padding-top:14px;font-size:10.8px;line-height:1.4;color:rgba(255,255,255,.62)}
+.chart .bar i{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.pcard,.pcard2,.mcard,.out,.strip>div{transition:transform .32s ease,box-shadow .32s ease}
+.pcard:hover,.pcard2:hover,.mcard:hover,.out:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,22,26,.08)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.clip .pl{animation:none}.chart .bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -651,6 +684,93 @@ h1 em{text-decoration-thickness:3px;text-underline-offset:6px}
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></span>
             <b>Transition</b><p>Your first ninety days in a new seat, or the promotion case for the one you are already in.</p>
           </div>
+        </div>
+
+        <div class="sechead"><span class="lbl">On the record</span>
+          <h2>Eight leaders already said it out loud.</h2>
+          <p class="sub">Not our words. Theirs, from conversations with the people who run China businesses and the coaches who sit with them.</p>
+        </div>
+
+        <div class="voices">
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>The problem is not that Chinese teams resist change. The problem is that leaders arrive with a fixed model of what leadership looks like, and mistake cultural difference for underperformance.</blockquote>
+            <figcaption><b>Jie Hong</b><span>Executive coach, English, French, Chinese</span><a href="https://podcast.ausha.co/leaders-in-motion/29-the-integration-gap-why-cross-border-placements-fail-on-culture-not-skill-with-jie-hong" target="_blank" rel="noopener">Conversation 29 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>You can integrate spreadsheets, but you cannot integrate people.</blockquote>
+            <figcaption><b>Catarina Reis Rivotti</b><span>VP Finance, M&amp;A and Strategy, Rexroth China</span><a href="https://podcast.ausha.co/leaders-in-motion/39-from-portugal-to-china-m-a-integration-cross-cultural-leadership-and-the-evolving-cfo-with-catarina-reis-rivotti" target="_blank" rel="noopener">Conversation 39 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>There is no way you can micromanage anyone in China, and certainly not from ten thousand kilometres away.</blockquote>
+            <figcaption><b>Cedric Delzenne</b><span>Founding Managing Director, Asia</span><a href="https://podcast.ausha.co/leaders-in-motion/30-scaling-apac-why-china-ai-and-regional-leadership-cannot-be-managed-from-10-000-km-away-with-cedric-delzenne" target="_blank" rel="noopener">Conversation 30 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>You build relationships when you least need them.</blockquote>
+            <figcaption><b>Aseem Goyal</b><span>Banking and advisory, thirty years across Asia</span><a href="https://podcast.ausha.co/leaders-in-motion/36-from-toronto-to-asia-building-trust-leading-across-borders-and-reinventing-a-career-with-aseem-goyal" target="_blank" rel="noopener">Conversation 36 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>Execution is where most change programmes die.</blockquote>
+            <figcaption><b>Yvan Gilliard</b><span>Transformation and operations leader, Radial</span><a href="https://podcast.ausha.co/leaders-in-motion/21-from-belgium-to-apac-s-operations-frontline-scaling-execution-pmo-transformation-and-payments-fraud-with-yvan" target="_blank" rel="noopener">Conversation 21 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>You need to be on the play field.</blockquote>
+            <figcaption><b>George Zhaoyang Sun</b><span>China General Manager, o9 Solutions</span><a href="https://podcast.ausha.co/leaders-in-motion/35-from-consulting-to-the-driving-seat-turnarounds-china-s-ev-rise-and-better-judgment-with-george-sun" target="_blank" rel="noopener">Conversation 35 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>Be curious before you are certain.</blockquote>
+            <figcaption><b>Alexis Lago</b><span>Automotive executive, Ficosa</span><a href="https://podcast.ausha.co/leaders-in-motion/38-from-barcelona-to-china-s-automotive-transformation-innovation-global-partnerships-and-leading-across-borders" target="_blank" rel="noopener">Conversation 38 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+
+          <figure class="vq">
+            <span class="qm">“</span>
+            <blockquote>Autonomy is not independence. You earn freedom by serving the brand.</blockquote>
+            <figcaption><b>Guilhem Souche</b><span>Luxury executive, L'Oréal, LVMH, Coty</span><a href="https://podcasts.apple.com/us/podcast/9-global-to-local-leadership-building-icons-earning/id1852582434?i=1000744591574" target="_blank" rel="noopener">Conversation 9 <svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></figcaption>
+          </figure>
+        </div>
+
+        <div class="sechead"><span class="lbl">Conversations</span>
+          <h2>Four of them, on what this morning settles.</h2>
+          <p class="sub">Recorded with the people above. Each link opens the full conversation; the short cuts go in as they are cut.</p>
+        </div>
+
+        <div class="clips">
+          <a class="clip" href="https://podcast.ausha.co/leaders-in-motion/29-the-integration-gap-why-cross-border-placements-fail-on-culture-not-skill-with-jie-hong" target="_blank" rel="noopener">
+            <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span class="k">The first ninety days</span>
+            <b>Why a good hire fails here</b>
+            <span class="who">Jie Hong · Executive coach</span>
+          </a>
+          <a class="clip" href="https://podcast.ausha.co/leaders-in-motion/30-scaling-apac-why-china-ai-and-regional-leadership-cannot-be-managed-from-10-000-km-away-with-cedric-delzenne" target="_blank" rel="noopener">
+            <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span class="k">Head office</span>
+            <b>What cannot be run from far away</b>
+            <span class="who">Cedric Delzenne · Managing Director, Asia</span>
+          </a>
+          <a class="clip" href="https://podcast.ausha.co/leaders-in-motion/35-from-consulting-to-the-driving-seat-turnarounds-china-s-ev-rise-and-better-judgment-with-george-sun" target="_blank" rel="noopener">
+            <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span class="k">The move</span>
+            <b>From advice to owning the number</b>
+            <span class="who">George Zhaoyang Sun · China GM, o9 Solutions</span>
+          </a>
+          <a class="clip" href="https://podcast.ausha.co/leaders-in-motion/36-from-toronto-to-asia-building-trust-leading-across-borders-and-reinventing-a-career-with-aseem-goyal" target="_blank" rel="noopener">
+            <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span class="k">The network</span>
+            <b>Built before it is needed</b>
+            <span class="who">Aseem Goyal · Banking and advisory</span>
+          </a>
         </div>
 
         <div class="cols">
@@ -950,6 +1070,8 @@ function go(id){
   document.querySelectorAll('nav.tabs button,nav.topnav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
   if(id==='read') fillRead();
   ctaFor(id);
+  var sc=document.getElementById(id);
+  if(sc) sc.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
   var h=id+(state.q?('/'+state.q):'');
   if(location.hash!=='#'+h) history.replaceState(null,'','#'+h);
   window.scrollTo({top:0,behavior:'instant'});
@@ -1015,6 +1137,33 @@ document.getElementById('again').addEventListener('click',function(){
       fillRead();
     });
   });
+})();
+
+/* reveal + bars */
+(function(){
+  if(/[?&]static/.test(location.search)) return;
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm || !('IntersectionObserver' in window)) return;
+  var sel='.sechead,.pcard,.lv,.mcard,.pcard2,.vq,.clip,.stat,.strip>div,.day,.out';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el){el.classList.add('rv');});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var p=e.target.parentNode, i=[].slice.call(p.children).indexOf(e.target);
+      e.target.style.transitionDelay=((i%4)*70)+'ms';
+      e.target.classList.add('in'); io.unobserve(e.target);
+    });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+  els.forEach(function(el){io.observe(el)});
+
+  var bars=[].slice.call(document.querySelectorAll('.chart .bar i'));
+  bars.forEach(function(b){b.setAttribute('data-w',b.style.width||'0%');b.style.width='0%';});
+  var bio=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return;
+      e.target.style.width=e.target.getAttribute('data-w'); bio.unobserve(e.target);});
+  },{threshold:.35});
+  bars.forEach(function(b){bio.observe(b)});
 })();
 </script>
 </body>
