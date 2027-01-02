@@ -2717,7 +2717,7 @@ function renderAdvisor(){
 
   <div class="pts">
     <div class="b"><div class="n">${L.points}</div><div class="l">points earned</div></div>
-    <div class="b"><div class="n">${chairs.length}/5</div><div class="l">boards you sit on</div></div>
+    <div class="b"><div class="n">${chairs.length}</div><div class="l">${chairs.length===1?'board you sit on':'boards you sit on'}</div></div>
     <div class="b"><div class="n">${esc((chairs[0]&&chairs[0].renewal)||'—')}</div><div class="l">renewal term</div></div>
   </div>
 
@@ -2737,7 +2737,7 @@ function renderAdvisor(){
       </div>`).join('')}</div>`:'<p class="cap" style="margin-top:8px">When a leader adds you to a committee, it appears here — with the rhythm they chose and the term you are serving.</p>'}
   </div>
 
-  <div class="fig"><div class="ft"><h4>What the network is asking</h4><div class="r">open requests</div></div>
+  <div class="fig"><div class="ft"><h4>What the network is asking</h4><div class="r">open</div></div>
     ${(ME.requests||[]).length?`<ul class="watch" style="border-left-color:var(--accent)">${ME.requests.map(r=>`<li>${esc(r.topic)}</li>`).join('')}</ul>`:'<p class="cap" style="margin-top:8px">Nothing open right now. Requests from leaders land here first, without names attached.</p>'}
   </div>`;
 
