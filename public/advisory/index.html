@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(251,250,247,.97);
   backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom)}
-.nav .in{display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav);max-width:760px;margin:0 auto}
+.nav .in{display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav);max-width:760px;margin:0 auto}
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   font-family:var(--sans);font-size:9.5px;letter-spacing:.04em;color:var(--mut)}
 .nav a.on{color:var(--accent)}
@@ -759,6 +759,222 @@ footer b{color:var(--ink);font-weight:600}
 .ex5 .notes p{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--ink2);padding:7px 0;border-bottom:1px solid var(--line);margin:0}
 .ex5 .notes p:last-child{border-bottom:0}
 .ex5 .notes b{color:var(--ink);font-weight:600}
+/* ===== GEA · advisor dashboards, boards, feed ===== */
+.wide{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:1040px){.dgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}}
+
+/* hero */
+.dh{display:flex;gap:18px;align-items:flex-start;margin:26px 0 0}
+.dh img,.dh .mg{width:88px;height:88px;border-radius:999px;object-fit:cover;flex:0 0 88px;background:#fff;
+  box-shadow:0 0 0 1px var(--line)}
+.dh .mg{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;color:var(--mut)}
+.dh h1{font-size:36px;line-height:1.03;margin:2px 0 4px}
+.dh .role{font-family:var(--sans);font-size:12.5px;color:var(--ink2);line-height:1.45;max-width:560px;border:0;background:none;padding:0;display:block;margin:0}
+.dh .meta{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:8px;
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dh .meta i{width:5px;height:5px;border-radius:999px;background:var(--mark);display:inline-block}
+
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.dbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:var(--ink);cursor:pointer;transition:.15s}
+.dbtn:hover{border-color:rgba(15,17,21,.32)}
+.dbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dbtn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dbtn.solid:hover{background:#22252c}
+.dbtn.ghost{border-style:dashed;color:var(--ink2)}
+.dbtn.on{border-color:var(--accent);color:var(--accent)}
+
+/* long quote */
+.dquote{margin:30px 0 0;padding:26px 0 24px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);position:relative}
+.dquote q{font-size:26px;line-height:1.34;letter-spacing:-.015em;display:block;quotes:none;color:var(--ink)}
+.dquote q::before,.dquote q::after{content:''}
+.dquote .at{display:block;margin-top:14px;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.dquote .at b{color:var(--ink);font-weight:500}
+@media(max-width:679px){.dquote q{font-size:20.5px;line-height:1.38}.dh h1{font-size:29px}}
+
+/* kpi rings */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 0}
+@media(max-width:679px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px;text-align:center}
+.kpi svg{width:74px;height:74px;display:block;margin:0 auto 6px;transform:rotate(-90deg)}
+.kpi .rk{fill:none;stroke:rgba(15,17,21,.09);stroke-width:5}
+.kpi .rv{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:0 999;
+  transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)}
+.kpi .num{position:relative;top:-46px;font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.02em;display:block;height:0}
+.kpi .lb{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-top:6px}
+.kpi .band{font-family:var(--sans);font-size:10px;color:var(--ink2);margin-top:2px}
+.kpi.mark{border-color:rgba(193,8,171,.28)}
+
+/* figure card */
+.fig{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 14px;margin:18px 0 0}
+.fig .ft{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.fig .ft h4{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.fig .ft .r{font-family:var(--sans);font-size:10px;color:var(--mut);letter-spacing:.06em;text-align:right}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-family:var(--sans);font-size:10.5px;color:var(--mut);line-height:1.5;margin-top:8px}
+.fig .cap b{color:var(--ink2);font-weight:500}
+
+/* radar + bars */
+.radar .grid{stroke:rgba(15,17,21,.1);fill:none}
+.radar .axl{font-family:var(--sans);font-size:8.2px;letter-spacing:.08em;text-transform:uppercase;fill:#8A8880}
+.radar .poly{fill:rgba(14,140,134,.13);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.radar .dot{fill:var(--accent)}
+.bars .row{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:9px;align-items:center;margin:7px 0}
+.bars .row span{font-family:var(--sans);font-size:10.5px;color:var(--ink2)}
+.bars .tk{height:7px;border-radius:999px;background:rgba(15,17,21,.08);overflow:hidden}
+.bars .fl{height:100%;border-radius:999px;background:var(--ink);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bars .v{font-family:var(--sans);font-size:10.5px;color:var(--mut);text-align:right}
+
+/* china map */
+.cn{position:relative}
+.cn path{fill:#F1EFE9;stroke:rgba(15,17,21,.16);stroke-width:.7}
+.cn .arc{fill:none;stroke:rgba(193,8,171,.5);stroke-width:1.1;stroke-dasharray:3 4}
+.cn .hot{fill:var(--ink);opacity:.85}
+.cn .hot.on{fill:var(--mark)}
+.cn .hl{font-family:var(--sans);font-size:7.6px;letter-spacing:.06em;fill:#4A4842}
+.cn .pulse{fill:none;stroke:var(--mark);stroke-width:1;opacity:.55;animation:pulse 3.4s ease-out infinite}
+@keyframes pulse{0%{r:2;opacity:.6}100%{r:12;opacity:0}}
+
+/* need matrix */
+.mx .cellc{fill:#F3F1EB;stroke:rgba(15,17,21,.06)}
+.mx .lb{font-family:var(--sans);font-size:8px;letter-spacing:.07em;text-transform:uppercase;fill:#8A8880}
+.mx .bub{fill:var(--ink);fill-opacity:.82}
+.mx .bub.hot{fill:var(--mark);fill-opacity:.9}
+
+/* section blocks */
+.blk2{margin:26px 0 0}
+.blk2 > .label{display:block;margin-bottom:10px}
+.blk2 h4{font-family:var(--sans);font-size:13px;letter-spacing:.02em;margin:0 0 6px;font-weight:600}
+.blk2 p{font-size:15.5px;line-height:1.6;color:var(--ink2)}
+
+/* question cards */
+.qcards{display:grid;gap:10px;margin-top:12px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;
+  transition:transform .18s ease, box-shadow .18s ease}
+.qcard:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,17,21,.07)}
+.qcard .ic{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.qcard .ic svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qcard b{font-family:var(--sans);font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.qcard p{font-size:14px;line-height:1.5;color:var(--ink2)}
+
+/* watch list */
+.watch{background:#fff;border:1px solid var(--line);border-left:2px solid var(--mark);border-radius:0 18px 18px 0;padding:15px 16px;margin-top:10px}
+.watch li{list-style:none;font-family:var(--sans);font-size:13px;color:var(--ink2);padding:6px 0;border-bottom:1px solid rgba(15,17,21,.06);display:grid;
+  grid-template-columns:18px minmax(0,1fr);gap:9px;line-height:1.45}
+.watch li:last-child{border-bottom:0}
+.watch li::before{content:'';width:5px;height:5px;border-radius:999px;background:var(--mark);margin-top:7px}
+
+/* talk-to chips */
+.ptalk{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ptalk a{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;
+  font-family:var(--sans);font-size:12px;transition:.15s}
+.ptalk a:hover{border-color:rgba(15,17,21,.3);transform:translateY(-1px)}
+.ptalk img{width:30px;height:30px;border-radius:999px;object-fit:cover}
+
+/* gather checklist */
+.gather{margin-top:12px;border-top:1px solid var(--line)}
+.gather div{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid rgba(15,17,21,.07);
+  font-family:var(--sans);font-size:13px;color:var(--ink2);line-height:1.45;cursor:pointer}
+.gather div .bx{width:15px;height:15px;border-radius:5px;border:1.5px solid rgba(15,17,21,.28);margin-top:1px;transition:.15s}
+.gather div.done .bx{background:var(--accent);border-color:var(--accent)}
+.gather div.done span{color:var(--mut);text-decoration:line-through}
+.gather div span{display:block}
+
+/* audio */
+.aud2{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.aud2 .hd{display:flex;justify-content:space-between;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.aud2 audio{width:100%;height:34px}
+.ext{margin-top:12px}
+.ext li{list-style:none;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink2);padding:7px 0 7px 16px;position:relative;border-bottom:1px solid rgba(15,17,21,.06)}
+.ext li:last-child{border-bottom:0}
+.ext li::before{content:'';position:absolute;left:0;top:13px;width:7px;height:1px;background:var(--mark)}
+
+/* ===== board ===== */
+.bhr{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 6px}
+.bhr h1{font-size:40px;line-height:1.02}
+.seatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:900px){.seatgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.seatgrid{grid-template-columns:1fr}}
+.seat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;min-height:158px;
+  display:flex;flex-direction:column;gap:8px;transition:transform .18s,box-shadow .18s}
+.seat:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,17,21,.07)}
+.seat.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.seat.empty .plus{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--mut)}
+.seat .who2{display:flex;gap:10px;align-items:center}
+.seat .who2 img{width:42px;height:42px;border-radius:999px;object-fit:cover}
+.seat b{font-family:var(--sans);font-size:13px;font-weight:600}
+.seat .sub{font-family:var(--sans);font-size:10.5px;color:var(--mut);line-height:1.35}
+.seat .own{font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:auto}
+.seat .ren{font-family:var(--sans);font-size:10px;color:var(--mut)}
+.seat .x{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:.15s}
+.seat:hover .x{opacity:1}
+.seat .x svg{width:10px;height:10px;stroke:var(--ink2);fill:none;stroke-width:2}
+
+/* chips rows */
+.chips2{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip2{font-family:var(--sans);font-size:11.5px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink2);transition:.15s}
+.chip2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* milestone bands */
+.miles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+@media(max-width:760px){.miles{grid-template-columns:repeat(3,1fr)}}
+.mile{border:1px solid var(--line);border-radius:16px;padding:10px 11px;background:#fff}
+.mile b{font-family:var(--sans);font-size:11px;letter-spacing:.06em;display:block}
+.mile .p{height:5px;border-radius:999px;background:rgba(15,17,21,.08);margin:8px 0 6px;overflow:hidden}
+.mile .p i{display:block;height:100%;background:var(--ink);width:0;transition:width .9s}
+.mile span{font-family:var(--sans);font-size:9.5px;color:var(--mut);line-height:1.3;display:block}
+
+/* points + achievements */
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pts .b{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.pts .b .n{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:-.02em}
+.pts .b .l{font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.ach{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+@media(max-width:679px){.ach{grid-template-columns:repeat(2,1fr)}}
+.ach .a{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;text-align:center}
+.ach .a .ic{width:30px;height:30px;margin:0 auto 6px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.ach .a svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:1.7}
+.ach .a.off{opacity:.45}
+.ach .a b{font-family:var(--sans);font-size:10.5px;display:block;font-weight:600}
+.ach .a span{font-family:var(--sans);font-size:9px;color:var(--mut)}
+
+/* feed */
+.feed{display:grid;gap:10px;margin-top:14px}
+.fitem{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:start}
+.fitem img{width:38px;height:38px;border-radius:999px;object-fit:cover}
+.fitem .t{font-family:var(--sans);font-size:12.5px;line-height:1.45;color:var(--ink)}
+.fitem .t b{font-weight:600}
+.fitem .s{font-family:var(--sans);font-size:10.5px;color:var(--mut);margin-top:3px}
+.fitem .k{font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.fitem .k.req{color:var(--mark)}
+
+/* role switch */
+.rolesw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff;margin-top:16px}
+.rolesw button{border:0;background:0;font-family:var(--sans);font-size:11.5px;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.rolesw button.on{background:var(--ink);color:#fff}
+
+/* misc */
+.hr2{height:1px;background:var(--line);margin:34px 0}
+.tiny{font-family:var(--sans);font-size:10px;color:var(--mut);letter-spacing:.04em}
+.rv2{display:block;font-family:var(--sans);font-size:10.5px;color:var(--mut);margin-top:10px}
+.flip{animation:flipIn .5s ease both}
+@keyframes flipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.dquote .cont{font-size:16.5px;line-height:1.62;color:var(--ink2);margin:16px 0 0;font-family:var(--serif)}
+.dquote .cont::after{content:''}
+.fig .ft .r{max-width:120px}
+.radar svg{max-width:340px;margin:0 auto}
+.fig .ft .r{white-space:nowrap;max-width:none}
+.aud2{margin:18px 0 0}
+.dquote .cont{font-size:17px;line-height:1.6;color:var(--ink);opacity:.82}
+.fig{overflow:hidden}
+.fig .ft{align-items:flex-start}
+.fig .ft .r{max-width:46%;white-space:normal;text-align:right;line-height:1.4}
+.fitem{text-decoration:none;color:inherit}
+.fitem .k.req{border:0;background:none;padding:0}
+
 </style>
 </head>
 <body>
@@ -779,6 +995,8 @@ footer b{color:var(--ink);font-weight:600}
   </nav>
   <div class="rsep"></div>
   <nav class="rnav">
+    <a href="#board" data-r="board" title="Your board"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="20.5" r="2"/><path d="M6.6 8.4l3.6 2.4M17.4 8.4l-3.6 2.4M12 15.4v3"/></svg><span>Your board</span></a>
+    <a href="#feed" data-r="feed" title="Feed"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg><span>Feed</span></a>
     <a href="#apply" data-r="apply" title="Membership"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 2.6v5.7c0 4-3 6.9-7 8.2-4-1.3-7-4.2-7-8.2V7.1z"/><path d="M9 12.2l2 2 4-4.2"/></svg><span>Membership</span></a>
   </nav>
   <button class="rtoggle" id="rtoggle" type="button" aria-label="Collapse the menu">
@@ -1089,6 +1307,15 @@ footer b{color:var(--ink);font-weight:600}
 </main>
 
 <!-- DETAIL SHEET -->
+<!-- DASHBOARD -->
+<main class="view" id="v-dash"><div class="wide"><div id="dash-body"></div></div></main>
+
+<!-- BOARD -->
+<main class="view" id="v-board"><div class="wide"><div id="board-body"></div></div></main>
+
+<!-- FEED -->
+<main class="view" id="v-feed"><div class="wide"><div id="feed-body"></div></div></main>
+
 <div class="sheet" id="sheet">
   <div class="sd">
     <div class="sh"><button id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Back</button></div>
@@ -1107,12 +1334,14 @@ footer b{color:var(--ink);font-weight:600}
 </div><!-- /main -->
 </div><!-- /app -->
 
+
 <nav class="nav">
   <div class="in">
     <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20H4z"/></svg>Home</a>
     <a href="#advisors" data-tab="advisors"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.4 19c1.2-3.5 3.3-5.1 5.6-5.1s4.4 1.6 5.6 5.1"/><circle cx="17.4" cy="10" r="2.3"/><path d="M15.6 19c.5-2.3 1.7-3.4 3.4-3.4"/></svg>Advisors</a>
     <a href="#cases" data-tab="cases"><svg viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5z"/><path d="M9 9.5h7M9 13h7M9 16.5h4"/></svg>Cases</a>
     <a href="#match" data-tab="match"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/><path d="M8 10.5h5"/></svg>Match</a>
+    <a href="#board" data-tab="board"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="20.5" r="2"/><path d="M6.6 8.4l3.6 2.4M17.4 8.4l-3.6 2.4M12 15.4v3"/></svg>Board</a>
     <a href="#forum" data-tab="forum"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3.6z"/><path d="M8 9h8M8 12h5"/></svg>Forum</a>
   </div>
 </nav>
@@ -1362,7 +1591,7 @@ function renderSide(id){
     <div class="pr"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
       <p>The name is released to you alone, after an NDA. Nothing about this search is public.</p></div>
     <div class="qt">“${esc((a.qt||'').slice(0,120))}”</div>`;
-  el.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>openSheet(b.dataset.case));
+  el.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{location.hash='#d/'+b.dataset.case;});
   document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',String(c.dataset.id)===String(a.id)));
 }
 
@@ -1383,12 +1612,8 @@ function renderList(){
       </div></a>`).join('') || `<p class="cap">No record matches that. Try a broader word — China, integration, board.</p>`;
   list.querySelectorAll('.ac').forEach(el=>{
     el.onclick=e=>{
-      if(e.target.closest('.open')){ e.preventDefault(); return openSheet(el.dataset.id); }
       e.preventDefault();
-      if(window.innerWidth>=1000){
-        if(window.GEA_openSide) window.GEA_openSide();
-        renderSide(el.dataset.id);
-      } else { openSheet(el.dataset.id); }
+      location.hash='#d/'+el.dataset.id;
     };
   });
   if(window.innerWidth>=1000 && !(window.GEA_sideOff&&window.GEA_sideOff())){ renderSide(sel || (rows[0]&&rows[0].id)); }
@@ -1675,11 +1900,11 @@ seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
 
 document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=R.length.toLocaleString('en-US'));
 /* ---------- router ---------- */
-const views=['home','advisors','cases','match','forum','apply'];
+const views=['home','advisors','cases','match','forum','apply','dash','board','feed'];
 function route(){
   const h=(location.hash||'#home').replace('#','');
   const top=h.split('/')[0];
-  const target = views.includes(top)?top:'home';
+  const target = top==='d'?'dash':(views.includes(top)?top:'home');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+target));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===target));
   document.querySelectorAll('.topnav a').forEach(a=>a.classList.toggle('on',a.dataset.t===target));
@@ -1988,6 +2213,505 @@ document.getElementById('applyform').addEventListener('submit',async e=>{
     if(x) x.onclick=()=>{ adv.classList.add('side-off'); syncToggle(); };
   }).observe(host,{childList:true});
 })();
+</script>
+<script>
+window.GEA_MAP={"w": 400, "h": 340, "path": "M239.0,335.4L233.4,340.0L228.1,337.0L227.9,328.7L231.1,324.3L238.2,321.6L242.0,321.9L243.4,325.6L240.6,329.8L239.0,335.4ZM352.0,35.7L363.3,38.7L371.0,45.6L373.7,54.7L383.6,54.7L389.2,50.9L400.0,48.0L396.6,56.7L394.0,60.2L391.8,70.8L387.4,80.2L379.5,78.5L373.9,81.9L375.6,90.1L374.7,101.5L371.4,101.8L371.4,106.7L367.2,101.0L364.6,106.4L354.5,110.5L355.5,115.6L349.9,115.3L346.8,112.3L342.3,119.1L335.2,124.3L329.8,130.5L320.7,133.3L315.9,137.8L308.9,140.4L312.4,135.9L311.0,132.2L316.2,125.7L312.7,120.6L307.0,124.1L299.7,130.8L295.7,137.0L289.3,137.4L285.9,141.9L289.4,148.5L294.7,150.0L294.9,154.4L300.1,157.2L307.4,150.3L313.2,154.1L317.4,154.3L318.5,159.4L309.2,162.1L306.2,167.3L299.8,172.1L296.5,178.9L303.5,184.2L306.1,193.6L310.0,202.5L314.5,209.9L314.4,217.0L310.3,219.7L311.8,224.8L315.7,227.8L313.0,243.3L309.4,244.2L299.3,267.3L293.3,278.8L275.2,295.8L267.9,296.9L263.9,301.2L261.7,298.0L258.0,302.8L248.9,307.7L242.0,309.1L239.7,319.3L236.1,319.9L234.4,312.9L235.9,309.2L227.2,306.1L224.1,307.7L217.6,305.2L214.5,301.2L215.5,295.7L209.5,293.9L206.4,290.3L200.8,295.4L194.5,296.6L189.3,296.5L182.4,300.3L183.4,311.3L179.9,311.0L179.1,304.8L174.3,307.6L166.7,302.2L168.6,294.2L164.5,292.3L162.9,283.4L156.0,285.0L156.8,273.6L163.0,265.6L163.0,250.2L160.2,247.9L158.0,242.2L154.2,243.0L147.2,241.5L149.4,237.5L146.3,231.5L141.7,235.5L136.2,233.2L128.7,239.3L122.8,246.5L117.5,247.7L114.6,245.1L111.2,244.9L106.5,242.6L103.0,245.1L98.7,252.2L98.2,244.6L94.2,246.7L86.6,245.7L79.2,243.5L73.9,239.3L68.8,237.4L66.7,232.8L63.0,231.4L56.4,225.1L51.2,222.1L48.5,224.4L39.4,217.7L33.0,211.6L31.2,201.0L35.9,202.2L36.1,197.3L33.5,192.4L34.1,184.5L27.1,173.2L16.4,169.3L14.5,161.9L9.7,157.4L8.5,154.7L7.5,149.2L7.8,145.4L3.8,143.2L1.7,144.2L0.0,135.3L1.9,133.1L1.0,130.8L7.2,126.2L11.7,124.4L18.6,125.6L21.1,119.5L29.4,118.3L31.7,114.5L42.0,109.3L42.9,107.1L42.4,101.6L46.9,99.1L41.0,82.4L53.9,78.5L57.3,76.4L62.0,59.1L74.9,62.3L78.5,57.9L78.8,48.2L84.3,47.3L89.2,40.9L91.8,40.1L93.5,46.9L99.0,52.0L108.3,55.6L112.8,63.4L110.3,74.6L112.6,78.8L129.1,81.8L137.0,87.8L141.0,88.9L144.0,97.8L147.8,103.5L155.0,103.3L168.5,105.4L177.1,104.1L183.6,105.5L193.2,111.4L201.1,111.4L204.0,114.4L211.6,109.2L222.1,105.8L231.9,105.5L239.5,102.1L244.2,96.9L248.8,93.7L245.6,86.8L249.0,80.6L259.4,83.4L265.9,78.3L275.9,74.6L280.6,68.2L285.2,65.4L294.7,64.2L299.8,65.2L300.5,61.8L294.6,55.1L289.4,52.0L284.4,55.6L278.0,54.0L274.3,55.3L272.6,51.3L280.4,34.4L288.2,38.1L297.4,32.0L297.3,27.7L303.2,17.5L306.8,14.4L306.8,9.1L303.2,6.8L308.6,2.0L316.7,0.3L325.3,0.0L335.1,2.9L340.8,6.4L349.5,26.2L352.0,35.7Z", "lon0": 73.675379, "lon1": 135.026311, "lat0": 18.197701, "lat1": 53.458804};
+/* ===== GEA · dashboards, board and feed ===== */
+(function(){
+const A = (window.LYC && window.LYC.advisors) || [];
+const R = window.LYC_ROSTER || [];
+const esc = s => String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byEp = id => A.find(x=>String(x.id)===String(id));
+const $ = s => document.querySelector(s);
+
+/* ---------- map geometry (China outline, equirectangular) ---------- */
+const MAP = window.GEA_MAP || {w:400,h:340,path:'',lon0:73.675379,lon1:135.026311,lat0:18.197701,lat1:53.458804};
+const CITY = {
+ 'Shanghai':[121.47,31.23],'Beijing':[116.40,39.90],'Shenzhen':[114.06,22.55],'Guangzhou':[113.26,23.13],
+ 'Hong Kong':[114.17,22.32],'Suzhou':[120.58,31.30],'Ningbo':[121.55,29.87],'Qingdao':[120.38,36.07],
+ 'Chengdu':[104.07,30.57],'Wuhan':[114.31,30.59],'Hangzhou':[120.15,30.28],'Taipei':[121.56,25.03],
+ 'Xiamen':[118.09,24.48],'Tianjin':[117.20,39.13],'Nanjing':[118.80,32.06],'Xi\'an':[108.94,34.34]
+};
+const mapXY = ([lon,lat]) => [ (lon-MAP.lon0)/(MAP.lon1-MAP.lon0)*MAP.w, (MAP.lat1-lat)/(MAP.lat1-MAP.lat0)*MAP.h ];
+function citiesOf(a){
+  const c=(a.ctx||'')+' '+(a.from||'')+' '+(a.blurb||'');
+  const hit=Object.keys(CITY).filter(k=>new RegExp(k.replace("'","'?"),'i').test(c));
+  return hit.length?hit.slice(0,4):['Hong Kong','Shanghai'];
+}
+
+/* ---------- derived read of the record ---------- */
+function has(a,words){const s=((a.ctx||'')+' '+((a.k||[]).join(' '))+' '+(a.blurb||'')).toLowerCase();return words.some(w=>s.includes(w));}
+function metrics(a){
+  const t=a.tags||[], c=(a.ctx||'').toLowerCase();
+  const cl=(v)=>Math.max(28,Math.min(96,Math.round(v/5)*5));
+  let china=46 + (c.includes('china')?20:0) + (c.includes('greater china')?12:0) + (c.includes('hong kong')?8:0) + (c.includes('apac')||c.includes('asia')?8:0) + (t.includes('governance')?4:0);
+  let hq=40 + (has(a,['hq','headquarter','alignment','global','group'])?22:0) + (c.includes('global')?8:0) + (t.includes('leadership')?8:0);
+  let talent=34 + (t.includes('team')?24:0) + (t.includes('career')?12:0) + (has(a,['hiring','talent','succession','team'])?12:0);
+  let comm=34 + (has(a,['growth','market entry','sales','brand','retail','consumer','commercial','revenue'])?24:0) + (t.includes('leadership')?8:0);
+  let tech=30 + (t.includes('technical')?24:0) + (has(a,['ai ','ai,','engineering','automotive','payments','data','cyber','manufactur','tech'])?18:0);
+  let gov=32 + (t.includes('governance')?26:0) + (has(a,['board','governance','audit','compliance','investor'])?14:0);
+  return {china:cl(china),hq:cl(hq),talent:cl(talent),comm:cl(comm),tech:cl(tech),gov:cl(gov)};
+}
+const AXES=[['china','China'],['hq','HQ'],['talent','Talent'],['comm','Commercial'],['tech','Technical'],['gov','Governance']];
+function band(v){return v>=78?'Strong':v>=58?'Developing':'To build';}
+function advisorType(a){
+  const t=a.tags||[];
+  const map={leadership:'Operator-leader',governance:'Board and governance counsellor',team:'Talent and succession',career:'Career and transition',technical:'Technical and functional'};
+  const first=t[0],second=t[1];
+  return (map[first]||'Operator-leader')+(second?' · '+map[second].toLowerCase():'');
+}
+function orgOf(a){
+  const b=a.blurb||'';
+  const m=b.match(/, ([A-Z][^.]{4,90}?(?:at|of|for) [^.,]{2,60})/);
+  if(m) return m[1].replace(/\s+/g,' ');
+  return (a.ctx||'').split(' · ').pop();
+}
+
+/* ---------- small svg builders ---------- */
+function ring(v,label,bandv,mark){
+  const r=26, C=2*Math.PI*r;
+  return `<div class="kpi${mark?' mark':''}">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="rk" cx="32" cy="32" r="${r}"/>
+      <circle class="rv" cx="32" cy="32" r="${r}" data-dash="${(C*v/100).toFixed(1)} ${C}"/>
+    </svg>
+    <span class="num">${v}</span>
+    <span class="lb">${esc(label)}</span>
+    <span class="band">${bandv}</span>
+  </div>`;
+}
+function radar(m){
+  const cx=100,cy=96,rad=66,N=AXES.length;
+  const pt=(i,val)=>{const ang=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(ang)*rad*val/100, cy+Math.sin(ang)*rad*val/100];};
+  let g='';
+  [.25,.5,.75,1].forEach(f=>{const p=AXES.map((_,i)=>pt(i,100*f).map(n=>n.toFixed(1)).join(',')).join(' ');g+=`<polygon class="grid" points="${p}"/>`;});
+  AXES.forEach((_,i)=>{const [x,y]=pt(i,100);g+=`<line class="grid" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;});
+  const poly=AXES.map(([k],i)=>pt(i,m[k]).map(n=>n.toFixed(1)).join(',')).join(' ');
+  g+=`<polygon class="poly" points="${poly}"/>`;
+  AXES.forEach(([k,lb],i)=>{const [x,y]=pt(i,m[k]);g+=`<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4"/>`;
+    const [lx,ly]=pt(i,118);g+=`<text class="axl" x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="${lx<cx-8?'start':lx>cx+8?'end':'middle'}">${lb}</text>`;});
+  return `<svg viewBox="-34 -16 268 232" role="img" aria-label="Six-axis read">${g}</svg>`;
+}
+function needMatrix(a){
+  const needs=[['Entry','market entry'],['Scale','scale'],['Integration','integration'],['Turn','turnaround'],['Bench','succession'],['HQ','hq alignment']];
+  const m=metrics(a);
+  const vals={
+    Entry:[m.china,m.comm], Scale:[m.comm,m.tech], Integration:[m.hq,m.talent],
+    Turn:[m.comm,m.tech], Bench:[m.talent,m.leadership||m.talent], HQ:[m.hq,m.gov]
+  };
+  const W=330,H=170,rowH=24,padL=64;
+  let g='';
+  needs.forEach(([lb],j)=>{
+    const [x1,x2]=vals[lb]||[50,50];
+    const v=Math.round((x1*0.55+x2*0.45));
+    g+=`<text class="lb" x="0" y="${18+j*rowH}">${lb}</text>`;
+    g+=`<line x1="${padL}" y1="${11+j*rowH}" x2="${W}" y2="${11+j*rowH}" stroke="rgba(15,17,21,.07)"/>`;
+    g+=`<rect class="cellc" x="${padL}" y="${5+j*rowH}" width="${W-padL}" height="13" rx="6.5"/>`;
+    g+=`<rect x="${padL}" y="${5+j*rowH}" width="${((W-padL)*v/100).toFixed(1)}" height="13" rx="6.5" fill="${v>=78?'#C108AB':'#0F1115'}" fill-opacity="${v>=78?.85:.8}"/>`;
+    g+=`<text x="${W-2}" y="${16+j*rowH}" text-anchor="end" font-family="-apple-system,sans-serif" font-size="8.5" fill="#8A8880">${v}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${18+needs.length*rowH}" class="mx">${g}</svg>`;
+}
+function chinaMap(a){
+  const cities=citiesOf(a), on=new Set(cities);
+  let g='';
+  // arcs from Hong Kong (the firm's base) to each city
+  const [hx,hy]=mapXY(CITY['Hong Kong']);
+  cities.forEach(c=>{
+    if(c==='Hong Kong') return;
+    const [x,y]=mapXY(CITY[c]);
+    const mx=(hx+x)/2, my=(hy+y)/2 - Math.abs(hx-x)*0.22;
+    g+=`<path class="arc" d="M${hx.toFixed(1)},${hy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}"/>`;
+  });
+  Object.entries(CITY).forEach(([c,[lon,lat]])=>{
+    const [x,y]=mapXY([lon,lat]);
+    const hot=on.has(c);
+    g+=`<circle class="hot${hot?' on':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot?3:1.5}"/>`;
+    if(hot) g+=`<circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`;
+  });
+  cities.forEach(c=>{
+    const [x,y]=mapXY(CITY[c]);
+    g+=`<text class="hl" x="${(x+5).toFixed(1)}" y="${(y+2.5).toFixed(1)}">${esc(c)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" class="cn" role="img" aria-label="China footprint"><path d="${MAP.path}"/>${g}</svg>`;
+}
+function careerSteps(a){
+  const nodes=[a.from||'Start', ...(a.ctx||'').split(' · ').slice(0,2)];
+  const W=330,H=160,padL=10,padT=30,base=H-30;
+  const n=Math.max(3,nodes.length);
+  let g='';
+  const pts=nodes.map((_,i)=>[padL+ i*((W-padL-20)/(n-1)), base - (i*32+22)]);
+  g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#0F1115" stroke-width="1.4"/>`;
+  pts.forEach((p,i)=>{
+    g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="#fff" stroke="#0F1115" stroke-width="1.4"/>`;
+    const t=nodes[i]||''; const short=t.length>22?t.slice(0,21)+'…':t;
+    const dy = i%2? -10 : -16;
+    g+=`<text x="${p[0].toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-family="-apple-system,sans-serif" font-size="7.4" fill="#4A4842">${esc(short)}</text>`;
+  });
+  g+=`<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="rgba(15,17,21,.14)"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+
+/* ---------- content derived from the record ---------- */
+function cont(a){
+  let t=(a.blurb||'').replace(/^[“"].*?[”"]\s*/,'').trim();
+  const first=(a.n||'').split(' ')[0].toLowerCase();
+  const sents=t.split(/(?<=[.!?])\s+/).filter(s=>s.length>45 && !/^(in this episode|in the episode|she shares|he shares)/i.test(s) && !/leaders in motion/i.test(s));
+  let out='';
+  for(const s of sents){ if((out+' '+s).length>340) break; out=(out?out+' ':'')+s; }
+  return out.trim();
+}
+
+const QHEAD={leadership:'The call they would put to you first',governance:'What the board is not being shown',team:'The people question underneath it',career:'Whether this buys them time or costs them it',technical:'Where the build stops being real'};
+function questions(a){
+  const tags=a.tags||[];
+  const pool=[]
+    .concat((a.prob||'').split(/(?<=\.)\s+/))
+    .concat((a.did||'').split(/(?<=[.;])\s+/))
+    .concat((a.blurb||'').split(/(?<=\.)\s+/))
+    .filter(x=>x&&x.trim().length>40);
+  const heads=tags.map(t=>QHEAD[t]).filter(Boolean);
+  const generic=['The decision in front of them','Where the risk actually sits','What they would want to know first'];
+  const out=[];
+  for(let i=0;i<3;i++){
+    out.push({t:heads[i]||generic[i]||generic[2], b:pool[i]||pool[0]||a.prob||''});
+  }
+  return out;
+}
+function watchouts(a){
+  const list=[];
+  list.push('One recorded conversation is thin evidence. Use the first hour to test it, not to confirm it.');
+  list.push(`Sector exposure on the record: ${(a.ctx||'').split(' · ')[0]}. Outside that lane, ask directly.`);
+  const cities=citiesOf(a);
+  list.push(`Their operating base reads as ${cities.slice(0,2).join(' and ')}. Anything outside it is second-hand.`);
+  return list;
+}
+const GATHER={
+  leadership:['The decision you keep postponing, in one sentence','What it costs you per quarter to postpone it','Who else inside the company already holds a view'],
+  governance:['What your board pack actually says about China','The last decision the board reversed, and why','Which committee owns this question today'],
+  team:['The two people you believe are ready, and their last two reviews','Attrition in the team over the last 12 months','Who your successor would call first'],
+  career:['The role you would realistically be offered in 18 months','Who else is being considered for it','What you would need to be able to say you built'],
+  technical:['Current build-versus-buy split','The one metric that tells you it is working','What happens to the roadmap if the budget halves']
+};
+function gather(a){
+  const tags=a.tags||[]; const out=[];
+  tags.slice(0,3).forEach(t=>{(GATHER[t]||[]).forEach(x=>out.push(x));});
+  out.push('The deadline on your side, and who is waiting for the answer');
+  return [...new Set(out)].slice(0,5);
+}
+function adjacent(a){
+  const t=new Set(a.tags||[]); const m=metrics(a);
+  return A.filter(x=>x.id!==a.id)
+    .map(x=>{
+      const shared=(x.tags||[]).filter(y=>t.has(y)).length;
+      const mm=metrics(x);
+      const complement=Math.abs(mm.tech-m.tech)+Math.abs(mm.gov-m.gov)+Math.abs(mm.talent-m.talent);
+      return {x, score: shared*22 + complement*0.6};
+    })
+    .sort((p,q)=>q.score-p.score).slice(0,3).map(o=>o.x);
+}
+const ICON={
+  decide:'<path d="M12 3v6M12 15v6M5 12h6M13 12h6"/><circle cx="12" cy="12" r="2.4"/>',
+  board:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',
+  people:'<circle cx="9" cy="9" r="2.6"/><circle cx="16" cy="10" r="2"/><path d="M4 18c1.4-3 4-4.4 5.6-4.4S14.4 15 15.6 18"/><path d="M15 18c.5-2 1.6-3 3-3"/>',
+  clock:'<circle cx="12" cy="12" r="7.4"/><path d="M12 8v4.4l3 1.8"/>',
+  eye:'<path d="M3 12s3.4-5.4 9-5.4S21 12 21 12s-3.4 5.4-9 5.4S3 12 3 12z"/><circle cx="12" cy="12" r="2.2"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24">${ICON[k]||ICON.decide}</svg>`;
+
+/* ---------- board state ---------- */
+const KEY='gea.board.v1';
+const DEFAULT={seats:['38','12','19'],cadence:'Quarterly',renewal:'6 months',anonLeader:false,anonAdvisors:true,points:260,
+  objectives:[{t:'Land the China operating model',p:45},{t:'Build a successor bench of two',p:30},{t:'Earn the board seat conversation',p:15}]};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||DEFAULT;}catch(e){S=DEFAULT;}
+if(!S||!S.seats) S=DEFAULT;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+/* ---------- render: advisor dashboard ---------- */
+function renderDash(id){
+  const a=byEp(id); if(!a) return;
+  const m=metrics(a), cities=citiesOf(a), q=questions(a), adj=adjacent(a);
+  const mins=a.t?Math.floor(a.t/60)+':'+String(a.t%60).padStart(2,'0'):'—';
+  const seated=S.seats.includes(String(a.id));
+  const host=$('#dash-body');
+  host.innerHTML=`
+  <div class="dgrid">
+    <div>
+      <div class="dh">
+        <img src="${a.p}" alt="${esc(a.n)}">
+        <div>
+          <h1>${esc(a.n)}</h1>
+          <div class="role">${esc(a.s)}</div>
+          <div class="meta"><span>${esc(orgOf(a))}</span><i></i><span>${esc(cities[0])}</span><i></i><span>ep. ${a.ep}</span></div>
+        </div>
+      </div>
+      <div class="dact">
+        <button class="dbtn solid" data-seat="${a.id}">${seated?'On your board':'Seat them on your board'}</button>
+        <a class="dbtn" href="#listen/${a.id}">Their voice · ${mins}</a>
+        <a class="dbtn" href="${a.sp}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8 14.4c2.6-1 5.4-1 8 0M8.6 11c2-1.2 4.8-1.2 6.8 0"/></svg>Listen on Spotify</a>
+        <a class="dbtn" href="${a.link||'#'}" target="_blank" rel="noopener">The full conversation</a>
+      </div>
+      <div class="dquote">
+        <q>${esc(a.qt||a.blurb.slice(0,160))}</q>
+        <span class="at"><b>${esc(a.n)}</b> · Leaders in Motion, ep. ${a.ep}</span>
+        ${cont(a)?`<p class="cont">${esc(cont(a))}</p>`:''}
+      </div>
+      <div class="kpis">
+        ${ring(m.china,'China depth',band(m.china))}
+        ${ring(m.hq,'HQ navigation',band(m.hq))}
+        ${ring(m.talent,'Talent',band(m.talent),true)}
+        ${ring(m.comm,'Commercial',band(m.comm))}
+      </div>
+      <div class="blk2">
+        <span class="label">What they did with it</span>
+        <p>${esc(a.did)}</p>
+      </div>
+
+      <div class="blk2">
+        <span class="label">The questions this advisor puts on the table</span>
+        <div class="qcards">
+          ${q.map((x,i)=>`<div class="qcard"><div class="ic">${ic(['decide','board','people'][i%3])}</div>
+            <div><b>${esc(x.t)}</b><p>${esc(x.b)}</p></div></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="blk2">
+        <span class="label">Before you sit down</span>
+        <div class="gather" data-gather="${a.id}">
+          ${gather(a).map((g,i)=>`<div data-g="${i}"><span class="bx"></span><span>${esc(g)}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="blk2">
+        <span class="label">Who else to talk to</span>
+        <div class="ptalk">
+          ${adj.map(x=>`<a href="#d/${x.id}"><img src="${x.p}" alt="">${esc(x.n)}</a>`).join('')}
+        </div>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="fig">
+        <div class="ft"><h4>Six-axis read</h4><div class="r">model read of the record</div></div>
+        <div class="radar">${radar(m)}</div>
+        <p class="cap">Derived from what the interview covers and the function they ran. <b>Not a rating of the person</b> — a shape of where the evidence sits.</p>
+      </div>
+
+      <div class="fig">
+        <div class="ft"><h4>Where they land</h4><div class="r">strength by need</div></div>
+        ${needMatrix(a)}
+        <p class="cap">Bars in fuchsia are the needs where the record is strongest. Treat them as the door to open first.</p>
+      </div>
+
+      <div class="fig">
+        <div class="ft"><h4>China footprint</h4><div class="r">${esc(cities.join(' · '))}</div></div>
+        ${chinaMap(a)}
+        <p class="cap">Cities named in the conversation, joined to the firm's Hong Kong base. Absence of a city means absence of evidence, not absence of experience.</p>
+      </div>
+
+      <div class="fig">
+        <div class="ft"><h4>Career path</h4><div class="r">from the interview</div></div>
+        ${careerSteps(a)}
+        <p class="cap">Positions as described in the conversation, oldest first.</p>
+      </div>
+
+      <div class="aud2">
+        <div class="hd"><span>Listen · the interview</span><span>${mins}</span></div>
+        <audio controls preload="none" src="${a.mp3}"></audio>
+        <ul class="ext">${(a.ext||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+
+      <div class="fig">
+        <div class="ft"><h4>Watch out</h4><div class="r">honest limits</div></div>
+        <ul class="watch">${watchouts(a).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+      </div>
+
+      <div class="fig">
+        <div class="ft"><h4>Advisor type</h4><div class="r">how to use them</div></div>
+        <p style="font-family:var(--sans);font-size:13.5px;line-height:1.55;color:var(--ink2);margin:4px 0 0">${esc(advisorType(a))}</p>
+        <p class="cap" style="margin-top:8px">${esc(a.ask||'')}</p>
+      </div>
+    </div>
+  </div>`;
+  // interactions
+  host.querySelector('[data-seat]').onclick=e=>{
+    const id=String(a.id);
+    S.seats=S.seats.includes(id)?S.seats.filter(x=>x!==id):[...S.seats,id].slice(0,5);
+    save(); renderDash(id);
+  };
+  host.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>el.classList.toggle('done'));
+  // animate rings
+  requestAnimationFrame(()=>{host.querySelectorAll('.rv').forEach(c=>{const d=c.dataset.dash.split(' ');c.style.strokeDasharray=d[0]+' '+d[1];});});
+}
+
+/* ---------- render: board ---------- */
+function renderBoard(){
+  const seats=S.seats.map(id=>byEp(id)).filter(Boolean);
+  const open=Math.max(0,5-seats.length);
+  const months=[['3 months',18,'first read'],['6 months',34,'course correction'],['9 months',52,'decision point'],['12 months',68,'renewal'],['2 years',82,'second seat'],['5 years',94,'legacy check']];
+  const host=$('#board-body');
+  host.innerHTML=`
+  <div class="bhr">
+    <div><span class="label">Your board</span><h1>Five seats, one chair.</h1></div>
+    <div class="tiny">Sample board — seats you add are kept on this device.</div>
+  </div>
+  <p class="lede" style="max-width:720px;margin-top:10px">You are the chair. Advisors sit for a stated term, own a topic, and rotate. You decide whether you are named in the room or not — the seats do not depend on it.</p>
+
+  <div class="pts">
+    <div class="b"><div class="n">${seats.length}/5</div><div class="l">seats filled</div></div>
+    <div class="b"><div class="n">${S.cadence}</div><div class="l">meeting rhythm</div></div>
+    <div class="b"><div class="n">${S.renewal}</div><div class="l">renewal term</div></div>
+  </div>
+
+  <div class="fig" style="margin-top:22px">
+    <div class="ft"><h4>Progression you are buying</h4><div class="r">milestones, not promises</div></div>
+    <div class="miles">
+      ${months.map(([lb,p,note])=>`<div class="mile"><b>${lb}</b><div class="p"><i data-w="${p}"></i></div><span>${note}</span></div>`).join('')}
+    </div>
+    <p class="cap">Each band is a checkpoint the board reviews together: what moved, what did not, and whether the seat still earns its place.</p>
+  </div>
+
+  <div class="seatgrid" style="margin-top:22px" id="seats">
+    ${seats.map(a=>{
+      const m=metrics(a);
+      const own=Object.entries({China:m.china,HQ:m.hq,Talent:m.talent,Commercial:m.comm,Technical:m.tech,Governance:m.gov}).sort((x,y)=>y[1]-x[1])[0][0];
+      return `<div class="seat">
+        <button class="x" data-drop="${a.id}" aria-label="Remove ${esc(a.n)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="who2"><img src="${a.p}" alt=""><div><b>${S.anonAdvisors?'Seat '+(seats.indexOf(a)+1):esc(a.n)}</b><div class="sub">${S.anonAdvisors?'name held by the chair':esc(orgOf(a))}</div></div></div>
+        <div class="own">owns ${own}</div>
+        <div class="ren">term renews in ${S.renewal}</div>
+        <a class="tiny" href="#d/${a.id}" style="margin-top:2px;color:var(--ink2)">Open the read</a>
+      </div>`;}).join('')}
+    ${Array.from({length:open}).map(()=>`<div class="seat empty" data-add><div class="plus">+</div><div class="tiny">Add an advisor</div></div>`).join('')}
+  </div>
+
+  <div class="fig" style="margin-top:22px">
+    <div class="ft"><h4>Committee settings</h4><div class="r">yours to change</div></div>
+    <div class="tiny" style="margin-bottom:8px">How often the board sits</div>
+    <div class="chips2" data-cad>${['Monthly','Quarterly','Every 6 months'].map(c=>`<button class="chip2${S.cadence===c?' on':''}" data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="tiny" style="margin:14px 0 8px">Seat renewal</div>
+    <div class="chips2" data-ren>${['3 months','6 months','9 months','12 months'].map(c=>`<button class="chip2${S.renewal===c?' on':''}" data-r="${c}">${c}</button>`).join('')}</div>
+    <div class="tiny" style="margin:14px 0 8px">Who is named</div>
+    <div class="chips2" data-anon>
+      <button class="chip2${S.anonLeader?' on':''}" data-a="leader">I stay anonymous</button>
+      <button class="chip2${S.anonAdvisors?' on':''}" data-a="advisors">Advisors stay anonymous</button>
+    </div>
+  </div>
+
+  <div class="fig" style="margin-top:22px">
+    <div class="ft"><h4>Objectives the board is holding</h4><div class="r">reviewed each sitting</div></div>
+    ${S.objectives.map((o,i)=>`<div class="bars" style="margin-top:10px"><div class="row"><span>${esc(o.t)}</span>
+      <div class="tk"><div class="fl" data-w="${o.p}"></div></div><div class="v">${o.p}%</div></div></div>`).join('')}
+  </div>
+
+  <div class="hr2"></div>
+  <div class="fig">
+    <div class="ft"><h4>Points and standing</h4><div class="r">what the room earned</div></div>
+    <div class="pts" style="margin-top:6px">
+      <div class="b"><div class="n">${S.points}</div><div class="l">your points</div></div>
+      <div class="b"><div class="n">${seats.length*120}</div><div class="l">committee points</div></div>
+      <div class="b"><div class="n">${seats.length}</div><div class="l">terms running</div></div>
+    </div>
+    <div class="ach">
+      ${[['Seats filled',seats.length>0],['First sitting held',seats.length>1],['Term completed',false],['Mentee goal met',false]]
+        .map(([lb,on])=>`<div class="a${on?'':' off'}"><div class="ic">${ic('clock')}</div><b>${lb}</b><span>${on?'earned':'not yet'}</span></div>`).join('')}
+    </div>
+    <p class="cap">Leaders earn points for sittings held, goals met and terms completed. Advisors earn for advice given, for being elected to a committee, and for a mentee who moves.</p>
+  </div>`;
+  // add seat: jump to advisors
+  host.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{location.hash='#advisors';});
+  host.querySelectorAll('[data-drop]').forEach(el=>el.onclick=()=>{S.seats=S.seats.filter(x=>x!==el.dataset.drop);save();renderBoard();});
+  host.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{S.cadence=el.dataset.c;save();renderBoard();});
+  host.querySelectorAll('[data-r]').forEach(el=>el.onclick=()=>{S.renewal=el.dataset.r;save();renderBoard();});
+  host.querySelectorAll('[data-a]').forEach(el=>el.onclick=()=>{
+    if(el.dataset.a==='leader') S.anonLeader=!S.anonLeader; else S.anonAdvisors=!S.anonAdvisors; save(); renderBoard();});
+  requestAnimationFrame(()=>{host.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');});
+}
+
+/* ---------- render: feed ---------- */
+function renderFeed(role){
+  role=role||'leader';
+  const seats=S.seats.map(id=>byEp(id)).filter(Boolean);
+  const host=$('#feed-body');
+  const mine=seats[0]||A[0], second=seats[1]||A[1];
+  const lead=[
+    {who:mine, t:`<b>${esc(mine.n)}</b> reviewed your objective "Land the China operating model" and flagged one gap: the successor bench.`, s:'2 days ago · board note', k:'Board'},
+    {who:second, t:`<b>${esc(second.n)}</b> accepted the seat. First sitting is booked with your quarterly rhythm.`, s:'5 days ago · seat accepted', k:'Seat'},
+    {who:mine, t:`A milestone moved: <b>market-entry decision closed</b> at nine months, one band ahead of plan.`, s:'last week · milestone', k:'Milestone'},
+    {who:second, t:`<b>${esc(second.n)}</b> asked for two documents before the next sitting: the board pack, and the last reversed decision.`, s:'last week · request', k:'Request'}
+  ];
+  const adv=[
+    {who:mine, t:`A new need in the network matches your lane: <b>integration after acquisition, Suzhou</b>. Two leaders asked this week.`, s:'today · GEA network', k:'Request'},
+    {who:second, t:`You were elected to a committee seat for <b>six months</b>. Points credited on acceptance.`, s:'3 days ago · election', k:'Seat'},
+    {who:mine, t:`Your mentee moved: <b>successor named</b>, nine months into the term.`, s:'last week · mentee', k:'Mentee'},
+    {who:second, t:`Tenure milestone: <b>12 months</b> of continuous advice to the same leader.`, s:'last week · tenure', k:'Points'}
+  ];
+  const list=role==='leader'?lead:adv;
+  host.innerHTML=`
+  <div class="bhr"><div><span class="label">Your page</span><h1>${role==='leader'?'What your board is doing':'What the network needs'}</h1></div>
+    <div class="rolesw">
+      <button data-role="leader" class="${role==='leader'?'on':''}">As leader</button>
+      <button data-role="advisor" class="${role==='advisor'?'on':''}">As advisor</button>
+    </div>
+  </div>
+  <p class="lede" style="max-width:700px;margin-top:10px">${role==='leader'
+    ? 'Your seats, their notes, and the milestones you agreed to. Same account can hold the other side of the table.'
+    : 'Requests from the network you can answer, mentees you carry, and the points that come with tenure and outcomes.'}</p>
+
+  <div class="pts" style="margin-top:18px">
+    <div class="b"><div class="n">${role==='leader'?S.points:seats.length*120+180}</div><div class="l">${role==='leader'?'leader points':'advisor points'}</div></div>
+    <div class="b"><div class="n">${seats.length}</div><div class="l">${role==='leader'?'seats held':'mentees carried'}</div></div>
+    <div class="b"><div class="n">${role==='leader'?Math.round(S.objectives.reduce((n,o)=>n+o.p,0)/S.objectives.length)+'%':'4'}</div><div class="l">${role==='leader'?'objectives on track':'open requests'}</div></div>
+  </div>
+
+  <div class="feed">
+    ${list.map(f=>`<a class="fitem" href="#d/${f.who.id}"><img src="${f.who.p}" alt="">
+      <div><div class="t">${f.t}</div><div class="s">${esc(f.s)}</div></div>
+      <div class="k${f.k==='Request'?' req':''}">${f.k}</div></a>`).join('')}
+  </div>
+
+  <div class="fig" style="margin-top:22px">
+    <div class="ft"><h4>${role==='leader'?'Your achievements':'What earns points'}</h4><div class="r">keep it honest</div></div>
+    <div class="ach">
+      ${(role==='leader'
+        ? [['First sitting',seats.length>0],['Board assembled',seats.length>=3],['Milestone moved',true],['Term completed',false]]
+        : [['Advice given',true],['Elected to committee',seats.length>0],['Mentee goal met',false],['Long tenure',false]])
+        .map(([lb,on])=>`<div class="a${on?'':' off'}"><div class="ic">${ic('clock')}</div><b>${lb}</b><span>${on?'earned':'not yet'}</span></div>`).join('')}
+    </div>
+    <p class="cap">${role==='leader'
+      ? 'Points accrue on sittings held, goals met, and terms completed — not on logins.'
+      : 'Advisors accrue on advice given, election to a committee, mentee outcomes, and tenure with the same leader.'}</p>
+  </div>
+
+  <div class="fig">
+    <div class="ft"><h4>Objectives your committee set</h4><div class="r">reviewed each sitting</div></div>
+    ${S.objectives.map(o=>`<div class="row"><span>${esc(o.t)}</span><div class="tk"><div class="fl" data-w="${o.p}"></div></div><div class="v">${o.p}%</div></div>`).join('')}
+  </div>`;
+  host.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>renderFeed(b.dataset.role));
+  requestAnimationFrame(()=>{host.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');});
+}
+
+/* ---------- router hook ---------- */
+const views=['home','advisors','cases','match','forum','apply','dash','board','feed','listen'];
+function routeExtra(){
+  const h=(location.hash||'#home').replace('#','');
+  const [top,param]=h.split('/');
+  const target=views.includes(top)?top:'home';
+  document.querySelectorAll('.rnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===target));
+  if(top==='d'){renderDash(param);}
+  if(top==='board'){renderBoard();}
+  if(top==='feed'){renderFeed();}
+  if(top==='listen'){const a=byEp(param); if(a){renderDash(a.id); const au=document.querySelector('#dash-body audio'); if(au){au.play().catch(()=>{});}}}
+}
+window.addEventListener('hashchange',routeExtra);
+document.addEventListener('DOMContentLoaded',()=>{});
+setTimeout(routeExtra,60);
+window.GEA_routeExtra=routeExtra;
+})();
+
 </script>
 </body>
 </html>
