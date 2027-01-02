@@ -2501,11 +2501,10 @@ async function geaFetch(path,opts){
   try{return await r.json();}catch{return {ok:false};}
 }
 async function geaBoot(){
-  const who=await geaFetch('/api/advisory/auth');
-  if(!who||!who.ok) return;
-  SESSION.ok=true; SESSION.name=who.name; SESSION.role=who.role;
   const b=await geaFetch('/api/advisory/board');
-  if(b&&b.ok&&b.board){
+  if(!b||!b.ok||!b.signedIn) return;
+  SESSION.ok=true; SESSION.name=b.name; SESSION.role=b.role;
+  if(b.board){
     S={...S,...b.board};
     if(!Array.isArray(S.seats)) S.seats=[];
     try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
